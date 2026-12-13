@@ -6,7 +6,7 @@
 
 Site : https://core-nexus-tkzi.onrender.com · Dépôt : foutchen/core-nexus-site · Hébergement : Render (site statique).
 
-## 13/12/2026 à 16 h 40 · Version anglaise du site et sélecteur FR / EN
+## 13/12/2026 à 16 h 10 · Version anglaise du site et sélecteur FR / EN
 - **Commit :** 60d63c0
 - **Pourquoi :** demande de Thierry : pouvoir lire le site en français ou en anglais.
 - **Ce qui a changé :**
