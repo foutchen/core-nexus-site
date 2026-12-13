@@ -6,6 +6,15 @@
 
 Site : https://core-nexus-tkzi.onrender.com · Dépôt : foutchen/core-nexus-site · Hébergement : Render (site statique).
 
+## 13/12/2026 à 8 h 38 · Accueil : le défi devient un carrousel de huit mini-jeux, et une planche de plus
+- **Commits :** b3cd8c6 (défis), 8853444 (planches)
+- **Pourquoi :** demande de Thierry, un défi « interactif, varié et dynamique comme un carrousel » ; et l'automate rangé en Électricité et automatisme par l'audit.
+- **Ce qui a changé :**
+  - La section « Le défi » est un carrousel de huit mini-jeux, au moins un par pôle : la pièce qui casse et la courbe de Wöhler (Mécanique), la pompe qui cavite (Procédés), la haute tension et l'ordre du cycle d'un automate (Électricité et automatisme), la redondance de deux serveurs (Numérique et IA), prévention ou protection (HSE), le retard qui ne coûte rien sur un planning (Management). Points, flèches, défilement lent jusqu'au premier clic, et un « Défi de la semaine » qui change chaque semaine.
+  - Courbe de Wöhler corrigée : la zone noire sous la courbe a disparu, la légende de l'axe n'est plus coupée, « limite d'endurance » ne chevauche plus la courbe.
+  - Carrousel de planches : la planche de l'automate passe au pôle 03 et mène au thème Instrumentation et automatisme ; nouvelle planche « Redondance » pour le pôle 04 (sept planches).
+- **Fichiers :** public/index.html, home_tpl.html.
+
 ## 13/12/2026 à 8 h 32 · L'automate rangé en Électricité et automatisme, textes WhatsApp retirés du site
 - **Commit :** 22b4c60
 - **Pourquoi :** Thierry a répondu « Oui pour les deux » aux deux choix laissés par l'audit.
