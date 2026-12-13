@@ -141,7 +141,7 @@ if JOIN_URL:
     home = home.replace('id="joinbtn" href="#rejoindre"', f'id="joinbtn" href="{html.escape(JOIN_URL, quote=True)}" target="_blank" rel="noopener"')
     home = home.replace("<!--JOINNOTE-->", "")
 else:
-    home = home.replace("<!--JOINNOTE-->", '<p class="tiny">Lien d\'invitation à ajouter avant la mise en ligne.</p>')
+    home = home.replace("<!--JOINNOTE-->", '<p class="tiny">Lien d\'invitation à ajouter avant la mise en ligne.</p>' if PREVIEW else "")
 if PREVIEW:
     for sl in ["mecanique", "electricite", "informatique", "procedes", "veille-fin-2026"] + [r[0] for r in RUBS]:
         home = home.replace(f'href="{sl}/', f'href="{sl}/index.html')
