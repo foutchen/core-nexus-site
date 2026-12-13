@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Dimensionner un échangeur de chaleur · Core &amp; Nexus</title>
+<meta name="description" content="Dimensionner un échangeur tubes-calandre pas à pas par la méthode de Kern : bilan, DTLM et facteur F, coefficients d&#x27;échange, encrassement, surface, pertes de charge, contrôle NTU et vérification mécanique, sur une unité type de préchauffe de brut. Feuille Excel et script Python à télécharger.">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Core &amp; Nexus"><meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Dimensionner un échangeur de chaleur · Core &amp; Nexus">
+<meta property="og:description" content="Dimensionner un échangeur tubes-calandre pas à pas par la méthode de Kern : bilan, DTLM et facteur F, coefficients d&#x27;échange, encrassement, surface, pertes de charge, contrôle NTU et vérification mécanique, sur une unité type de préchauffe de brut. Feuille Excel et script Python à télécharger.">
+<meta property="og:url" content="https://core-nexus-tkzi.onrender.com/procedes/echangeurs-de-chaleur/">
+<meta property="og:image" content="https://core-nexus-tkzi.onrender.com/procedes/apercu.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#A2492F">
+<link rel="icon" href="../../logo.png">
+<style>
+@font-face{font-family:Fredoka;src:url(../../fonts/Fredoka-400.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:Fredoka;src:url(../../fonts/Fredoka-500.ttf) format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:Fredoka;src:url(../../fonts/Fredoka-600.ttf) format("truetype");font-weight:600 700;font-display:swap}
+@font-face{font-family:Kalam;src:url(../../fonts/Kalam-400.ttf) format("truetype");font-weight:400;font-display:swap}
+:root{--c:#A2492F;--ct:#F6E2DB;--paper:#F3EFEA;--ink:#111418;--sec:#45505B;--mus:#8A6200;--gold:#C99A2E;--blue:#2F5D8A;--g1:#E8E2DB;--g2:#DCD3CA;--line:#CFC6BC;--ease:cubic-bezier(.2,.7,.2,1);color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.6 Fredoka,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+svg{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-weight:600;line-height:1.08;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(28px,4vw,44px);margin-bottom:16px}
+.h3{font-size:21px;margin:18px 0 6px}
+p{margin:0 0 12px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(18px,4vw)}
+.grid{background-color:var(--paper);background-image:linear-gradient(var(--g2) 1.2px,transparent 1.2px),linear-gradient(90deg,var(--g2) 1.2px,transparent 1.2px),linear-gradient(var(--g1) 1px,transparent 1px),linear-gradient(90deg,var(--g1) 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px}
+.kick{font-weight:600;font-size:15px;color:var(--c);margin:0 0 12px;display:flex;align-items:center;gap:10px}
+.kick::before{content:"";width:28px;height:3px;border-radius:3px;background:currentColor}
+:focus-visible{outline:3px solid var(--mus);outline-offset:3px}
+.top{position:sticky;top:0;z-index:20;background:#F3EFEA;border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto;font-weight:600;font-size:18px}
+.brand img{width:38px;height:38px;border-radius:50%}
+.crumb{color:var(--sec);font-weight:500;font-size:15px;text-decoration:none}
+.join{background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:10px 16px;border-radius:999px}
+@media(max-width:560px){.crumb{display:none}}
+.hero{padding:clamp(36px,6vw,80px) 0 clamp(40px,6vw,72px);border-bottom:2px solid var(--ink)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(40px,6vw,72px);line-height:1.02}
+.lede{font-size:clamp(18px,1.9vw,21px);color:var(--sec);margin:20px 0}
+.keys{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.keys li{display:flex;gap:12px;align-items:baseline;font-weight:500}
+.keys b{flex:none;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;font-size:14px;transform:translateY(-2px)}
+.dl{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.b{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:999px;background:var(--c);color:#fff;text-decoration:none;font-weight:600;border:2px solid var(--c)}
+.b.o{background:#fff;color:var(--c)}
+.sheet{position:relative;background:#fff;border-radius:22px;border:2px solid var(--ink);box-shadow:12px 12px 0 -2px var(--ink);padding:12px 12px 34px}
+.sheet .tag{position:absolute;right:16px;bottom:10px;font:600 11px Fredoka;letter-spacing:.14em;color:var(--sec)}
+.sheet .tag.l{left:16px;right:auto;color:var(--c);letter-spacing:.04em;font-size:13px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;padding-top:18px;padding-bottom:18px}
+.toc a{text-decoration:none;font-weight:600;font-size:14px;padding:7px 13px;border-radius:999px;background:var(--ct);color:var(--ink)}
+.toc a:hover{background:var(--c);color:#fff}
+.blk{padding:clamp(52px,7vw,96px) 0;border-bottom:2px solid var(--ink)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+.txt p,.intro{color:var(--sec);max-width:36em}
+.txt strong{color:var(--ink);font-weight:600}
+.note{font-size:15px;color:var(--sec);border-left:3px solid var(--gold);padding:2px 0 2px 12px;margin-top:16px}
+.note.warn{border-color:var(--c)}
+.panel{background:#fff;border:2px solid var(--ink);border-radius:20px;padding:clamp(12px,2vw,20px)}
+.panel.wide{margin-top:26px;overflow-x:auto}
+.panel.wide svg{min-width:720px}
+.read{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.read div{background:var(--ct);border-radius:14px;padding:10px 14px}
+.read span{display:block;font-size:14px;color:var(--sec)}
+.read b{display:block;font-size:clamp(21px,2.6vw,28px);font-weight:600;line-height:1.15}
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px;margin:22px 0 0}
+.gl div{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:12px 14px}
+.gl dt{font-weight:600;color:var(--c)}
+.gl dd{margin:4px 0 0;color:var(--sec);font-size:15.5px;line-height:1.45}
+.fams{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px}
+@media(max-width:980px){.fams{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.fams{grid-template-columns:minmax(0,1fr)}}
+.fam{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:16px;display:flex;flex-direction:column}
+.fam svg{width:100%;max-width:240px;margin:0 auto 8px}
+.fam h3{font-size:20px;margin-bottom:6px}.fam p{color:var(--sec);font-size:15.5px;flex:1}
+.nrm{align-self:flex-start;font-size:13px;font-weight:600;color:var(--c);background:var(--ct);border-radius:999px;padding:3px 10px}
+table.res{width:100%;border-collapse:collapse;font-size:15.5px}
+table.res th,table.res td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.res td{font-variant-numeric:tabular-nums}
+table.res thead th{background:var(--c);color:#fff}
+table.res.dat{background:#fff;border:2px solid var(--ink);border-radius:16px;overflow:hidden;border-collapse:separate;border-spacing:0}
+.small{font-size:13.5px;color:var(--sec)}
+.stl{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:18px}
+.st{background:#fff;border:2px solid var(--ink);border-radius:20px;overflow:hidden}
+.sth{display:flex;align-items:center;gap:14px;padding:14px 18px;background:var(--ct);border-bottom:2px solid var(--ink)}
+.sth b{flex:none;display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--c);color:#fff;font-size:18px}
+.sth h3{font-size:clamp(19px,2.2vw,24px)}
+.stb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+@media(max-width:980px){.stb{grid-template-columns:minmax(0,1fr)}}
+.stb>div{padding:14px 18px;border-right:1px solid var(--line)}
+.stb>div:last-of-type{border-right:0}
+@media(max-width:980px){.stb>div{border-right:0;border-bottom:1px solid var(--line)}}
+.stb span{display:block;font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--c);margin-bottom:6px}
+.stb p{font-size:15.5px;color:var(--sec);margin:0 0 8px}
+.stb b{color:var(--ink)}
+.eq{font:500 15px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace!important;color:var(--ink)!important;background:#FAF7F3;border:1px solid var(--line);border-radius:10px;padding:7px 10px;overflow-x:auto}
+.app{background:#FBF5F2}
+.vig{grid-column:1/-1;margin:0;padding:10px 18px 14px;font-size:15px;color:var(--sec);border-top:1px dashed var(--line)}
+.vig b{color:var(--c)}
+.lst{padding-left:1.1em;margin:0;color:var(--sec)}.lst li{margin:6px 0}.lst strong{color:var(--ink)}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+@media(max-width:900px){.cols3{grid-template-columns:minmax(0,1fr)}}
+.card{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:16px 18px}
+.card h3{font-size:20px;margin-bottom:8px;color:var(--c)}
+.tl{list-style:none;padding:0;margin:0;border-left:3px solid var(--c)}
+.tl li{padding:0 0 12px 16px;position:relative}
+.tl li::before{content:"";position:absolute;left:-8px;top:7px;width:13px;height:13px;border-radius:50%;background:var(--c)}
+.tl b{color:var(--c)}.tl p{margin:2px 0 0}
+.tl sup{font-size:11px}
+.more{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:10px}
+.card.c{text-decoration:none;border-top:8px solid var(--c)}
+.card.c span{display:block;font-size:13px;font-weight:600;color:var(--c);text-transform:uppercase;letter-spacing:.06em}
+.card.c:hover{background:var(--ct)}
+.dark{background:var(--ink);color:#EEF1F3}
+.dark .kick{color:#E8A58F}
+.ask{font-size:clamp(20px,2.4vw,26px);font-weight:500;max-width:34em;color:#EEF1F3}
+.cta{display:inline-flex;margin-top:14px;background:#fff;color:var(--ink);text-decoration:none;font-weight:600;padding:14px 22px;border-radius:999px;box-shadow:0 6px 0 -2px var(--gold)}
+footer{padding:40px 0 56px;color:var(--sec);font-size:15px}
+footer h2{font-size:22px;color:var(--ink);margin-bottom:12px}
+footer ol{padding-left:1.2em;margin:0 0 18px;max-width:64em}
+footer li{margin:5px 0}
+/* dessin */
+.dr{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.thin{fill:none;stroke:var(--sec);stroke-width:1.2}
+.arrow{fill:var(--ink)}
+.shell{fill:#FBF7F3;stroke:var(--ink);stroke-width:2.4}
+.ts{fill:var(--sec);stroke:var(--ink);stroke-width:1.5}
+.tubes path{stroke:var(--blue);stroke-width:3;fill:none;stroke-linecap:round}
+.baf path{stroke:var(--ink);stroke-width:3;fill:none}
+.flowh{fill:none;stroke:var(--c);stroke-width:3;stroke-linecap:round;stroke-dasharray:10 10;animation:flow 1.6s linear infinite}
+.flowt2{fill:none;stroke:var(--blue);stroke-width:3;stroke-linecap:round;stroke-dasharray:10 10;animation:flow 1.6s linear infinite reverse}
+.flowa{fill:none;stroke:var(--sec);stroke-width:2;stroke-dasharray:6 8;animation:flow 1.2s linear infinite reverse}
+.tube1{fill:#E3ECF5;stroke:var(--blue);stroke-width:2}
+.plc{fill:#E3ECF5;stroke:var(--blue);stroke-width:1.5}.plh{fill:var(--ct);stroke:var(--c);stroke-width:1.5}
+@keyframes flow{to{stroke-dashoffset:-40}}
+.hand{font:400 19px Kalam,cursive;fill:var(--ink)}
+.handc{font:400 18px Kalam,cursive;fill:var(--blue)}
+.handm{font:400 18px Kalam,cursive;fill:var(--c)}
+.lbl{font:500 13px Fredoka,sans-serif;fill:var(--sec)}
+.lblb{font:600 14px Fredoka,sans-serif;fill:var(--ink)}
+.line{fill:none;stroke:var(--blue);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.lineh{fill:none;stroke:var(--c);stroke-width:2.6}
+.sym{fill:#fff;stroke:var(--ink);stroke-width:2.4}
+.hx{fill:#fff;stroke:var(--ink);stroke-width:2.4}
+.hot{fill:none;stroke:var(--c);stroke-width:3.2;stroke-linecap:round}
+.cold{fill:none;stroke:var(--blue);stroke-width:3.2;stroke-linecap:round}
+.d{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.6s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.zh{fill:var(--ct)}.zc{fill:#E3ECF5}.zf{fill:#D9CBB8}.zw{fill:#9AA4AE}
+.tubec{fill:#E3ECF5;stroke:var(--ink);stroke-width:2}
+.dim{fill:none;stroke:var(--c);stroke-width:2}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.d{stroke-dashoffset:0}}
+</style><!--HREFLANG--><link rel="alternate" hreflang="fr" href="https://core-nexus-tkzi.onrender.com/procedes/echangeurs-de-chaleur/"><link rel="alternate" hreflang="en" href="https://core-nexus-tkzi.onrender.com/en/procedes/echangeurs-de-chaleur/"><link rel="alternate" hreflang="x-default" href="https://core-nexus-tkzi.onrender.com/procedes/echangeurs-de-chaleur/"><!--/HREFLANG--><!--MENU--><link rel="stylesheet" href="/menu.css?v=ac0a1c03"><script>document.documentElement.classList.add('cnm')</script><script src="/menu.js?v=ac0a1c03" defer></script><!--/MENU--></head>
+<body>
+
+<header class="top"><div class="wrap">
+ <a class="brand" href="../../"><img src="../../logo.png" alt="">Core &amp; Nexus</a>
+ <a class="crumb" href="../">← Thème Procédés</a>
+ <a class="join" href="https://chat.whatsapp.com/H6y0mu3HgSd5MqufIbWA4s">Rejoindre le groupe</a>
+</div></header>
+
+<section class="hero grid"><div class="wrap">
+ <div>
+  <p class="kick"><a href="../../poles/energie-et-procedes/" style="text-decoration:none">Pôle 02 · Énergie et procédés</a>&nbsp;· Dossier</p>
+  <h1>Dimensionner un échangeur de chaleur</h1>
+  <p class="lede">La méthode pas à pas, de la fiche de données à la fiche technique, appliquée à deux échangeurs d'une unité de préchauffe de brut. Avec la feuille de calcul et le script pour refaire chaque chiffre.</p>
+  <ul class="keys">
+   <li><b>1</b>Le bilan fixe la puissance à échanger.</li>
+   <li><b>2</b>La DTLM, le facteur F et le coefficient U donnent la surface.</li>
+   <li><b>3</b>Vitesses, pertes de charge et mécanique valident la géométrie.</li>
+  </ul>
+  <div class="dl"><a class="b" href="echangeur-tubes-calandre-kern.xlsx" download>Télécharger la feuille Excel</a><a class="b o" href="calcul_echangeurs_E101_E102.py" download>Le script Python de vérification</a></div>
+ </div>
+ <div class="sheet"><svg viewBox="0 0 640 360" role="img" aria-label="Échangeur tubes-calandre de type AES en coupe : boîte de distribution, plaque tubulaire, faisceau de tubes, chicanes, calandre et tête flottante. Le brut circule dans les tubes, le gazole autour des tubes, en zigzag entre les chicanes.">
+<defs><marker id="ha" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrow"/></marker>
+<marker id="hc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--c)"/></marker></defs>
+<rect x="150" y="110" width="360" height="150" rx="10" class="shell"/>
+<path class="dr" d="M70 120h80v130H70a14 14 0 0 1-14-14V134a14 14 0 0 1 14-14z"/>
+<path class="dr" d="M70 185h80"/>
+<rect x="146" y="104" width="10" height="162" class="ts"/>
+<rect x="504" y="112" width="10" height="146" class="ts"/>
+<path class="dr" d="M514 118h44a26 26 0 0 1 26 26v82a26 26 0 0 1-26 26h-44"/>
+<g class="tubes"><path d="M156 126H504"/><path d="M156 140H504"/><path d="M156 154H504"/><path d="M156 168H504"/><path d="M156 182H504"/><path d="M156 196H504"/><path d="M156 210H504"/><path d="M156 224H504"/><path d="M156 238H504"/></g>
+<g class="baf"><path d="M200 110V222"/><path d="M260 148V260"/><path d="M320 110V222"/><path d="M380 148V260"/><path d="M440 110V222"/></g>
+<path class="flowh" d="M190 94V150Q230 250 260 160Q290 90 320 160Q350 250 380 160Q410 90 440 160Q470 250 478 250V280"/>
+<path class="dr" d="M180 110V86M470 260V284" marker-end="url(#ha)"/>
+<path class="dr" d="M98 120V82M98 250V288"/>
+<text x="100" y="74" class="handc" text-anchor="middle">brut sortie</text>
+<text x="100" y="306" class="handc" text-anchor="middle">brut entrée</text>
+<text x="180" y="76" class="handm" text-anchor="middle">gazole</text>
+<text x="472" y="304" class="handm" text-anchor="middle">gazole</text>
+<text x="104" y="160" class="lblb" text-anchor="middle">A</text><text x="330" y="96" class="lblb">E</text><text x="560" y="190" class="lblb">S</text>
+<text x="20" y="342" class="lbl">boîte de distribution</text>
+<text x="200" y="342" class="lbl">plaque tubulaire</text>
+<text x="330" y="342" class="lbl">calandre et chicanes</text>
+<text x="500" y="342" class="lbl">tête flottante</text>
+</svg><span class="tag l">Échangeur tubes-calandre type AES</span><span class="tag">PLANCHE 01</span></div>
+</div></section>
+<nav class="toc wrap" aria-label="Sommaire"><a href="#phrase">En une phrase</a><a href="#mots">Les mots</a><a href="#familles">Les familles</a><a href="#exemple">L&#x27;exemple</a><a href="#principes">Les principes</a><a href="#etapes">Les 13 étapes</a><a href="#resultats">E-101 et E-102</a><a href="#securites">Sécurités</a><a href="#tuyauteur">Tuyauteur</a><a href="#normes">Normes et livrables</a><a href="#histoire">Histoire</a><a href="#retenir">À retenir</a></nav>
+
+<section class="blk" id="phrase"><div class="wrap two">
+ <div class="txt">
+  <p class="kick">En une phrase</p>
+  <h2>Assez de surface, au bon endroit, sans trop freiner les fluides.</h2>
+  <p>Dimensionner un échangeur, c'est trouver la <strong>surface d'échange</strong> qui transmet la puissance voulue entre deux fluides, puis l'organiser (nombre de tubes, longueur, passes, chicanes) pour que les <strong>vitesses</strong> restent bonnes, que les <strong>pertes de charge</strong> restent dans le budget et que l'appareil <strong>tienne la pression</strong>.</p>
+  <p>La démarche suivie ici est celle de <strong>Kern</strong> (1950), enseignée dans tous les cours de génie des procédés : simple, faisable à la main ou sur Excel, et suffisante pour un pré-dimensionnement.</p>
+  <p class="note warn">Document pédagogique. Un équipement réel est dimensionné et validé par un ingénieur habilité, avec les logiciels et les normes du projet (TEMA, API 660, ASME VIII).</p>
+ </div>
+ <div class="panel"><p class="kick" style="margin-bottom:4px">Le résultat pour E-101</p>
+  <div class="read">
+   <div><span>Puissance</span><b>1 556 kW</b></div>
+   <div><span>Coefficient U</span><b>313 W/m².K</b></div>
+   <div><span>Surface installée</span><b>66,2 m²</b></div>
+   <div><span>Marge</span><b>15 %</b></div>
+   <div><span>Tubes</span><b>136 × 6,1 m</b></div>
+   <div><span>ΔP brut</span><b>0,57 bar</b></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="blk grid" id="mots"><div class="wrap">
+ <p class="kick">Les mots à connaître</p>
+ <h2>Vingt définitions pour lire la suite.</h2>
+ <dl class="gl"><div><dt>Échangeur de chaleur</dt><dd>appareil qui fait passer la chaleur d&#x27;un fluide chaud à un fluide froid à travers une paroi, sans les mélanger.</dd></div><div><dt>Calandre</dt><dd>enveloppe cylindrique qui contient le faisceau et le fluide « côté calandre ».</dd></div><div><dt>Faisceau tubulaire</dt><dd>ensemble des tubes, tenus par les plaques tubulaires et les chicanes ; il peut être extractible.</dd></div><div><dt>Plaque tubulaire</dt><dd>plaque épaisse percée où les tubes sont dudgeonnés ou soudés ; elle sépare les deux fluides.</dd></div><div><dt>Boîte de distribution</dt><dd>tête qui reçoit le fluide des tubes et le répartit d&#x27;une passe à l&#x27;autre.</dd></div><div><dt>Tête flottante</dt><dd>tête arrière libre de glisser : elle laisse les tubes se dilater et permet d&#x27;extraire le faisceau.</dd></div><div><dt>Chicane</dt><dd>plaque qui guide le fluide de la calandre en zigzag et soutient les tubes.</dd></div><div><dt>Passe</dt><dd>un trajet d&#x27;un bout à l&#x27;autre de l&#x27;appareil ; « 4 passes tubes » = le fluide fait 4 allers-retours partiels.</dd></div><div><dt>Contre-courant</dt><dd>les deux fluides circulent en sens inverse : c&#x27;est la disposition la plus efficace.</dd></div><div><dt>Puissance thermique Q</dt><dd>chaleur échangée par seconde, en W ou kW.</dd></div><div><dt>DTLM</dt><dd>écart moyen logarithmique de température entre les deux fluides.</dd></div><div><dt>Facteur F</dt><dd>correction de la DTLM quand l&#x27;écoulement n&#x27;est pas à contre-courant pur.</dd></div><div><dt>Coefficient de film h</dt><dd>facilité d&#x27;échange entre un fluide et la paroi, en W/m².K.</dd></div><div><dt>Coefficient global U</dt><dd>facilité d&#x27;échange d&#x27;un fluide à l&#x27;autre, toutes résistances comprises.</dd></div><div><dt>Encrassement</dt><dd>dépôts qui freinent la chaleur ; pris en compte par une résistance Rf en m².K/W.</dd></div><div><dt>NTU et efficacité ε</dt><dd>taille thermique de l&#x27;appareil, et part de la puissance maximale qu&#x27;il échange.</dd></div><div><dt>Reynolds, Prandtl, Nusselt</dt><dd>nombres sans dimension : régime d&#x27;écoulement, nature du fluide, intensité de l&#x27;échange.</dd></div><div><dt>Perte de charge</dt><dd>baisse de pression du fluide à la traversée de l&#x27;appareil.</dd></div><div><dt>Marge de surface</dt><dd>surface installée en plus de la surface calculée, pour couvrir les incertitudes.</dd></div><div><dt>TEMA</dt><dd>association américaine des fabricants d&#x27;échangeurs tubulaires ; ses normes fixent la construction et la désignation (ex. AES).</dd></div></dl>
+</div></section>
+
+<section class="blk" id="familles"><div class="wrap">
+ <p class="kick">Les familles d'échangeurs</p>
+ <h2>Quatre familles, quatre usages.</h2>
+ <div class="fams"><div class="fam"><svg viewBox="0 0 220 120" aria-hidden="true"><rect x="40" y="34" width="140" height="52" rx="8" class="shell"/><g class="tubes"><path d="M44 46H176"/><path d="M44 56H176"/><path d="M44 64H176"/><path d="M44 74H176"/></g><path class="dr" d="M40 34h-18v52h18M180 34h18v52h-18"/><path class="flowh" d="M70 22V40Q90 80 110 44Q130 10 150 80V100"/></svg><h3>Tubes et calandre</h3><p>Le plus répandu en raffinerie et sur les sites pétroliers : robuste, il supporte de fortes pressions et températures, et son faisceau se démonte pour le nettoyage. Préchauffe du brut, refroidisseurs, rebouilleurs, condenseurs.</p><span class="nrm">TEMA · API 660</span></div><div class="fam"><svg viewBox="0 0 220 120" aria-hidden="true"><rect x="58" y="22" width="8" height="78" rx="2" class="plc"/><rect x="70" y="22" width="8" height="78" rx="2" class="plh"/><rect x="82" y="22" width="8" height="78" rx="2" class="plc"/><rect x="94" y="22" width="8" height="78" rx="2" class="plh"/><rect x="106" y="22" width="8" height="78" rx="2" class="plc"/><rect x="118" y="22" width="8" height="78" rx="2" class="plh"/><rect x="130" y="22" width="8" height="78" rx="2" class="plc"/><rect x="142" y="22" width="8" height="78" rx="2" class="plh"/><rect x="154" y="22" width="8" height="78" rx="2" class="plc"/><path class="dr" d="M46 16h128M46 106h128M46 16v90M174 16v90"/><circle cx="64" cy="32" r="0" /></svg><h3>À plaques</h3><p>Plaques embouties serrées entre deux bâtis : très compact et efficace, mais limité en pression et en température par les joints. Eau de refroidissement, eau de mer sur les plateformes, eau glycolée.</p><span class="nrm">API 662</span></div><div class="fam"><svg viewBox="0 0 220 120" aria-hidden="true"><rect x="30" y="30" width="160" height="26" rx="4" class="shell"/><g class="tubes"><path d="M34 37H186"/><path d="M34 43H186"/><path d="M34 49H186"/></g><path class="dr" d="M110 60V84M80 98h60"/><ellipse cx="110" cy="92" rx="38" ry="6" class="dr"/><path class="flowa" d="M70 112V66M110 112V66M150 112V66"/><path class="dr" d="M40 56V108M180 56V108"/></svg><h3>Aéroréfrigérant</h3><p>Des ventilateurs soufflent l&#x27;air sur des tubes à ailettes : pas d&#x27;eau à traiter, idéal dans les zones sèches ou loin de la mer. Refroidissement des produits, condensation en tête de colonne, refroidissement du gaz comprimé.</p><span class="nrm">API 661</span></div><div class="fam"><svg viewBox="0 0 220 120" aria-hidden="true"><rect x="30" y="40" width="160" height="40" rx="20" class="shell"/><path class="dr" d="M20 60H200"/><rect x="30" y="54" width="160" height="12" rx="6" class="tube1"/><path class="flowh" d="M44 46H176"/><path class="flowt2" d="M176 60H44"/></svg><h3>Double tube</h3><p>Un tube dans un tube : simple et bon marché pour les petites puissances, ou quand une très haute pression impose des tubes épais. Échantillonnage, petits services, unités pilotes.</p><span class="nrm">ASME VIII</span></div></div>
+ <div class="two" style="margin-top:clamp(30px,4vw,48px)">
+  <div class="txt"><h3 class="h3">Lire une désignation TEMA : AES</h3>
+   <p>TEMA désigne un tubes-calandre par trois lettres. <strong>A</strong> : boîte de distribution avec couvercle démontable (on inspecte les tubes sans toucher aux tuyauteries). <strong>E</strong> : calandre à une passe. <strong>S</strong> : tête flottante avec bride d'appui (le faisceau se dilate librement et s'extrait). C'est la configuration classique des trains de préchauffe de brut, qui encrassent.</p>
+   <p>Autres choix courants : <strong>BEM</strong> (plaques tubulaires fixes, pour un fluide propre côté calandre et peu de dilatation), <strong>BEU</strong> (tubes en U, faisceau extractible et bon marché, mais intérieur des coudes difficile à nettoyer).</p></div>
+  <div class="panel"><svg viewBox="0 0 640 250" role="img" aria-label="Pas triangulaire et pas carré : diamètre extérieur des tubes do et pas pt, égal à 1,25 fois do.">
+<g><circle cx="80" cy="60" r="24" class="tubec"/><circle cx="140" cy="60" r="24" class="tubec"/><circle cx="200" cy="60" r="24" class="tubec"/><circle cx="110" cy="112" r="24" class="tubec"/><circle cx="170" cy="112" r="24" class="tubec"/><circle cx="230" cy="112" r="24" class="tubec"/><circle cx="80" cy="164" r="24" class="tubec"/><circle cx="140" cy="164" r="24" class="tubec"/><circle cx="200" cy="164" r="24" class="tubec"/></g>
+<path class="dim" d="M80 120h60"/><text x="110" y="148" class="lblb" text-anchor="middle">pt</text>
+<text x="140" y="232" class="lblb" text-anchor="middle">triangulaire (30°)</text>
+<g><circle cx="400" cy="60" r="24" class="tubec"/><circle cx="460" cy="60" r="24" class="tubec"/><circle cx="520" cy="60" r="24" class="tubec"/><circle cx="400" cy="120" r="24" class="tubec"/><circle cx="460" cy="120" r="24" class="tubec"/><circle cx="520" cy="120" r="24" class="tubec"/><circle cx="400" cy="180" r="24" class="tubec"/><circle cx="460" cy="180" r="24" class="tubec"/><circle cx="520" cy="180" r="24" class="tubec"/></g>
+<path class="dim" d="M400 150h60"/><text x="430" y="144" class="lblb" text-anchor="middle">pt</text>
+<path class="dim" d="M376 60h48"/><text x="400" y="54" class="lbl" text-anchor="middle">do</text>
+<text x="460" y="232" class="lblb" text-anchor="middle">carré (90°) : se nettoie entre les rangées</text>
+</svg></div>
+ </div>
+</div></section>
+
+<section class="blk grid" id="exemple"><div class="wrap">
+ <p class="kick">L'exemple fil rouge</p>
+ <h2>Une unité type de préchauffe et de dessalage de brut.</h2>
+ <div class="two">
+  <div class="txt">
+   <p>Le brut arrive dans un bac, des pompes le mettent en pression, puis <strong>deux échangeurs</strong> le réchauffent avec la chaleur de produits qui sortent chauds de la colonne de distillation et doivent de toute façon être refroidis : c'est de la <strong>récupération de chaleur</strong>, et le four brûlera moins de combustible. On chauffe d'abord avec le moins chaud (le gazole, dans <strong>E-101</strong>), puis avec le plus chaud (le résidu, dans <strong>E-102</strong>). À 130 °C, le brut est lavé et dessalé.</p>
+   <p>Les valeurs côté brut sont celles d'une unité type de 10 000 barils par jour. <strong>Les débits et températures côté gazole et résidu, les propriétés des fluides et les encrassements sont des hypothèses pédagogiques</strong>, réalistes mais pas issues d'un projet réel.</p>
+  </div>
+  <table class="res dat"><tbody>
+   <tr><th>Brut</th><td colspan="2">10 000 b/j · ≈ 66 m³/h · ≈ 56 t/h · ρ ≈ 850 kg/m³</td></tr>
+   <tr><th>P-101 A/B</th><td colspan="2">refoulement 15 barg</td></tr>
+   <tr><th>E-101</th><td colspan="2">brut 40 → 90 °C · 14 → 13 barg · gazole 220 → 110 °C *</td></tr>
+   <tr><th>E-102</th><td colspan="2">brut 90 → 130 °C · 13 → 12 barg · résidu 330 → 250 °C *</td></tr>
+   <tr><th>D-101</th><td colspan="2">130 °C · 10 barg</td></tr>
+   <tr><th>Tuyauterie</th><td colspan="2">ASME B31.3 · acier au carbone · classe 300 · surépaisseur 3 mm</td></tr>
+   <tr><td colspan="3" class="small">* hypothèses pédagogiques</td></tr>
+  </tbody></table>
+ </div>
+ <div class="panel wide"><svg viewBox="0 0 980 360" role="img" aria-label="Schéma de procédé de l&#x27;unité type : bac de brut T-101, pompes P-101 A/B, échangeurs E-101 (chauffé par le gazole) et E-102 (chauffé par le résidu), injection d&#x27;eau de lavage, vanne de mélange, dessaleur D-101, puis vers le four.">
+<defs><marker id="pa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrow"/></marker></defs>
+<path class="dr" d="M30 130h110v120H30z"/><path class="thin" d="M34 160h102"/><path class="dr" d="M36 152h98"/>
+<text x="85" y="210" class="lblb" text-anchor="middle">T-101</text><text x="85" y="228" class="lbl" text-anchor="middle">bac à toit flottant</text>
+<text x="85" y="120" class="handc" text-anchor="middle">40 °C</text>
+<path class="line" d="M140 240H190" marker-end="url(#pa)"/>
+<circle cx="214" cy="240" r="22" class="sym"/><path class="dr" d="M214 218L236 240L214 262"/>
+<circle cx="214" cy="300" r="16" class="sym" style="opacity:.55"/>
+<text x="214" y="206" class="lblb" text-anchor="middle">P-101 A/B</text>
+<text x="214" y="336" class="lbl" text-anchor="middle">66 m³/h · 15 barg</text>
+<path class="line" d="M236 240H270V150H312" marker-end="url(#pa)"/>
+<g transform="translate(312 120)"><circle cx="40" cy="30" r="30" class="hx"/><path class="dr" d="M14 30h14l8-14l8 28l8-14h10"/></g>
+<text x="352" y="204" class="lblb" text-anchor="middle">E-101</text>
+<text x="352" y="40" class="handm" text-anchor="middle">gazole 220 °C</text><path class="lineh" d="M352 50V112" marker-end="url(#pa)"/><path class="lineh" d="M370 175L396 228"/><text x="400" y="246" class="handm">110 °C</text>
+<path class="line" d="M392 150H452" marker-end="url(#pa)"/><text x="422" y="140" class="handc" text-anchor="middle">90 °C</text>
+<g transform="translate(452 120)"><circle cx="40" cy="30" r="30" class="hx"/><path class="dr" d="M14 30h14l8-14l8 28l8-14h10"/></g>
+<text x="492" y="204" class="lblb" text-anchor="middle">E-102</text>
+<text x="492" y="40" class="handm" text-anchor="middle">résidu 330 °C</text><path class="lineh" d="M492 50V112" marker-end="url(#pa)"/><path class="lineh" d="M510 175L536 228"/><text x="540" y="246" class="handm">250 °C</text>
+<path class="line" d="M532 150H600" marker-end="url(#pa)"/><text x="566" y="140" class="handc" text-anchor="middle">130 °C</text>
+<path class="line" d="M612 74V140" marker-end="url(#pa)"/><text x="612" y="64" class="lbl" text-anchor="middle">eau de lavage</text>
+<path class="dr" d="M640 140l20 10l-20 10zM680 140l-20 10l20 10z"/><text x="660" y="184" class="lbl" text-anchor="middle">vanne de mélange</text>
+<path class="line" d="M680 150H720" marker-end="url(#pa)"/>
+<rect x="722" y="118" width="190" height="64" rx="32" class="sym"/><path class="thin" d="M760 130v40M800 130v40M840 130v40M880 130v40"/>
+<text x="817" y="104" class="lblb" text-anchor="middle">D-101</text><text x="817" y="206" class="lbl" text-anchor="middle">dessaleur · 130 °C · 10 barg</text>
+<path class="line" d="M912 140H960" marker-end="url(#pa)"/><text x="936" y="128" class="lbl" text-anchor="middle">four</text>
+<path class="line" d="M817 182V250" marker-end="url(#pa)"/><text x="817" y="270" class="lbl" text-anchor="middle">saumure</text>
+<text x="352" y="222" class="lbl" text-anchor="middle">14 → 13 barg</text><text x="492" y="222" class="lbl" text-anchor="middle">13 → 12 barg</text>
+</svg><p class="small" style="margin:6px 4px 0">Schéma de procédé simplifié, redessiné par Core &amp; Nexus.</p></div>
+</div></section>
+
+<section class="blk" id="principes"><div class="wrap">
+ <p class="kick">Les principes à comprendre</p>
+ <h2>Trois idées avant les formules.</h2>
+ <div class="two">
+  <div class="txt">
+   <h3 class="h3">1. L'écart de température est le moteur</h3>
+   <p>La chaleur ne passe que s'il y a un écart de température. À contre-courant, le brut froid rencontre le gazole déjà refroidi, et le brut réchauffé rencontre le gazole le plus chaud : l'écart reste fort tout du long. C'est pourquoi on utilise une moyenne logarithmique, la <strong>DTLM</strong>.</p>
+   <h3 class="h3">2. La chaleur traverse cinq obstacles en série</h3>
+   <p>Film de gazole, dépôt extérieur, acier du tube, dépôt intérieur, film de brut. Comme des résistances électriques en série, elles s'additionnent : c'est le <strong>coefficient global U</strong>. Le plus faible des deux films commande, d'où l'intérêt d'une bonne vitesse de chaque côté.</p>
+   <h3 class="h3">3. Vitesse : un compromis</h3>
+   <p>Plus le fluide va vite, mieux il échange et moins il encrasse ; mais la perte de charge grimpe, et à l'excès l'érosion use les tubes. Tout le dimensionnement est la recherche de ce compromis.</p>
+  </div>
+  <div style="display:grid;gap:18px"><div class="panel"><svg viewBox="0 0 640 360" role="img" aria-label="Profil de température de E-101 à contre-courant : le gazole entre à 220 °C et sort à 110 °C ; le brut entre à 40 °C et sort à 90 °C. L&#x27;écart vaut 130 K au bout chaud et 70 K au bout froid.">
+<defs><marker id="pb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrow"/></marker></defs>
+<path class="dr" d="M60 310V40" marker-end="url(#pb)"/><path class="dr" d="M60 310H600" marker-end="url(#pb)"/>
+<text x="68" y="44" class="lbl">°C</text><text x="600" y="336" class="lbl" text-anchor="end">longueur de l'échangeur</text>
+<polyline pathLength="1" class="hot d" points="60.0,60.0 86.0,68.7 112.0,77.2 138.0,85.4 164.0,93.3 190.0,101.0 216.0,108.5 242.0,115.7 268.0,122.7 294.0,129.5 320.0,136.1 346.0,142.5 372.0,148.7 398.0,154.7 424.0,160.6 450.0,166.2 476.0,171.7 502.0,177.0 528.0,182.2 554.0,187.2 580.0,192.0"/><polyline pathLength="1" class="cold d" points="60.0,216.0 86.0,220.0 112.0,223.8 138.0,227.5 164.0,231.1 190.0,234.6 216.0,238.0 242.0,241.3 268.0,244.5 294.0,247.6 320.0,250.6 346.0,253.5 372.0,256.3 398.0,259.1 424.0,261.7 450.0,264.3 476.0,266.8 502.0,269.2 528.0,271.5 554.0,273.8 580.0,276.0"/>
+<path class="thin" d="M60 60.0V216.0M580 192.0V276.0"/>
+<text x="74" y="90.0" class="handm">gazole 220 °C</text>
+<text x="572" y="182.0" class="handm" text-anchor="end">110 °C</text>
+<text x="74" y="250.0" class="handc">brut 90 °C</text>
+<text x="572" y="298.0" class="handc" text-anchor="end">40 °C</text>
+<text x="74" y="144.0" class="lblb">ΔT1 = 130 K</text>
+<text x="566" y="240.0" class="lblb" text-anchor="end">ΔT2 = 70 K</text>
+</svg></div><div class="panel"><svg viewBox="0 0 640 260" role="img" aria-label="Les cinq résistances au passage de la chaleur, en série : film côté calandre, encrassement extérieur, paroi du tube, encrassement intérieur, film côté tubes.">
+<rect x="40" y="40" width="110" height="140" class="zh"/><rect x="150" y="40" width="40" height="140" class="zf"/><rect x="190" y="40" width="40" height="140" class="zw"/><rect x="230" y="40" width="40" height="140" class="zf"/><rect x="270" y="40" width="110" height="140" class="zc"/>
+<text x="95" y="30" class="lblb" text-anchor="middle">gazole</text><text x="325" y="30" class="lblb" text-anchor="middle">brut</text>
+<path class="hot" d="M48 70C100 70 130 76 150 84L190 96L230 120L270 132C300 140 340 146 372 146"/>
+<g class="lbl"><text x="95" y="206" text-anchor="middle">1/ho</text><text x="170" y="206" text-anchor="middle">Rfo</text><text x="210" y="206" text-anchor="middle">Rw</text><text x="250" y="206" text-anchor="middle">Rfi</text><text x="325" y="206" text-anchor="middle">1/hi</text></g>
+<text x="400" y="84" class="lblb">1/U = 1/ho + Rfo + Rw</text><text x="400" y="108" class="lblb">+ (do/di)·Rfi + (do/di)/hi</text>
+<text x="400" y="150" class="lbl">comme des résistances électriques</text><text x="400" y="168" class="lbl">en série : la plus grande commande</text>
+<text x="40" y="236" class="lbl">film · encrassement · paroi · encrassement · film</text>
+</svg></div></div>
+ </div>
+</div></section>
+
+<section class="blk grid" id="etapes"><div class="wrap">
+ <p class="kick">La procédure de base</p>
+ <h2>Les 13 étapes, appliquées à E-101.</h2>
+ <p class="intro">Chaque étape donne les mots-clés, les formules, puis le calcul de E-101. Les mêmes calculs sont dans la feuille Excel (onglet « Kern-DTLM ») et dans le script Python : les trois donnent les mêmes chiffres.</p>
+ <ol class="stl"><li class="st" id="etape-1"><div class="sth"><b>1</b><h3>Rassembler les données et choisir qui passe où</h3></div><div class="stb"><div class="def"><span>Définitions et mots-clés</span><p><b>Fiche de données de procédé</b> (process datasheet) : débits, températures d'entrée et de sortie, pressions, propriétés des fluides, pertes de charge admises. <b>Côté tubes / côté calandre</b> : on met dans les tubes le fluide qui encrasse, qui est corrosif ou à la plus haute pression.</p></div><div class="fx"><span>Formules</span><p>Aucune : c'est l'étape des données.</p></div><div class="app"><span>Application à E-101</span><p>Brut côté tubes : 56,0 t/h, 40 → 90 °C, perte de charge admise 1 bar (14 → 13 barg). Il encrasse, et l'intérieur des tubes se nettoie plus facilement que l'extérieur. Gazole côté calandre : 220 → 110 °C (hypothèse).</p></div><p class="vig"><b>Point de vigilance :</b> les propriétés (cp, μ, k, ρ) se prennent à la température moyenne de chaque fluide ; dans un projet, elles sortent du simulateur de procédé et de l'analyse du brut.</p></div></li><li class="st" id="etape-2"><div class="sth"><b>2</b><h3>Faire le bilan thermique</h3></div><div class="stb"><div class="def"><span>Définitions et mots-clés</span><p><b>Puissance thermique Q</b> (W) : chaleur transmise par seconde. <b>Chaleur massique cp</b> (J/kg.K) : énergie pour chauffer 1 kg de 1 K. Ce que le brut gagne, le gazole le perd (pertes vers l'extérieur négligées).</p></div><div class="fx"><span>Formules</span><p class='eq'>Q = ṁc · cpc · (tc2 − tc1)</p><p class='eq'>ṁh = Q / (cph · (th1 − th2))</p></div><div class="app"><span>Application à E-101</span><p>Q = 15,556 × 2 000 × (90 − 40) = <b>1 556 kW</b>. Débit de gazole nécessaire : 1 555 556 / (2 500 × 110) = 5,66 kg/s, soit <b>20,4 t/h</b>.</p></div></div></li><li class="st" id="etape-3"><div class="sth"><b>3</b><h3>Calculer l'écart moyen de température (DTLM) et le facteur F</h3></div><div class="stb"><div class="def"><span>Définitions et mots-clés</span><p><b>DTLM</b> : moyenne « logarithmique » des écarts de température aux deux bouts, à contre-courant pur. <b>Facteur F</b> (≤ 1) : correction quand l'écoulement n'est pas à contre-courant pur (ici 1 passe calandre, plusieurs passes tubes). <b>R</b> et <b>P</b> : deux rapports de températures qui donnent F.</p></div><div class="fx"><span>Formules</span><p class='eq'>DTLM = (ΔT1 − ΔT2) / ln(ΔT1 / ΔT2)</p><p class='eq'>R = (th1 − th2)/(tc2 − tc1) ; P = (tc2 − tc1)/(th1 − tc1)</p><p class='eq'>F = [√(R²+1)/(R−1)] · ln[(1−P)/(1−PR)] / ln[(2−P(R+1−√(R²+1)))/(2−P(R+1+√(R²+1)))]</p></div><div class="app"><span>Application à E-101</span><p>ΔT1 = 220 − 90 = 130 K ; ΔT2 = 110 − 40 = 70 K ; DTLM = <b>96,9 K</b>. R = 2,20, P = 0,278, d'où <b>F = 0,891</b>.</p></div><p class="vig"><b>Point de vigilance :</b> si F descend sous 0,8 environ, l'appareil travaille mal : on passe à deux calandres en série.</p></div></li><li class="st" id="etape-4"><div class="sth"><b>4</b><h3>Estimer U et une première surface</h3></div><div class="stb"><div class="def"><span>Définitions et mots-clés</span><p><b>Coefficient global U</b> (W/m².K) : la facilité avec laquelle la chaleur traverse tout l'ensemble (deux films de fluide, deux couches d'encrassement, la paroi). Au départ, on le prend dans des tables d'expérience, puis on le calcule (étapes 6 à 8).</p></div><div class="fx"><span>Formules</span><p class='eq'>A = Q / (U · F · DTLM)</p></div><div class="app"><span>Application à E-101</span><p>Avec U ≈ 300 W/m².K (liquide hydrocarbure des deux côtés, valeur d'expérience prise comme point de départ) : A ≈ 1 555 556 / (300 × 0,891 × 96,9) ≈ <b>60 m²</b>.</p></div></div></li><li class="st" id="etape-5"><div class="sth"><b>5</b><h3>Choisir la géométrie</h3></div><div class="stb"><div class="def"><span>Définitions et mots-clés</span><p><b>Faisceau</b> : l'ensemble des tubes. <b>Passe</b> : un trajet du fluide d'un bout à l'autre de l'appareil. <b>Pas (pt)</b> : distance entre axes de deux tubes voisins. <b>Chicanes</b> : plaques qui obligent le fluide de la calandre à traverser le faisceau en zigzag ; leur <b>espacement B</b> règle la vitesse côté calandre. <b>Calandre</b> : l'enveloppe ; son diamètre Ds suit le diamètre du faisceau Db plus un jeu.</p></div><div class="fx"><span>Formules</span><p class='eq'>Nt = A / (π · do · L)</p><p class='eq'>Db = do · (Nt / K1)^(1/n1)</p></div><div class="app"><span>Application à E-101</span><p>Tubes 25,4 × 2,11 mm (1 pouce, 14 BWG), acier au carbone, longueur 6,096 m (20 pieds), pas triangulaire 31,75 mm (1,25 do). Pour 60 m² plus une marge : <b>136 tubes</b> en <b>4 passes</b> (environ 34 tubes par passe pour garder une bonne vitesse). Faisceau : K1 = 0,175 et n1 = 2,285 → Db = 468 mm ; avec un jeu d'environ 60 mm pour une tête flottante, <b>Ds = 530 mm</b>. Chicanes tous les <b>160 mm</b> (0,3 Ds), soit 37 chicanes.</p></div><p class="vig"><b>Point de vigilance :</b> les longueurs de tubes normalisées (6,096 m ; 4,877 m…) et les diamètres de calandre du fabricant évitent des appareils sur mesure, plus chers.</p></div></li><li class="st" id="etape-6"><div class="sth"><b>6</b><h3>Calculer le coefficient d'échange côté tubes (hi)</h3></div><div class="stb"><div class="def"><span>Définitions et mots-clés</span><p><b>Coefficient de film h</b> (W/m².K) : facilité d'échange entre un fluide et la paroi. <b>Reynolds Re</b> : régime d'écoulement (turbulent au-delà d'environ 10 000 en tube). <b>Prandtl Pr</b> : propriété du fluide (comment il transporte la chaleur par rapport à la quantité de mouvement). <b>Nusselt Nu</b> : h sans dimension. La <b>corrélation de Dittus-Boelter</b> relie Nu à Re et Pr.</p></div><div class="fx"><span>Formules</span><p class='eq'>v = ṁ / (ρ · (Nt/Np) · π di²/4)</p><p class='eq'>Re = ρ v di / μ ; Pr = cp μ / k</p><p class='eq'>Nu = 0,023 Re^0,8 Pr^0,4 ; hi = Nu · k / di</p></div><div class="app"><span>Application à E-101</span><p>di = 21,18 mm ; v = <b>1,56 m/s</b> ; Re = 11 001 ; Pr = 38,5 ; <b>hi = 1 040 W/m².K</b>. Contrôle avec la corrélation de Gnielinski, plus précise dans cette zone : 986 W/m².K, soit 5 % d'écart.</p></div><p class="vig"><b>Point de vigilance :</b> Dittus-Boelter vaut pour un écoulement turbulent établi (Re au-dessus d'environ 10 000, Pr entre 0,6 et 160) et des écarts de température modérés entre fluide et paroi. Ici Re est juste au-dessus de la limite : d'où le contrôle par Gnielinski. Une vitesse de brut d'au moins 1,5 m/s limite aussi l'encrassement.</p></div></li><li class="st" id="etape-7"><div class="sth"><b>7</b><h3>Calculer le coefficient côté calandre (ho) par la méthode de Kern</h3></div><div class="stb"><div class="def"><span>Définitions et mots-clés</span><p><b>Section de passage As</b> : surface offerte au fluide entre deux chicanes, au milieu de la calandre. <b>Débit surfacique Gs</b> (kg/m².s). <b>Diamètre équivalent De</b> : diamètre d'un tube fictif qui aurait le même rapport surface de passage / périmètre mouillé. <b>Correction de viscosité</b> (μ/μw)^0,14 : le fluide est plus visqueux près de la paroi froide.</p></div><div class="fx"><span>Formules</span><p class='eq'>As = (pt − do) · Ds · B / pt ; Gs = ṁh / As</p><p class='eq'>De = 3,464 pt²/(π do) − do (pas triangulaire)</p><p class='eq'>Re = Gs De / μ ; ho = 0,36 (k/De) Re^0,55 Pr^1/3 (μ/μw)^0,14</p></div><div class="app"><span>Application à E-101</span><p>As = 0,0170 m² ; Gs = 334 kg/m².s ; vitesse 0,45 m/s ; De = 18,4 mm ; Re = 11 134 ; Pr = 11,5 ; (μ/μw)^0,14 = 0,920 ; <b>ho = 820 W/m².K</b>.</p></div><p class="vig"><b>Point de vigilance :</b> la méthode de Kern (1950) vaut pour Re entre 2 000 et 1 000 000 environ et des chicanes coupées à 25 %. Elle ignore les fuites entre chicanes et calandre et le contournement du faisceau : elle reste une méthode de pré-dimensionnement. La méthode de Bell-Delaware et les logiciels (HTRI, Aspen EDR) en tiennent compte.</p></div></li><li class="st" id="etape-8"><div class="sth"><b>8</b><h3>Calculer le coefficient global U, encrassement compris</h3></div><div class="stb"><div class="def"><span>Définitions et mots-clés</span><p><b>Encrassement</b> : dépôts (sels, coke, boues, rouille) qui s'accumulent sur les tubes et freinent la chaleur. On l'introduit par une <b>résistance d'encrassement Rf</b> (m².K/W) de chaque côté. <b>U propre</b> : sans dépôt ; <b>U de calcul</b> : avec dépôts, c'est celui qui sert à choisir la surface.</p></div><div class="fx"><span>Formules</span><p class='eq'>1/U = 1/ho + Rfo + do·ln(do/di)/(2 kw) + (do/di)·Rfi + (do/di)·(1/hi)</p></div><div class="app"><span>Application à E-101</span><p>Rfo (gazole) = 0,0003 ; Rfi (brut) = 0,0004 m².K/W (hypothèses) ; paroi : 46,1 × 10⁻⁶ m².K/W. U propre = 413 W/m².K ; <b>U de calcul = 313 W/m².K</b>. Le point de départ de l'étape 4 (300) était bon.</p></div><p class="vig"><b>Point de vigilance :</b> l'encrassement coûte ici un quart de U. Le surestimer « par sécurité » donne un appareil trop grand, où la vitesse baisse… et l'encrassement augmente.</p></div></li><li class="st" id="etape-9"><div class="sth"><b>9</b><h3>Comparer surface nécessaire et surface installée</h3></div><div class="stb"><div class="def"><span>Définitions et mots-clés</span><p><b>Surface nécessaire</b> : ce que demande le calcul. <b>Surface installée</b> : celle des tubes choisis. <b>Marge</b> (ou sur-surface) : l'excédent, en pourcentage, qui couvre les incertitudes.</p></div><div class="fx"><span>Formules</span><p class='eq'>A = Q / (U · F · DTLM) ; Ainst = Nt · π · do · L</p></div><div class="app"><span>Application à E-101</span><p>A = 57,6 m² ; Ainst = 66,2 m² ; <b>marge = 15 %</b>. On vise en général 10 à 25 % : la géométrie est retenue.</p></div><p class="vig"><b>Point de vigilance :</b> si la marge est négative, on ajoute des tubes ou de la longueur ; si elle dépasse 30 %, l'appareil est trop grand. On revient alors à l'étape 5 : c'est une démarche par itérations.</p></div></li><li class="st" id="etape-10"><div class="sth"><b>10</b><h3>Vérifier les pertes de charge</h3></div><div class="stb"><div class="def"><span>Définitions et mots-clés</span><p><b>Perte de charge</b> : baisse de pression due aux frottements et aux changements de direction. Côté tubes : frottement le long des tubes et retournements dans les boîtes (4 « hauteurs dynamiques » ρv²/2 par passe chez Kern). Côté calandre : traversées successives du faisceau entre les chicanes.</p></div><div class="fx"><span>Formules</span><p class='eq'>ΔPt = Np · (f · L/di + 4) · ρ v²/2 ; f = 0,014 + 1,056 Re^−0,42</p><p class='eq'>ΔPs = fs · Gs² · Ds · (Nb + 1) / (2 ρ De (μ/μw)^0,14) ; fs = 1,728 Re^−0,188</p></div><div class="app"><span>Application à E-101</span><p>Côté tubes (brut) : <b>0,57 bar</b> pour 1 bar admis. Côté calandre (gazole) : <b>0,27 bar</b>. Les deux sont acceptables (tubulures non comptées).</p></div><p class="vig"><b>Point de vigilance :</b> plus de passes donnent plus de vitesse, donc un meilleur hi… mais la perte de charge croît à peu près comme le cube de la vitesse côté tubes (vitesse au carré, longueur parcourue doublée). Avec 6 passes, E-101 dépasserait 1,8 bar.</p></div></li><li class="st" id="etape-11"><div class="sth"><b>11</b><h3>Contrôler par la méthode NTU-efficacité</h3></div><div class="stb"><div class="def"><span>Définitions et mots-clés</span><p><b>Débit de capacité C</b> = ṁ·cp (W/K). <b>Cmin</b> : le plus petit des deux ; <b>Cr</b> = Cmin/Cmax. <b>Efficacité ε</b> : puissance échangée rapportée au maximum possible Cmin·(th1 − tc1). <b>NTU</b> (nombre d'unités de transfert) = U·A/Cmin : la « taille thermique » de l'appareil. Utile quand on connaît l'appareil et qu'on cherche les températures de sortie.</p></div><div class="fx"><span>Formules</span><p class='eq'>ε = 2 / [1 + Cr + √(1+Cr²) · (1 + e^(−NTU√(1+Cr²))) / (1 − e^(−NTU√(1+Cr²)))]</p></div><div class="app"><span>Application à E-101</span><p>Cr = 0,455. Avec la surface nécessaire : NTU = 1,274 et ε = 0,611, exactement l'efficacité du bilan (0,611) : les deux méthodes concordent. Avec la surface installée, encrassée : ε = 0,644, le brut sortirait à <b>92,7 °C</b> au lieu de 90 °C. Propre, il sortirait plus chaud encore.</p></div></div></li><li class="st" id="etape-12"><div class="sth"><b>12</b><h3>Vérifier la tenue mécanique</h3></div><div class="stb"><div class="def"><span>Définitions et mots-clés</span><p><b>Pression et température de calcul</b> : valeurs de dimensionnement, au-dessus des valeurs de service. <b>Contrainte admissible S</b> : donnée par le code (ASME II-D). <b>Coefficient de soudure E</b> : selon le contrôle radiographique. <b>Surépaisseur de corrosion</b> : métal ajouté pour la durée de vie. <b>Plaque tubulaire</b> : calculée selon TEMA ou ASME VIII (partie UHX).</p></div><div class="fx"><span>Formules</span><p class='eq'>Calandre (ASME VIII Div. 1, UG-27) : t = P·R / (S·E − 0,6·P) + surépaisseur</p><p class='eq'>Rupture de tube (API 521) : à étudier si P calcul côté basse pression &lt; 10/13 × P calcul côté haute pression</p></div><div class="app"><span>Application à E-101</span><p>Hypothèses : côté brut (tubes) 20 barg ; côté gazole (calandre) 10 barg. 10/13 × 20 = 15,4 barg &gt; 10 barg : une rupture de tube mettrait la calandre en surpression. Deux solutions : une soupape côté calandre dimensionnée pour ce cas, ou une pression de calcul calandre portée à 16 barg. Avec 16 barg, acier SA-516 Gr. 70 (S = 138 MPa), E = 0,85 et 3 mm de surépaisseur : t = 1,6 × 268 / (138 × 0,85 − 0,96) + 3 ≈ <b>6,7 mm</b> ; on commande ensuite l'épaisseur commerciale au-dessus, sans descendre sous le minimum de TEMA pour ce diamètre.</p></div><p class="vig"><b>Point de vigilance :</b> la note mécanique complète (plaques tubulaires, brides, tubulures, chicanes, épreuve hydraulique à 1,3 fois la pression maximale admissible corrigée de la température selon UG-99) est faite par le fabricant et vérifiée par l'ingénieur ; c'est ici un simple contrôle d'ordre de grandeur.</p></div></li><li class="st" id="etape-13"><div class="sth"><b>13</b><h3>Itérer, puis figer la fiche technique</h3></div><div class="stb"><div class="def"><span>Définitions et mots-clés</span><p><b>Fiche technique TEMA</b> (datasheet) : le document qui fixe l'appareil pour le fabricant (performances, géométrie, matériaux, pressions). <b>Désignation TEMA</b> : trois lettres pour la tête avant, la calandre, la tête arrière (ici AES).</p></div><div class="fx"><span>Formules</span><p>Aucune nouvelle formule : on reprend les étapes 4 à 11 jusqu'à ce que marge, vitesses et pertes de charge soient toutes correctes.</p></div><div class="app"><span>Application à E-101</span><p>E-101 retenu : <b>AES, Ds 530 mm, 136 tubes 25,4 × 2,11 × 6 096 mm, 4 passes, pas triangulaire 31,75 mm, chicanes à 160 mm, 66,2 m² installés pour 1 556 kW</b>.</p></div></div></li></ol>
+</div></section>
+
+<section class="blk" id="resultats"><div class="wrap two">
+ <div class="txt">
+  <p class="kick">Les deux échangeurs côte à côte</p>
+  <h2>E-102 : même méthode, autre leçon.</h2>
+  <p>Le résidu est chaud (330 °C) : l'écart de température est grand (DTLM 179 K) et la surface reste modeste. Mais le résidu est <strong>visqueux et encrassant</strong> : on le met en pas carré, qui se nettoie entre les rangées, avec un encrassement plus fort.</p>
+  <p>Son Reynolds côté calandre (2 565) est tout près de la limite basse de Kern (2 000) : le résultat est à confirmer par une méthode plus fine (Bell-Delaware, HTRI ou Aspen EDR). Savoir où une méthode s'arrête fait partie du dimensionnement.</p>
+  <div class="dl"><a class="b" href="echangeur-tubes-calandre-kern.xlsx" download>Feuille Excel (E-101 et E-102)</a><a class="b o" href="calcul_echangeurs_E101_E102.py" download>Script Python</a></div>
+  <p class="small">La feuille a quatre onglets : mode d'emploi, calcul Kern-DTLM, contrôle NTU, tables. Changez les cellules jaunes : tout se recalcule, avec un verdict en bas.</p>
+ </div>
+ <div class="panel"><table class="res"><thead><tr><th></th><th>E-101</th><th>E-102</th><th></th></tr></thead><tbody><tr><th>Fluide chaud (calandre)</th><td>gazole</td><td>résidu</td><td></td></tr><tr><th>Brut (tubes)</th><td>40 → 90</td><td>90 → 130</td><td>°C</td></tr><tr><th>Côté chaud</th><td>220 → 110</td><td>330 → 250</td><td>°C</td></tr><tr><th>Puissance</th><td>1 556</td><td>1 369</td><td>kW</td></tr><tr><th>Débit côté chaud</th><td>20,4</td><td>22,8</td><td>t/h</td></tr><tr><th>DTLM</th><td>96,9</td><td>179,3</td><td>K</td></tr><tr><th>Facteur F</th><td>0,891</td><td>0,983</td><td></td></tr><tr><th>Géométrie</th><td>136 × 4 p · triangle</td><td>82 × 2 p · carré</td><td></td></tr><tr><th>Diamètre de calandre</th><td>530</td><td>450</td><td>mm</td></tr><tr><th>Vitesse du brut</th><td>1,56</td><td>1,34</td><td>m/s</td></tr><tr><th>Reynolds tubes</th><td>11 001</td><td>17 545</td><td></td></tr><tr><th>hi</th><td>1 040</td><td>1 180</td><td>W/m².K</td></tr><tr><th>Reynolds calandre</th><td>11 134</td><td>2 565</td><td></td></tr><tr><th>ho (Kern)</th><td>820</td><td>425</td><td>W/m².K</td></tr><tr><th>U de calcul</th><td>313</td><td>227</td><td>W/m².K</td></tr><tr><th>Surface nécessaire</th><td>57,6</td><td>34,2</td><td>m²</td></tr><tr><th>Surface installée</th><td>66,2</td><td>39,9</td><td>m²</td></tr><tr><th>Marge</th><td>15</td><td>17</td><td>%</td></tr><tr><th>ΔP tubes</th><td>0,57</td><td>0,19</td><td>bar</td></tr><tr><th>ΔP calandre</th><td>0,27</td><td>0,13</td><td>bar</td></tr><tr><th>Sortie brut prévue (NTU)</th><td>92,7</td><td>134,6</td><td>°C</td></tr></tbody></table></div>
+</div></section>
+
+<section class="blk grid" id="securites"><div class="wrap two">
+ <div class="txt">
+  <p class="kick">Les sécurités</p>
+  <h2>Ce qui protège l'appareil et les personnes.</h2>
+  <ul class="lst">
+   <li><strong>Rupture de tube</strong> : le côté haute pression peut se vider dans l'autre. On applique la règle des 10/13 de l'API 521 (étape 12) : soupape côté basse pression ou pression de calcul relevée.</li>
+   <li><strong>Dilatation thermique d'un liquide enfermé</strong> : un côté isolé par ses vannes et chauffé par l'autre fluide peut monter en pression ; une petite soupape d'expansion thermique le protège.</li>
+   <li><strong>Température de calcul</strong> prise sur la plus chaude des deux entrées pour les pièces exposées aux deux fluides (plaques tubulaires, tubes).</li>
+   <li><strong>Suivi de l'encrassement</strong> : températures et pertes de charge mesurées à l'entrée et à la sortie ; quand U baisse trop, on programme le nettoyage pendant un arrêt.</li>
+   <li><strong>Feu</strong> : un fluide chaud au-dessus de son point d'auto-inflammation (le résidu) impose des joints et une boulonnerie soignés et un serrage contrôlé des brides.</li>
+  </ul>
+ </div>
+ <div class="txt" id="tuyauteur">
+  <p class="kick">Ce qui intéresse le tuyauteur</p>
+  <h2>Un échangeur se raccorde, se démonte, se dilate.</h2>
+  <ul class="lst">
+   <li><strong>Place pour extraire le faisceau</strong> : au moins la longueur des tubes dégagée devant la tête, plus un accès pour l'engin de levage ou l'extracteur.</li>
+   <li><strong>Manchettes démontables</strong> sur les tubulures de la boîte, pour ouvrir le couvercle et la boîte sans couper les lignes.</li>
+   <li><strong>Efforts sur les tubulures</strong> : les charges de la tuyauterie chaude doivent rester sous les valeurs admises par l'API 660 ou le fabricant ; le calcul de flexibilité le vérifie.</li>
+   <li><strong>Berceaux</strong> : un fixe, un glissant, pour laisser la calandre se dilater.</li>
+   <li><strong>Vannes d'isolement et by-pass</strong> pour sortir l'échangeur sans arrêter l'unité, <strong>évents</strong> en point haut et <strong>purges</strong> en point bas.</li>
+  </ul>
+ </div>
+</div></section>
+
+<section class="blk" id="normes"><div class="wrap">
+ <p class="kick">Normes, livrables et logiciels</p>
+ <h2>Ce que produit un bureau d'études.</h2>
+ <div class="cols3">
+  <div class="card"><h3>Normes</h3><ul class="lst">
+   <li><strong>TEMA</strong> : construction des tubes-calandre, classes R (raffinerie), C et B, désignations.</li>
+   <li><strong>API 660</strong> : tubes-calandre pour le pétrole, la pétrochimie et le gaz.</li>
+   <li><strong>API 661</strong> : aéroréfrigérants. <strong>API 662</strong> : échangeurs à plaques.</li>
+   <li><strong>ASME VIII Div. 1</strong> et <strong>II-D</strong> : calcul sous pression et contraintes admissibles.</li>
+   <li><strong>API 521</strong> : protection contre les surpressions, dont la rupture de tube.</li></ul></div>
+  <div class="card"><h3>Livrables</h3><ul class="lst">
+   <li>Fiche de données de procédé (débits, températures, propriétés).</li>
+   <li>Note de calcul thermique et hydraulique (sortie du logiciel).</li>
+   <li>Fiche technique TEMA, signée à la commande.</li>
+   <li>Note de calcul mécanique et plan d'ensemble (fabricant), plan de disposition des tubes.</li>
+   <li>Dossier de fin de fabrication : certificats matière, épreuve hydraulique, contrôles.</li></ul></div>
+  <div class="card"><h3>Logiciels</h3><ul class="lst">
+   <li><strong>HTRI Xchanger Suite</strong> (HTRI, fondé en 1962) : thermique et hydraulique, méthode d'analyse des courants.</li>
+   <li><strong>Aspen Exchanger Design &amp; Rating</strong> (AspenTech) : tubes-calandre, plaques, aéroréfrigérants…, et calcul mécanique selon ASME VIII.</li>
+   <li><strong>Excel</strong> : pré-dimensionnement et contrôle rapide, comme la feuille de ce dossier.</li></ul></div>
+ </div>
+</div></section>
+
+<section class="blk grid" id="histoire"><div class="wrap two">
+ <div class="txt"><p class="kick">Un peu d'histoire</p><h2>Un siècle de méthodes.</h2>
+  <ol class="tl"><li><b>1923</b><p>Richard Seligman invente le premier échangeur à plaques commercialement viable. <sup>[1]</sup></p></li><li><b>1930</b><p>F. W. Dittus et L. M. K. Boelter publient leurs mesures sur les radiateurs d&#x27;automobile, d&#x27;où vient la corrélation qui porte leur nom. <sup>[2]</sup></p></li><li><b>1939</b><p>Création de TEMA, l&#x27;association américaine des fabricants d&#x27;échangeurs tubulaires. Sa norme en est à sa dixième édition (2019). <sup>[3]</sup></p></li><li><b>1940</b><p>R. A. Bowman, A. C. Mueller et W. M. Nagle publient « Mean Temperature Difference in Design » : les abaques du facteur F. <sup>[4]</sup></p></li><li><b>1950</b><p>Donald Q. Kern publie Process Heat Transfer : sa méthode de calcul côté calandre devient la base de l&#x27;enseignement. <sup>[5]</sup></p></li><li><b>1962</b><p>Douze entreprises fondent HTRI (Heat Transfer Research, Inc.) aux États-Unis pour mener des recherches communes sur les échangeurs ; ses logiciels sont aujourd&#x27;hui une référence. <sup>[6]</sup></p></li></ol></div>
+ <div class="txt" id="retenir"><p class="kick">À retenir</p><h2>Cinq réflexes.</h2>
+  <ul class="keys">
+   <li><b>1</b>Le fluide qui encrasse ou qui est sous la plus forte pression va dans les tubes.</li>
+   <li><b>2</b>F au-dessus de 0,8, sinon deux calandres en série.</li>
+   <li><b>3</b>Une marge de 10 à 25 %, pas plus : un appareil trop grand encrasse.</li>
+   <li><b>4</b>Vitesse et perte de charge se règlent ensemble, par les passes et les chicanes.</li>
+   <li><b>5</b>Kern pour comprendre et pré-dimensionner ; logiciel et ingénieur habilité pour construire.</li>
+  </ul></div>
+</div></section>
+
+<section class="blk"><div class="wrap">
+ <p class="kick">Comprendre les concepts</p>
+ <div class="more">
+  <a class="card c" href="/concepts/echangeur-de-chaleur/"><span>Concept clé</span><b>Comprendre le concept : l'échangeur de chaleur</b></a>
+  <a class="card c" href="/concepts/dtlm/"><span>Concept clé</span><b>Comprendre le concept : la DTLM et le facteur F</b></a>
+  <a class="card c" href="/concepts/coefficient-d-echange-global/"><span>Concept clé</span><b>Comprendre le concept : le coefficient d'échange global U</b></a>
+  <a class="card c" href="/concepts/cavitation-et-npsh/"><span>Concept clé</span><b>La cavitation et le NPSH (les pompes P-101)</b></a>
+ </div>
+</div></section>
+
+<section class="blk dark"><div class="wrap">
+ <p class="kick">À vous</p>
+ <p class="ask">Sur votre site, quel échangeur encrasse le plus vite, et comment le nettoyez-vous ? Hydrocurage, produits chimiques, extraction du faisceau ?</p>
+ <a class="cta" href="https://chat.whatsapp.com/H6y0mu3HgSd5MqufIbWA4s">Répondre dans le groupe</a> <a class="cta" style="background:transparent;color:#fff;border:2px solid #fff;box-shadow:none;margin-left:8px" href="../">Retour au thème Procédés</a>
+</div></section>
+
+<footer><div class="wrap">
+ <h2>Sources</h2>
+ <ol><li>D. Q. Kern, <i>Process Heat Transfer</i>, McGraw-Hill, New York, 1950 (méthode côté calandre, pertes de charge).</li><li>F. W. Dittus, L. M. K. Boelter, « Heat transfer in automobile radiators of the tubular type », <i>University of California Publications in Engineering</i>, vol. 2, n° 13, p. 443-461, 1930.</li><li>TEMA, création en 1939 et 10e édition de la norme (2019) : <a href="https://en.wikipedia.org/wiki/Tubular_Exchanger_Manufacturers_Association">Wikipedia, Tubular Exchanger Manufacturers Association</a>.</li><li>R. A. Bowman, A. C. Mueller, W. M. Nagle, « Mean Temperature Difference in Design », <i>Transactions of the ASME</i>, 1940.</li><li>R. K. Sinnott, <i>Coulson &amp; Richardson's Chemical Engineering</i>, vol. 6 (<i>Chemical Engineering Design</i>), chapitre 12 : démarche, constantes du diamètre de faisceau, ordres de grandeur d'encrassement.</li><li>HTRI, fondé en 1962 par 12 entreprises : <a href="https://htri.net/about">htri.net, About</a>. Aspen Exchanger Design &amp; Rating : <a href="https://www.aspentech.com/en/products/engineering/aspen-exchanger-design-and-rating">aspentech.com</a>.</li><li>Échangeur à plaques, Richard Seligman, 1923 : <a href="https://en.wikipedia.org/wiki/Plate_heat_exchanger">Wikipedia, Plate heat exchanger</a>.</li><li>Formules de Kern en unités SI (frottement calandre fs = 1,728 Re^−0,188, diamètre équivalent) : <a href="https://www.ou.edu/class/che-design/Design&amp;Safety-2018/S&amp;T-HEX-Design-Kern-Model.pdf">University of Oklahoma, Shell &amp; tube heat exchanger design, Kern model</a>.</li><li>V. Gnielinski, « New equations for heat and mass transfer in turbulent pipe and channel flow », <i>International Chemical Engineering</i>, 16, 1976, p. 359-368.</li><li>Encrassement de l'eau de mer (≈ 0,00009 m².K/W sous 52 °C) : <a href="https://engineeringtoolbox.com/fouling-heat-transfer-d_1661.html">Engineering ToolBox, Fouling and heat transfer</a>.</li><li>Codes cités : TEMA (10e éd.), API 660 (échangeurs tubes-calandre), API 661 (aéroréfrigérants), API 662 (échangeurs à plaques), API 521 (protection contre les surpressions), ASME Section VIII Division 1 et Section II partie D.</li></ol>
+ <p>Les chiffres de l'exemple sont calculés par le script Python joint et la feuille Excel, qui donnent des résultats identiques. Les données côté gazole et résidu, les propriétés des fluides et les encrassements sont des hypothèses pédagogiques. Document pédagogique : un équipement réel est dimensionné et validé par un ingénieur habilité, avec les logiciels et les normes du projet.</p>
+ <p>Core &amp; Nexus · Engineering Community · <a href="../../">Accueil</a> · <a href="../">Procédés</a> · <a href="/concepts/">Concepts clés</a></p>
+</div></footer>
+</body></html>

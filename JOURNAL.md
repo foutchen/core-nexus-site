@@ -6,6 +6,20 @@
 
 Site : https://core-nexus-tkzi.onrender.com · Dépôt : foutchen/core-nexus-site · Hébergement : Render (site statique).
 
+## 13/12/2026 à 16 h 55 · Dossier « Dimensionner un échangeur de chaleur » (pôle 02)
+- **Commit :** (voir le commit « Dossier échangeurs de chaleur »)
+- **Pourquoi :** demande de Thierry (appel du 13/12) : un article sur le dimensionnement des échangeurs, avec définitions et mots-clés, étapes numérotées, méthode de Kern, et comme exemple une unité type de préchauffe et de dessalage de brut (E-101 et E-102). Aucun nom ni logo d'établissement d'enseignement sur le site ; le schéma de procédé est redessiné.
+- **Ce qui change :**
+  - Nouvelle page /procedes/echangeurs-de-chaleur/ : 20 définitions, les 4 familles d'échangeurs (tubes-calandre, plaques, aéroréfrigérant, double tube), la désignation TEMA AES, le schéma de procédé redessiné, les principes, les 13 étapes appliquées à E-101 (bilan, DTLM et F, estimation de U, géométrie, Dittus-Boelter, Kern, U encrassé, surface et marge, pertes de charge, contrôle NTU, vérification mécanique ASME VIII UG-27 et rupture de tube API 521, fiche technique), E-102 côte à côte, sécurités, tuyauterie, normes, livrables, logiciels, histoire sourcée, sources.
+  - Résultats : E-101 1 556 kW, U 313 W/m².K, 57,6 m² nécessaires, 66,2 m² installés (marge 15 %), ΔP brut 0,57 bar ; E-102 1 369 kW, 34,2 m² nécessaires, 39,9 m² installés (marge 17 %).
+  - Téléchargements : feuille Excel echangeur-tubes-calandre-kern.xlsx (148 formules actives, cellules jaunes à saisir, onglets Kern-DTLM, NTU, Tables) et script Python calcul_echangeurs_E101_E102.py ; les deux donnent les mêmes chiffres (vérifié cellule par cellule). Copie dans le dossier du projet core-nexus/echangeurs/.
+  - 3 fiches Concepts clés (pôle 02) : /concepts/echangeur-de-chaleur/, /concepts/dtlm/, /concepts/coefficient-d-echange-global/, avec lien « Comprendre le concept » depuis le dossier ; elles apparaissent sur la page Concepts clés, sur l'accueil et dans le menu.
+  - Page Procédés : bloc « Dossier » vers le nouvel article.
+  - Version anglaise de tout cela sous /en/.
+  - Outils : outils/article_echangeurs.py (génère les deux pages à partir du script de calcul), outils/donnees_concepts_echangeurs.py (fiches FR et EN), outils/concepts_en_echangeurs.py (pages anglaises des fiches) ; outils/concepts.py charge les nouvelles fiches.
+  - Hypothèses pédagogiques signalées sur la page : débits et températures côté gazole et résidu, propriétés des fluides, encrassements.
+- **Rien n'a été supprimé.**
+
 ## 13/12/2026 à 16 h 47 · Septième pôle « Architecture »
 - **Commit :** fb3cea1
 - **Pourquoi :** Thierry a demandé d'ajouter l'architecture comme septième pôle (« Oui, septième pôle »).

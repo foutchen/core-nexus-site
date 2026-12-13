@@ -28,6 +28,27 @@
   "mode": "dim"
  },
  {
+  "slug": "echangeur-de-chaleur",
+  "pole": 2,
+  "titre": "L'échangeur de chaleur",
+  "sous": "Comment chauffer un fluide avec un autre sans les mélanger ?",
+  "mode": "dim"
+ },
+ {
+  "slug": "dtlm",
+  "pole": 2,
+  "titre": "La DTLM et le facteur F",
+  "sous": "Quel écart de température faut-il prendre dans un échangeur ?",
+  "mode": "dim"
+ },
+ {
+  "slug": "coefficient-d-echange-global",
+  "pole": 2,
+  "titre": "Le coefficient d'échange global U",
+  "sous": "Qu'est-ce qui freine la chaleur entre deux fluides ?",
+  "mode": "dim"
+ },
+ {
   "slug": "capteur-intelligent",
   "pole": 3,
   "titre": "Le capteur intelligent",

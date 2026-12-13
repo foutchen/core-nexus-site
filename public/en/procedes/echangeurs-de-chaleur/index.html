@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Sizing a heat exchanger · Core &amp; Nexus</title>
+<meta name="description" content="Sizing a shell-and-tube exchanger step by step with Kern&#x27;s method: heat balance, LMTD and F factor, film coefficients, fouling, area, pressure drops, NTU check and mechanical check, on a typical crude preheat unit. Excel sheet and Python script to download.">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Core &amp; Nexus"><meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Sizing a heat exchanger · Core &amp; Nexus">
+<meta property="og:description" content="Sizing a shell-and-tube exchanger step by step with Kern&#x27;s method: heat balance, LMTD and F factor, film coefficients, fouling, area, pressure drops, NTU check and mechanical check, on a typical crude preheat unit. Excel sheet and Python script to download.">
+<meta property="og:url" content="https://core-nexus-tkzi.onrender.com/en/procedes/echangeurs-de-chaleur/">
+<meta property="og:image" content="https://core-nexus-tkzi.onrender.com/procedes/apercu.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#A2492F">
+<link rel="icon" href="/logo.png">
+<style>
+@font-face{font-family:Fredoka;src:url(/fonts/Fredoka-400.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:Fredoka;src:url(/fonts/Fredoka-500.ttf) format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:Fredoka;src:url(/fonts/Fredoka-600.ttf) format("truetype");font-weight:600 700;font-display:swap}
+@font-face{font-family:Kalam;src:url(/fonts/Kalam-400.ttf) format("truetype");font-weight:400;font-display:swap}
+:root{--c:#A2492F;--ct:#F6E2DB;--paper:#F3EFEA;--ink:#111418;--sec:#45505B;--mus:#8A6200;--gold:#C99A2E;--blue:#2F5D8A;--g1:#E8E2DB;--g2:#DCD3CA;--line:#CFC6BC;--ease:cubic-bezier(.2,.7,.2,1);color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.6 Fredoka,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+svg{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-weight:600;line-height:1.08;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(28px,4vw,44px);margin-bottom:16px}
+.h3{font-size:21px;margin:18px 0 6px}
+p{margin:0 0 12px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(18px,4vw)}
+.grid{background-color:var(--paper);background-image:linear-gradient(var(--g2) 1.2px,transparent 1.2px),linear-gradient(90deg,var(--g2) 1.2px,transparent 1.2px),linear-gradient(var(--g1) 1px,transparent 1px),linear-gradient(90deg,var(--g1) 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px}
+.kick{font-weight:600;font-size:15px;color:var(--c);margin:0 0 12px;display:flex;align-items:center;gap:10px}
+.kick::before{content:"";width:28px;height:3px;border-radius:3px;background:currentColor}
+:focus-visible{outline:3px solid var(--mus);outline-offset:3px}
+.top{position:sticky;top:0;z-index:20;background:#F3EFEA;border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto;font-weight:600;font-size:18px}
+.brand img{width:38px;height:38px;border-radius:50%}
+.crumb{color:var(--sec);font-weight:500;font-size:15px;text-decoration:none}
+.join{background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:10px 16px;border-radius:999px}
+@media(max-width:560px){.crumb{display:none}}
+.hero{padding:clamp(36px,6vw,80px) 0 clamp(40px,6vw,72px);border-bottom:2px solid var(--ink)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(40px,6vw,72px);line-height:1.02}
+.lede{font-size:clamp(18px,1.9vw,21px);color:var(--sec);margin:20px 0}
+.keys{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.keys li{display:flex;gap:12px;align-items:baseline;font-weight:500}
+.keys b{flex:none;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;font-size:14px;transform:translateY(-2px)}
+.dl{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.b{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:999px;background:var(--c);color:#fff;text-decoration:none;font-weight:600;border:2px solid var(--c)}
+.b.o{background:#fff;color:var(--c)}
+.sheet{position:relative;background:#fff;border-radius:22px;border:2px solid var(--ink);box-shadow:12px 12px 0 -2px var(--ink);padding:12px 12px 34px}
+.sheet .tag{position:absolute;right:16px;bottom:10px;font:600 11px Fredoka;letter-spacing:.14em;color:var(--sec)}
+.sheet .tag.l{left:16px;right:auto;color:var(--c);letter-spacing:.04em;font-size:13px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;padding-top:18px;padding-bottom:18px}
+.toc a{text-decoration:none;font-weight:600;font-size:14px;padding:7px 13px;border-radius:999px;background:var(--ct);color:var(--ink)}
+.toc a:hover{background:var(--c);color:#fff}
+.blk{padding:clamp(52px,7vw,96px) 0;border-bottom:2px solid var(--ink)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+.txt p,.intro{color:var(--sec);max-width:36em}
+.txt strong{color:var(--ink);font-weight:600}
+.note{font-size:15px;color:var(--sec);border-left:3px solid var(--gold);padding:2px 0 2px 12px;margin-top:16px}
+.note.warn{border-color:var(--c)}
+.panel{background:#fff;border:2px solid var(--ink);border-radius:20px;padding:clamp(12px,2vw,20px)}
+.panel.wide{margin-top:26px;overflow-x:auto}
+.panel.wide svg{min-width:720px}
+.read{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.read div{background:var(--ct);border-radius:14px;padding:10px 14px}
+.read span{display:block;font-size:14px;color:var(--sec)}
+.read b{display:block;font-size:clamp(21px,2.6vw,28px);font-weight:600;line-height:1.15}
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px;margin:22px 0 0}
+.gl div{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:12px 14px}
+.gl dt{font-weight:600;color:var(--c)}
+.gl dd{margin:4px 0 0;color:var(--sec);font-size:15.5px;line-height:1.45}
+.fams{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px}
+@media(max-width:980px){.fams{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.fams{grid-template-columns:minmax(0,1fr)}}
+.fam{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:16px;display:flex;flex-direction:column}
+.fam svg{width:100%;max-width:240px;margin:0 auto 8px}
+.fam h3{font-size:20px;margin-bottom:6px}.fam p{color:var(--sec);font-size:15.5px;flex:1}
+.nrm{align-self:flex-start;font-size:13px;font-weight:600;color:var(--c);background:var(--ct);border-radius:999px;padding:3px 10px}
+table.res{width:100%;border-collapse:collapse;font-size:15.5px}
+table.res th,table.res td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.res td{font-variant-numeric:tabular-nums}
+table.res thead th{background:var(--c);color:#fff}
+table.res.dat{background:#fff;border:2px solid var(--ink);border-radius:16px;overflow:hidden;border-collapse:separate;border-spacing:0}
+.small{font-size:13.5px;color:var(--sec)}
+.stl{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:18px}
+.st{background:#fff;border:2px solid var(--ink);border-radius:20px;overflow:hidden}
+.sth{display:flex;align-items:center;gap:14px;padding:14px 18px;background:var(--ct);border-bottom:2px solid var(--ink)}
+.sth b{flex:none;display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--c);color:#fff;font-size:18px}
+.sth h3{font-size:clamp(19px,2.2vw,24px)}
+.stb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+@media(max-width:980px){.stb{grid-template-columns:minmax(0,1fr)}}
+.stb>div{padding:14px 18px;border-right:1px solid var(--line)}
+.stb>div:last-of-type{border-right:0}
+@media(max-width:980px){.stb>div{border-right:0;border-bottom:1px solid var(--line)}}
+.stb span{display:block;font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--c);margin-bottom:6px}
+.stb p{font-size:15.5px;color:var(--sec);margin:0 0 8px}
+.stb b{color:var(--ink)}
+.eq{font:500 15px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace!important;color:var(--ink)!important;background:#FAF7F3;border:1px solid var(--line);border-radius:10px;padding:7px 10px;overflow-x:auto}
+.app{background:#FBF5F2}
+.vig{grid-column:1/-1;margin:0;padding:10px 18px 14px;font-size:15px;color:var(--sec);border-top:1px dashed var(--line)}
+.vig b{color:var(--c)}
+.lst{padding-left:1.1em;margin:0;color:var(--sec)}.lst li{margin:6px 0}.lst strong{color:var(--ink)}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+@media(max-width:900px){.cols3{grid-template-columns:minmax(0,1fr)}}
+.card{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:16px 18px}
+.card h3{font-size:20px;margin-bottom:8px;color:var(--c)}
+.tl{list-style:none;padding:0;margin:0;border-left:3px solid var(--c)}
+.tl li{padding:0 0 12px 16px;position:relative}
+.tl li::before{content:"";position:absolute;left:-8px;top:7px;width:13px;height:13px;border-radius:50%;background:var(--c)}
+.tl b{color:var(--c)}.tl p{margin:2px 0 0}
+.tl sup{font-size:11px}
+.more{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:10px}
+.card.c{text-decoration:none;border-top:8px solid var(--c)}
+.card.c span{display:block;font-size:13px;font-weight:600;color:var(--c);text-transform:uppercase;letter-spacing:.06em}
+.card.c:hover{background:var(--ct)}
+.dark{background:var(--ink);color:#EEF1F3}
+.dark .kick{color:#E8A58F}
+.ask{font-size:clamp(20px,2.4vw,26px);font-weight:500;max-width:34em;color:#EEF1F3}
+.cta{display:inline-flex;margin-top:14px;background:#fff;color:var(--ink);text-decoration:none;font-weight:600;padding:14px 22px;border-radius:999px;box-shadow:0 6px 0 -2px var(--gold)}
+footer{padding:40px 0 56px;color:var(--sec);font-size:15px}
+footer h2{font-size:22px;color:var(--ink);margin-bottom:12px}
+footer ol{padding-left:1.2em;margin:0 0 18px;max-width:64em}
+footer li{margin:5px 0}
+/* dessin */
+.dr{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.thin{fill:none;stroke:var(--sec);stroke-width:1.2}
+.arrow{fill:var(--ink)}
+.shell{fill:#FBF7F3;stroke:var(--ink);stroke-width:2.4}
+.ts{fill:var(--sec);stroke:var(--ink);stroke-width:1.5}
+.tubes path{stroke:var(--blue);stroke-width:3;fill:none;stroke-linecap:round}
+.baf path{stroke:var(--ink);stroke-width:3;fill:none}
+.flowh{fill:none;stroke:var(--c);stroke-width:3;stroke-linecap:round;stroke-dasharray:10 10;animation:flow 1.6s linear infinite}
+.flowt2{fill:none;stroke:var(--blue);stroke-width:3;stroke-linecap:round;stroke-dasharray:10 10;animation:flow 1.6s linear infinite reverse}
+.flowa{fill:none;stroke:var(--sec);stroke-width:2;stroke-dasharray:6 8;animation:flow 1.2s linear infinite reverse}
+.tube1{fill:#E3ECF5;stroke:var(--blue);stroke-width:2}
+.plc{fill:#E3ECF5;stroke:var(--blue);stroke-width:1.5}.plh{fill:var(--ct);stroke:var(--c);stroke-width:1.5}
+@keyframes flow{to{stroke-dashoffset:-40}}
+.hand{font:400 19px Kalam,cursive;fill:var(--ink)}
+.handc{font:400 18px Kalam,cursive;fill:var(--blue)}
+.handm{font:400 18px Kalam,cursive;fill:var(--c)}
+.lbl{font:500 13px Fredoka,sans-serif;fill:var(--sec)}
+.lblb{font:600 14px Fredoka,sans-serif;fill:var(--ink)}
+.line{fill:none;stroke:var(--blue);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.lineh{fill:none;stroke:var(--c);stroke-width:2.6}
+.sym{fill:#fff;stroke:var(--ink);stroke-width:2.4}
+.hx{fill:#fff;stroke:var(--ink);stroke-width:2.4}
+.hot{fill:none;stroke:var(--c);stroke-width:3.2;stroke-linecap:round}
+.cold{fill:none;stroke:var(--blue);stroke-width:3.2;stroke-linecap:round}
+.d{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.6s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.zh{fill:var(--ct)}.zc{fill:#E3ECF5}.zf{fill:#D9CBB8}.zw{fill:#9AA4AE}
+.tubec{fill:#E3ECF5;stroke:var(--ink);stroke-width:2}
+.dim{fill:none;stroke:var(--c);stroke-width:2}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.d{stroke-dashoffset:0}}
+</style><!--HREFLANG--><link rel="alternate" hreflang="fr" href="https://core-nexus-tkzi.onrender.com/procedes/echangeurs-de-chaleur/"><link rel="alternate" hreflang="en" href="https://core-nexus-tkzi.onrender.com/en/procedes/echangeurs-de-chaleur/"><link rel="alternate" hreflang="x-default" href="https://core-nexus-tkzi.onrender.com/procedes/echangeurs-de-chaleur/"><!--/HREFLANG--><!--MENU--><link rel="stylesheet" href="/menu.css?v=ac0a1c03"><script>document.documentElement.classList.add('cnm')</script><script src="/menu.js?v=ac0a1c03" defer></script><!--/MENU--></head>
+<body>
+
+<header class="top"><div class="wrap">
+ <a class="brand" href="/en/"><img src="/logo.png" alt="">Core &amp; Nexus</a>
+ <a class="crumb" href="/en/procedes/">← Processes</a>
+ <a class="join" href="https://chat.whatsapp.com/H6y0mu3HgSd5MqufIbWA4s">Join the group</a>
+</div></header>
+
+<section class="hero grid"><div class="wrap">
+ <div>
+  <p class="kick"><a href="/en/poles/energie-et-procedes/" style="text-decoration:none">Division 02 · Energy and processes</a>&nbsp;· In depth</p>
+  <h1>Sizing a heat exchanger</h1>
+  <p class="lede">The method step by step, from process data to datasheet, applied to two exchangers of a crude preheat unit. With the spreadsheet and the script to redo every number.</p>
+  <ul class="keys">
+   <li><b>1</b>The heat balance sets the duty.</li>
+   <li><b>2</b>LMTD, the F factor and U give the area.</li>
+   <li><b>3</b>Velocities, pressure drops and mechanics validate the geometry.</li>
+  </ul>
+  <div class="dl"><a class="b" href="/procedes/echangeurs-de-chaleur/echangeur-tubes-calandre-kern.xlsx" download>Download the Excel sheet</a><a class="b o" href="/procedes/echangeurs-de-chaleur/calcul_echangeurs_E101_E102.py" download>The Python check script</a></div>
+ </div>
+ <div class="sheet"><svg viewBox="0 0 640 360" role="img" aria-label="AES shell-and-tube exchanger in section: channel, tubesheet, tube bundle, baffles, shell and floating head. Crude flows inside the tubes, gas oil around them, zigzagging between the baffles.">
+<defs><marker id="ha" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrow"/></marker>
+<marker id="hc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--c)"/></marker></defs>
+<rect x="150" y="110" width="360" height="150" rx="10" class="shell"/>
+<path class="dr" d="M70 120h80v130H70a14 14 0 0 1-14-14V134a14 14 0 0 1 14-14z"/>
+<path class="dr" d="M70 185h80"/>
+<rect x="146" y="104" width="10" height="162" class="ts"/>
+<rect x="504" y="112" width="10" height="146" class="ts"/>
+<path class="dr" d="M514 118h44a26 26 0 0 1 26 26v82a26 26 0 0 1-26 26h-44"/>
+<g class="tubes"><path d="M156 126H504"/><path d="M156 140H504"/><path d="M156 154H504"/><path d="M156 168H504"/><path d="M156 182H504"/><path d="M156 196H504"/><path d="M156 210H504"/><path d="M156 224H504"/><path d="M156 238H504"/></g>
+<g class="baf"><path d="M200 110V222"/><path d="M260 148V260"/><path d="M320 110V222"/><path d="M380 148V260"/><path d="M440 110V222"/></g>
+<path class="flowh" d="M190 94V150Q230 250 260 160Q290 90 320 160Q350 250 380 160Q410 90 440 160Q470 250 478 250V280"/>
+<path class="dr" d="M180 110V86M470 260V284" marker-end="url(#ha)"/>
+<path class="dr" d="M98 120V82M98 250V288"/>
+<text x="100" y="74" class="handc" text-anchor="middle">crude out</text>
+<text x="100" y="306" class="handc" text-anchor="middle">crude in</text>
+<text x="180" y="76" class="handm" text-anchor="middle">gas oil</text>
+<text x="472" y="304" class="handm" text-anchor="middle">gas oil</text>
+<text x="104" y="160" class="lblb" text-anchor="middle">A</text><text x="330" y="96" class="lblb">E</text><text x="560" y="190" class="lblb">S</text>
+<text x="20" y="342" class="lbl">channel</text>
+<text x="200" y="342" class="lbl">tubesheet</text>
+<text x="330" y="342" class="lbl">shell and baffles</text>
+<text x="500" y="342" class="lbl">floating head</text>
+</svg><span class="tag l">AES shell-and-tube exchanger</span><span class="tag">SHEET 01</span></div>
+</div></section>
+<nav class="toc wrap" aria-label="Contents"><a href="#phrase">In one sentence</a><a href="#mots">Keywords</a><a href="#familles">Types</a><a href="#exemple">The example</a><a href="#principes">Principles</a><a href="#etapes">The 13 steps</a><a href="#resultats">E-101 and E-102</a><a href="#securites">Safety</a><a href="#tuyauteur">Piping</a><a href="#normes">Codes and deliverables</a><a href="#histoire">History</a><a href="#retenir">Key points</a></nav>
+
+<section class="blk" id="phrase"><div class="wrap two">
+ <div class="txt">
+  <p class="kick">In one sentence</p>
+  <h2>Enough area, in the right place, without choking the flow.</h2>
+  <p>Sizing an exchanger means finding the <strong>heat transfer area</strong> that passes the required duty between two fluids, then arranging it (number of tubes, length, passes, baffles) so that <strong>velocities</strong> stay right, <strong>pressure drops</strong> stay within budget and the unit <strong>withstands the pressure</strong>.</p>
+  <p>The method used here is <strong>Kern's</strong> (1950), taught in every process engineering course: simple, doable by hand or in Excel, and sufficient for pre-sizing.</p>
+  <p class="note warn">Educational document. A real unit is sized and approved by a qualified engineer, with the project's software and codes (TEMA, API 660, ASME VIII).</p>
+ </div>
+ <div class="panel"><p class="kick" style="margin-bottom:4px">The result for E-101</p>
+  <div class="read">
+   <div><span>Duty</span><b>1,556 kW</b></div>
+   <div><span>Coefficient U</span><b>313 W/m².K</b></div>
+   <div><span>Installed area</span><b>66.2 m²</b></div>
+   <div><span>Margin</span><b>15 %</b></div>
+   <div><span>Tubes</span><b>136 × 6,1 m</b></div>
+   <div><span>Crude ΔP</span><b>0.57 bar</b></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="blk grid" id="mots"><div class="wrap">
+ <p class="kick">Words to know</p>
+ <h2>Twenty definitions to read on.</h2>
+ <dl class="gl"><div><dt>Heat exchanger</dt><dd>equipment that moves heat from a hot fluid to a cold one through a wall, without mixing them.</dd></div><div><dt>Shell</dt><dd>cylindrical casing holding the bundle and the shell-side fluid.</dd></div><div><dt>Tube bundle</dt><dd>the set of tubes, held by tubesheets and baffles; it can be removable.</dd></div><div><dt>Tubesheet</dt><dd>thick drilled plate where the tubes are expanded or welded; it separates the two fluids.</dd></div><div><dt>Channel</dt><dd>head that receives the tube-side fluid and routes it from one pass to the next.</dd></div><div><dt>Floating head</dt><dd>rear head free to slide: it lets the tubes expand and allows the bundle to be pulled.</dd></div><div><dt>Baffle</dt><dd>plate guiding the shell-side fluid in a zigzag and supporting the tubes.</dd></div><div><dt>Pass</dt><dd>one trip from end to end; “4 tube passes” means the fluid travels the length 4 times.</dd></div><div><dt>Counter-current</dt><dd>the two fluids flow in opposite directions: the most effective arrangement.</dd></div><div><dt>Heat duty Q</dt><dd>heat exchanged per second, in W or kW.</dd></div><div><dt>LMTD</dt><dd>log mean temperature difference between the two fluids.</dd></div><div><dt>F factor</dt><dd>LMTD correction when the flow is not pure counter-current.</dd></div><div><dt>Film coefficient h</dt><dd>ease of heat transfer between a fluid and the wall, in W/m².K.</dd></div><div><dt>Overall coefficient U</dt><dd>ease of heat transfer from one fluid to the other, all resistances included.</dd></div><div><dt>Fouling</dt><dd>deposits that slow heat transfer; accounted for by a resistance Rf in m².K/W.</dd></div><div><dt>NTU and effectiveness ε</dt><dd>the unit&#x27;s thermal size, and the share of maximum possible duty it achieves.</dd></div><div><dt>Reynolds, Prandtl, Nusselt</dt><dd>dimensionless numbers: flow regime, fluid nature, strength of heat transfer.</dd></div><div><dt>Pressure drop</dt><dd>loss of pressure as the fluid crosses the unit.</dd></div><div><dt>Area margin</dt><dd>installed area above the calculated area, covering uncertainties.</dd></div><div><dt>TEMA</dt><dd>US association of tubular exchanger manufacturers; its standards set construction rules and designations (e.g. AES).</dd></div></dl>
+</div></section>
+
+<section class="blk" id="familles"><div class="wrap">
+ <p class="kick">Exchanger types</p>
+ <h2>Four types, four uses.</h2>
+ <div class="fams"><div class="fam"><svg viewBox="0 0 220 120" aria-hidden="true"><rect x="40" y="34" width="140" height="52" rx="8" class="shell"/><g class="tubes"><path d="M44 46H176"/><path d="M44 56H176"/><path d="M44 64H176"/><path d="M44 74H176"/></g><path class="dr" d="M40 34h-18v52h18M180 34h18v52h-18"/><path class="flowh" d="M70 22V40Q90 80 110 44Q130 10 150 80V100"/></svg><h3>Shell and tube</h3><p>The most common in refineries and oil and gas sites: rugged, it handles high pressures and temperatures, and its bundle can be pulled for cleaning. Crude preheat, coolers, reboilers, condensers.</p><span class="nrm">TEMA · API 660</span></div><div class="fam"><svg viewBox="0 0 220 120" aria-hidden="true"><rect x="58" y="22" width="8" height="78" rx="2" class="plc"/><rect x="70" y="22" width="8" height="78" rx="2" class="plh"/><rect x="82" y="22" width="8" height="78" rx="2" class="plc"/><rect x="94" y="22" width="8" height="78" rx="2" class="plh"/><rect x="106" y="22" width="8" height="78" rx="2" class="plc"/><rect x="118" y="22" width="8" height="78" rx="2" class="plh"/><rect x="130" y="22" width="8" height="78" rx="2" class="plc"/><rect x="142" y="22" width="8" height="78" rx="2" class="plh"/><rect x="154" y="22" width="8" height="78" rx="2" class="plc"/><path class="dr" d="M46 16h128M46 106h128M46 16v90M174 16v90"/><circle cx="64" cy="32" r="0" /></svg><h3>Plate</h3><p>Pressed plates clamped in a frame: very compact and efficient, but gaskets limit pressure and temperature. Cooling water, seawater on platforms, glycol water.</p><span class="nrm">API 662</span></div><div class="fam"><svg viewBox="0 0 220 120" aria-hidden="true"><rect x="30" y="30" width="160" height="26" rx="4" class="shell"/><g class="tubes"><path d="M34 37H186"/><path d="M34 43H186"/><path d="M34 49H186"/></g><path class="dr" d="M110 60V84M80 98h60"/><ellipse cx="110" cy="92" rx="38" ry="6" class="dr"/><path class="flowa" d="M70 112V66M110 112V66M150 112V66"/><path class="dr" d="M40 56V108M180 56V108"/></svg><h3>Air cooler</h3><p>Fans blow air over finned tubes: no water to treat, ideal in dry areas or far from the sea. Product cooling, column overhead condensing, compressed gas cooling.</p><span class="nrm">API 661</span></div><div class="fam"><svg viewBox="0 0 220 120" aria-hidden="true"><rect x="30" y="40" width="160" height="40" rx="20" class="shell"/><path class="dr" d="M20 60H200"/><rect x="30" y="54" width="160" height="12" rx="6" class="tube1"/><path class="flowh" d="M44 46H176"/><path class="flowt2" d="M176 60H44"/></svg><h3>Double pipe</h3><p>A pipe inside a pipe: simple and cheap for small duties, or when very high pressure calls for thick tubes. Sampling, small services, pilot units.</p><span class="nrm">ASME VIII</span></div></div>
+ <div class="two" style="margin-top:clamp(30px,4vw,48px)">
+  <div class="txt"><h3 class="h3">Reading a TEMA designation: AES</h3>
+   <p>TEMA designates a shell-and-tube unit with three letters. <strong>A</strong>: channel with removable cover (tubes can be inspected without disturbing the piping). <strong>E</strong>: one-pass shell. <strong>S</strong>: floating head with backing device (the bundle expands freely and can be pulled). This is the classic choice for crude preheat trains, which foul.</p>
+   <p>Other common choices: <strong>BEM</strong> (fixed tubesheets, for a clean shell-side fluid and little expansion), <strong>BEU</strong> (U-tubes, removable and cheap bundle, but the bends are hard to clean inside).</p></div>
+  <div class="panel"><svg viewBox="0 0 640 250" role="img" aria-label="Triangular and square pitch: tube outside diameter do and pitch pt, equal to 1.25 times do.">
+<g><circle cx="80" cy="60" r="24" class="tubec"/><circle cx="140" cy="60" r="24" class="tubec"/><circle cx="200" cy="60" r="24" class="tubec"/><circle cx="110" cy="112" r="24" class="tubec"/><circle cx="170" cy="112" r="24" class="tubec"/><circle cx="230" cy="112" r="24" class="tubec"/><circle cx="80" cy="164" r="24" class="tubec"/><circle cx="140" cy="164" r="24" class="tubec"/><circle cx="200" cy="164" r="24" class="tubec"/></g>
+<path class="dim" d="M80 120h60"/><text x="110" y="148" class="lblb" text-anchor="middle">pt</text>
+<text x="140" y="232" class="lblb" text-anchor="middle">triangular (30°)</text>
+<g><circle cx="400" cy="60" r="24" class="tubec"/><circle cx="460" cy="60" r="24" class="tubec"/><circle cx="520" cy="60" r="24" class="tubec"/><circle cx="400" cy="120" r="24" class="tubec"/><circle cx="460" cy="120" r="24" class="tubec"/><circle cx="520" cy="120" r="24" class="tubec"/><circle cx="400" cy="180" r="24" class="tubec"/><circle cx="460" cy="180" r="24" class="tubec"/><circle cx="520" cy="180" r="24" class="tubec"/></g>
+<path class="dim" d="M400 150h60"/><text x="430" y="144" class="lblb" text-anchor="middle">pt</text>
+<path class="dim" d="M376 60h48"/><text x="400" y="54" class="lbl" text-anchor="middle">do</text>
+<text x="460" y="232" class="lblb" text-anchor="middle">square (90°): cleanable between rows</text>
+</svg></div>
+ </div>
+</div></section>
+
+<section class="blk grid" id="exemple"><div class="wrap">
+ <p class="kick">The worked example</p>
+ <h2>A typical crude preheat and desalting unit.</h2>
+ <div class="two">
+  <div class="txt">
+   <p>Crude arrives in a tank, pumps raise its pressure, then <strong>two exchangers</strong> heat it with products leaving the distillation column hot that must be cooled anyway: this is <strong>heat recovery</strong>, and the furnace will burn less fuel. The cooler stream heats first (gas oil, in <strong>E-101</strong>), then the hotter one (residue, in <strong>E-102</strong>). At 130 °C the crude is washed and desalted.</p>
+   <p>Crude-side values are those of a typical 10,000 barrels per day unit. <strong>Gas oil and residue flows and temperatures, fluid properties and fouling resistances are teaching assumptions</strong>, realistic but not from a real project.</p>
+  </div>
+  <table class="res dat"><tbody>
+   <tr><th>Crude</th><td colspan="2">10 000 b/j · ≈ 66 m³/h · ≈ 56 t/h · ρ ≈ 850 kg/m³</td></tr>
+   <tr><th>P-101 A/B</th><td colspan="2">discharge 15 barg</td></tr>
+   <tr><th>E-101</th><td colspan="2">crude 40 → 90 °C · 14 → 13 barg · gas oil 220 → 110 °C *</td></tr>
+   <tr><th>E-102</th><td colspan="2">crude 90 → 130 °C · 13 → 12 barg · residue 330 → 250 °C *</td></tr>
+   <tr><th>D-101</th><td colspan="2">130 °C · 10 barg</td></tr>
+   <tr><th>Piping</th><td colspan="2">ASME B31.3 · carbon steel · class 300 · 3 mm corrosion allowance</td></tr>
+   <tr><td colspan="3" class="small">* teaching assumptions</td></tr>
+  </tbody></table>
+ </div>
+ <div class="panel wide"><svg viewBox="0 0 980 360" role="img" aria-label="Process flow diagram of the typical unit: crude tank T-101, pumps P-101 A/B, exchangers E-101 (heated by gas oil) and E-102 (heated by residue), wash water injection, mixing valve, desalter D-101, then to the furnace.">
+<defs><marker id="pa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrow"/></marker></defs>
+<path class="dr" d="M30 130h110v120H30z"/><path class="thin" d="M34 160h102"/><path class="dr" d="M36 152h98"/>
+<text x="85" y="210" class="lblb" text-anchor="middle">T-101</text><text x="85" y="228" class="lbl" text-anchor="middle">floating-roof tank</text>
+<text x="85" y="120" class="handc" text-anchor="middle">40 °C</text>
+<path class="line" d="M140 240H190" marker-end="url(#pa)"/>
+<circle cx="214" cy="240" r="22" class="sym"/><path class="dr" d="M214 218L236 240L214 262"/>
+<circle cx="214" cy="300" r="16" class="sym" style="opacity:.55"/>
+<text x="214" y="206" class="lblb" text-anchor="middle">P-101 A/B</text>
+<text x="214" y="336" class="lbl" text-anchor="middle">66 m³/h · 15 barg</text>
+<path class="line" d="M236 240H270V150H312" marker-end="url(#pa)"/>
+<g transform="translate(312 120)"><circle cx="40" cy="30" r="30" class="hx"/><path class="dr" d="M14 30h14l8-14l8 28l8-14h10"/></g>
+<text x="352" y="204" class="lblb" text-anchor="middle">E-101</text>
+<text x="352" y="40" class="handm" text-anchor="middle">gas oil 220 °C</text><path class="lineh" d="M352 50V112" marker-end="url(#pa)"/><path class="lineh" d="M370 175L396 228"/><text x="400" y="246" class="handm">110 °C</text>
+<path class="line" d="M392 150H452" marker-end="url(#pa)"/><text x="422" y="140" class="handc" text-anchor="middle">90 °C</text>
+<g transform="translate(452 120)"><circle cx="40" cy="30" r="30" class="hx"/><path class="dr" d="M14 30h14l8-14l8 28l8-14h10"/></g>
+<text x="492" y="204" class="lblb" text-anchor="middle">E-102</text>
+<text x="492" y="40" class="handm" text-anchor="middle">residue 330 °C</text><path class="lineh" d="M492 50V112" marker-end="url(#pa)"/><path class="lineh" d="M510 175L536 228"/><text x="540" y="246" class="handm">250 °C</text>
+<path class="line" d="M532 150H600" marker-end="url(#pa)"/><text x="566" y="140" class="handc" text-anchor="middle">130 °C</text>
+<path class="line" d="M612 74V140" marker-end="url(#pa)"/><text x="612" y="64" class="lbl" text-anchor="middle">wash water</text>
+<path class="dr" d="M640 140l20 10l-20 10zM680 140l-20 10l20 10z"/><text x="660" y="184" class="lbl" text-anchor="middle">mixing valve</text>
+<path class="line" d="M680 150H720" marker-end="url(#pa)"/>
+<rect x="722" y="118" width="190" height="64" rx="32" class="sym"/><path class="thin" d="M760 130v40M800 130v40M840 130v40M880 130v40"/>
+<text x="817" y="104" class="lblb" text-anchor="middle">D-101</text><text x="817" y="206" class="lbl" text-anchor="middle">desalter · 130 °C · 10 barg</text>
+<path class="line" d="M912 140H960" marker-end="url(#pa)"/><text x="936" y="128" class="lbl" text-anchor="middle">furnace</text>
+<path class="line" d="M817 182V250" marker-end="url(#pa)"/><text x="817" y="270" class="lbl" text-anchor="middle">brine</text>
+<text x="352" y="222" class="lbl" text-anchor="middle">14 → 13 barg</text><text x="492" y="222" class="lbl" text-anchor="middle">13 → 12 barg</text>
+</svg><p class="small" style="margin:6px 4px 0">Simplified process flow diagram, drawn by Core &amp; Nexus.</p></div>
+</div></section>
+
+<section class="blk" id="principes"><div class="wrap">
+ <p class="kick">Principles</p>
+ <h2>Three ideas before the formulas.</h2>
+ <div class="two">
+  <div class="txt">
+   <h3 class="h3">1. Temperature difference is the driving force</h3>
+   <p>Heat only flows where there is a temperature difference. In counter-current, cold crude meets gas oil that is already cooled, and warm crude meets the hottest gas oil: the difference stays large all along. This is why a logarithmic mean, the <strong>LMTD</strong>, is used.</p>
+   <h3 class="h3">2. Heat crosses five obstacles in series</h3>
+   <p>Gas oil film, outside deposit, tube steel, inside deposit, crude film. Like electrical resistors in series, they add up: this is the <strong>overall coefficient U</strong>. The weaker film governs, hence the value of a good velocity on each side.</p>
+   <h3 class="h3">3. Velocity: a trade-off</h3>
+   <p>The faster the fluid, the better it transfers heat and the less it fouls; but pressure drop rises, and too much velocity erodes the tubes. The whole sizing exercise is a search for this compromise.</p>
+  </div>
+  <div style="display:grid;gap:18px"><div class="panel"><svg viewBox="0 0 640 360" role="img" aria-label="E-101 counter-current temperature profile: gas oil enters at 220 °C and leaves at 110 °C; crude enters at 40 °C and leaves at 90 °C. The difference is 130 K at the hot end and 70 K at the cold end.">
+<defs><marker id="pb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrow"/></marker></defs>
+<path class="dr" d="M60 310V40" marker-end="url(#pb)"/><path class="dr" d="M60 310H600" marker-end="url(#pb)"/>
+<text x="68" y="44" class="lbl">°C</text><text x="600" y="336" class="lbl" text-anchor="end">exchanger length</text>
+<polyline pathLength="1" class="hot d" points="60.0,60.0 86.0,68.7 112.0,77.2 138.0,85.4 164.0,93.3 190.0,101.0 216.0,108.5 242.0,115.7 268.0,122.7 294.0,129.5 320.0,136.1 346.0,142.5 372.0,148.7 398.0,154.7 424.0,160.6 450.0,166.2 476.0,171.7 502.0,177.0 528.0,182.2 554.0,187.2 580.0,192.0"/><polyline pathLength="1" class="cold d" points="60.0,216.0 86.0,220.0 112.0,223.8 138.0,227.5 164.0,231.1 190.0,234.6 216.0,238.0 242.0,241.3 268.0,244.5 294.0,247.6 320.0,250.6 346.0,253.5 372.0,256.3 398.0,259.1 424.0,261.7 450.0,264.3 476.0,266.8 502.0,269.2 528.0,271.5 554.0,273.8 580.0,276.0"/>
+<path class="thin" d="M60 60.0V216.0M580 192.0V276.0"/>
+<text x="74" y="90.0" class="handm">gas oil 220 °C</text>
+<text x="572" y="182.0" class="handm" text-anchor="end">110 °C</text>
+<text x="74" y="250.0" class="handc">crude 90 °C</text>
+<text x="572" y="298.0" class="handc" text-anchor="end">40 °C</text>
+<text x="74" y="144.0" class="lblb">ΔT1 = 130 K</text>
+<text x="566" y="240.0" class="lblb" text-anchor="end">ΔT2 = 70 K</text>
+</svg></div><div class="panel"><svg viewBox="0 0 640 260" role="img" aria-label="The five resistances to heat flow, in series: shell-side film, outside fouling, tube wall, inside fouling, tube-side film.">
+<rect x="40" y="40" width="110" height="140" class="zh"/><rect x="150" y="40" width="40" height="140" class="zf"/><rect x="190" y="40" width="40" height="140" class="zw"/><rect x="230" y="40" width="40" height="140" class="zf"/><rect x="270" y="40" width="110" height="140" class="zc"/>
+<text x="95" y="30" class="lblb" text-anchor="middle">gas oil</text><text x="325" y="30" class="lblb" text-anchor="middle">crude</text>
+<path class="hot" d="M48 70C100 70 130 76 150 84L190 96L230 120L270 132C300 140 340 146 372 146"/>
+<g class="lbl"><text x="95" y="206" text-anchor="middle">1/ho</text><text x="170" y="206" text-anchor="middle">Rfo</text><text x="210" y="206" text-anchor="middle">Rw</text><text x="250" y="206" text-anchor="middle">Rfi</text><text x="325" y="206" text-anchor="middle">1/hi</text></g>
+<text x="400" y="84" class="lblb">1/U = 1/ho + Rfo + Rw</text><text x="400" y="108" class="lblb">+ (do/di)·Rfi + (do/di)/hi</text>
+<text x="400" y="150" class="lbl">like electrical resistors</text><text x="400" y="168" class="lbl">in series: the largest one governs</text>
+<text x="40" y="236" class="lbl">film · fouling · wall · fouling · film</text>
+</svg></div></div>
+ </div>
+</div></section>
+
+<section class="blk grid" id="etapes"><div class="wrap">
+ <p class="kick">The basic procedure</p>
+ <h2>The 13 steps, applied to E-101.</h2>
+ <p class="intro">Each step gives the keywords, the formulas, then the E-101 calculation. The same calculations are in the Excel sheet (“Kern-DTLM” tab) and in the Python script: all three give the same numbers.</p>
+ <ol class="stl"><li class="st" id="etape-1"><div class="sth"><b>1</b><h3>Gather the data and decide which fluid goes where</h3></div><div class="stb"><div class="def"><span>Definitions and keywords</span><p><b>Process datasheet</b>: flow rates, inlet and outlet temperatures, pressures, fluid properties, allowable pressure drops. <b>Tube side / shell side</b>: the fluid that fouls, corrodes or has the higher pressure goes in the tubes.</p></div><div class="fx"><span>Formulas</span><p>None: this is the data step.</p></div><div class="app"><span>Applied to E-101</span><p>Crude on the tube side: 56.0 t/h, 40 → 90 °C, allowable pressure drop 1 bar (14 → 13 barg). It fouls, and the inside of tubes is easier to clean than the outside. Gas oil on the shell side: 220 → 110 °C (assumption).</p></div><p class="vig"><b>Watch out :</b> properties (cp, μ, k, ρ) are taken at each fluid's mean temperature; on a project they come from the process simulator and the crude assay.</p></div></li><li class="st" id="etape-2"><div class="sth"><b>2</b><h3>Do the heat balance</h3></div><div class="stb"><div class="def"><span>Definitions and keywords</span><p><b>Heat duty Q</b> (W): heat transferred per second. <b>Specific heat cp</b> (J/kg.K): energy to heat 1 kg by 1 K. What the crude gains, the gas oil loses (heat losses neglected).</p></div><div class="fx"><span>Formulas</span><p class='eq'>Q = ṁc · cpc · (tc2 − tc1)</p><p class='eq'>ṁh = Q / (cph · (th1 − th2))</p></div><div class="app"><span>Applied to E-101</span><p>Q = 15.556 × 2,000 × (90 − 40) = <b>1,556 kW</b>. Gas oil flow needed: 1,555,556 / (2,500 × 110) = 5.66 kg/s, i.e. <b>20.4 t/h</b>.</p></div></div></li><li class="st" id="etape-3"><div class="sth"><b>3</b><h3>Compute the log mean temperature difference (LMTD) and the F factor</h3></div><div class="stb"><div class="def"><span>Definitions and keywords</span><p><b>LMTD</b>: the logarithmic mean of the temperature differences at both ends, in pure counter-current. <b>F factor</b> (≤ 1): correction when the flow is not pure counter-current (here 1 shell pass, several tube passes). <b>R</b> and <b>P</b>: two temperature ratios that give F.</p></div><div class="fx"><span>Formulas</span><p class='eq'>DTLM = (ΔT1 − ΔT2) / ln(ΔT1 / ΔT2)</p><p class='eq'>R = (th1 − th2)/(tc2 − tc1) ; P = (tc2 − tc1)/(th1 − tc1)</p><p class='eq'>F = [√(R²+1)/(R−1)] · ln[(1−P)/(1−PR)] / ln[(2−P(R+1−√(R²+1)))/(2−P(R+1+√(R²+1)))]</p></div><div class="app"><span>Applied to E-101</span><p>ΔT1 = 220 − 90 = 130 K; ΔT2 = 110 − 40 = 70 K; LMTD = <b>96.9 K</b>. R = 2.20, P = 0.278, hence <b>F = 0.891</b>.</p></div><p class="vig"><b>Watch out :</b> if F drops below about 0.8 the unit performs poorly: use two shells in series.</p></div></li><li class="st" id="etape-4"><div class="sth"><b>4</b><h3>Estimate U and a first area</h3></div><div class="stb"><div class="def"><span>Definitions and keywords</span><p><b>Overall coefficient U</b> (W/m².K): how easily heat crosses the whole stack (two fluid films, two fouling layers, the wall). At first it is taken from experience tables, then calculated (steps 6 to 8).</p></div><div class="fx"><span>Formulas</span><p class='eq'>A = Q / (U · F · DTLM)</p></div><div class="app"><span>Applied to E-101</span><p>With U ≈ 300 W/m².K (hydrocarbon liquid on both sides, an experience value used as a starting point): A ≈ 1,555,556 / (300 × 0.891 × 96.9) ≈ <b>60 m²</b>.</p></div></div></li><li class="st" id="etape-5"><div class="sth"><b>5</b><h3>Choose the geometry</h3></div><div class="stb"><div class="def"><span>Definitions and keywords</span><p><b>Bundle</b>: the set of tubes. <b>Pass</b>: one trip of the fluid from one end of the unit to the other. <b>Pitch (pt)</b>: centre-to-centre distance between two neighbouring tubes. <b>Baffles</b>: plates forcing the shell-side fluid to cross the bundle in a zigzag; their <b>spacing B</b> sets the shell-side velocity. <b>Shell</b>: the outer casing; its diameter Ds follows the bundle diameter Db plus a clearance.</p></div><div class="fx"><span>Formulas</span><p class='eq'>Nt = A / (π · do · L)</p><p class='eq'>Db = do · (Nt / K1)^(1/n1)</p></div><div class="app"><span>Applied to E-101</span><p>Tubes 25.4 × 2.11 mm (1 inch, 14 BWG), carbon steel, 6.096 m long (20 ft), triangular pitch 31.75 mm (1.25 do). For 60 m² plus a margin: <b>136 tubes</b> in <b>4 passes</b> (about 34 tubes per pass to keep a good velocity). Bundle: K1 = 0.175 and n1 = 2.285 → Db = 468 mm; with about 60 mm clearance for a floating head, <b>Ds = 530 mm</b>. Baffles every <b>160 mm</b> (0.3 Ds), i.e. 37 baffles.</p></div><p class="vig"><b>Watch out :</b> standard tube lengths (6.096 m, 4.877 m…) and the fabricator's shell sizes avoid costly one-off designs.</p></div></li><li class="st" id="etape-6"><div class="sth"><b>6</b><h3>Compute the tube-side coefficient (hi)</h3></div><div class="stb"><div class="def"><span>Definitions and keywords</span><p><b>Film coefficient h</b> (W/m².K): how easily heat passes between a fluid and the wall. <b>Reynolds number Re</b>: flow regime (turbulent above about 10,000 in a tube). <b>Prandtl number Pr</b>: a fluid property (heat transport versus momentum transport). <b>Nusselt number Nu</b>: dimensionless h. The <b>Dittus-Boelter correlation</b> links Nu to Re and Pr.</p></div><div class="fx"><span>Formulas</span><p class='eq'>v = ṁ / (ρ · (Nt/Np) · π di²/4)</p><p class='eq'>Re = ρ v di / μ ; Pr = cp μ / k</p><p class='eq'>Nu = 0.023 Re^0.8 Pr^0.4 ; hi = Nu · k / di</p></div><div class="app"><span>Applied to E-101</span><p>di = 21.18 mm; v = <b>1.56 m/s</b>; Re = 11,001; Pr = 38.5; <b>hi = 1,040 W/m².K</b>. Check with the Gnielinski correlation, more accurate in this range: 986 W/m².K, a 5 % difference.</p></div><p class="vig"><b>Watch out :</b> Dittus-Boelter applies to fully developed turbulent flow (Re above about 10,000, Pr between 0.6 and 160) with moderate fluid-to-wall temperature differences. Here Re is just above the limit, hence the Gnielinski check. A crude velocity of at least 1.5 m/s also limits fouling.</p></div></li><li class="st" id="etape-7"><div class="sth"><b>7</b><h3>Compute the shell-side coefficient (ho) with Kern's method</h3></div><div class="stb"><div class="def"><span>Definitions and keywords</span><p><b>Flow area As</b>: area offered to the fluid between two baffles, at the shell centreline. <b>Mass flux Gs</b> (kg/m².s). <b>Equivalent diameter De</b>: diameter of a notional tube with the same flow-area to wetted-perimeter ratio. <b>Viscosity correction</b> (μ/μw)^0.14: the fluid is more viscous near the cold wall.</p></div><div class="fx"><span>Formulas</span><p class='eq'>As = (pt − do) · Ds · B / pt; Gs = ṁh / As</p><p class='eq'>De = 3.464 pt²/(π do) − do (triangular pitch)</p><p class='eq'>Re = Gs De / μ; ho = 0.36 (k/De) Re^0.55 Pr^1/3 (μ/μw)^0.14</p></div><div class="app"><span>Applied to E-101</span><p>As = 0.0170 m²; Gs = 334 kg/m².s; velocity 0.45 m/s; De = 18.4 mm; Re = 11,134; Pr = 11.5; (μ/μw)^0.14 = 0.920; <b>ho = 820 W/m².K</b>.</p></div><p class="vig"><b>Watch out :</b> Kern's method (1950) applies for Re between about 2,000 and 1,000,000 and 25 % cut baffles. It ignores baffle-to-shell leakage and bundle bypass: it remains a pre-sizing method. The Bell-Delaware method and software (HTRI, Aspen EDR) account for them.</p></div></li><li class="st" id="etape-8"><div class="sth"><b>8</b><h3>Compute the overall coefficient U, fouling included</h3></div><div class="stb"><div class="def"><span>Definitions and keywords</span><p><b>Fouling</b>: deposits (salts, coke, sludge, rust) building up on the tubes and slowing heat transfer. It is accounted for by a <b>fouling resistance Rf</b> (m².K/W) on each side. <b>Clean U</b>: without deposits; <b>design U</b>: with deposits, the one used to choose the area.</p></div><div class="fx"><span>Formulas</span><p class='eq'>1/U = 1/ho + Rfo + do·ln(do/di)/(2 kw) + (do/di)·Rfi + (do/di)·(1/hi)</p></div><div class="app"><span>Applied to E-101</span><p>Rfo (gas oil) = 0.0003; Rfi (crude) = 0.0004 m².K/W (assumptions); wall: 46.1 × 10⁻⁶ m².K/W. Clean U = 413 W/m².K; <b>design U = 313 W/m².K</b>. The step 4 starting value (300) was right.</p></div><p class="vig"><b>Watch out :</b> fouling costs a quarter of U here. Overstating it “to be safe” gives an oversized unit where velocity drops… and fouling increases.</p></div></li><li class="st" id="etape-9"><div class="sth"><b>9</b><h3>Compare required and installed area</h3></div><div class="stb"><div class="def"><span>Definitions and keywords</span><p><b>Required area</b>: what the calculation asks for. <b>Installed area</b>: that of the chosen tubes. <b>Margin</b> (or excess area): the surplus, in percent, that covers uncertainties.</p></div><div class="fx"><span>Formulas</span><p class='eq'>A = Q / (U · F · DTLM); Ainst = Nt · π · do · L</p></div><div class="app"><span>Applied to E-101</span><p>A = 57.6 m²; Ainst = 66.2 m²; <b>margin = 15 %</b>. A 10 to 25 % margin is usually targeted: the geometry is kept.</p></div><p class="vig"><b>Watch out :</b> if the margin is negative, add tubes or length; above 30 % the unit is too big. Go back to step 5: the method is iterative.</p></div></li><li class="st" id="etape-10"><div class="sth"><b>10</b><h3>Check the pressure drops</h3></div><div class="stb"><div class="def"><span>Definitions and keywords</span><p><b>Pressure drop</b>: loss of pressure due to friction and changes of direction. Tube side: friction along the tubes and turnarounds in the heads (4 “velocity heads” ρv²/2 per pass in Kern). Shell side: successive crossings of the bundle between baffles.</p></div><div class="fx"><span>Formulas</span><p class='eq'>ΔPt = Np · (f · L/di + 4) · ρ v²/2; f = 0.014 + 1.056 Re^−0.42</p><p class='eq'>ΔPs = fs · Gs² · Ds · (Nb + 1) / (2 ρ De (μ/μw)^0.14); fs = 1.728 Re^−0.188</p></div><div class="app"><span>Applied to E-101</span><p>Tube side (crude): <b>0.57 bar</b> against 1 bar allowed. Shell side (gas oil): <b>0.27 bar</b>. Both acceptable (nozzles not counted).</p></div><p class="vig"><b>Watch out :</b> more passes give more velocity, hence a better hi… but tube-side pressure drop grows roughly as the cube of velocity (velocity squared, path length doubled). With 6 passes, E-101 would exceed 1.8 bar.</p></div></li><li class="st" id="etape-11"><div class="sth"><b>11</b><h3>Check with the NTU-effectiveness method</h3></div><div class="stb"><div class="def"><span>Definitions and keywords</span><p><b>Capacity rate C</b> = ṁ·cp (W/K). <b>Cmin</b>: the smaller of the two; <b>Cr</b> = Cmin/Cmax. <b>Effectiveness ε</b>: heat duty over the maximum possible Cmin·(th1 − tc1). <b>NTU</b> (number of transfer units) = U·A/Cmin: the unit's “thermal size”. Useful when the unit is known and the outlet temperatures are sought.</p></div><div class="fx"><span>Formulas</span><p class='eq'>ε = 2 / [1 + Cr + √(1+Cr²) · (1 + e^(−NTU√(1+Cr²))) / (1 − e^(−NTU√(1+Cr²)))]</p></div><div class="app"><span>Applied to E-101</span><p>Cr = 0.455. With the required area: NTU = 1.274 and ε = 0.611, exactly the heat-balance effectiveness (0.611): both methods agree. With the installed area, fouled: ε = 0.644, the crude would leave at <b>92.7 °C</b> instead of 90 °C. Clean, it would leave hotter still.</p></div></div></li><li class="st" id="etape-12"><div class="sth"><b>12</b><h3>Check the mechanical design</h3></div><div class="stb"><div class="def"><span>Definitions and keywords</span><p><b>Design pressure and temperature</b>: sizing values above the operating ones. <b>Allowable stress S</b>: from the code (ASME II-D). <b>Joint efficiency E</b>: depends on radiography. <b>Corrosion allowance</b>: metal added for service life. <b>Tubesheet</b>: designed to TEMA or ASME VIII (Part UHX).</p></div><div class="fx"><span>Formulas</span><p class='eq'>Shell (ASME VIII Div. 1, UG-27): t = P·R / (S·E − 0.6·P) + corrosion allowance</p><p class='eq'>Tube rupture (API 521): to be studied if low-pressure side design P &lt; 10/13 × high-pressure side design P</p></div><div class="app"><span>Applied to E-101</span><p>Assumptions: crude side (tubes) 20 barg; gas oil side (shell) 10 barg. 10/13 × 20 = 15.4 barg &gt; 10 barg: a tube rupture would overpressure the shell. Two options: a shell-side relief valve sized for this case, or a shell design pressure raised to 16 barg. With 16 barg, SA-516 Gr. 70 steel (S = 138 MPa), E = 0.85 and 3 mm corrosion allowance: t = 1.6 × 268 / (138 × 0.85 − 0.96) + 3 ≈ <b>6.7 mm</b>; then order the next commercial thickness, never below the TEMA minimum for this diameter.</p></div><p class="vig"><b>Watch out :</b> the full mechanical calculation (tubesheets, flanges, nozzles, baffles, hydrotest at 1.3 times the MAWP corrected for temperature per UG-99) is done by the fabricator and checked by the engineer; this is only an order-of-magnitude check.</p></div></li><li class="st" id="etape-13"><div class="sth"><b>13</b><h3>Iterate, then freeze the datasheet</h3></div><div class="stb"><div class="def"><span>Definitions and keywords</span><p><b>TEMA datasheet</b>: the document that defines the unit for the fabricator (performance, geometry, materials, pressures). <b>TEMA designation</b>: three letters for front head, shell and rear head (here AES).</p></div><div class="fx"><span>Formulas</span><p>No new formula: repeat steps 4 to 11 until margin, velocities and pressure drops are all correct.</p></div><div class="app"><span>Applied to E-101</span><p>E-101 selected: <b>AES, Ds 530 mm, 136 tubes 25.4 × 2.11 × 6,096 mm, 4 passes, triangular pitch 31.75 mm, baffles at 160 mm, 66.2 m² installed for 1,556 kW</b>.</p></div></div></li></ol>
+</div></section>
+
+<section class="blk" id="resultats"><div class="wrap two">
+ <div class="txt">
+  <p class="kick">Both exchangers side by side</p>
+  <h2>E-102: same method, another lesson.</h2>
+  <p>Residue is hot (330 °C): the temperature difference is large (LMTD 179 K) and the area stays modest. But residue is <strong>viscous and fouling</strong>: it gets a square pitch, cleanable between rows, and a higher fouling resistance.</p>
+  <p>Its shell-side Reynolds number (2,565) is close to Kern's lower limit (2,000): the result must be confirmed by a finer method (Bell-Delaware, HTRI or Aspen EDR). Knowing where a method stops is part of sizing.</p>
+  <div class="dl"><a class="b" href="/procedes/echangeurs-de-chaleur/echangeur-tubes-calandre-kern.xlsx" download>Excel sheet (E-101 and E-102)</a><a class="b o" href="/procedes/echangeurs-de-chaleur/calcul_echangeurs_E101_E102.py" download>Python script</a></div>
+  <p class="small">The sheet has four tabs: user guide, Kern-LMTD calculation, NTU check, tables. Change the yellow cells: everything recalculates, with a verdict at the bottom.</p>
+ </div>
+ <div class="panel"><table class="res"><thead><tr><th></th><th>E-101</th><th>E-102</th><th></th></tr></thead><tbody><tr><th>Hot fluid (shell)</th><td>gas oil</td><td>residue</td><td></td></tr><tr><th>Crude (tubes)</th><td>40 → 90</td><td>90 → 130</td><td>°C</td></tr><tr><th>Hot side</th><td>220 → 110</td><td>330 → 250</td><td>°C</td></tr><tr><th>Duty</th><td>1,556</td><td>1,369</td><td>kW</td></tr><tr><th>Hot-side flow</th><td>20.4</td><td>22.8</td><td>t/h</td></tr><tr><th>LMTD</th><td>96.9</td><td>179.3</td><td>K</td></tr><tr><th>F factor</th><td>0.891</td><td>0.983</td><td></td></tr><tr><th>Geometry</th><td>136 × 4 p · triangular</td><td>82 × 2 p · square</td><td></td></tr><tr><th>Shell diameter</th><td>530</td><td>450</td><td>mm</td></tr><tr><th>Crude velocity</th><td>1.56</td><td>1.34</td><td>m/s</td></tr><tr><th>Tube Reynolds</th><td>11,001</td><td>17,545</td><td></td></tr><tr><th>hi</th><td>1,040</td><td>1,180</td><td>W/m².K</td></tr><tr><th>Shell Reynolds</th><td>11,134</td><td>2,565</td><td></td></tr><tr><th>ho (Kern)</th><td>820</td><td>425</td><td>W/m².K</td></tr><tr><th>Design U</th><td>313</td><td>227</td><td>W/m².K</td></tr><tr><th>Required area</th><td>57.6</td><td>34.2</td><td>m²</td></tr><tr><th>Installed area</th><td>66.2</td><td>39.9</td><td>m²</td></tr><tr><th>Margin</th><td>15</td><td>17</td><td>%</td></tr><tr><th>Tube ΔP</th><td>0.57</td><td>0.19</td><td>bar</td></tr><tr><th>Shell ΔP</th><td>0.27</td><td>0.13</td><td>bar</td></tr><tr><th>Predicted crude outlet (NTU)</th><td>92.7</td><td>134.6</td><td>°C</td></tr></tbody></table></div>
+</div></section>
+
+<section class="blk grid" id="securites"><div class="wrap two">
+ <div class="txt">
+  <p class="kick">Safety</p>
+  <h2>What protects the unit and people.</h2>
+  <ul class="lst">
+   <li><strong>Tube rupture</strong>: the high-pressure side can empty into the other. Apply the API 521 10/13 rule (step 12): a relief valve on the low-pressure side or a raised design pressure.</li>
+   <li><strong>Thermal expansion of blocked-in liquid</strong>: a side isolated by its valves and heated by the other fluid can build pressure; a small thermal relief valve protects it.</li>
+   <li><strong>Design temperature</strong> taken from the hotter of the two inlets for parts exposed to both fluids (tubesheets, tubes).</li>
+   <li><strong>Fouling monitoring</strong>: temperatures and pressure drops measured at inlet and outlet; when U drops too far, cleaning is planned for a shutdown.</li>
+   <li><strong>Fire</strong>: a hot fluid above its autoignition point (residue) calls for careful gaskets and bolting and controlled flange tightening.</li>
+  </ul>
+ </div>
+ <div class="txt" id="tuyauteur">
+  <p class="kick">What the piping engineer needs</p>
+  <h2>An exchanger is connected, dismantled and expands.</h2>
+  <ul class="lst">
+   <li><strong>Bundle pulling space</strong>: at least the tube length kept clear in front of the head, plus access for the crane or extractor.</li>
+   <li><strong>Removable spools</strong> on the channel nozzles, to open the cover and channel without cutting lines.</li>
+   <li><strong>Nozzle loads</strong>: hot piping loads must stay below the allowables of API 660 or the fabricator; the flexibility analysis checks it.</li>
+   <li><strong>Saddles</strong>: one fixed, one sliding, to let the shell expand.</li>
+   <li><strong>Isolation valves and bypass</strong> to take the exchanger out without stopping the unit, <strong>vents</strong> at high points and <strong>drains</strong> at low points.</li>
+  </ul>
+ </div>
+</div></section>
+
+<section class="blk" id="normes"><div class="wrap">
+ <p class="kick">Codes, deliverables and software</p>
+ <h2>What an engineering office delivers.</h2>
+ <div class="cols3">
+  <div class="card"><h3>Codes</h3><ul class="lst">
+   <li><strong>TEMA</strong> : shell-and-tube construction, classes R (refinery), C and B, designations.</li>
+   <li><strong>API 660</strong> : shell-and-tube exchangers for petroleum, petrochemical and gas industries.</li>
+   <li><strong>API 661</strong> : air-cooled exchangers. <strong>API 662</strong> : plate exchangers.</li>
+   <li><strong>ASME VIII Div. 1</strong> and <strong>II-D</strong> : pressure design and allowable stresses.</li>
+   <li><strong>API 521</strong> : overpressure protection, including tube rupture.</li></ul></div>
+  <div class="card"><h3>Deliverables</h3><ul class="lst">
+   <li>Process datasheet (flows, temperatures, properties).</li>
+   <li>Thermal and hydraulic calculation (software output).</li>
+   <li>TEMA datasheet, signed at order.</li>
+   <li>Mechanical calculation and general arrangement drawing (fabricator), tube layout drawing.</li>
+   <li>Manufacturer's data report: material certificates, hydrotest, inspections.</li></ul></div>
+  <div class="card"><h3>Software</h3><ul class="lst">
+   <li><strong>HTRI Xchanger Suite</strong> (HTRI, founded 1962) : thermal and hydraulic design, stream analysis method.</li>
+   <li><strong>Aspen Exchanger Design &amp; Rating</strong> (AspenTech) : shell-and-tube, plate, air-cooled…, and mechanical design to ASME VIII.</li>
+   <li><strong>Excel</strong> : pre-sizing and quick checks, like this article's sheet.</li></ul></div>
+ </div>
+</div></section>
+
+<section class="blk grid" id="histoire"><div class="wrap two">
+ <div class="txt"><p class="kick">A bit of history</p><h2>A century of methods.</h2>
+  <ol class="tl"><li><b>1923</b><p>Richard Seligman invents the first commercially viable plate heat exchanger. <sup>[1]</sup></p></li><li><b>1930</b><p>F. W. Dittus and L. M. K. Boelter publish their measurements on automobile radiators, the origin of the correlation bearing their names. <sup>[2]</sup></p></li><li><b>1939</b><p>TEMA, the US Tubular Exchanger Manufacturers Association, is founded. Its standard is now in its tenth edition (2019). <sup>[3]</sup></p></li><li><b>1940</b><p>R. A. Bowman, A. C. Mueller and W. M. Nagle publish “Mean Temperature Difference in Design”: the F factor charts. <sup>[4]</sup></p></li><li><b>1950</b><p>Donald Q. Kern publishes Process Heat Transfer: his shell-side method becomes the teaching standard. <sup>[5]</sup></p></li><li><b>1962</b><p>Twelve companies found HTRI (Heat Transfer Research, Inc.) in the United States for joint research on exchangers; its software is now an industry reference. <sup>[6]</sup></p></li></ol></div>
+ <div class="txt" id="retenir"><p class="kick">Key points</p><h2>Five reflexes.</h2>
+  <ul class="keys">
+   <li><b>1</b>The fouling or higher-pressure fluid goes in the tubes.</li>
+   <li><b>2</b>F above 0.8, otherwise two shells in series.</li>
+   <li><b>3</b>A 10 to 25 % margin, no more: an oversized unit fouls.</li>
+   <li><b>4</b>Velocity and pressure drop are set together, through passes and baffles.</li>
+   <li><b>5</b>Kern to understand and pre-size; software and a qualified engineer to build.</li>
+  </ul></div>
+</div></section>
+
+<section class="blk"><div class="wrap">
+ <p class="kick">Understand the concepts</p>
+ <div class="more">
+  <a class="card c" href="/en/concepts/echangeur-de-chaleur/"><span>Key concept</span><b>Understand the concept: the heat exchanger</b></a>
+  <a class="card c" href="/en/concepts/dtlm/"><span>Key concept</span><b>Understand the concept: LMTD and the F factor</b></a>
+  <a class="card c" href="/en/concepts/coefficient-d-echange-global/"><span>Key concept</span><b>Understand the concept: the overall coefficient U</b></a>
+  <a class="card c" href="/en/concepts/cavitation-et-npsh/"><span>Key concept</span><b>Cavitation and NPSH (pumps P-101)</b></a>
+ </div>
+</div></section>
+
+<section class="blk dark"><div class="wrap">
+ <p class="kick">Over to you</p>
+ <p class="ask">On your site, which exchanger fouls fastest, and how do you clean it? Hydrojetting, chemicals, bundle pulling?</p>
+ <a class="cta" href="https://chat.whatsapp.com/H6y0mu3HgSd5MqufIbWA4s">Answer in the group</a> <a class="cta" style="background:transparent;color:#fff;border:2px solid #fff;box-shadow:none;margin-left:8px" href="/en/procedes/">Back to Processes</a>
+</div></section>
+
+<footer><div class="wrap">
+ <h2>Sources</h2>
+ <ol><li>D. Q. Kern, <i>Process Heat Transfer</i>, McGraw-Hill, New York, 1950 (shell-side method, pressure drops).</li><li>F. W. Dittus, L. M. K. Boelter, “Heat transfer in automobile radiators of the tubular type”, <i>University of California Publications in Engineering</i>, vol. 2, no. 13, pp. 443-461, 1930.</li><li>TEMA, founded 1939, 10th edition of the standard (2019): <a href="https://en.wikipedia.org/wiki/Tubular_Exchanger_Manufacturers_Association">Wikipedia, Tubular Exchanger Manufacturers Association</a>.</li><li>R. A. Bowman, A. C. Mueller, W. M. Nagle, « Mean Temperature Difference in Design », <i>Transactions of the ASME</i>, 1940.</li><li>R. K. Sinnott, <i>Coulson &amp; Richardson's Chemical Engineering</i>, vol. 6 (<i>Chemical Engineering Design</i>), chapter 12: procedure, bundle diameter constants, typical fouling values.</li><li>HTRI, founded in 1962 by 12 companies: <a href="https://htri.net/about">htri.net, About</a>. Aspen Exchanger Design &amp; Rating: <a href="https://www.aspentech.com/en/products/engineering/aspen-exchanger-design-and-rating">aspentech.com</a>.</li><li>Plate heat exchanger, Richard Seligman, 1923: <a href="https://en.wikipedia.org/wiki/Plate_heat_exchanger">Wikipedia, Plate heat exchanger</a>.</li><li>Kern's formulas in SI units (shell friction fs = 1.728 Re^−0.188, equivalent diameter): <a href="https://www.ou.edu/class/che-design/Design&amp;Safety-2018/S&amp;T-HEX-Design-Kern-Model.pdf">University of Oklahoma, Shell &amp; tube heat exchanger design, Kern model</a>.</li><li>V. Gnielinski, « New equations for heat and mass transfer in turbulent pipe and channel flow », <i>International Chemical Engineering</i>, 16, 1976, p. 359-368.</li><li>Seawater fouling (≈ 0.00009 m².K/W below 52 °C): <a href="https://engineeringtoolbox.com/fouling-heat-transfer-d_1661.html">Engineering ToolBox, Fouling and heat transfer</a>.</li><li>Codes cited: TEMA (10th ed.), API 660 (shell-and-tube exchangers), API 661 (air-cooled exchangers), API 662 (plate exchangers), API 521 (pressure-relieving systems), ASME Section VIII Division 1 and Section II Part D.</li></ol>
+ <p>The example's numbers are computed by the attached Python script and the Excel sheet, which give identical results. Gas oil and residue data, fluid properties and fouling resistances are teaching assumptions. Educational document: a real unit is sized and approved by a qualified engineer, with the project's software and codes.</p>
+ <p>Core &amp; Nexus · Engineering Community · <a href="/en/">Home</a> · <a href="/en/procedes/">Processes</a> · <a href="/en/concepts/">Key concepts</a></p>
+</div></footer>
+</body></html>

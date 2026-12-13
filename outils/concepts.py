@@ -14,6 +14,10 @@ from donnees_poles import POLES
 ALL = list(CONCEPTS)
 # la fiche « Comment choisir un modèle d'IA » se place juste après « L'agent IA »
 ALL.insert([c['slug'] for c in ALL].index('agent-ia') + 1, MODELE_IA)
+# fiches du dossier « Dimensionner un échangeur de chaleur », rangées après la soupape de sécurité (pôle 02)
+from donnees_concepts_echangeurs import CONCEPTS as ECHANGEURS
+_i = [c['slug'] for c in ALL].index('soupape-de-securite') + 1
+ALL[_i:_i] = ECHANGEURS
 
 BASE = "https://core-nexus-tkzi.onrender.com"
 E = lambda s: html.escape(s, quote=True)
