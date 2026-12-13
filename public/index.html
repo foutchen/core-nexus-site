@@ -78,9 +78,75 @@ h2{font-size:clamp(32px,4.6vw,52px)}
 .ticker li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--mus)}
 .ticker li:nth-child(1)::before{background:var(--blue)}.ticker li:nth-child(2)::before{background:var(--teal)}
 .sheet{position:relative;background:var(--white);border-radius:22px;border:2px solid var(--ink);box-shadow:12px 12px 0 -2px var(--ink);padding:14px}
-.sheet::after{content:"PLANCHE 01 · ARBRE ÉTAGÉ";position:absolute;right:16px;bottom:12px;font:600 11px Fredoka;letter-spacing:.16em;color:var(--sec)}
 .hero .sheet{transform:rotate(1.2deg);transition:transform .6s var(--ease)}
 .hero .sheet:hover{transform:rotate(0)}
+
+.deck{padding:14px 14px 12px}
+.dtrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-ms-overflow-style:none;border-radius:12px}
+.dtrack::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;display:flex;flex-direction:column;text-decoration:none;color:var(--ink);padding:2px 4px}
+.slide .pole{align-self:flex-start;font-weight:600;font-size:13px;color:#fff;background:var(--pc);padding:5px 12px;border-radius:999px;margin-bottom:8px}
+.slide svg{width:100%;height:auto}
+.slide .cap{display:flex;justify-content:space-between;align-items:baseline;gap:6px 14px;flex-wrap:wrap;border-top:2px dashed var(--line);padding-top:8px}
+.slide .cap b{font-weight:600;font-size:15px;color:var(--pc);display:inline-flex;align-items:center;gap:6px}
+.slide .cap b svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.slide .cap i{font:600 11px Fredoka;letter-spacing:.16em;color:var(--sec);font-style:normal}
+.slide:hover .cap b{text-decoration:underline}
+.dnav{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:8px}
+.dots{display:flex;gap:2px}
+.dots button{width:30px;height:30px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.dots button::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--line);transition:width .3s var(--ease),background .3s}
+.dots button[aria-current=true]::before{width:22px;border-radius:5px;background:var(--ink)}
+.darr{width:38px;height:38px;border-radius:50%;border:2px solid var(--ink);background:var(--white);cursor:pointer;display:grid;place-items:center;padding:0}
+.darr svg{width:18px;height:18px;fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.darr:hover{background:var(--paper)}
+.flowd{stroke-dasharray:10 12;animation:flowd 1.2s linear infinite}
+@keyframes flowd{to{stroke-dashoffset:-22}}
+.rot{transform-box:view-box;animation:spin 2.4s linear infinite}
+.bub{fill:none;stroke:#A2492F;stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center;animation:bub 1.8s ease-in-out infinite}
+@keyframes bub{0%{opacity:0;transform:scale(.2)}35%{opacity:1;transform:scale(1)}60%{opacity:1;transform:scale(1.1)}70%,100%{opacity:0;transform:scale(.1)}}
+.led{fill:#2E7D6B;animation:led 1.6s steps(1) infinite}
+@keyframes led{50%{fill:#C3CBD2}}
+.blk1{animation:led 1.2s steps(1) infinite}.blk2{animation:led 2.4s steps(1) infinite}
+.sweep{animation:sweep 8s linear infinite}
+@keyframes sweep{from{transform:translateX(0)}to{transform:translateX(340px)}}
+
+.gwrap{position:relative}
+.gtrack{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 2px 6px}
+.gtrack::-webkit-scrollbar{display:none}
+.game{flex:0 0 calc(50% - 11px);scroll-snap-align:start;border-top:8px solid var(--pc)}
+@media(max-width:900px){.game{flex-basis:100%}}
+.gtop{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.gpole{font-weight:600;font-size:13px;color:#fff;background:var(--pc);padding:4px 11px;border-radius:999px}
+.gweek{font-weight:600;font-size:13px;color:var(--ink);background:var(--soft);border:1.5px solid var(--gold);padding:3px 10px;border-radius:999px}
+.gnav{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:18px}
+.dark .dots button::before{background:#45505B}
+.dark .dots button[aria-current=true]::before{background:#fff}
+.opt{cursor:pointer}.opt .ob{fill:var(--paper);stroke:transparent;stroke-width:2.4;transition:fill .25s,stroke .25s}
+.opt:hover .ob,.opt:focus-visible .ob{stroke:var(--pc)}
+.opt.ok .ob{fill:var(--soft);stroke:var(--mus)}.opt.no .ob{fill:var(--g2)}
+.opt .olab{font:700 17px Fredoka;fill:var(--ink)}
+.tk2{font:500 13px Fredoka;fill:var(--sec)}
+.bars2{display:grid;gap:10px;margin:4px 0 2px}
+.bars2 div{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.4em;gap:10px;align-items:center;font-weight:500;font-size:15px}
+.bars2 i{display:block;height:20px;background:var(--paper);border-radius:6px;overflow:hidden}
+.bars2 b{display:block;height:100%;background:var(--pc);border-radius:6px;transition:width .35s var(--ease)}
+.bars2 b.hot{background:#A2492F}
+.bars2 em{font-style:normal;font-weight:600;text-align:right}
+@media(max-width:480px){.bars2 div{grid-template-columns:minmax(0,1fr) 3.4em}.bars2 span{grid-column:1/-1}}
+.seq,.bw{display:grid;gap:10px}
+.seq button,.bw button,.chk{font:500 16px Fredoka;min-height:48px;padding:10px 16px;border-radius:14px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:10px;transition:background .2s,transform .2s var(--ease)}
+.seq button:hover,.bw button:hover{transform:translateX(3px)}
+.seq button:disabled{opacity:.35;cursor:default;transform:none}
+.bw em{font-style:normal;font-weight:600;font-size:13px;padding:3px 10px;border-radius:999px;background:var(--paper);white-space:nowrap}
+.bw button[data-v=p] em{background:#DDEFEA;color:#1F5A4C}.bw button[data-v=r] em{background:#F6E2DB;color:#7A3420}
+.bw button.bad{border-color:#A2492F;background:#FBEFEA}.bw button.good{border-color:#2E7D6B}
+.row2{margin-top:10px}.chk{background:var(--ink);color:#fff;justify-content:center;width:100%}
+.seqo{list-style:none;margin:10px 0 0;padding:0;display:flex;gap:8px;flex-wrap:wrap;min-height:34px}
+.seqo li{background:var(--soft);border-radius:999px;padding:5px 12px;font-weight:500;font-size:14px}
+.task{cursor:pointer}.task .tb{fill:transparent;transition:fill .2s}
+.task:hover .tb,.task:focus-visible .tb{fill:var(--paper)}
+.task.ok .tb{fill:var(--soft)}.task.no .tb{fill:var(--g2)}
 
 /* dessin animé */
 .dr{fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
@@ -227,11 +293,11 @@ section.blk{padding:clamp(64px,9vw,120px) 0}
 .res span{font-size:14px;color:var(--sec)}
 .note{font-size:13px;color:var(--sec);margin:12px 0 0}
 .curve{fill:none;stroke:var(--blue);stroke-width:3;stroke-linecap:round}
-.endl{stroke:var(--mus);stroke-width:2;stroke-dasharray:6 6}
-.ax{stroke:var(--sec);stroke-width:1.6}
+.endl{fill:none;stroke:var(--mus);stroke-width:2;stroke-dasharray:6 6}
+.ax{fill:none;stroke:var(--sec);stroke-width:1.6}
 .tk{font:500 13px Fredoka;fill:var(--sec)}
 #pt{transition:cx .25s var(--ease),cy .25s var(--ease)}
-#guide1,#guide2{stroke:var(--mus);stroke-width:1.6;stroke-dasharray:4 5;transition:all .25s var(--ease)}
+#guide1,#guide2{fill:none;stroke:var(--mus);stroke-width:1.6;stroke-dasharray:4 5;transition:all .25s var(--ease)}
 
 /* à la une */
 .feat{display:grid;grid-template-columns:1.3fr 1fr;gap:22px}
@@ -275,6 +341,27 @@ footer a:hover{color:var(--mus)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 .rv{opacity:1;transform:none}.marquee .track{animation:none}}
 </style>
+<style id="couleurs-1312">
+/* 13/12 : plus de couleur, sans toucher au carrousel */
+#semaine{background-color:#F4EAD0}
+#semaine .head p{color:#3d3a2e}
+.week .step:last-child .dot{border-style:dashed}
+.subs em,.brand small,.soon{font-size:12px}
+.card h3 a{color:inherit;text-decoration:none;background-image:linear-gradient(var(--c),var(--c));background-size:0 3px;background-repeat:no-repeat;background-position:0 100%;transition:background-size .3s}
+.card h3 a:hover,.card h3 a:focus-visible{background-size:100% 3px}
+.card .pole-go{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-weight:600;font-size:15px;color:var(--c);text-decoration:none;padding:8px 14px;border-radius:999px;background:var(--ct)}
+.card .pole-go:hover{background:var(--c);color:#fff}
+#une{background:linear-gradient(180deg,#fff 0,#EEF1F3 100%)}
+footer{border-top:6px solid transparent;border-image:linear-gradient(90deg,#2F5D8A 0 16.6%,#A2492F 0 33.3%,#8A6200 0 50%,#2A7262 0 66.6%,#6E6A1F 0 83.3%,#6B4C8A 0) 1}
+#une .unecards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+#une .uc{display:flex;flex-direction:column;gap:8px;background:var(--pt);border:2px solid var(--ink);border-top:10px solid var(--pc);border-radius:20px;padding:20px 22px;text-decoration:none;color:var(--ink);transition:transform .3s,box-shadow .3s}
+#une .uc:hover{transform:translateY(-5px);box-shadow:0 10px 0 -3px var(--pc)}
+#une .uc .p{font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--pc)}
+#une .uc b{font-size:21px;line-height:1.25}#une .uc span.c{color:#2c333b;font-size:15.5px}
+#une .uc .v{align-self:flex-start;margin-top:auto;font-weight:600;font-size:13px;background:#fff;color:var(--pc);padding:3px 10px;border-radius:999px}
+#une .une-more{margin-top:22px;font-weight:600}#une .une-more a{color:var(--ink)}
+
+</style>
 </head>
 <body>
 
@@ -291,56 +378,167 @@ footer a:hover{color:var(--mus)}
   <div>
    <p class="kick">Communauté d'ingénieurs</p>
    <h1>L'ingénierie <span class="u">expliquée<svg viewBox="0 0 300 30" preserveAspectRatio="none"><path pathLength="1" d="M4 20 C 70 8, 150 6, 296 14"/></svg></span> simplement.</h1>
-   <p class="lede">Mécaniciens, électriciens, informaticiens, process et commerciaux : chaque semaine, un concept clair, une catastrophe célèbre décortiquée et vos retours de terrain. Compréhensible même si ce n'est pas votre métier.</p>
+   <p class="lede">Mécaniciens, électriciens, informaticiens, process et commerciaux : chaque semaine, un concept clair le lundi et une étude de cas célèbre le jeudi, décortiquée de la cause à la leçon. Compréhensible même si ce n'est pas votre métier.</p>
    <div class="cta-row">
     <a class="btn btn-ink" href="https://chat.whatsapp.com/H6y0mu3HgSd5MqufIbWA4s" target="_blank" rel="noopener">Rejoindre le groupe WhatsApp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     <a class="btn btn-line" href="#poles">Découvrir les pôles</a>
    </div>
-   <ul class="ticker"><li>6 pôles, 16 thèmes</li><li>3 rendez-vous par semaine</li><li>Gratuit, entre pros</li></ul>
+   <ul class="ticker"><li>6 pôles, 16 thèmes</li><li>2 rendez-vous par semaine</li><li>Gratuit, entre pros</li></ul>
   </div>
 
-  <div class="sheet" aria-hidden="true">
-   <svg viewBox="0 0 560 400">
-    <!-- ligne d'axe -->
-    <path class="axis d" pathLength="1" style="animation-delay:.2s" d="M30 200H530"/>
-    <!-- gros diamètre -->
-    <path class="dr d" pathLength="1" style="animation-delay:.4s" d="M70 130H282Q300 130 300 148V160H470V240H300V252Q300 270 282 270H70Z"/>
-    <!-- chanfreins et hachures de coupe -->
-    <path class="dr thin d" pathLength="1" style="animation-delay:1s" d="M70 130L60 140V260L70 270M470 160L478 168V232L470 240"/>
-    <!-- rotation -->
-    <g class="fade" style="animation-delay:1.6s">
-     <ellipse cx="500" cy="200" rx="10" ry="46" fill="none" stroke="#2E7D6B" stroke-width="1.8" stroke-dasharray="4 5"/>
-     <path d="M496 150l8 4-8 4" fill="none" stroke="#2E7D6B" stroke-width="1.8" stroke-linecap="round"/>
-    </g>
-    <!-- cotes -->
-    <g class="fade" style="animation-delay:1.4s">
-     <path class="dr thin cote" d="M120 130V96M282 130V96M120 104H282"/>
-     <path d="M120 104l9-4v8zM282 104l-9-4v8z" fill="#2F5D8A"/>
-     <text class="dim" x="182" y="94">L = 180</text>
-     <path class="dr thin cote" d="M40 130H62M40 270H62M48 130V270"/>
-     <text class="dim" x="0" y="0" transform="translate(36 222) rotate(-90)">Ø 60</text>
-     <path class="dr thin cote" d="M478 160H520M478 240H520"/>
-     <text class="dim" x="482" y="290">Ø 40</text>
-    </g>
-    <!-- charge cyclique -->
-    <g class="fade" style="animation-delay:1.8s"><g class="load">
-     <path d="M390 60V150" stroke="#A2492F" stroke-width="3" stroke-linecap="round"/>
-     <path d="M380 136l10 16 10-16" fill="#A2492F"/>
-     <text class="lab" x="402" y="80" style="fill:#A2492F">F</text>
-     <path d="M384 40c10-8 22 8 32 0" fill="none" stroke="#A2492F" stroke-width="2" stroke-linecap="round"/>
-    </g></g>
-    <!-- zone de concentration et fissure -->
-    <circle class="pulse" cx="301" cy="270" r="22"/>
-    <path class="crack" pathLength="1" d="M300 266L296 258L303 250L297 240L304 230"/>
-    <g class="fade" style="animation-delay:2.4s">
-     <path d="M310 290C330 330 360 342 392 344" fill="none" stroke="#8A6200" stroke-width="1.8" stroke-linecap="round"/>
-     <circle cx="308" cy="284" r="3.5" fill="#8A6200"/>
-     <text class="labm" x="398" y="340">angle vif :</text>
-     <text class="labm" x="398" y="364">la fissure démarre ici</text>
-    </g>
-    <text class="lab fade" style="animation-delay:2s" x="96" y="330">arbre en rotation</text>
-    <text class="dim fade" style="animation-delay:2s" x="96" y="352">10 millions de tours par an…</text>
-   </svg>
+  <div class="sheet deck" role="region" aria-roledescription="carrousel" aria-label="Planches des pôles">
+   <div class="dtrack" id="dtrack">
+  <a class="slide" href="mecanique/fatigue-des-metaux/" style="--pc:#2F5D8A" aria-label="Planche 01, Arbre étagé : La fatigue des métaux. Arbre étagé en rotation sous une charge : la fissure de fatigue part de l'angle vif au changement de diamètre.">
+   <span class="pole">Pôle 01 · Mécanique et structures</span>
+   <svg viewBox="0 0 560 380" aria-hidden="true"><defs><pattern id="gp01" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#2F5D8A" stroke-opacity=".16" stroke-width="1"/></pattern></defs><rect width="560" height="380" rx="12" fill="#E3ECF5"/><rect width="560" height="380" rx="12" fill="url(#gp01)"/>
+  <path class="axis" d="M30 190H530"/>
+  <path class="dr" style="fill:#fff" d="M70 120H282Q300 120 300 138V150H470V230H300V242Q300 260 282 260H70Z"/>
+  <path class="dr thin" d="M70 120L60 130V250L70 260M470 150L478 158V222L470 230"/>
+  <g><ellipse cx="500" cy="190" rx="10" ry="46" fill="none" stroke="#2E7D6B" stroke-width="1.8" stroke-dasharray="4 5"/>
+  <path d="M496 140l8 4-8 4" fill="none" stroke="#2E7D6B" stroke-width="1.8" stroke-linecap="round"/></g>
+  <path class="dr thin cote" d="M120 120V86M282 120V86M120 94H282"/>
+  <path d="M120 94l9-4v8zM282 94l-9-4v8z" fill="#2F5D8A"/>
+  <text class="dim" x="182" y="84">L = 180</text>
+  <path class="dr thin cote" d="M40 120H62M40 260H62M48 120V260"/>
+  <text class="dim" transform="translate(36 212) rotate(-90)">Ø 60</text>
+  <path class="dr thin cote" d="M478 150H520M478 230H520"/>
+  <text class="dim" x="482" y="278">Ø 40</text>
+  <g class="load"><path d="M390 50V140" stroke="#A2492F" stroke-width="3" stroke-linecap="round"/>
+  <path d="M380 126l10 16 10-16" fill="#A2492F"/>
+  <text class="lab" x="402" y="70" style="fill:#A2492F">F</text>
+  <path d="M384 30c10-8 22 8 32 0" fill="none" stroke="#A2492F" stroke-width="2" stroke-linecap="round"/></g>
+  <circle class="pulse" cx="301" cy="260" r="22"/>
+  <path class="crack" pathLength="1" d="M300 256L296 248L303 240L297 230L304 220"/>
+  <path d="M310 280C318 310 326 320 334 324" fill="none" stroke="#8A6200" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="308" cy="274" r="3.5" fill="#8A6200"/>
+  <text class="labm" x="340" y="330">angle vif :</text>
+  <text class="labm" x="340" y="354">la fissure part d'ici</text>
+  <text class="lab" x="76" y="318">arbre en rotation</text>
+  <text class="dim" x="76" y="340">un tour = un cycle de fatigue</text>
+  </svg>
+   <span class="cap"><b>La fatigue des métaux<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b><i>PLANCHE 01 · ARBRE ÉTAGÉ</i></span>
+  </a>
+  <a class="slide" href="procedes/" style="--pc:#A2492F" aria-label="Planche 02, Pompe centrifuge : La cavitation dans les pompes. Pompe centrifuge : au centre de la roue, la pression baisse, des bulles de vapeur naissent puis implosent contre les aubes.">
+   <span class="pole">Pôle 02 · Énergie et procédés</span>
+   <svg viewBox="0 0 560 380" aria-hidden="true"><defs><pattern id="gp02" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#A2492F" stroke-opacity=".16" stroke-width="1"/></pattern></defs><rect width="560" height="380" rx="12" fill="#F6E2DB"/><rect width="560" height="380" rx="12" fill="url(#gp02)"/>
+  <path d="M196.0 104.0 L200.8 103.8 L205.7 103.9 L210.5 104.3 L215.4 104.9 L220.2 105.8 L225.0 106.9 L229.7 108.3 L234.3 109.9 L238.9 111.8 L243.4 113.9 L247.8 116.2 L252.1 118.8 L256.2 121.6 L260.2 124.7 L264.1 127.9 L267.7 131.4 L271.2 135.1 L274.6 138.9 L277.7 143.0 L280.6 147.2 L283.3 151.5 L285.7 156.0 L288.0 160.7 L290.0 165.5 L291.7 170.4 L293.2 175.3 L294.4 180.4 L295.4 185.6 L296.1 190.8 L296.5 196.0 L296.6 201.3 L296.5 206.6 L296.1 211.9 L295.4 217.1 L294.4 222.4 L293.2 227.6 L291.7 232.7 L289.9 237.8 L287.8 242.8 L285.5 247.7 L282.9 252.4 L280.1 257.1 L277.0 261.6 L273.6 265.9 L270.1 270.1 L266.3 274.1 L262.3 277.8 L258.1 281.4 L253.7 284.8 L249.1 287.9 L244.3 290.8 L239.4 293.5 L234.4 295.9 L229.2 298.0 L223.8 299.9 L218.4 301.5 L212.9 302.8 L207.3 303.8 L201.7 304.6 L196.0 305.0 L190.3 305.1 L184.5 305.0 L178.8 304.5 L173.1 303.7 L167.4 302.7 L161.8 301.3 L156.2 299.6 L150.7 297.6 L145.4 295.4 L140.1 292.9 L134.9 290.0 L129.9 286.9 L125.1 283.6 L120.4 280.0 L115.9 276.1 L111.6 272.0 L107.5 267.6 L103.7 263.1 L100.1 258.3 L96.7 253.3 L93.6 248.2 L90.7 242.9 L88.2 237.4 L85.9 231.8 L83.9 226.0 L82.2 220.2 L80.8 214.2 L79.7 208.2 L78.9 202.1 L78.5 196.0 L78.4 189.8 L78.6 183.7 L79.1 177.5 L80.0 171.3 L81.1 165.2 L82.6 159.2 L84.5 153.2 L86.6 147.3 L89.0 141.5 L91.8 135.8 L94.8 130.3 L98.2 124.9 L101.8 119.7 L105.7 114.7 L109.9 109.9 L114.3 105.3 L119.0 100.9 L123.9 96.8 L129.1 92.9 L134.4 89.3 L140.0 86.0 L145.7 83.0 L151.6 80.2 L157.6 77.8 L163.8 75.7 L170.0 73.9 L176.4 72.4 L182.9 71.3 L189.4 70.5 L196.0 70.0 L346.0 70.0 L346.0 104.0 L196.0 104.0Z" fill="#fff"/>
+  <path class="dr" d="M196.0 104.0 L200.8 103.8 L205.7 103.9 L210.5 104.3 L215.4 104.9 L220.2 105.8 L225.0 106.9 L229.7 108.3 L234.3 109.9 L238.9 111.8 L243.4 113.9 L247.8 116.2 L252.1 118.8 L256.2 121.6 L260.2 124.7 L264.1 127.9 L267.7 131.4 L271.2 135.1 L274.6 138.9 L277.7 143.0 L280.6 147.2 L283.3 151.5 L285.7 156.0 L288.0 160.7 L290.0 165.5 L291.7 170.4 L293.2 175.3 L294.4 180.4 L295.4 185.6 L296.1 190.8 L296.5 196.0 L296.6 201.3 L296.5 206.6 L296.1 211.9 L295.4 217.1 L294.4 222.4 L293.2 227.6 L291.7 232.7 L289.9 237.8 L287.8 242.8 L285.5 247.7 L282.9 252.4 L280.1 257.1 L277.0 261.6 L273.6 265.9 L270.1 270.1 L266.3 274.1 L262.3 277.8 L258.1 281.4 L253.7 284.8 L249.1 287.9 L244.3 290.8 L239.4 293.5 L234.4 295.9 L229.2 298.0 L223.8 299.9 L218.4 301.5 L212.9 302.8 L207.3 303.8 L201.7 304.6 L196.0 305.0 L190.3 305.1 L184.5 305.0 L178.8 304.5 L173.1 303.7 L167.4 302.7 L161.8 301.3 L156.2 299.6 L150.7 297.6 L145.4 295.4 L140.1 292.9 L134.9 290.0 L129.9 286.9 L125.1 283.6 L120.4 280.0 L115.9 276.1 L111.6 272.0 L107.5 267.6 L103.7 263.1 L100.1 258.3 L96.7 253.3 L93.6 248.2 L90.7 242.9 L88.2 237.4 L85.9 231.8 L83.9 226.0 L82.2 220.2 L80.8 214.2 L79.7 208.2 L78.9 202.1 L78.5 196.0 L78.4 189.8 L78.6 183.7 L79.1 177.5 L80.0 171.3 L81.1 165.2 L82.6 159.2 L84.5 153.2 L86.6 147.3 L89.0 141.5 L91.8 135.8 L94.8 130.3 L98.2 124.9 L101.8 119.7 L105.7 114.7 L109.9 109.9 L114.3 105.3 L119.0 100.9 L123.9 96.8 L129.1 92.9 L134.4 89.3 L140.0 86.0 L145.7 83.0 L151.6 80.2 L157.6 77.8 L163.8 75.7 L170.0 73.9 L176.4 72.4 L182.9 71.3 L189.4 70.5 L196.0 70.0 L346.0 70.0 M196.0 104.0 L346.0 104.0 M196.0 104.0 L196.0 70.0"/>
+  <g class="rot" style="transform-origin:196px 196px">
+  <circle cx="196" cy="196" r="80" fill="none" stroke="#45505B" stroke-width="1.4" stroke-dasharray="3 5"/>
+  <path d="M226.0 196.0 L230.5 192.9 L234.6 189.0 L238.2 184.3 L241.3 178.9 L243.7 172.9 L245.4 166.4 L246.3 159.4 L246.2 152.0 L245.2 144.3 L243.2 136.5" fill="none" stroke="#111418" stroke-width="3" stroke-linecap="round"/><path d="M211.0 222.0 L215.9 224.3 L221.4 225.9 L227.2 226.7 L233.4 226.7 L239.8 225.8 L246.3 224.0 L252.9 221.2 L259.3 217.5 L265.4 212.8 L271.2 207.1" fill="none" stroke="#111418" stroke-width="3" stroke-linecap="round"/><path d="M181.0 222.0 L181.5 227.4 L182.8 232.9 L185.0 238.4 L188.1 243.8 L192.1 248.9 L196.9 253.6 L202.6 257.8 L209.0 261.5 L216.2 264.5 L223.9 266.7" fill="none" stroke="#111418" stroke-width="3" stroke-linecap="round"/><path d="M166.0 196.0 L161.5 199.1 L157.4 203.0 L153.8 207.7 L150.7 213.1 L148.3 219.1 L146.6 225.6 L145.7 232.6 L145.8 240.0 L146.8 247.7 L148.8 255.5" fill="none" stroke="#111418" stroke-width="3" stroke-linecap="round"/><path d="M181.0 170.0 L176.1 167.7 L170.6 166.1 L164.8 165.3 L158.6 165.3 L152.2 166.2 L145.7 168.0 L139.1 170.8 L132.7 174.5 L126.6 179.2 L120.8 184.9" fill="none" stroke="#111418" stroke-width="3" stroke-linecap="round"/><path d="M211.0 170.0 L210.5 164.6 L209.2 159.1 L207.0 153.6 L203.9 148.2 L199.9 143.1 L195.1 138.4 L189.4 134.2 L183.0 130.5 L175.8 127.5 L168.1 125.3" fill="none" stroke="#111418" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <circle cx="196" cy="196" r="24" fill="#fff" stroke="#111418" stroke-width="2.4"/>
+  <circle cx="196" cy="196" r="6" fill="#111418"/>
+  <circle class="bub" style="animation-delay:0s" cx="226.7" cy="214.8" r="4.5"/><circle class="bub" style="animation-delay:0.4s" cx="192.8" cy="235.9" r="4.5"/><circle class="bub" style="animation-delay:0.8s" cx="166.0" cy="212.0" r="4.5"/><circle class="bub" style="animation-delay:1.2s" cx="161.5" cy="172.0" r="4.5"/><circle class="bub" style="animation-delay:0.2s" cx="201.1" cy="159.3" r="4.5"/><circle class="bub" style="animation-delay:0.9s" cx="231.4" cy="179.6" r="4.5"/>
+  <path class="flowd" d="M216.0 87.0 H322.0" stroke="#A2492F" stroke-width="3" fill="none"/>
+  <path d="M320.0 80.0 l12 7 -12 7z" fill="#A2492F"/>
+  <text class="lab" x="216.0" y="56.0">refoulement</text>
+  <path d="M60 324C110 330 160 300 180 214" fill="none" stroke="#A2492F" stroke-width="2" stroke-linecap="round"/>
+  <text class="lab" x="24" y="352">aspiration : le liquide entre au centre</text>
+  <path d="M236 182C300 150 326 168 340 172" fill="none" stroke="#8A6200" stroke-width="1.8" stroke-linecap="round"/>
+  <text class="labm" x="344" y="178">pression la plus basse :</text>
+  <text class="labm" x="344" y="202">des bulles de vapeur</text>
+  <text class="labm" x="344" y="226">naissent puis implosent</text>
+  <text class="labm" x="344" y="250">contre les aubes</text>
+  <text class="dim" x="344" y="282">roue en rotation</text>
+  </svg>
+   <span class="cap"><b>La cavitation dans les pompes<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b><i>PLANCHE 02 · POMPE CENTRIFUGE</i></span>
+  </a>
+  <a class="slide" href="electricite/" style="--pc:#8A6200" aria-label="Planche 03, Transport haute tension : Pourquoi la haute tension. De la centrale à la ville : on élève la tension pour transporter avec un courant faible et peu de pertes.">
+   <span class="pole">Pôle 03 · Électricité et automatisme</span>
+   <svg viewBox="0 0 560 380" aria-hidden="true"><defs><pattern id="gp03" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#8A6200" stroke-opacity=".16" stroke-width="1"/></pattern></defs><rect width="560" height="380" rx="12" fill="#F4EAD0"/><rect width="560" height="380" rx="12" fill="url(#gp03)"/>
+  <rect x="22" y="196" width="56" height="74" rx="4" fill="#fff" stroke="#111418" stroke-width="2.4"/>
+  <circle cx="50" cy="230" r="16" fill="#fff" stroke="#111418" stroke-width="2.4"/><text class="dim" x="50" y="235" text-anchor="middle" style="fill:#111418">G</text>
+  <path class="dr" d="M78 230H100"/>
+  <circle cx="109" cy="230" r="15" fill="none" stroke="#111418" stroke-width="2.4"/><circle cx="127" cy="230" r="15" fill="none" stroke="#111418" stroke-width="2.4"/>
+  <path class="dr" d="M136 230H150 V142 H180"/>
+  <path class="dr" d="M184 290L206 150L214 110L222 150L244 290"/><path class="dr thin" d="M190 270L226 180M238 270L202 180M194 230L220 220M234 230L208 220"/><path class="dr" d="M180 140H248M190 162H238"/><path class="dr" d="M316 290L338 150L346 110L354 150L376 290"/><path class="dr thin" d="M322 270L358 180M370 270L334 180M326 230L352 220M366 230L340 220"/><path class="dr" d="M312 140H380M322 162H370"/>
+  <path class="flowd" d="M180 142 Q247 172 312 142 Q379 172 420 142" stroke="#8A6200" stroke-width="2.6" fill="none"/>
+  <path class="dr" d="M420 142H434V230H446"/>
+  <circle cx="455" cy="230" r="15" fill="none" stroke="#111418" stroke-width="2.4"/><circle cx="473" cy="230" r="15" fill="none" stroke="#111418" stroke-width="2.4"/>
+  <path class="dr" d="M482 230H492"/>
+  <path class="dr" d="M10 270H550"/><path d="M494 270V222l14-12 14 12V270ZM522 270V236l12-10 12 10V270" fill="#fff" stroke="#111418" stroke-width="2.2" stroke-linejoin="round"/>
+  <text class="lab" x="20" y="300">centrale</text>
+  <text class="lab" x="92" y="190">élévateur</text>
+  <text class="lab" x="418" y="300">abaisseur</text>
+  <text class="lab" x="480" y="190">ville</text>
+  <text class="labm" x="200" y="84">haute tension, courant faible</text>
+  <rect x="120" y="312" width="320" height="56" rx="10" fill="#fff" stroke="#8A6200" stroke-width="1.6"/>
+  <text class="dim" x="136" y="335" style="fill:#111418">P = U × I</text><text class="dim" x="290" y="335" style="fill:#111418">pertes = R × I²</text>
+  <text class="dim" x="136" y="357" style="fill:#8A6200">tension × 10 : courant ÷ 10, pertes ÷ 100</text>
+  </svg>
+   <span class="cap"><b>Pourquoi la haute tension<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b><i>PLANCHE 03 · TRANSPORT HAUTE TENSION</i></span>
+  </a>
+  <a class="slide" href="instrumentation/" style="--pc:#8A6200" aria-label="Planche 04, Cycle d'un automate : L'automate, cerveau des usines. Un automate lit ses entrées, exécute son programme, écrit ses sorties, et recommence sans fin.">
+   <span class="pole">Pôle 03 · Électricité et automatisme</span>
+   <svg viewBox="0 0 560 380" aria-hidden="true"><defs><pattern id="gp04" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#8A6200" stroke-opacity=".16" stroke-width="1"/></pattern></defs><rect width="560" height="380" rx="12" fill="#F4EAD0"/><rect width="560" height="380" rx="12" fill="url(#gp04)"/>
+  <rect x="150" y="226" width="200" height="110" rx="8" fill="#fff" stroke="#111418" stroke-width="2.4"/>
+  <path class="dr thin" d="M200 226V336M250 226V336M300 226V336"/>
+  <text class="dim" x="175" y="252" text-anchor="middle" style="fill:#111418">alim</text>
+  <text class="dim" x="225" y="252" text-anchor="middle" style="fill:#111418">CPU</text>
+  <text class="dim" x="275" y="252" text-anchor="middle" style="fill:#111418">E</text>
+  <text class="dim" x="325" y="252" text-anchor="middle" style="fill:#111418">S</text>
+  <rect class="led" style="animation-delay:0.00s" x="268" y="266" width="14" height="8" rx="2"/><rect class="led" style="animation-delay:0.35s" x="268" y="282" width="14" height="8" rx="2"/><rect class="led" style="animation-delay:0.70s" x="268" y="298" width="14" height="8" rx="2"/><rect class="led" style="animation-delay:1.05s" x="268" y="314" width="14" height="8" rx="2"/>
+  <rect class="led" style="animation-delay:0.60s" x="318" y="266" width="14" height="8" rx="2"/><rect class="led" style="animation-delay:1.05s" x="318" y="282" width="14" height="8" rx="2"/><rect class="led" style="animation-delay:1.50s" x="318" y="298" width="14" height="8" rx="2"/><rect class="led" style="animation-delay:1.95s" x="318" y="314" width="14" height="8" rx="2"/>
+  <circle cx="225" cy="290" r="9" fill="#2E7D6B"/>
+  <rect x="30" y="268" width="62" height="24" rx="12" fill="#fff" stroke="#111418" stroke-width="2.4"/>
+  <path class="dr" d="M92 280 C130 280 150 300 275 300"/>
+  <text class="lab" x="22" y="322">capteur</text>
+  <circle cx="480" cy="290" r="26" fill="#fff" stroke="#111418" stroke-width="2.4"/><text class="lab" x="480" y="297" text-anchor="middle">M</text>
+  <path class="dr" d="M332 300 C390 300 420 290 454 290"/>
+  <text class="lab" x="458" y="345">moteur</text>
+  <circle cx="290" cy="124" r="70" fill="none" stroke="#2E7D6B" stroke-width="2" stroke-dasharray="5 6"/>
+  <g class="rot" style="transform-origin:290px 124px;animation-duration:4.5s"><circle cx="290" cy="54" r="7" fill="#2E7D6B"/></g>
+  <text class="lab" x="290" y="118" text-anchor="middle">le cycle</text>
+  <text class="dim" x="290" y="140" text-anchor="middle">se répète sans fin</text>
+  <text class="labm" x="348" y="66" style="fill:#2E7D6B">1. lire les entrées</text>
+  <text class="labm" x="374" y="150" style="fill:#2E7D6B">2. exécuter</text>
+  <text class="labm" x="374" y="172" style="fill:#2E7D6B">le programme</text>
+  <text class="labm" x="24" y="176" style="fill:#2E7D6B">3. écrire les sorties</text>
+  </svg>
+   <span class="cap"><b>L'automate, cerveau des usines<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b><i>PLANCHE 04 · CYCLE D'UN AUTOMATE</i></span>
+  </a>
+  <a class="slide" href="informatique/" style="--pc:#2E7D6B" aria-label="Planche 05, Redondance : La redondance. Deux serveurs : si l'un tombe, l'autre prend le relais, sauf si une même erreur les fait tomber ensemble.">
+   <span class="pole">Pôle 04 · Numérique et IA</span>
+   <svg viewBox="0 0 560 380" aria-hidden="true"><defs><pattern id="gp05" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#2E7D6B" stroke-opacity=".16" stroke-width="1"/></pattern></defs><rect width="560" height="380" rx="12" fill="#DDEFEA"/><rect width="560" height="380" rx="12" fill="url(#gp05)"/><rect x="60" y="90" width="92" height="118" rx="8" fill="#fff" stroke="#111418" stroke-width="2.4"/><rect x="72" y="104" width="68" height="16" rx="3" fill="#DDEFEA" stroke="#111418" stroke-width="1.4"/><circle class="blk1" style="animation-delay:0.0s" cx="130" cy="112" r="3.5" fill="#2E7D6B"/><rect x="72" y="129" width="68" height="16" rx="3" fill="#DDEFEA" stroke="#111418" stroke-width="1.4"/><circle class="blk1" style="animation-delay:0.3s" cx="130" cy="137" r="3.5" fill="#2E7D6B"/><rect x="72" y="154" width="68" height="16" rx="3" fill="#DDEFEA" stroke="#111418" stroke-width="1.4"/><circle class="blk1" style="animation-delay:0.6s" cx="130" cy="162" r="3.5" fill="#2E7D6B"/><rect x="72" y="179" width="68" height="16" rx="3" fill="#DDEFEA" stroke="#111418" stroke-width="1.4"/><circle class="blk1" style="animation-delay:0.9s" cx="130" cy="187" r="3.5" fill="#2E7D6B"/><rect x="60" y="226" width="92" height="118" rx="8" fill="#fff" stroke="#111418" stroke-width="2.4"/><rect x="72" y="240" width="68" height="16" rx="3" fill="#DDEFEA" stroke="#111418" stroke-width="1.4"/><circle class="blk2" style="animation-delay:0.0s" cx="130" cy="248" r="3.5" fill="#2E7D6B"/><rect x="72" y="265" width="68" height="16" rx="3" fill="#DDEFEA" stroke="#111418" stroke-width="1.4"/><circle class="blk2" style="animation-delay:0.3s" cx="130" cy="273" r="3.5" fill="#2E7D6B"/><rect x="72" y="290" width="68" height="16" rx="3" fill="#DDEFEA" stroke="#111418" stroke-width="1.4"/><circle class="blk2" style="animation-delay:0.6s" cx="130" cy="298" r="3.5" fill="#2E7D6B"/><rect x="72" y="315" width="68" height="16" rx="3" fill="#DDEFEA" stroke="#111418" stroke-width="1.4"/><circle class="blk2" style="animation-delay:0.9s" cx="130" cy="323" r="3.5" fill="#2E7D6B"/>
+  <path class="dr" d="M152 149 H230 V200 H276 M152 285 H230 V200"/>
+  <path class="flowd" d="M276 200 H372" stroke="#2E7D6B" stroke-width="3" fill="none"/>
+  <rect x="376" y="150" width="140" height="96" rx="8" fill="#fff" stroke="#111418" stroke-width="2.4"/>
+  <path d="M392 222 l24 -26 18 14 26 -34 22 18" fill="none" stroke="#2E7D6B" stroke-width="2.4" stroke-linejoin="round"/>
+  <path class="dr" d="M430 246 V266 M404 270 H456"/>
+  <text class="lab" x="60" y="78">serveur A</text>
+  <text class="lab" x="60" y="370">serveur B, en secours</text>
+  <text class="lab" x="380" y="296">supervision</text>
+  <text class="labm" x="300" y="70" style="fill:#2E7D6B">si A tombe,</text>
+  <text class="labm" x="300" y="94" style="fill:#2E7D6B">B prend le relais</text>
+  <text class="dim" x="300" y="122" style="fill:#A2492F">sauf si une même erreur</text>
+  <text class="dim" x="300" y="140" style="fill:#A2492F">les fait tomber ensemble</text>
+  </svg>
+   <span class="cap"><b>La redondance<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b><i>PLANCHE 05 · REDONDANCE</i></span>
+  </a>
+  <a class="slide" href="hse/" style="--pc:#6E6A1F" aria-label="Planche 06, Nœud papillon : L'analyse de risques. Analyse de risques en nœud papillon : causes, événement redouté, conséquences, et les barrières de chaque côté.">
+   <span class="pole">Pôle 05 · Sécurité et HSE</span>
+   <svg viewBox="0 0 560 380" aria-hidden="true"><defs><pattern id="gp06" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#6E6A1F" stroke-opacity=".16" stroke-width="1"/></pattern></defs><rect width="560" height="380" rx="12" fill="#EEEDD8"/><rect width="560" height="380" rx="12" fill="url(#gp06)"/><path class="dr" d="M176 110 C220 110 220 190 236 190"/><text class="lab" x="170" y="116" text-anchor="end" style="font-size:17px">corrosion</text><rect x="196" y="111" width="9" height="30" rx="2" fill="#6E6A1F"/><path class="dr" d="M176 190 C220 190 220 190 236 190"/><text class="lab" x="170" y="196" text-anchor="end" style="font-size:17px">surpression</text><rect x="196" y="175" width="9" height="30" rx="2" fill="#6E6A1F"/><path class="dr" d="M176 270 C220 270 220 190 236 190"/><text class="lab" x="170" y="276" text-anchor="end" style="font-size:17px">erreur de manœuvre</text><rect x="196" y="239" width="9" height="30" rx="2" fill="#6E6A1F"/><path class="dr" d="M324 190 C340 190 340 110 384 110"/><text class="lab" x="392" y="116" style="font-size:17px">incendie</text><rect x="356" y="111" width="9" height="30" rx="2" fill="#6E6A1F"/><path class="dr" d="M324 190 C340 190 340 190 384 190"/><text class="lab" x="392" y="196" style="font-size:17px">explosion</text><rect x="356" y="175" width="9" height="30" rx="2" fill="#6E6A1F"/><path class="dr" d="M324 190 C340 190 340 270 384 270"/><text class="lab" x="392" y="276" style="font-size:17px">intoxication</text><rect x="356" y="239" width="9" height="30" rx="2" fill="#6E6A1F"/>
+  <circle class="pulse" cx="280" cy="190" r="50" style="fill:#A2492F"/>
+  <circle cx="280" cy="190" r="44" fill="#F6E2DB" stroke="#111418" stroke-width="2.6"/>
+  <text class="lab" x="280" y="188" text-anchor="middle">fuite</text>
+  <text class="lab" x="280" y="210" text-anchor="middle">de gaz</text>
+  <text class="dim" x="280" y="132" text-anchor="middle" style="fill:#111418">événement redouté</text>
+  <text class="dim" x="40" y="66" style="fill:#45505B">causes</text>
+  <text class="dim" x="440" y="66" style="fill:#45505B">conséquences</text>
+  <text class="labm" x="150" y="330" style="fill:#6E6A1F">barrières de prévention</text>
+  <text class="labm" x="330" y="352" style="fill:#6E6A1F">barrières de protection</text>
+  <path d="M200 312 V292 M360 334 V292" stroke="#6E6A1F" stroke-width="1.6" fill="none"/>
+  </svg>
+   <span class="cap"><b>L'analyse de risques<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b><i>PLANCHE 06 · NŒUD PAPILLON</i></span>
+  </a>
+  <a class="slide" href="management/" style="--pc:#6B4C8A" aria-label="Planche 07, Planning de projet : Piloter un projet. Planning de projet : les tâches en rouge forment le chemin critique, qui fixe la date de fin.">
+   <span class="pole">Pôle 06 · Management, stratégie et veille</span>
+   <svg viewBox="0 0 560 380" aria-hidden="true"><defs><pattern id="gp07" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#6B4C8A" stroke-opacity=".16" stroke-width="1"/></pattern></defs><rect width="560" height="380" rx="12" fill="#ECE5F2"/><rect width="560" height="380" rx="12" fill="url(#gp07)"/><rect x="168" y="56" width="340" height="244" fill="#fff" opacity=".75"/><line x1="168" y1="56" x2="168" y2="300" class="thin" opacity=".45"/><line x1="202" y1="56" x2="202" y2="300" class="thin" opacity=".45"/><line x1="236" y1="56" x2="236" y2="300" class="thin" opacity=".45"/><line x1="270" y1="56" x2="270" y2="300" class="thin" opacity=".45"/><line x1="304" y1="56" x2="304" y2="300" class="thin" opacity=".45"/><line x1="338" y1="56" x2="338" y2="300" class="thin" opacity=".45"/><line x1="372" y1="56" x2="372" y2="300" class="thin" opacity=".45"/><line x1="406" y1="56" x2="406" y2="300" class="thin" opacity=".45"/><line x1="440" y1="56" x2="440" y2="300" class="thin" opacity=".45"/><line x1="474" y1="56" x2="474" y2="300" class="thin" opacity=".45"/><line x1="508" y1="56" x2="508" y2="300" class="thin" opacity=".45"/><text class="lab" x="24" y="92" style="font-size:18px">études</text><rect x="168.0" y="76" width="68.0" height="22" rx="5" fill="#A2492F" stroke="#111418" stroke-width="2"/><text class="lab" x="24" y="136" style="font-size:18px">achats</text><rect x="236.0" y="120" width="102.0" height="22" rx="5" fill="#A2492F" stroke="#111418" stroke-width="2"/><text class="lab" x="24" y="180" style="font-size:18px">fabrication</text><rect x="338.0" y="164" width="102.0" height="22" rx="5" fill="#A2492F" stroke="#111418" stroke-width="2"/><text class="lab" x="24" y="224" style="font-size:18px">peinture</text><rect x="338.0" y="208" width="68.0" height="22" rx="5" fill="#B9A9CB" stroke="#111418" stroke-width="2"/><text class="lab" x="24" y="268" style="font-size:18px">montage</text><rect x="440.0" y="252" width="68.0" height="22" rx="5" fill="#A2492F" stroke="#111418" stroke-width="2"/><path d="M236.0 87 H244.0 V131 H234.0" fill="none" stroke="#111418" stroke-width="1.6"/><path d="M228.0 126 l7 5 -7 5z" fill="#111418"/><path d="M338.0 131 H346.0 V175 H336.0" fill="none" stroke="#111418" stroke-width="1.6"/><path d="M330.0 170 l7 5 -7 5z" fill="#111418"/><path d="M440.0 175 H448.0 V263 H438.0" fill="none" stroke="#111418" stroke-width="1.6"/><path d="M432.0 258 l7 5 -7 5z" fill="#111418"/><path d="M508.0 288 l12 12 -12 12 -12 -12z" fill="#6B4C8A" stroke="#111418" stroke-width="2"/><text class="lab" x="490.0" y="306" text-anchor="end">mise en service</text><g class="sweep"><line x1="168" y1="52" x2="168" y2="300" stroke="#6B4C8A" stroke-width="2" stroke-dasharray="6 5"/></g><text class="labm" x="24" y="338" style="fill:#A2492F">en rouge, le chemin critique :</text><text class="labm" x="24" y="362" style="fill:#A2492F">un jour de retard ici, un jour de retard à la fin</text></svg>
+   <span class="cap"><b>Piloter un projet<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b><i>PLANCHE 07 · PLANNING DE PROJET</i></span>
+  </a>
+   </div>
+   <div class="dnav"><button type="button" class="darr" id="dprev" aria-label="Planche précédente"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="dots" id="dots"></div><button type="button" class="darr" id="dnext" aria-label="Planche suivante"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
   </div>
  </div>
 </section>
@@ -357,38 +555,44 @@ footer a:hover{color:var(--mus)}
    <div class="card rv" style="--c:#2F5D8A;--ct:#E3ECF5">
     <span class="no">PÔLE 01</span>
     <div class="ic"><svg viewBox="0 0 120 96"><g class="gear"><path class="s" d="M52 22l4-8h8l4 8 8 3 8-4 6 6-4 8 3 8 8 4v8l-8 4-3 8 4 8-6 6-8-4-8 3-4 8h-8l-4-8-8-3-8 4-6-6 4-8-3-8-8-4v-8l8-4 3-8-4-8 6-6 8 4z" transform="translate(-14 0) scale(.86)"/><circle class="s m" cx="46" cy="47" r="9"/></g><g class="gear2"><circle class="s" cx="92" cy="70" r="16" stroke-dasharray="5 4"/><circle class="s" cx="92" cy="70" r="5"/></g></svg></div>
-    <h3>Mécanique et structures</h3><p>Pièces, charpentes et matériaux : comment ça tient, et pourquoi ça casse.</p>
+    <h3><a href="poles/mecanique-et-structures/">Mécanique et structures</a></h3><p>Pièces, charpentes et matériaux : comment ça tient, et pourquoi ça casse.</p>
     <ul class="subs"><li><a href="mecanique/"><span>Mécanique</span><em class="on">En ligne</em></a></li><li><a href="genie-civil/"><span>Génie civil et structures</span><em class="">Bientôt</em></a></li><li><a href="materiaux/"><span>Matériaux et corrosion</span><em class="">Bientôt</em></a></li></ul>
+    <a class="pole-go" href="poles/mecanique-et-structures/">Voir le pôle</a>
    </div>
    <div class="card rv" style="--c:#A2492F;--ct:#F6E2DB">
     <span class="no">PÔLE 02</span>
     <div class="ic"><svg viewBox="0 0 120 96"><path class="s" d="M48 88V20a12 12 0 0 1 24 0V88M48 36h24M48 52h24M48 68h24M72 28h18v10M72 60h22M30 76h18M24 88h72"/><circle class="bub" cx="56" cy="80" r="2.6" fill="#8A6200"/><circle class="bub" style="animation-delay:-.9s" cx="64" cy="82" r="2.2" fill="#8A6200"/><circle class="bub" style="animation-delay:-1.8s" cx="60" cy="78" r="2.4" fill="#111418"/><path class="s m" d="M90 38v8l-4-3m4 3 4-3"/></svg></div>
-    <h3>Énergie et procédés</h3><p>De la raffinerie aux énergies nouvelles : transformer la matière et l&#x27;énergie.</p>
+    <h3><a href="poles/energie-et-procedes/">Énergie et procédés</a></h3><p>De la raffinerie aux énergies nouvelles : transformer la matière et l&#x27;énergie.</p>
     <ul class="subs"><li><a href="procedes/"><span>Procédés</span><em class="on">En ligne</em></a></li><li><a href="thermodynamique/"><span>Thermodynamique</span><em class="">Bientôt</em></a></li><li><a href="energies/"><span>Énergies et transition</span><em class="">Bientôt</em></a></li></ul>
+    <a class="pole-go" href="poles/energie-et-procedes/">Voir le pôle</a>
    </div>
    <div class="card rv" style="--c:#8A6200;--ct:#F4EAD0">
     <span class="no">PÔLE 03</span>
     <div class="ic"><svg viewBox="0 0 120 96"><path class="s" d="M8 48H112" stroke="#C3CBD2"/><path class="s wave" d="M8 48c10-30 20-30 30 0s20 30 30 0 20-30 30 0 14 20 14 20"/><path class="s wave m" style="animation-delay:-.5s" d="M8 30c10 16 16 30 28 34s22-16 30-34 20-14 30 4 16 26 16 26"/><path class="s wave" style="stroke:#45505B;animation-delay:-1s" d="M8 68c12-6 20-34 32-36s20 26 30 36 22-6 30-30 12-10 12-10"/></svg></div>
-    <h3>Électricité et automatisme</h3><p>Le courant, les capteurs et les automates qui pilotent les installations.</p>
-    <ul class="subs"><li><a href="electricite/"><span>Électricité</span><em class="on">En ligne</em></a></li><li><a href="instrumentation/"><span>Instrumentation et automatisme</span><em class="">Bientôt</em></a></li></ul>
+    <h3><a href="poles/electricite-et-automatisme/">Électricité et automatisme</a></h3><p>Le courant, les capteurs et les automates qui pilotent les installations.</p>
+    <ul class="subs"><li><a href="electricite/"><span>Électricité</span><em class="on">En ligne</em></a></li><li><a href="instrumentation/"><span>Instrumentation et automatisme</span><em class="on">1 article</em></a></li></ul>
+    <a class="pole-go" href="poles/electricite-et-automatisme/">Voir le pôle</a>
    </div>
-   <div class="card rv" style="--c:#2E7D6B;--ct:#DDEFEA">
+   <div class="card rv" style="--c:#2A7262;--ct:#DDEFEA">
     <span class="no">PÔLE 04</span>
     <div class="ic"><svg viewBox="0 0 120 96"><rect class="s" x="38" y="26" width="44" height="44" rx="6"/><path class="s" d="M48 18v8M60 18v8M72 18v8M48 70v8M60 70v8M72 70v8M30 36h8M30 48h8M30 60h8M82 36h8M82 48h8M82 60h8"/><path class="s m" d="M10 48H30M90 48h20"/><rect class="bit" x="50" y="38" width="8" height="8" rx="2" fill="#8A6200"/><rect class="bit" style="animation-delay:-.8s" x="62" y="38" width="8" height="8" rx="2" fill="#111418"/><rect class="bit" style="animation-delay:-1.6s" x="50" y="50" width="8" height="8" rx="2" fill="#111418"/><rect class="bit" style="animation-delay:-1.2s" x="62" y="50" width="8" height="8" rx="2" fill="#8A6200"/></svg></div>
-    <h3>Numérique et IA</h3><p>Informatique industrielle, logiciels d&#x27;ingénieur, intelligence artificielle et cybersécurité.</p>
-    <ul class="subs"><li><a href="informatique/"><span>Informatique</span><em class="on">En ligne</em></a></li><li><a href="outils-numeriques/"><span>Outils numériques de l&#x27;ingénieur</span><em class="">Bientôt</em></a></li><li><a href="intelligence-artificielle/"><span>Intelligence artificielle</span><em class="">Bientôt</em></a></li><li><a href="cybersecurite/"><span>Cybersécurité industrielle</span><em class="">Bientôt</em></a></li></ul>
+    <h3><a href="poles/numerique-et-ia/">Numérique et IA</a></h3><p>Informatique industrielle, logiciels d&#x27;ingénieur, intelligence artificielle et cybersécurité.</p>
+    <ul class="subs"><li><a href="informatique/"><span>Informatique</span><em class="on">En ligne</em></a></li><li><a href="outils-numeriques/"><span>Outils numériques de l&#x27;ingénieur</span><em class="">Bientôt</em></a></li><li><a href="intelligence-artificielle/"><span>Intelligence artificielle</span><em class="on">3 actus</em></a></li><li><a href="cybersecurite/"><span>Cybersécurité industrielle</span><em class="">Bientôt</em></a></li></ul>
+    <a class="pole-go" href="poles/numerique-et-ia/">Voir le pôle</a>
    </div>
    <div class="card rv" style="--c:#6E6A1F;--ct:#EEEDD8">
     <span class="no">PÔLE 05</span>
     <div class="ic"><svg class="sm" viewBox="0 0 48 48"><path d="M8 34h32M10 34a14 14 0 0 1 28 0"/><path d="M20 21v-6h8v6"/><path d="M6 38h36"/></svg></div>
-    <h3>Sécurité et HSE</h3><p>Santé, sécurité et environnement : prévenir l&#x27;accident avant qu&#x27;il arrive.</p>
+    <h3><a href="poles/securite-et-hse/">Sécurité et HSE</a></h3><p>Santé, sécurité et environnement : prévenir l&#x27;accident avant qu&#x27;il arrive.</p>
     <ul class="subs"><li><a href="hse/"><span>HSE et sécurité des procédés</span><em class="">Bientôt</em></a></li></ul>
+    <a class="pole-go" href="poles/securite-et-hse/">Voir le pôle</a>
    </div>
    <div class="card rv" style="--c:#6B4C8A;--ct:#ECE5F2">
     <span class="no">PÔLE 06</span>
     <div class="ic"><svg class="sm" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="10"/><circle cx="24" cy="24" r="3" class="f"/><path d="M24 24l14-14M33 9h5v5"/></svg></div>
-    <h3>Management, stratégie et veille</h3><p>Piloter les projets, prendre du recul et suivre les innovations.</p>
+    <h3><a href="poles/management-strategie-et-veille/">Management, stratégie et veille</a></h3><p>Piloter les projets, prendre du recul et suivre les innovations.</p>
     <ul class="subs"><li><a href="management/"><span>Management de projet et d&#x27;équipe</span><em class="">Bientôt</em></a></li><li><a href="strategie/"><span>Stratégie</span><em class="">Bientôt</em></a></li><li><a href="veille/"><span>Veille industrielle</span><em class="on">1 article</em></a></li></ul>
+    <a class="pole-go" href="poles/management-strategie-et-veille/">Voir le pôle</a>
    </div>
   </div>
  </div>
@@ -396,16 +600,16 @@ footer a:hover{color:var(--mus)}
 
 <section class="blk grid" id="semaine" style="border-block:2px solid var(--ink)">
  <div class="wrap">
-  <div class="head rv"><div><p class="kick">Le rythme</p><h2>Une semaine<br>Core &amp; Nexus.</h2></div><p>Trois rendez-vous courts, pensés pour être lus en deux minutes sur le téléphone.</p></div>
+  <div class="head rv"><div><p class="kick">Le rythme</p><h2>Une semaine<br>Core &amp; Nexus.</h2></div><p>Deux rendez-vous courts, pensés pour être lus en deux minutes sur le téléphone. De temps en temps, une actu en bonus.</p></div>
   <div class="week" id="wk">
    <div class="rail"><i></i></div>
    <div class="step rv"><div class="dot">LUN</div><h3>Le concept</h3><p>Une notion technique expliquée en images, comme à un collègue d'un autre métier.</p></div>
-   <div class="step rv"><div class="dot">JEU</div><h3>L'étude de cas</h3><p>Une catastrophe ou une prouesse célèbre, racontée de la cause à la leçon.</p></div>
-   <div class="step rv"><div class="dot">SAM</div><h3>Votre retour</h3><p>Une question au groupe : vos histoires de terrain font le meilleur contenu.</p></div>
+   <div class="step rv"><div class="dot">JEU</div><h3>L'étude de cas</h3><p>Une catastrophe ou une prouesse célèbre, racontée de la cause à la leçon. Ou un petit défi à résoudre.</p></div>
+   <div class="step rv"><div class="dot">BONUS</div><h3>L'actu</h3><p>Une actualité technique expliquée simplement, avec sa source. Et certains samedis, une question à tous.</p></div>
   </div>
   <div class="count rv">
    <div><b data-n="6">0</b><span>pôles</span></div>
-   <div><b data-n="3">0</b><span>rendez-vous par semaine</span></div>
+   <div><b data-n="2">0</b><span>rendez-vous par semaine</span></div>
    <div><b data-n="2">0</b><span>minutes de lecture</span></div>
   </div>
  </div>
@@ -413,9 +617,11 @@ footer a:hover{color:var(--mus)}
 
 <section class="blk dark" id="defi">
  <div class="wrap">
-  <div class="head rv"><div><p class="kick">Le défi</p><h2>À vous de jouer.</h2></div><p>Deux mini-jeux pour tester votre œil d'ingénieur. Aucune inscription, juste un clic.</p></div>
-  <div class="duo">
-   <div class="panel rv">
+  <div class="head rv"><div><p class="kick">Le défi</p><h2>À vous de jouer.</h2></div><p>Huit mini-jeux, dans tous les pôles, pour tester votre œil d'ingénieur. Un défi mis en avant chaque semaine. Aucune inscription, juste un clic.</p></div>
+  <div class="gwrap" role="region" aria-roledescription="carrousel" aria-label="Mini-jeux">
+   <div class="gtrack" id="gtrack">
+   <article class="panel game" style="--pc:#2F5D8A" data-g="casse">
+    <div class="gtop"><span class="gpole">Pôle 01 · Mécanique et structures</span><span class="gweek" hidden>Défi de la semaine</span></div>
     <h3>Où cette pièce va-t-elle casser ?</h3>
     <p class="sub">L'arbre tourne et subit des millions de cycles. Touchez le point le plus fragile.</p>
     <svg viewBox="0 0 520 250" id="quiz">
@@ -430,18 +636,18 @@ footer a:hover{color:var(--mus)}
      <path d="M296 220C282 214 270 206 262 200" fill="none" stroke="#45505B" stroke-width="1.6"/>
     </svg>
     <div class="ans" id="qa" aria-live="polite">Choisissez A, B ou C.</div>
-   </div>
-
-   <div class="panel rv">
+   </article>
+   <article class="panel game" style="--pc:#2F5D8A" data-g="tours">
+    <div class="gtop"><span class="gpole">Pôle 01 · Mécanique et structures</span><span class="gweek" hidden>Défi de la semaine</span></div>
     <h3>Combien de tours avant la rupture ?</h3>
     <p class="sub">Faites varier l'effort sur un arbre en acier et regardez sa durée de vie fondre.</p>
-    <svg viewBox="0 0 520 260" id="sn">
+    <svg viewBox="0 0 520 262" id="sn">
      <path class="ax" d="M60 20V210H500"/>
      <text class="tk" x="18" y="32">MPa</text>
      <g id="yt"></g><g id="xt"></g>
-     <text class="tk" x="420" y="248">cycles (échelle log)</text>
+     <text class="tk" x="500" y="252" text-anchor="end">cycles (échelle log)</text>
      <path class="endl" id="endl" d="M60 0H500"/>
-     <text class="tk" id="endt" x="380" y="0" style="fill:#8A6200">limite d'endurance</text>
+     <text class="tk" id="endt" x="66" y="0" style="fill:#8A6200">limite d'endurance</text>
      <path class="curve" id="cv" d=""/>
      <path id="guide1" d=""/><path id="guide2" d=""/>
      <circle id="pt" r="9" fill="#8A6200" stroke="#fff" stroke-width="3"/>
@@ -449,7 +655,102 @@ footer a:hover{color:var(--mus)}
     <div class="sl"><label for="s">Contrainte</label><input id="s" type="range" min="160" max="420" value="300" step="5"><output id="so">300 MPa</output></div>
     <div class="res"><div><b id="rn">–</b><span>cycles avant rupture</span></div><div><b id="rt">–</b><span>à 1 500 tours par minute</span></div></div>
     <p class="note">Courbe de Wöhler simplifiée, valeurs indicatives pour un acier courant.</p>
+   </article>
+      <article class="panel game" style="--pc:#A2492F" data-g="cav">
+    <div class="gtop"><span class="gpole">Pôle 02 · Énergie et procédés</span><span class="gweek" hidden>Défi de la semaine</span></div>
+    <h3>Quelle pompe va caviter ?</h3>
+    <p class="sub">Trois pompes identiques, même débit. Touchez l'installation qui risque le plus la cavitation.</p>
+    <svg viewBox="0 0 520 230" id="cavq" role="group" aria-label="Trois installations de pompe">
+     <g class="opt" data-k="a" tabindex="0" role="button" aria-label="Installation A : bac en haut, eau froide">
+      <rect class="ob" x="4" y="8" width="160" height="206" rx="14"/>
+      <rect x="24" y="40" width="60" height="64" rx="4" fill="#fff" stroke="#111418" stroke-width="2.2"/>
+      <rect x="26" y="58" width="56" height="44" fill="#8FB1D3" opacity=".75"/>
+      <path d="M84 96 H108 V150" fill="none" stroke="#111418" stroke-width="2.6"/>
+      <circle cx="116" cy="162" r="16" fill="#fff" stroke="#111418" stroke-width="2.4"/>
+      <path d="M108 162 h16" stroke="#111418" stroke-width="2"/>
+      <path d="M14 196 H154" stroke="#45505B" stroke-width="1.4" stroke-dasharray="6 4"/>
+      <text class="olab" x="84" y="30" text-anchor="middle">A</text>
+      <text class="tk2" x="84" y="212" text-anchor="middle">bac en haut, eau froide</text>
+     </g>
+     <g class="opt" data-k="b" tabindex="0" role="button" aria-label="Installation B : bac en bas, eau froide">
+      <rect class="ob" x="180" y="8" width="160" height="206" rx="14"/>
+      <rect x="200" y="110" width="60" height="64" rx="4" fill="#fff" stroke="#111418" stroke-width="2.2"/>
+      <rect x="202" y="128" width="56" height="44" fill="#8FB1D3" opacity=".75"/>
+      <path d="M260 166 H284 V52" fill="none" stroke="#111418" stroke-width="2.6"/>
+      <circle cx="292" cy="64" r="16" fill="#fff" stroke="#111418" stroke-width="2.4"/>
+      <path d="M284 64 h16" stroke="#111418" stroke-width="2"/>
+      <path d="M190 196 H330" stroke="#45505B" stroke-width="1.4" stroke-dasharray="6 4"/>
+      <text class="olab" x="260" y="100" text-anchor="middle">B</text>
+      <text class="tk2" x="260" y="212" text-anchor="middle">bac en bas, eau froide</text>
+     </g>
+     <g class="opt" data-k="c" tabindex="0" role="button" aria-label="Installation C : bac en bas, eau chaude">
+      <rect class="ob" x="356" y="8" width="160" height="206" rx="14"/>
+      <rect x="376" y="110" width="60" height="64" rx="4" fill="#fff" stroke="#111418" stroke-width="2.2"/>
+      <rect x="378" y="128" width="56" height="44" fill="#D99A82" opacity=".75"/>
+      <path d="M436 166 H460 V52" fill="none" stroke="#111418" stroke-width="2.6"/>
+      <circle cx="468" cy="64" r="16" fill="#fff" stroke="#111418" stroke-width="2.4"/>
+      <path d="M460 64 h16" stroke="#111418" stroke-width="2"/>
+      <path d="M366 196 H506" stroke="#45505B" stroke-width="1.4" stroke-dasharray="6 4"/>
+      <text class="olab" x="436" y="100" text-anchor="middle">C</text>
+      <text class="tk2" x="436" y="212" text-anchor="middle">bac en bas, eau chaude</text>
+     </g>
+    </svg>
+    <div class="ans" id="cava" aria-live="polite">Choisissez A, B ou C.</div>
+   </article>
+      <article class="panel game" style="--pc:#8A6200" data-g="ht">
+    <div class="gtop"><span class="gpole">Pôle 03 · Électricité et automatisme</span><span class="gweek" hidden>Défi de la semaine</span></div>
+    <h3>Monter la tension, gagner sur les pertes ?</h3>
+    <p class="sub">Même puissance à transporter, même câble. Multipliez la tension et regardez le courant et les pertes.</p>
+    <div class="bars2">
+     <div><span>Tension</span><i><b id="htu" style="width:10%"></b></i><em id="htu2">× 1</em></div>
+     <div><span>Courant</span><i><b id="hti" style="width:100%"></b></i><em id="hti2">× 1</em></div>
+     <div><span>Pertes dans le câble</span><i><b id="htp" class="hot" style="width:100%"></b></i><em id="htp2">× 1</em></div>
+    </div>
+    <div class="sl"><label for="hts">Tension</label><input id="hts" type="range" min="1" max="10" step="1" value="1"><output id="htso">× 1</output></div>
+    <p class="note">P = U × I, donc à puissance égale le courant est divisé par le même facteur. Les pertes valent R × I² : elles baissent avec le carré.</p>
+   </article>
+      <article class="panel game" style="--pc:#8A6200" data-g="seq">
+    <div class="gtop"><span class="gpole">Pôle 03 · Électricité et automatisme</span><span class="gweek" hidden>Défi de la semaine</span></div>
+    <h3>Dans quel ordre pense un automate ?</h3>
+    <p class="sub">Touchez les trois étapes de son cycle dans le bon ordre.</p>
+    <div class="seq" id="seq">
+     <button type="button" data-k="2">Exécuter le programme</button>
+     <button type="button" data-k="3">Écrire les sorties</button>
+     <button type="button" data-k="1">Lire les entrées</button>
+    </div>
+    <ol class="seqo" id="seqo"></ol>
+    <div class="ans" id="seqa" aria-live="polite">Commencez par la première étape.</div>
+   </article>
+      <article class="panel game" style="--pc:#2E7D6B" data-g="red">
+    <div class="gtop"><span class="gpole">Pôle 04 · Numérique et IA</span><span class="gweek" hidden>Défi de la semaine</span></div>
+    <h3>Deux machines valent-elles mieux qu'une ?</h3>
+    <p class="sub">Un serveur de supervision est disponible une partie du temps. On en met un deuxième en secours.</p>
+    <div class="sl"><label for="rds">Disponibilité d'un serveur</label><input id="rds" type="range" min="900" max="999" step="1" value="990"><output id="rdso">99 %</output></div>
+    <div class="res"><div><b id="rd1">–</b><span>de panne par an avec un serveur</span></div><div><b id="rd2">–</b><span>avec deux serveurs en secours mutuel</span></div></div>
+    <p class="note">Calcul valable si les deux pannes sont indépendantes. Lors du vol 501 d'Ariane 5, les deux centrales de navigation, identiques, ont planté pour la même erreur logicielle : le secours n'a servi à rien.</p>
+   </article>
+      <article class="panel game" style="--pc:#6E6A1F" data-g="bar">
+    <div class="gtop"><span class="gpole">Pôle 05 · Sécurité et HSE</span><span class="gweek" hidden>Défi de la semaine</span></div>
+    <h3>Prévention ou protection ?</h3>
+    <p class="sub">Événement redouté : une fuite de gaz. Touchez chaque barrière pour la ranger, puis vérifiez.</p>
+    <div class="bw" id="bw">
+     <button type="button" data-k="p">Inspection contre la corrosion<em>?</em></button>
+     <button type="button" data-k="p">Procédure et formation des opérateurs<em>?</em></button>
+     <button type="button" data-k="r">Détecteur de gaz qui coupe l'alimentation<em>?</em></button>
+     <button type="button" data-k="r">Point de rassemblement et évacuation<em>?</em></button>
+    </div>
+    <div class="row2"><button type="button" class="chk" id="bwc">Vérifier</button></div>
+    <div class="ans" id="bwa" aria-live="polite">Prévention : empêche la fuite. Protection : limite ses conséquences.</div>
+   </article>
+      <article class="panel game" style="--pc:#6B4C8A" data-g="crit">
+    <div class="gtop"><span class="gpole">Pôle 06 · Management, stratégie et veille</span><span class="gweek" hidden>Défi de la semaine</span></div>
+    <h3>Quel retard ne coûte rien ?</h3>
+    <p class="sub">Une case = une semaine. Touchez la tâche qui peut prendre une semaine de retard sans décaler la mise en service.</p>
+    <svg viewBox="0 0 560 214" id="crq"><line x1="120" y1="6" x2="120" y2="200" stroke="#C3CBD2" stroke-width="1"/><line x1="156" y1="6" x2="156" y2="200" stroke="#C3CBD2" stroke-width="1"/><line x1="192" y1="6" x2="192" y2="200" stroke="#C3CBD2" stroke-width="1"/><line x1="228" y1="6" x2="228" y2="200" stroke="#C3CBD2" stroke-width="1"/><line x1="264" y1="6" x2="264" y2="200" stroke="#C3CBD2" stroke-width="1"/><line x1="300" y1="6" x2="300" y2="200" stroke="#C3CBD2" stroke-width="1"/><line x1="336" y1="6" x2="336" y2="200" stroke="#C3CBD2" stroke-width="1"/><line x1="372" y1="6" x2="372" y2="200" stroke="#C3CBD2" stroke-width="1"/><line x1="408" y1="6" x2="408" y2="200" stroke="#C3CBD2" stroke-width="1"/><line x1="444" y1="6" x2="444" y2="200" stroke="#C3CBD2" stroke-width="1"/><line x1="480" y1="6" x2="480" y2="200" stroke="#C3CBD2" stroke-width="1"/><g class="task" data-k="études" tabindex="0" role="button" aria-label="études"><rect x="2" y="10" width="548" height="32" rx="6" class="tb"/><text class="tk2" x="10" y="31" style="font-size:15px">études</text><rect x="120" y="14" width="72" height="22" rx="5" fill="#A2492F" stroke="#111418" stroke-width="1.8"/></g><g class="task" data-k="achats" tabindex="0" role="button" aria-label="achats"><rect x="2" y="46" width="548" height="32" rx="6" class="tb"/><text class="tk2" x="10" y="67" style="font-size:15px">achats</text><rect x="192" y="50" width="108" height="22" rx="5" fill="#A2492F" stroke="#111418" stroke-width="1.8"/></g><g class="task" data-k="fabrication" tabindex="0" role="button" aria-label="fabrication"><rect x="2" y="82" width="548" height="32" rx="6" class="tb"/><text class="tk2" x="10" y="103" style="font-size:15px">fabrication</text><rect x="300" y="86" width="108" height="22" rx="5" fill="#A2492F" stroke="#111418" stroke-width="1.8"/></g><g class="task" data-k="peinture" tabindex="0" role="button" aria-label="peinture"><rect x="2" y="118" width="548" height="32" rx="6" class="tb"/><text class="tk2" x="10" y="139" style="font-size:15px">peinture</text><rect x="300" y="122" width="72" height="22" rx="5" fill="#B9A9CB" stroke="#111418" stroke-width="1.8"/></g><g class="task" data-k="montage" tabindex="0" role="button" aria-label="montage"><rect x="2" y="154" width="548" height="32" rx="6" class="tb"/><text class="tk2" x="10" y="175" style="font-size:15px">montage</text><rect x="408" y="158" width="72" height="22" rx="5" fill="#A2492F" stroke="#111418" stroke-width="1.8"/></g><path d="M185 36 V44" fill="none" stroke="#111418" stroke-width="1.5"/><path d="M180 42 l5 7 5 -7z" fill="#111418"/><path d="M293 72 V80" fill="none" stroke="#111418" stroke-width="1.5"/><path d="M288 78 l5 7 5 -7z" fill="#111418"/><path d="M401 108 V152" fill="none" stroke="#111418" stroke-width="1.5"/><path d="M396 150 l5 7 5 -7z" fill="#111418"/><path d="M372 133 H384 V169 H405" fill="none" stroke="#111418" stroke-width="1.5"/><path d="M399 164 l7 5 -7 5z" fill="#111418"/><path d="M480 188 l10 10 -10 10 -10 -10z" fill="#6B4C8A" stroke="#111418" stroke-width="1.8"/><text class="tk2" x="464" y="203" text-anchor="end">mise en service</text></svg>
+    <div class="ans" id="cra" aria-live="polite">La peinture doit être finie avant le montage.</div>
+   </article>
    </div>
+   <div class="gnav"><button type="button" class="darr" id="gprev" aria-label="Défi précédent"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="dots" id="gdots"></div><button type="button" class="darr" id="gnext" aria-label="Défi suivant"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
   </div>
  </div>
 </section>
@@ -457,21 +758,10 @@ footer a:hover{color:var(--mus)}
 <section class="blk" id="une">
  <div class="wrap">
   <div class="head rv"><div><p class="kick">À la une</p><h2>À lire cette semaine.</h2></div></div>
-  <div class="feat">
-   <a class="story rv" href="mecanique/#p01">
-    <div class="pic"><svg viewBox="0 0 220 200" width="220" aria-hidden="true">
-     <path class="win" d="M30 40H190V160H30Z" stroke-dasharray="6 6" stroke="#C3CBD2"/>
-     <path class="win" d="M70 60H150V140H70Z"/>
-     <path class="wcrack" pathLength="1" d="M150 60L160 50L168 54L180 40L190 38"/>
-     <path class="wcrack" pathLength="1" style="animation-delay:1.3s" d="M70 140L60 150L52 146L40 160"/>
-     <text class="labm" x="118" y="190">coin carré</text>
-    </svg></div>
-    <div class="txt"><span class="badge" style="background:#E3ECF5;color:#2F5D8A">Étude de cas · Mécanique</span><h3>Le Comet, ou la leçon des hublots carrés</h3><p>Le premier avion de ligne à réaction s'est disloqué en vol. La cause tient dans un coin de fenêtre.</p><span class="more">Lire l'histoire</span></div>
-   </a>
-   <a class="story rv" href="veille-fin-2026/" style="grid-template-columns:1fr">
-    <div class="txt"><span class="badge" style="background:#ECE5F2;color:#6B4C8A">Veille industrielle</span><h3>Cinq innovations qui changent l'industrie</h3><p>Puits pilotés à l'électricité, robots en usine, petits réacteurs, énergie des vagues, impression 3D : l'essentiel, expliqué simplement.</p><span class="more">Lire l'article</span></div>
-   </a>
-  </div>
+  <!--UNE-DEBUT-->
+  <div class="unecards"><a class="uc" style="--pc:#2F5D8A;--pt:#E3ECF5" href="actu/pont-galafoot-beton/"><span class="p">01 · Mécanique et structures</span><b>Pont de Galafoot : trois fois plus de béton à réparer que prévu</b><span class="c">En Écosse, en retirant l&#x27;enrobé d&#x27;un pont routier, les équipes ont découvert une dalle de béton bien plus abîmée qu&#x27;attendu. Les travaux sont prolongés.</span><span class="v">▶ Vidéo</span></a><a class="uc" style="--pc:#A2492F;--pt:#F6E2DB" href="actu/flng-standardisees-wison/"><span class="p">02 · Énergie et procédés</span><b>Usines de GNL flottantes : le constructeur de l&#x27;unité du Congo propose des modèles standard</b><span class="c">Wison, qui a livré l&#x27;unité Nguya installée au large de Pointe-Noire, lance une gamme de conceptions prêtes à adapter, de 0,6 à 6 millions de tonnes de GNL par an.</span><span class="v">▶ Vidéo</span></a><a class="uc" style="--pc:#8A6200;--pt:#F4EAD0" href="actu/black-out-repsol-plainte/"><span class="p">03 · Électricité et automatisme</span><b>Black-out ibérique : Repsol réclame 120 millions d&#x27;euros aux électriciens</b><span class="c">La coupure géante d&#x27;avril 2025 avait arrêté toutes les usines du groupe pétrolier en Espagne. Il se tourne aujourd&#x27;hui vers la justice.</span><span class="v">▶ Vidéo</span></a><a class="uc" style="--pc:#2A7262;--pt:#DDEFEA" href="actu/agents-ia-petrole/"><span class="p">04 · Numérique et IA</span><b>Des milliers d&#x27;agents IA arrivent dans les compagnies pétrolières</b><span class="c">À la grande conférence annuelle de la SPE, beaucoup d&#x27;intervenants ont décrit des agents IA qui travaillent aux côtés des opérateurs, et prennent parfois des décisions à leur place.</span><span class="v">▶ Vidéo</span></a><a class="uc" style="--pc:#6E6A1F;--pt:#EEEDD8" href="actu/explosion-poussieres-fremont/"><span class="p">05 · Sécurité et HSE</span><b>Explosion de poussières de bois : le rapport final de l&#x27;enquêteur américain</b><span class="c">Le CSB publie ses conclusions sur l&#x27;explosion d&#x27;une usine de granulés de bois du Nebraska, qui a fait trois morts en 2025.</span><span class="v">▶ Vidéo</span></a><a class="uc" style="--pc:#6B4C8A;--pt:#ECE5F2" href="actu/fid-argentina-lng/"><span class="p">06 · Management, stratégie et veille</span><b>Argentina LNG : le feu vert d&#x27;un projet de plus de 50 milliards de dollars</b><span class="c">Eni, YPF et XRG ont pris la décision finale d&#x27;investissement : le projet de gaz liquéfié passe des études à la construction.</span><span class="v">▶ Vidéo</span></a></div>
+  <p class="une-more"><a href="actu/">Toute l'actu</a> · <a href="actu/deja-parus/">Déjà parus</a></p>
+  <!--UNE-FIN-->
  </div>
 </section>
 
@@ -490,7 +780,7 @@ footer a:hover{color:var(--mus)}
 
 <footer><div class="wrap">
  <span><b>Core &amp; Nexus</b> · Engineering Community</span>
- <span><a href="mecanique/">Mécanique</a> · <a href="electricite/">Électricité</a> · <a href="informatique/">Informatique</a> · <a href="procedes/">Procédés</a> · <a href="veille/">Veille</a> · <a href="#poles">Tous les pôles</a></span>
+ <span><a href="mecanique/">Mécanique</a> · <a href="electricite/">Électricité</a> · <a href="informatique/">Informatique</a> · <a href="procedes/">Procédés</a> · <a href="veille/">Veille</a> · <a href="actu/">L'actu</a> · <a href="poles/">Tous les pôles</a></span>
 </div></footer>
 
 <script>
@@ -507,7 +797,7 @@ document.querySelectorAll('.count').forEach(el=>co.observe(el));
 // quiz
 const msg={a:"<b>Pas tout à fait.</b> Au milieu d'une section lisse, l'effort se répartit bien. Cherchez l'endroit où la forme change brutalement.",
  c:"<b>Pas tout à fait.</b> L'extrémité est peu chargée. Regardez plutôt où le diamètre change d'un coup.",
- b:"<b>Bien vu !</b> L'angle vif au changement de diamètre concentre les contraintes : c'est là que la fissure de fatigue démarre. Un congé arrondi suffit souvent à l'éviter. Le Comet a cédé pour la même raison, au coin de ses hublots."};
+ b:"<b>Bien vu !</b> L'angle vif au changement de diamètre concentre les contraintes : c'est là que la fissure de fatigue démarre. Un congé arrondi suffit souvent à l'éviter. Le Comet a cédé pour la même raison, au coin d'une découpe de son fuselage."};
 const qa=document.getElementById('qa'),qc=document.getElementById('qc');
 document.querySelectorAll('.spot').forEach(s=>{const go=()=>{const k=s.dataset.k;document.querySelectorAll('.spot').forEach(x=>x.classList.remove('ok','no'));
  s.classList.add(k==='b'?'ok':'no');qa.innerHTML=msg[k];qa.classList.toggle('good',k==='b');qc.classList.toggle('on',k==='b');
@@ -532,6 +822,82 @@ const upd=()=>{const s=+sI.value;so.textContent=s+' MPa';const inf=s<=SE;const l
  const n=Math.pow(10,l);document.getElementById('rn').textContent=inf?'Illimité':fmt(n);document.getElementById('rt').textContent=inf?'en théorie':dur(n)};
 sI.addEventListener('input',upd);upd();
 })();
+
+{const tr=document.getElementById('dtrack');if(tr){
+const sl=[...tr.children],n=sl.length,dots=document.getElementById('dots');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+dots.innerHTML=sl.map((s,i)=>`<button type="button" aria-label="Planche ${i+1}"></button>`).join('');
+const db=[...dots.children];let cur=0,hold=false,idle=0,timer=null;
+const week=()=>{const d=new Date(),t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const day=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-day);const y=new Date(Date.UTC(t.getUTCFullYear(),0,1));return Math.ceil(((t-y)/864e5+1)/7)+t.getUTCFullYear()*53};
+const mark=i=>{cur=i;db.forEach((b,k)=>b.setAttribute('aria-current',k===i));sl.forEach((s,k)=>{s.tabIndex=k===i?0:-1})};
+const go=(i,smooth=true)=>{i=(i+n)%n;tr.scrollTo({left:i*tr.clientWidth,behavior:smooth&&!still?'smooth':'auto'});mark(i)};
+let st;tr.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{const i=Math.round(tr.scrollLeft/tr.clientWidth);if(i!==cur)mark(i)},80)},{passive:true});
+db.forEach((b,i)=>b.addEventListener('click',()=>{go(i);idle=Date.now()}));
+document.getElementById('dprev').addEventListener('click',()=>{go(cur-1);idle=Date.now()});
+document.getElementById('dnext').addEventListener('click',()=>{go(cur+1);idle=Date.now()});
+tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go(cur+1);e.preventDefault()}if(e.key==='ArrowLeft'){go(cur-1);e.preventDefault()}});
+const deck=tr.parentElement;
+deck.addEventListener('mouseenter',()=>hold=true);deck.addEventListener('mouseleave',()=>hold=false);
+deck.addEventListener('focusin',()=>hold=true);deck.addEventListener('focusout',()=>hold=false);
+tr.addEventListener('pointerdown',()=>idle=Date.now());tr.addEventListener('touchstart',()=>idle=Date.now(),{passive:true});
+let seen=true;new IntersectionObserver(es=>{seen=es[0].isIntersecting}).observe(deck);
+const start=week()%n;
+requestAnimationFrame(()=>go(start,false));
+addEventListener('resize',()=>go(cur,false));
+if(!still)timer=setInterval(()=>{if(!hold&&seen&&!document.hidden&&Date.now()-idle>9000)go(cur+1)},6500);
+}}
+
+{const tr=document.getElementById('gtrack');if(tr){
+const cs=[...tr.children],n=cs.length,dots=document.getElementById('gdots'),sec=document.getElementById('defi');
+dots.innerHTML=cs.map((c,i)=>`<button type="button" aria-label="Défi ${i+1}"></button>`).join('');
+const db=[...dots.children];let cur=0,used=false,seen=false;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wk=()=>{const d=new Date(),t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const day=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-day);const y=new Date(Date.UTC(t.getUTCFullYear(),0,1));return Math.ceil(((t-y)/864e5+1)/7)+t.getUTCFullYear()*53};
+const mark=i=>{cur=i;db.forEach((b,k)=>b.setAttribute('aria-current',k===i))};
+const go=(i,sm=true)=>{i=(i+n)%n;tr.scrollTo({left:cs[i].offsetLeft-tr.offsetLeft-2,behavior:sm&&!still?'smooth':'auto'});mark(i)};
+let st;tr.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{let b=0,bd=1e9;cs.forEach((c,k)=>{const dd=Math.abs(c.offsetLeft-tr.offsetLeft-2-tr.scrollLeft);if(dd<bd){bd=dd;b=k}});if(b!==cur)mark(b)},90)},{passive:true});
+db.forEach((b,i)=>b.addEventListener('click',()=>{used=true;go(i)}));
+document.getElementById('gprev').addEventListener('click',()=>{used=true;go(cur-1)});
+document.getElementById('gnext').addEventListener('click',()=>{used=true;go(cur+1)});
+['pointerdown','keydown','focusin'].forEach(e=>tr.addEventListener(e,()=>used=true));
+new IntersectionObserver(es=>{seen=es[0].isIntersecting}).observe(tr);
+const start=wk()%n;cs[start].querySelector('.gweek').hidden=false;
+requestAnimationFrame(()=>go(start,false));addEventListener('resize',()=>go(cur,false));
+if(!still)setInterval(()=>{if(!used&&seen&&!document.hidden)go(cur+1)},9000);
+}}
+// cavitation
+{const a=document.getElementById('cava');if(a){const m={a:"<b>Pas tout à fait.</b> Le liquide arrive en charge : la pression à l'aspiration est confortable, c'est la situation la plus sûre.",
+b:"<b>Presque.</b> La pompe doit aspirer l'eau vers le haut, la pression baisse à l'entrée. Mais une autre installation est encore plus risquée.",
+c:"<b>Bien vu !</b> La pression à l'aspiration est basse et l'eau chaude se vaporise plus facilement que l'eau froide : des bulles de vapeur se forment dans la roue, puis implosent contre les aubes."};
+const os=document.querySelectorAll('#cavq .opt');os.forEach(o=>{const f=()=>{os.forEach(x=>x.classList.remove('ok','no'));o.classList.add(o.dataset.k==='c'?'ok':'no');a.innerHTML=m[o.dataset.k];a.classList.toggle('good',o.dataset.k==='c')};
+o.addEventListener('click',f);o.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}})})}}
+// haute tension
+{const s=document.getElementById('hts');if(s){const fr=v=>v.toLocaleString('fr-FR',{maximumFractionDigits:2});
+const u=()=>{const k=+s.value;document.getElementById('htso').textContent='× '+k;
+document.getElementById('htu').style.width=(k*10)+'%';document.getElementById('htu2').textContent='× '+k;
+document.getElementById('hti').style.width=(100/k)+'%';document.getElementById('hti2').textContent=k===1?'× 1':'÷ '+k;
+document.getElementById('htp').style.width=Math.max(100/k/k,1)+'%';document.getElementById('htp2').textContent=k===1?'× 1':'÷ '+(k*k)};
+s.addEventListener('input',u);u()}}
+// cycle automate
+{const q=document.getElementById('seq');if(q){const o=document.getElementById('seqo'),a=document.getElementById('seqa');let nx=1;
+const bs=[...q.children];bs.forEach(b=>b.addEventListener('click',()=>{if(+b.dataset.k===nx){b.disabled=true;const li=document.createElement('li');li.textContent=nx+'. '+b.textContent;o.appendChild(li);nx++;
+if(nx>3){a.innerHTML="<b>Exact.</b> L'automate lit l'état des capteurs, calcule avec son programme, puis commande les actionneurs. Et il recommence, plusieurs fois par seconde.";a.classList.add('good')}else a.textContent='Bien. Étape suivante ?'}
+else{a.innerHTML="<b>Pas encore.</b> Avant de décider, l'automate doit savoir ce qui se passe. On recommence.";a.classList.remove('good');nx=1;o.innerHTML='';bs.forEach(x=>x.disabled=false)}}))}}
+// redondance
+{const s=document.getElementById('rds');if(s){const h=x=>{const H=x*8760;if(H>=24)return Math.round(H).toLocaleString('fr-FR')+' h';if(H>=1)return H.toLocaleString('fr-FR',{maximumFractionDigits:1})+' h';const m=H*60;return m>=1?Math.round(m)+' min':Math.max(1,Math.round(m*60))+' s'};
+const u=()=>{const a=+s.value/1000,un=1-a;document.getElementById('rdso').textContent=(a*100).toLocaleString('fr-FR',{maximumFractionDigits:1})+' %';
+document.getElementById('rd1').textContent='≈ '+h(un);document.getElementById('rd2').textContent='≈ '+h(un*un)};s.addEventListener('input',u);u()}}
+// barrières
+{const w=document.getElementById('bw');if(w){const a=document.getElementById('bwa'),bs=[...w.children];
+bs.forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.v==='p'?'r':'p';b.dataset.v=v;b.querySelector('em').textContent=v==='p'?'prévention':'protection';b.classList.remove('bad','good')}));
+document.getElementById('bwc').addEventListener('click',()=>{if(bs.some(b=>!b.dataset.v)){a.textContent='Rangez d\'abord les quatre barrières.';return}
+let ok=0;bs.forEach(b=>{const g=b.dataset.v===b.dataset.k;b.classList.toggle('good',g);b.classList.toggle('bad',!g);ok+=g});
+a.innerHTML=ok===4?"<b>Parfait.</b> Inspection et formation empêchent la fuite : prévention. Détection et évacuation limitent ses effets une fois qu'elle a lieu : protection.":`<b>${ok} sur 4.</b> Une barrière de prévention agit avant la fuite, une barrière de protection après.`;a.classList.toggle('good',ok===4)})}}
+// chemin critique
+{const q=document.getElementById('crq');if(q){const a=document.getElementById('cra'),ts=q.querySelectorAll('.task');
+const f=t=>{ts.forEach(x=>x.classList.remove('ok','no'));const k=t.dataset.k,g=k==='peinture';t.classList.add(g?'ok':'no');
+a.innerHTML=g?"<b>Oui !</b> La peinture finit une semaine avant le début du montage : elle a une semaine de marge. Les tâches en rouge n'en ont aucune, c'est le chemin critique.":`<b>Non.</b> La tâche « ${k} » est sur le chemin critique, en rouge : une semaine de retard, et la mise en service recule d'une semaine.`;a.classList.toggle('good',g)};
+ts.forEach(t=>{t.addEventListener('click',()=>f(t));t.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f(t)}})})}}
 </script>
 </body>
 </html>

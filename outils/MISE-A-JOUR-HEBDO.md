@@ -1,0 +1,24 @@
+# Mise à jour hebdomadaire de « À la une »
+
+Rythme : une fois par semaine. Règle : au moins une carte par pôle (6), chaque carte = un article court sur le site, tiré d'une actualité récente et vérifiée, avec une vidéo YouTube en support quand il en existe une sérieuse. Aucune date de publication sur le site : les dates vivent dans Notion.
+
+## 1. Chercher les 6 actualités
+- Une par pôle : 01 Mécanique et structures · 02 Énergie et procédés · 03 Électricité et automatisme · 04 Numérique et IA · 05 Sécurité et HSE · 06 Management, stratégie et veille.
+- Publiée dans les deux à trois dernières semaines, par une source sûre (média reconnu, presse professionnelle, communiqué officiel, organisme d'enquête). Pas de rumeur, pas de pure publicité de marque.
+- Lire l'article en entier (pas seulement l'extrait de recherche). N'écrire que des faits présents dans la source.
+- Vidéo : chaîne sérieuse (média, agence, entreprise ou organisme officiel, université). Vérifier l'identifiant (titre et chaîne). Si la vidéo ne traite que du même sujet général, le dire dans « note ». Sinon, pas de vidéo.
+
+## 2. Mettre à jour public/data/une.json (le seul fichier à éditer)
+1. Déplacer chaque carte de « semaine » au début de « deja_parus », en ne gardant que : slug, pole, etiquette, titre, chapo, et "url": "actu/<slug>/".
+2. Écrire les 6 nouvelles cartes dans « semaine » (mêmes champs que les cartes actuelles : slug, pole, etiquette, titre, chapo, chiffre, chiffre_legende, etapes ×3, pourquoi, limite, question, video, source, a_lire). Le slug devient l'adresse /actu/<slug>/ : minuscules, sans accents, tirets.
+3. Les pages des semaines précédentes restent en ligne (rien n'est supprimé).
+
+## 3. Générer et publier
+```
+python3 outils/une.py      # pages des nouveaux articles, bloc « À la une » de l'accueil, /actu/, /actu/deja-parus/
+python3 outils/poles.py    # pages des pôles (l'article à la une de chaque pôle)
+```
+Puis : vérifier qu'aucun lien n'est cassé, ajouter une entrée en haut de JOURNAL.md, git pull --rebase, push sur main, déclencher le déploiement Render (srv-dcf2ud0m7kps73d1g23g) et attendre « live ».
+
+## 4. Notion
+Dans la base « Sujets proposés » : une fiche par article (Type « Actualité », Statut « Gardé », Pôle, Thème du site, Date de l'actualité, Source, Semaine choisie = la semaine, Notes = page du site et vidéo). Ajouter une ligne dans « Historique du projet Core & Nexus ». Les fiches anciennes restent dans Notion (ou passent dans l'Archive si la base devient trop chargée).

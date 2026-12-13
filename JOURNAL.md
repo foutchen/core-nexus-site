@@ -1,0 +1,101 @@
+# Journal des modifications du site
+
+**Règle : toute modification du site ajoute une entrée ici**, en haut de la liste : date et heure (heure de Brazzaville), ce qui a changé, pourquoi, et l'identifiant du commit.
+
+**Pour revenir en arrière :** chaque entrée donne l'identifiant du commit (par exemple cf4902c). Claude peut annuler ce commit précis (git revert), puis redéployer le site sur Render. Une copie de ce journal et des archives du site sont rangées dans le Drive « Core & Nexus », dossier Archive.
+
+Site : https://core-nexus-tkzi.onrender.com · Dépôt : foutchen/core-nexus-site · Hébergement : Render (site statique).
+
+## 13/12/2026 à 8 h 51 · Plus de dates sur le site, nouvelle rubrique « À la une » (6 articles, un par pôle)
+- **Commit :** 1e3d10b
+- **Pourquoi :** demande de Thierry : « les dates c'est seulement sur Notion » ; « À la une » avec au moins un article par rubrique, qui change chaque semaine, avec une vidéo en support.
+- **Ce qui a changé :**
+  - Pages Mécanique, Électricité, Informatique, Procédés : plus de « Semaine 1, 2… » ni de dates de publication. Les sections s'appellent « Les bases » et « Pour aller plus loin », la barre du haut mène à chaque sujet. La fatigue des métaux reprend sa place en tête de la page Mécanique. L'encadré daté « Lundi 14 décembre » est retiré.
+  - Pages des pôles : la liste datée « Au programme dans le groupe » devient « Les articles du pôle », sans date, avec l'article à la une.
+  - Accueil, « À la une » : 6 cartes aux couleurs des pôles. 5 nouveaux articles (/actu/pont-galafoot-beton/, flng-standardisees-wison/, black-out-repsol-plainte/, explosion-poussieres-fremont/, fid-argentina-lng/) et l'article IA déjà en ligne, chacun avec sa vidéo et sa source.
+  - /actu/ devient la page de l'actu de la semaine (tous pôles) ; nouvelle page /actu/deja-parus/ avec les anciennes cartes (Comet, veille de fin 2026, deux actus IA).
+  - Fichier unique des cartes : public/data/une.json. Outils : outils/une.py, outils/poles.py, mode d'emploi outils/MISE-A-JOUR-HEBDO.md.
+  - Ancien calendrier daté gardé hors ligne : archive/calendrier-site-2026-12-13/ (pages thème et pages pôle telles qu'avant).
+- **Seule date restante :** celle de la source citée en bas de chaque actualité.
+
+## 13/12/2026 à 8 h 38 · Accueil : le défi devient un carrousel de huit mini-jeux, et une planche de plus
+- **Commits :** b3cd8c6 (défis), 8853444 (planches)
+- **Pourquoi :** demande de Thierry, un défi « interactif, varié et dynamique comme un carrousel » ; et l'automate rangé en Électricité et automatisme par l'audit.
+- **Ce qui a changé :**
+  - La section « Le défi » est un carrousel de huit mini-jeux, au moins un par pôle : la pièce qui casse et la courbe de Wöhler (Mécanique), la pompe qui cavite (Procédés), la haute tension et l'ordre du cycle d'un automate (Électricité et automatisme), la redondance de deux serveurs (Numérique et IA), prévention ou protection (HSE), le retard qui ne coûte rien sur un planning (Management). Points, flèches, défilement lent jusqu'au premier clic, et un « Défi de la semaine » qui change chaque semaine.
+  - Courbe de Wöhler corrigée : la zone noire sous la courbe a disparu, la légende de l'axe n'est plus coupée, « limite d'endurance » ne chevauche plus la courbe.
+  - Carrousel de planches : la planche de l'automate passe au pôle 03 et mène au thème Instrumentation et automatisme ; nouvelle planche « Redondance » pour le pôle 04 (sept planches).
+- **Fichiers :** public/index.html, home_tpl.html.
+
+## 13/12/2026 à 8 h 32 · L'automate rangé en Électricité et automatisme, textes WhatsApp retirés du site
+- **Commit :** 22b4c60
+- **Pourquoi :** Thierry a répondu « Oui pour les deux » aux deux choix laissés par l'audit.
+- **Ce qui a changé :**
+  - L'automate (lundi 28 décembre) est rangé dans le pôle 03 Électricité et automatisme : étiquette sur l'article de la page Informatique, « Déjà en ligne » sur le thème Instrumentation et automatisme (passé « Rubrique ouverte », « 1 article » à l'accueil et sur la page du pôle). Notion le classait déjà dans ce pôle.
+  - Les blocs « Copier le texte WhatsApp / Voir le texte WhatsApp » sont retirés des pages Mécanique, Électricité, Informatique et Procédés (24 blocs), ainsi que la « Version courte pour WhatsApp » de l'article de veille. Le contenu des pages ne change pas. Les textes restent dans Notion ; copie de sauvegarde : textes-whatsapp-retires-du-site.md (dossier du projet et Drive, dossier Archive).
+- **Fichiers :** public/index.html, home_tpl.html, public/informatique/, public/instrumentation/, public/mecanique/, public/electricite/, public/procedes/, public/veille-fin-2026/, public/poles/.
+
+## 13/12/2026 à 8 h 22 · Audit complet du site et corrections
+- **Commit :** e225541
+- **Archive avant ces changements :** site-public-avant-audit-2026-12-13.zip (Drive Core & Nexus, dossier Archive, et dossier du projet).
+- **Pourquoi :** demande de Thierry du 13/12 : audit complet, cohérence avec Notion et les nouvelles règles, plus de couleur et de variété.
+- **Ce qui a changé :**
+  - **Rythme aligné sur les règles Notion** : accueil passé de « 3 rendez-vous » à 2 (lundi concept, jeudi étude de cas ou défi) ; le samedi « Votre retour » devient « Bonus · L'actu » (et certains samedis, une question à tous) ; compteur à 2.
+  - **Dates alignées sur le calendrier Notion** : la fatigue des métaux passe du lundi 14 décembre au lundi 8 février (nouvelle « Semaine 9 » sur la page Mécanique), avec un encadré « Lundi 14 décembre · L'actu du jour » à sa place ; sa phrase de fin annonce maintenant le Comet « à relire » (aussi dans le texte WhatsApp de la page).
+  - **Samedis retirés** : les modèles « retour d'expérience » restent sur les pages thème mais portent « en pause, sans date » ; les deux samedis gardés (2 et 30 janvier) deviennent « La question à tous ». Bandeau « Samedi : votre expérience » remplacé par « Certains samedis : une question à tous ».
+  - **Comet** : l'accueil disait « la leçon des hublots carrés » alors que la page explique que c'est une idée reçue (la fissure part d'une découpe d'antenne) : titre et quiz corrigés.
+  - **Une page par pôle** (structure voulue, comme dans Notion) : /poles/ et six pages /poles/…/ avec les thèmes, leur état, le nombre de sujets proposés et les dates du calendrier ; liens depuis les cartes de l'accueil, les pages thème et les pages « Bientôt ».
+  - **Sujets du catalogue Notion** affichés sur chaque page « Bientôt » (« Les sujets proposés »).
+  - **Intelligence artificielle** : marquée « 3 actus » à l'accueil et « Rubrique ouverte » sur sa page (elle disait « en préparation ») ; textes « ouvrira bientôt » corrigés pour IA et Veille.
+  - **Couleur et variété** : fonds de section colorés (rythme en jaune moutarde doux, « À la une » en bleu, deuxième article en violet), sections alternées sur les pages thème, dates en pastilles, bandeau de couleur des pôles en pied de page, en-têtes des pages « Bientôt » soulignés de la couleur du pôle, bandeau du haut des pages thème aux couleurs des pôles (il était rouge et bleu vifs).
+  - **Lisibilité** : vert du pôle Numérique et IA un peu plus foncé (#2A7262) pour que le texte sur fond vert clair passe le contraste minimum ; petites étiquettes passées de 11 à 12 px.
+  - Pied de page de l'accueil : liens « L'actu » et « Tous les pôles ».
+  - Non touchés : le carrousel de l'accueil et la page animée de la fatigue des métaux.
+- **Détail de l'audit :** AUDIT.md dans le dépôt.
+
+## 13/12/2026 à 8 h 27 · Accueil : planches plus colorées
+- **Ce qui a changé :** chaque planche du carrousel a maintenant un fond quadrillé à la couleur de son pôle, une pastille du pôle en couleur pleine et des dessins sur fond blanc qui ressortent.
+- **Pourquoi :** demande de Thierry, plus de couleur et de variété sur le site.
+- **Fichiers :** public/index.html, home_tpl.html.
+- **Commit :** 35e1d1c
+
+## 13/12/2026 à 8 h 21 · Accueil : carrousel de planches
+- **Ce qui a changé :** la grande planche fixe de l'accueil (« Planche 01 · Arbre étagé ») est remplacée par un carrousel de six planches, une par pôle, chacune liée à un thème : arbre étagé (fatigue des métaux), pompe centrifuge (cavitation), transport haute tension, cycle d'un automate, nœud papillon (analyse de risques), planning de projet (chemin critique). L'ancienne planche reste la planche 01, avec la légende « la fissure part d'ici » qui tient maintenant dans le cadre sur téléphone.
+- **Fonctionnement :** défilement automatique, pause au survol ou au toucher, points et flèches, rien ne bouge si le téléphone demande moins d'animations. La planche affichée en premier change toute seule chaque semaine.
+- **Pourquoi :** demande de Thierry, que l'accueil ne soit plus statique.
+- **Fichiers :** public/index.html, home_tpl.html.
+- **Commit :** e785093
+
+## 13/12/2026 à 7 h 38 · Page thème animée : la fatigue des métaux
+- **Ce qui a changé :** nouvelle page /mecanique/fatigue-des-metaux/ (schémas animés, courbe de Wöhler au curseur, cassure en trois étapes, trou et fente, sources citées) et un bouton vers elle sur la page Mécanique.
+- **Pourquoi :** demande de Thierry, du contenu animé qui explique vraiment chaque thème ; page pilote validée par lui avant mise en ligne.
+- **Fichiers :** public/mecanique/fatigue-des-metaux/index.html, public/mecanique/index.html.
+- **Commit :** 0bd2e50
+
+## 13/12/2026 à 7 h 59 · Vidéos des actus
+- **Ce qui a changé :** une vidéo YouTube sur chaque page d'actualité IA.
+- **Commit :** cf4902c
+
+## 13/12/2026 à 7 h 49 · L'actu du jour
+- **Ce qui a changé :** rubrique /actu/ et trois pages d'actualité IA (JPT, Huawei, China Petroleum News), liées depuis le thème Intelligence artificielle. Publié sur l'accord écrit de Thierry.
+- **Commit :** c7b5f6f
+
+## 13/12/2026 à 7 h 23 à 7 h 25 · Lien d'invitation WhatsApp
+- **Ce qui a changé :** les boutons « Rejoindre le groupe » ouvrent le lien d'invitation du groupe (c8ba0a1 est une simple fusion).
+- **Commit :** 1eea8a0, df3a778, c8ba0a1
+
+## 13/12/2026 à 7 h 19 · Note interne retirée
+- **Ce qui a changé :** une note de travail visible sous le bouton « Rejoindre » est retirée.
+- **Commit :** d311ae8
+
+## 13/12/2026 à 7 h 18 · Nouvelle version : six pôles
+- **Ce qui a changé :** accueil animé, organisation en six pôles et seize thèmes, pages « Bientôt » pour les thèmes pas encore ouverts.
+- **Commit :** e171f89
+
+## 13/12/2026 à 6 h 38 · Adresse du site dans les aperçus
+- **Ce qui a changé :** les aperçus de liens (image et titre affichés dans WhatsApp) pointent vers l'adresse Render.
+- **Commit :** c8f3ea8
+
+## 13/12/2026 à 6 h 31 · Première version du site
+- **Ce qui a changé :** accueil, quatre pages thème (Mécanique, Électricité, Informatique, Procédés), article de veille « Les innovations de fin 2026 », aperçus de liens.
+- **Commit :** 439e370
