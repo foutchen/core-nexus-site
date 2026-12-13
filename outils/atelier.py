@@ -8,6 +8,7 @@ import os, sys, html, cairosvg
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE); os.chdir(ROOT)
 from donnees_atelier import PROJETS, POLE, PARTIES, IMPRESSION_3D
+from donnees_atelier_af import AF, ILLUS, PHOTOS, src, fiche
 
 BASE = "https://core-nexus-tkzi.onrender.com"
 E = lambda s: html.escape(s, quote=True)
@@ -52,6 +53,14 @@ pre.code{background:#111418;color:#EEF1F3;border-radius:16px;padding:18px 20px;o
 .pj span.d{color:var(--sec);font-size:16px;line-height:1.45}
 .pj small{font-weight:600;font-size:14px;color:var(--pc);margin-top:auto}
 .note{font-size:15.5px;color:var(--sec)}
+
+/* analyse fonctionnelle et photos */
+.af3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}.af3 div{border:2px solid var(--ink,#111418);border-radius:10px;padding:14px 16px;background:#fff}.af3 span{display:block;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:#5A6570;font-weight:600}.af3 b{display:block;margin-top:6px;line-height:1.3}
+.chn{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin:10px 0 22px}.chn div{flex:1 1 150px;border:2px solid var(--ink,#111418);border-radius:10px;padding:10px 12px;background:#fff;position:relative}.chn div b{display:block;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;color:var(--pc,#8A6200)}.chn div span{display:block;margin-top:4px;line-height:1.3}.chn i{align-self:center;font-style:normal;font-weight:700;color:#5A6570}
+.chn.en div{background:#FBF6E6}
+.ph{margin:22px 0 0}.ph img{display:block;width:100%;max-height:520px;object-fit:cover;border-radius:12px;border:2px solid var(--ink,#111418);background:#E7ECEF}.ph figcaption,.phs figcaption{font-size:.86rem;color:#5A6570;margin-top:8px;line-height:1.4}.ph figcaption a,.phs figcaption a{color:inherit}
+.phs{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:22px}.phs figure{margin:0}.phs img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;border:2px solid var(--ink,#111418);background:#E7ECEF}
+@media(max-width:640px){.af3{grid-template-columns:1fr}.chn i{display:none}}
 """
 
 def og_png(path, kicker, title, col):
@@ -121,6 +130,31 @@ def croquis(c, aria):
     s += f'<path class="lc thick" d="M60 286l10 10 20-22"/><text x="102" y="294" class="sk">{E(c["note"])}</text>'
     return f'<div class="sheet"><svg viewBox="0 0 480 340" role="img" aria-label="{E(aria)}">{s}</svg><span class="tag">Croquis Core &amp; Nexus</span></div>'
 
+def photo(k, leg, cls=''):
+    a, lic = PHOTOS[k][1], PHOTOS[k][2]
+    return (f'<figure{cls}><img src="{E(src(k))}" alt="{E(leg)}" loading="lazy" referrerpolicy="no-referrer">'
+            f'<figcaption>{E(leg)} <a href="{E(fiche(k))}" rel="noopener">Photo : {E(a)}, {E(lic)}, Wikimedia Commons</a></figcaption></figure>')
+
+def chaine(blocs, cls=''):
+    return f'<div class="chn{cls}">' + '<i>→</i>'.join(f'<div><b>{E(a)}</b><span>{E(b)}</span></div>' for a, b in blocs) + '</div>'
+
+def bloc_af(p):
+    a = AF[p['code']]; il = ILLUS[p['code']]
+    fini = (f'<h3>À quoi ça ressemble</h3>' + photo(il['fini'][0], il['fini'][1], ' class="ph"')
+            + '<p class="note">Photo d\'une réalisation comparable, pour donner l\'idée du résultat. Ce n\'est pas le montage exact de ce projet.</p>') if il['fini'] else ''
+    en = (f'<h3>La chaîne d\'énergie</h3><p>Elle fournit la puissance, de la source jusqu\'à l\'action.</p>' + chaine(a['energie'], ' en')) if a['energie'] else ''
+    return (f'<section class="blk p" id="af"><div class="wrap"><div class="col"><h2>L\'analyse fonctionnelle</h2>'
+            f'<p>Avant de choisir un composant, l\'ingénieur écrit ce que le produit doit <b>faire</b>. Trois questions suffisent pour poser le besoin.</p>'
+            f'<div class="af3"><div><span>À qui rend-il service ?</span><b>{E(a["qui"])}</b></div><div><span>Sur quoi agit-il ?</span><b>{E(a["quoi"])}</b></div><div><span>Dans quel but ?</span><b>{E(a["but"])}</b></div></div>'
+            f'<h3>Les fonctions à remplir</h3><p>FP : fonction principale, la raison d\'être du produit. FC : fonction contrainte, ce que le produit doit respecter.</p>'
+            + table(("Repère", "Fonction", "Critère de réussite"), [(E(x), E(y), E(z)) for x, y, z in a['fonctions']])
+            + f'<h3>La chaîne d\'information</h3><p>Chaque fonction est confiée à un composant : c\'est ce qui justifie la liste du matériel.</p>' + chaine(a['info'])
+            + en + fini + '</div></div></section>\n')
+
+def bloc_comp(p):
+    il = ILLUS[p['code']]
+    return '<div class="phs">' + ''.join(photo(k, l) for k, l in il['comp']) + '</div><p class="note">Photos réelles de composants du même type. Votre exemplaire peut différer légèrement selon le vendeur.</p>'
+
 def lien(code, txt):
     if code == '3D':
         return (f'<a href="{IMPRESSION_3D}" style="--lc:#2F5D8A"><span class="t">Pôle Mécanique · impression 3D</span>'
@@ -144,7 +178,7 @@ for p in PROJETS:
     os.makedirs(f'public/{slug}', exist_ok=True)
     title = f"{p['titre']} · Atelier · Core & Nexus"
     og_png(f'public/{slug}/apercu.png', f"Atelier {p['code']} · {part[1]}", p['titre'], col)
-    toc = [('concept', 'Le concept'), ('datasheet', 'La datasheet'), ('materiel', 'Matériel'), ('cablage', 'Câblage'), ('etapes', 'Étapes')]
+    toc = [('concept', 'Le concept'), ('af', 'Analyse fonctionnelle'), ('datasheet', 'La datasheet'), ('materiel', 'Matériel'), ('cablage', 'Câblage'), ('etapes', 'Étapes')]
     if p['code_titre']: toc.append(('code', 'Code'))
     toc += [('pieges', 'Pièges'), ('liens', 'Projets liés'), ('sources', 'Sources')]
     nav = "".join(f'<a href="#{a}">{b}</a>' for a, b in toc)
@@ -157,10 +191,10 @@ for p in PROJETS:
     pg = head(slug, title, p['lede'], col, tint) + top(f"Atelier · {part[1]}", '/atelier/') + f"""<header class="hero grid"><div class="wrap"><div><p class="kick">Atelier {p['code']} · {E(part[1])} · Pôle {p['pole']:02d}</p><h1>{E(p['titre'])}</h1><p class="q">{E(p['sous'])}</p><p class="lede">{E(p['lede'])}</p><div class="meta"><span>Niveau : {E(p['niveau'])}</span><span>Durée : {E(p['duree'])}</span></div><nav class="toc" aria-label="Sommaire">{nav}</nav></div>{croquis(p['croquis'], p['carte'])}</div></header>
 <main>
 <section class="blk" id="concept"><div class="wrap"><div class="col def">{warn}<h2>{E(p['concept_titre'])}</h2>{"".join(f"<p>{x}</p>" for x in p['concept'])}{fx}<div class="img"><span>L'image à retenir</span><p>{E(p['image'])}</p></div></div></div></section>
-<section class="blk p" id="datasheet"><div class="wrap"><div class="col"><h2>La datasheet de la semaine : {E(p['ds_nom'])}</h2><p>{E(p['ds_intro'])}</p>{table(("Ligne de la fiche", "Valeur", "Ce que ça veut dire pour le montage"), [(E(a), E(b), E(c)) for a, b, c in p['ds']], val=True)}<p class="note">Valeurs relevées dans la fiche du fabricant, citée en sources. Avant d'acheter ou de câbler, relire la fiche de votre exemplaire : les modules varient d'un vendeur à l'autre.</p></div></div></section>
-<section class="blk" id="materiel"><div class="wrap"><div class="col"><h2>Le matériel</h2><ul class="mat">{"".join(f"<li>{E(x)}</li>" for x in p['materiel'])}</ul></div></div></section>
-<section class="blk p" id="cablage"><div class="wrap"><div class="col"><h2>Le câblage</h2>{table(p['cablage_tetes'], [(E(a), E(b), E(c)) for a, b, c in p['cablage']])}<p class="note">Toujours câbler hors tension, puis vérifier l'alimentation et la masse avant de brancher.</p></div></div></section>
-<section class="blk" id="etapes"><div class="wrap"><h2>Le projet, étape par étape</h2><ol class="steps">{"".join(f"<li><b>{i}</b><h3>{E(a)}</h3><p>{E(b)}</p></li>" for i, (a, b) in enumerate(p['etapes'], 1))}</ol></div></section>
+{bloc_af(p)}<section class="blk" id="datasheet"><div class="wrap"><div class="col"><h2>La datasheet de la semaine : {E(p['ds_nom'])}</h2><p>{E(p['ds_intro'])}</p>{table(("Ligne de la fiche", "Valeur", "Ce que ça veut dire pour le montage"), [(E(a), E(b), E(c)) for a, b, c in p['ds']], val=True)}<p class="note">Valeurs relevées dans la fiche du fabricant, citée en sources. Avant d'acheter ou de câbler, relire la fiche de votre exemplaire : les modules varient d'un vendeur à l'autre.</p></div></div></section>
+<section class="blk p" id="materiel"><div class="wrap"><div class="col"><h2>Le matériel</h2><ul class="mat">{"".join(f"<li>{E(x)}</li>" for x in p['materiel'])}</ul>{bloc_comp(p)}</div></div></section>
+<section class="blk" id="cablage"><div class="wrap"><div class="col"><h2>Le câblage</h2>{table(p['cablage_tetes'], [(E(a), E(b), E(c)) for a, b, c in p['cablage']])}<p class="note">Toujours câbler hors tension, puis vérifier l'alimentation et la masse avant de brancher.</p></div></div></section>
+<section class="blk p" id="etapes"><div class="wrap"><h2>Le projet, étape par étape</h2><ol class="steps">{"".join(f"<li><b>{i}</b><h3>{E(a)}</h3><p>{E(b)}</p></li>" for i, (a, b) in enumerate(p['etapes'], 1))}</ol></div></section>
 {code}<section class="blk{'' if p['code_titre'] else ' p'}" id="pieges"><div class="wrap"><div class="col"><h2>Les pièges à éviter</h2><ul class="lst">{"".join(f"<li>{x}</li>" for x in p['pieges'])}</ul></div></div></section>
 <section class="blk{' p' if p['code_titre'] else ''}" id="liens"><div class="wrap"><h2>Ce projet est lié à…</h2><p>L'atelier sépare l'électronique et la mécanique, mais les projets se répondent : voici ce que celui-ci partage avec les autres.</p><div class="lk">{"".join(lien(c, E(t)) for c, t in p['liens'])}</div></div></section>
 <section class="blk{'' if p['code_titre'] else ' p'}" id="sources"><div class="wrap"><div class="col"><h2>Sources et tutoriels de référence</h2><ol class="srcs">{"".join(f'<li>{E(a)}. <a href="{E(u)}" rel="noopener">Voir la source</a></li>' for a, u in p['sources'])}</ol><p class="small">Ce projet s'appuie sur les tutoriels et les fiches techniques ci-dessus (consultés en décembre 2026). Les calculs servent à montrer la méthode : pour un montage réel, la fiche technique de vos composants fait foi.</p><div class="ask"><p>{E(p['question'])}</p><a href="/#rejoindre">En parler dans le groupe WhatsApp</a></div></div></div></section>
@@ -193,3 +227,10 @@ pg = head('atelier', title, desc, '#8A6200', '#F4EAD0', 'website') + top("L'atel
 """ + FOOT
 open('public/atelier/index.html', 'w', encoding='utf-8').write(pg)
 print('atelier ok :', len(PROJETS), 'projets')
+
+# ---------- planche des photos de l'atelier (crédits) ----------
+os.makedirs('public/atelier/photos', exist_ok=True)
+cells = ''.join(f'<figure><img src="{E(src(k))}" alt="{E(k)}" loading="lazy" referrerpolicy="no-referrer"><figcaption><b>{E(k)}</b> · <a href="{E(fiche(k))}">{E(PHOTOS[k][1])}, {E(PHOTOS[k][2])}</a></figcaption></figure>' for k in PHOTOS)
+open('public/atelier/photos/index.html', 'w', encoding='utf-8').write(
+    head('atelier/photos', "Crédits photos de l'atelier · Core & Nexus", "Les photos de la rubrique Atelier, leurs auteurs et leurs licences (Wikimedia Commons).", '#8A6200', '#FBF6E6')
+    + top('Atelier · Crédits photos', '/atelier/') + f'<main><section class="blk"><div class="wrap"><h1>Crédits photos de l\'atelier</h1><p>Toutes ces photos viennent de Wikimedia Commons, sous licence libre. Un clic sur le crédit ouvre la fiche de la photo.</p><div class="phs">{cells}</div></div></section></main>' + FOOT)

@@ -1,0 +1,127 @@
+"""Rubrique Atelier : analyse fonctionnelle et photos réelles (Wikimedia Commons) de chaque projet.
+AF[code] = besoin (à qui, sur quoi, dans quel but), fonctions (repère, énoncé, critère), chaîne d'information, chaîne d'énergie.
+PHOTOS[id] = (chemin Commons, auteur, licence) ; ILLUS[code] = photo du projet fini + photos des composants."""
+W = 'https://thumb.wikimedia.org/wikipedia/commons/thumb/'
+U = 'https://upload.wikimedia.org/wikipedia/commons/'
+C = 'https://commons.wikimedia.org/wiki/File:'
+PHOTOS = {
+ 'esp32': ('c/c2/ESP32_Dev_Board.jpg', 'Edwiyanto', 'CC BY-SA 4.0'),
+ 'bme280': ('0/01/SparkFun_Atmospheric_Sensor_Breakout_-_BME280_13676.jpg', 'SparkFun', 'CC BY 2.0'),
+ 'wroom': ('3/33/Espressif_ESP-WROOM-32_Wi-Fi_%26_Bluetooth_Module.jpg', 'Brian Krent', 'CC BY-SA 4.0'),
+ 'arduino': ('3/38/Arduino_Uno_-_R3.jpg', 'SparkFun Electronics', 'CC BY 2.0'),
+ 'acs712': ('7/7f/SparkFun_ACS712_HallSensor_08882-01.jpg', 'SparkFun', 'CC BY 2.0'),
+ 'relais': ('5/56/SRD-05VDC-SL-C_5V_one-channel_relay_module.jpg', 'Suyash Dwivedi', 'CC BY-SA 4.0'),
+ 'sg90': ('4/4d/Tower_Pro_SG90_micro_servo_motor.jpg', 'Suyash Dwivedi', 'CC BY-SA 4.0'),
+ 'nema': ('8/83/Nema_17_Stepper_Motor.jpg', 'oomlout', 'CC BY-SA 2.0'),
+ 'cncshield': ('4/4c/Arduino_UNO_compatible_board%2C_CNC_shield_stepper_motor_controller%2C_and_a_NEMA_17_stepper_motor.jpg', 'DotEagle', 'CC BY-SA 4.0'),
+ 'hc05': ('a/aa/Arduino_UNO_%2B_HC-SR04_%2B_HC_05_%2B_breadboard_-_side_view_00.jpg', 'Pradana Aumars', 'CC BY-SA 4.0'),
+ 'loadcell1': ('3/35/CTD_miniature_load_cell.jpg', 'Daraceleste', 'CC BY-SA 4.0'),
+ 'xiao': ('4/48/Hardware_PXL_20230709_110417736.PORTRAIT_%2853033849293%29.jpg', 'Thomas Amberg', 'CC BY-SA 2.0'),
+ 'f_e1': ('2/22/Arduino_uno_diy_lcd_weather_station.jpg', 'Crackopl', 'CC BY-SA 3.0'),
+ 'f_e2': ('c/cb/15663-SparkFun_Thing_Plus_-_ESP32_WROOM-03.jpg', 'SparkFun Electronics', 'CC BY 2.0'),
+ 'f_e3': ('7/75/Generic_Chinese_wall_power_meter_for_Schuko_plug_%281%29.jpg', 'Retired electrician', 'CC0'),
+ 'f_m1': ('a/af/Installation_of_the_Dust_Collector_at_PHNSY_IMF_%289362035846%29.jpg', 'NAVFAC', 'CC BY 2.0'),
+ 'f_m2': ('3/38/A_DIY_CNC_Machine_Router.jpg', 'Saakhtani Co.', 'CC BY-SA 4.0'),
+ 'f_m3': ('e/e3/Dobot-_A_Robot_arm.png', 'DangerAlpha', 'CC0'),
+ 'f_m4': ('b/b4/Digital_kitchen_scale_KE_901-0329.jpg', 'Raimond Spekking', 'CC BY-SA 4.0'),
+}
+PETITES = {'bme280', 'arduino', 'acs712', 'f_e2', 'wroom', 'loadcell1'}   # originaux de moins de 960 px de large : on sert l'original
+
+def src(k, w=960):
+    p = PHOTOS[k][0]
+    return U + p if k in PETITES else f"{W}{p}/{w}px-{p.split('/')[-1]}"
+def fiche(k): return C + PHOTOS[k][0].split('/')[-1]
+
+# code: {'fini': (id, légende) ou None, 'comp': [(id, légende), ...]}
+ILLUS = {
+ 'E1': {'fini': ('f_e1', "Une station météo d'amateur à base d'Arduino : le même principe, avec un écran à la place de la page web."),
+        'comp': [('esp32', 'Une carte de développement ESP32'), ('bme280', 'Un module BME280 (ici la version SparkFun)')]},
+ 'E2': {'fini': ('f_e2', "Une carte ESP32 du commerce : c'est ce type de résultat que l'on vise, en plus simple."),
+        'comp': [('wroom', 'Le module ESP32-WROOM-32, à souder sur la carte'), ('esp32', 'La carte de développement que la nouvelle carte remplace')]},
+ 'E3': {'fini': ('f_e3', "Un wattmètre de prise du commerce : notre montage fait la même mesure, et l'envoie en plus à la maison connectée."),
+        'comp': [('esp32', 'Une carte de développement ESP32')]},
+ 'E4': {'fini': None, 'comp': [('xiao', 'Deux cartes miniatures XIAO, dont une avec caméra'), ('relais', 'Un module relais à un canal')]},
+ 'M1': {'fini': ('f_m1', "Un dépoussiéreur industriel en cours d'installation : le grand frère de l'aspiration d'atelier."),
+        'comp': [('arduino', 'Un Arduino Uno R3'), ('acs712', 'Un capteur de courant ACS712 (module SparkFun)'), ('relais', 'Un module relais à un canal'), ('sg90', 'Un micro-servomoteur SG90')]},
+ 'M2': {'fini': ('f_m2', "Une fraiseuse CNC construite par un amateur."),
+        'comp': [('cncshield', 'Arduino Uno, carte CNC Shield et moteur NEMA 17'), ('nema', 'Un moteur pas à pas NEMA 17')]},
+ 'M3': {'fini': ('f_m3', "Un petit bras robot de bureau."),
+        'comp': [('arduino', 'Un Arduino Uno R3'), ('sg90', 'Un micro-servomoteur SG90'), ('hc05', 'Un montage Arduino Uno avec capteurs à ultrasons et module Bluetooth HC-05')]},
+ 'M4': {'fini': ('f_m4', "Une balance de cuisine du commerce : à l'intérieur, la même cellule de charge que dans notre montage."),
+        'comp': [('esp32', 'Une carte de développement ESP32'), ('loadcell1', 'Des cellules de charge miniatures')]},
+}
+
+def af(qui, quoi, but, fonctions, info, energie=None):
+    return dict(qui=qui, quoi=quoi, but=but, fonctions=fonctions, info=info, energie=energie)
+
+AF = {
+ 'E1': af("L'habitant, le jardinier, le curieux", "L'air ambiant (température, humidité, pression)",
+          "Connaître les conditions de l'air, à distance, sur son téléphone",
+          [('FP1', "Mesurer la température, l'humidité et la pression de l'air", '±1 °C · ±3 % · ±1 hPa (fiche Bosch)'),
+           ('FP2', 'Afficher les mesures sur un téléphone', 'Page web lisible, rafraîchie toutes les quelques secondes'),
+           ('FC1', "S'alimenter simplement", 'Un chargeur USB 5 V'),
+           ('FC2', 'Respecter les limites du capteur', '3,3 V sur le BME280, jamais 5 V'),
+           ('FC3', "Rester à la portée d'un débutant", 'Une soirée, 4 fils, moins de 15 €')],
+          [('Acquérir', 'Capteur BME280'), ('Traiter', 'ESP32 (programme Arduino)'), ('Communiquer', 'Wi-Fi, page web')]),
+ 'E2': af('Le bricoleur qui a un montage sur plaque d\'essai', 'Le montage de la station météo (E1)',
+          'En faire une carte solide, compacte et reproductible',
+          [('FP1', 'Relier les composants sans fils volants', 'Schéma vérifié (ERC) et routage vérifié (DRC) sans erreur'),
+           ('FP2', 'Alimenter le microcontrôleur en 3,3 V', 'Régulateur et condensateurs de découplage au plus près'),
+           ('FC1', 'Être fabricable par un service en ligne', 'Pistes et perçages aux tolérances standard du fabricant'),
+           ('FC2', 'Laisser rayonner l\'antenne', 'Zone sans cuivre sous l\'antenne (guide Espressif)'),
+           ('FC3', 'Se souder à la main', 'Boîtiers assez gros, fer à panne fine')],
+          [('Acquérir', 'Capteur BME280 sur la carte'), ('Traiter', 'Module ESP32-WROOM-32E'), ('Communiquer', 'Wi-Fi, connecteur USB')],
+          [('Alimenter', 'USB 5 V'), ('Distribuer', 'Régulateur 3,3 V'), ('Protéger', 'Condensateurs de découplage')]),
+ 'E3': af('Les occupants du logement', "La consommation électrique d'un circuit",
+          'Savoir ce que consomme un appareil, et quand',
+          [('FP1', 'Mesurer tension, courant, puissance et énergie', 'Plages et précision de la fiche du PZEM-004T'),
+           ('FP2', 'Transmettre les mesures à la maison connectée', 'Valeurs visibles dans Home Assistant'),
+           ('FC1', 'Protéger les personnes du 230 V', 'Boîtier isolant fermé, travail hors tension'),
+           ('FC2', 'Ne pas couper le circuit mesuré', 'Tore de mesure autour du fil'),
+           ('FC3', 'Fonctionner en continu', 'Alimentation USB permanente')],
+          [('Acquérir', 'Module PZEM-004T et son tore'), ('Traiter', 'ESP32 (ESPHome)'), ('Communiquer', 'Wi-Fi vers Home Assistant')]),
+ 'E4': af("L'utilisateur, les mains prises", 'Une lampe ou un appareil',
+          'Le commander à la voix, sans Internet',
+          [('FP1', 'Reconnaître un mot-clé prononcé', 'Taux de reconnaissance mesuré sur des essais réels'),
+           ('FP2', "Commander l'appareil", 'Relais ou LED qui bascule'),
+           ('FC1', 'Fonctionner sans connexion', 'Le modèle tourne dans la carte'),
+           ('FC2', 'Tenir dans la mémoire de la carte', 'Modèle de quelques dizaines de kilo-octets'),
+           ('FC3', 'Éviter les déclenchements parasites', 'Seuil de confiance réglé par essais')],
+          [('Acquérir', 'Microphone de la carte'), ('Traiter', 'ESP32-S3 et modèle Edge Impulse'), ('Communiquer', 'LED témoin')],
+          [('Alimenter', 'USB-C 5 V'), ('Distribuer', 'Relais 3,3 V'), ('Convertir', 'Lampe')]),
+ 'M1': af('Le menuisier', "Les copeaux et la poussière de l'atelier",
+          "Aspirer à la source, sans y penser, dès qu'une machine démarre",
+          [('FP1', "Détecter le démarrage d'une machine", "Seuil de courant réglé au-dessus du bruit de mesure"),
+           ('FP2', "Mettre en route l'aspirateur et ouvrir la bonne vanne", 'Démarrage en moins de 2 secondes'),
+           ('FP3', "Prolonger l'aspiration après l'arrêt", 'Quelques secondes pour vider les tuyaux'),
+           ('FC1', 'Isoler la commande du 230 V', 'Capteur isolé, relais adapté au courant de l\'aspirateur'),
+           ('FC2', 'Résister à la poussière', 'Boîtier fermé')],
+          [('Acquérir', 'Capteur de courant ACS712'), ('Traiter', 'Arduino'), ('Communiquer', 'Voyant')],
+          [('Alimenter', 'Secteur 230 V et 5 V séparé'), ('Distribuer', 'Relais'), ('Convertir', "Moteur de l'aspirateur, servomoteurs"), ('Transmettre', 'Vannes à guillotine')]),
+ 'M2': af('Le menuisier, le maquettiste', 'Une plaque de bois',
+          'La découper et la graver selon un dessin numérique',
+          [('FP1', "Déplacer l'outil sur trois axes", 'Pas par millimètre calculé et vérifié à la règle'),
+           ('FP2', 'Exécuter un programme G-code', 'GRBL sur Arduino'),
+           ('FC1', 'Protéger l\'opérateur', "Arrêt d'urgence, lunettes, fraise à l'arrêt pour tout réglage"),
+           ('FC2', 'Rester rigide', 'Châssis qui ne fléchit pas sous l\'effort de coupe'),
+           ('FC3', 'Protéger les moteurs', 'Courant des pilotes réglé selon la fiche')],
+          [('Acquérir', 'Fins de course'), ('Traiter', 'Arduino et GRBL'), ('Communiquer', 'USB vers l\'ordinateur')],
+          [('Alimenter', 'Alimentation 12 ou 24 V'), ('Distribuer', 'Pilotes A4988'), ('Convertir', 'Moteurs pas à pas'), ('Transmettre', 'Vis ou courroies')]),
+ 'M3': af("L'apprenti roboticien", 'De petits objets',
+          'Les saisir, les déplacer, et rejouer le mouvement',
+          [('FP1', 'Positionner la pince dans l\'espace', '6 articulations, 6 servomoteurs'),
+           ('FP2', 'Obéir au téléphone', 'Bluetooth, application du tutoriel'),
+           ('FP3', 'Enregistrer et rejouer une séquence', 'Positions mémorisées'),
+           ('FC1', 'Porter la charge', 'Couple des servos supérieur au couple calculé'),
+           ('FC2', 'Alimenter les servos sans faire redémarrer l\'Arduino', 'Alimentation 5 V séparée, plusieurs ampères')],
+          [('Acquérir', 'Consignes du téléphone'), ('Traiter', 'Arduino'), ('Communiquer', 'Module Bluetooth HC-05')],
+          [('Alimenter', 'Alimentation 5 V'), ('Distribuer', 'Signaux de commande des servos'), ('Convertir', 'Servomoteurs'), ('Transmettre', 'Bras imprimés en 3D, pince')]),
+ 'M4': af('Le cuisinier, le bricoleur, l\'expéditeur de colis', 'Un objet à peser',
+          'Connaître sa masse, et la retrouver sur son téléphone',
+          [('FP1', 'Mesurer une masse', 'Étalonnage avec une masse connue'),
+           ('FP2', 'Afficher et transmettre la mesure', 'Page web ou écran'),
+           ('FC1', 'Remettre à zéro (tare)', 'Un bouton ou une commande'),
+           ('FC2', 'Rester stable', 'Moyenne de plusieurs lectures, montage rigide'),
+           ('FC3', 'Ne pas dépasser la capacité', 'Cellule de 1 à 5 kg selon l\'usage')],
+          [('Acquérir', 'Cellule de charge et HX711'), ('Traiter', 'ESP32'), ('Communiquer', 'Wi-Fi, page web')]),
+}

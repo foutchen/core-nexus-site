@@ -6,6 +6,12 @@
 
 Site : https://core-nexus-tkzi.onrender.com · Dépôt : foutchen/core-nexus-site · Hébergement : Render (site statique).
 
+## 13/12/2026, 23 h 10 · Atelier : analyse fonctionnelle et photos réelles
+- Chaque page /atelier/<projet>/ gagne une section « L'analyse fonctionnelle » (besoin en trois questions, fonctions FP/FC avec critères, chaîne d'information, chaîne d'énergie) et des photos réelles : une réalisation comparable au projet fini (sauf E4, aucune photo libre trouvée) et les composants dans « Le matériel ».
+- Photos Wikimedia Commons sous licence libre, vues une par une avant mise en ligne, crédit sous chaque photo. Planche complète : /atelier/photos/.
+- Pourquoi : demande de Thierry (photo réaliste du projet fini, approche d'analyse fonctionnelle, photos réelles des composants).
+- Fichiers : outils/atelier.py, outils/donnees_atelier_af.py (nouveau). Commits 1494a7e (planche) et le suivant.
+
 ## 13/12/2026 · Mécanique : rubrique « L'impression 3D »
 - Nouvelle section sur /mecanique/ (FR et EN) : concept « L'impression 3D : fabriquer couche par couche » (procédés, avantages, anisotropie et fatigue) et étude de cas « La buse de carburant du moteur LEAP » (GE : 20 pièces → 1, -25 % de masse).
 - Trois croquis animés, cinq photos réelles (Wikimedia Commons, licences libres, crédits sous chaque photo), deux vidéos (ASME, GE Aviation), encadré de liens vers les projets de l'atelier qui utilisent des pièces imprimées (E1, M1, M3, M4).
