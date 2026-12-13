@@ -7,7 +7,7 @@
 Site : https://core-nexus-tkzi.onrender.com · Dépôt : foutchen/core-nexus-site · Hébergement : Render (site statique).
 
 ## 13/12/2026 à 16 h 47 · Septième pôle « Architecture »
-- **Commit :** (voir l'entrée suivante du journal ou `git log`)
+- **Commit :** fb3cea1
 - **Pourquoi :** Thierry a demandé d'ajouter l'architecture comme septième pôle (« Oui, septième pôle »).
 - **Ce qui change :**
   - Nouveau pôle 07 « Architecture » (couleur bordeaux #8B3A4E) : page /poles/architecture/, et 2 thèmes de départ : /architecture-bioclimatique/ (« Architecture bioclimatique et confort tropical ») et /bim-et-plans/ (« Du plan d'architecte au plan d'exécution (BIM) »), marqués « Bientôt ».
