@@ -7,7 +7,7 @@
 Site : https://core-nexus-tkzi.onrender.com · Dépôt : foutchen/core-nexus-site · Hébergement : Render (site statique).
 
 ## 13/12/2026 à 20 h 30 · Série « Concevoir un R+2 à Pointe-Noire » : sommaire et épisode 1
-- **Commit :** (voir le commit « Série R+2 : sommaire et épisode 1 »)
+- **Commit :** f38483d
 - **Pourquoi :** demande de Thierry (appel du 13/12) : une série d'articles, un par semaine, qui suit un même immeuble R+2 de la conception de l'architecte au calcul béton armé (BAEL 91 et Eurocode 2), puis la plomberie, la climatisation et l'électricité, avec plans, feuilles de calcul et livrables comparés (Afrique centrale, France, États-Unis).
 - **Ce qui change :**
   - Nouvelle page /serie-r-plus-2/ (sommaire des 13 épisodes ; les épisodes à venir sont marqués « À venir », sans lien) et sa version anglaise /en/serie-r-plus-2/.
