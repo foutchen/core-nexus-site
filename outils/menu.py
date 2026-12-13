@@ -82,7 +82,7 @@ var sw=swOk?'<a class="cnm-lang" href="'+esc(other)+location.hash+'" hreflang="'
 var nav='<ul class="cnm-ul">'+items.map(function(it,i){
   if(it.u)return '<li>'+link(it.u,it.t,'cnm-top')+'</li>';
   return '<li class="cnm-dd'+(it.wide?' wide':'')+'"><button type="button" class="cnm-top" aria-expanded="false" aria-controls="cnm-p'+i+'">'+esc(it.t)+'<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg></button><div class="cnm-panel" id="cnm-p'+i+'">'+it.html+'</div></li>'}).join('')+'</ul>';
-var bar=document.createElement('header');bar.id='cnm';
+var bar=document.createElement('div');bar.id='cnm';bar.setAttribute('role','banner');
 bar.innerHTML='<div class="cnm-in"><a class="cnm-brand" href="'+(en?'/en/':'/')+'"><img src="/logo.png" alt="" width="36" height="36"><span><b>Core &amp; Nexus</b><small>ENGINEERING COMMUNITY</small></span></a>'
  +'<nav class="cnm-nav" id="cnm-nav" aria-label="'+(en?'Main menu':'Menu principal')+'">'+nav+'</nav>'
  +sw+'<a class="cnm-join" href="'+(en&&D.en.indexOf('/en/')>=0?'/en/':'/')+'#rejoindre">'+esc(T.join)+'</a>'
@@ -92,12 +92,15 @@ var burger=bar.querySelector('.cnm-burger'),navEl=bar.querySelector('.cnm-nav');
 var dds=[].slice.call(bar.querySelectorAll('.cnm-dd'));
 var desk=window.matchMedia('(min-width: 980px)');
 function closeAll(ex){dds.forEach(function(d){if(d!==ex){d.classList.remove('open');d.querySelector('button').setAttribute('aria-expanded','false')}})}
-dds.forEach(function(d){var b=d.querySelector('button'),t;
- b.addEventListener('click',function(){var o=!d.classList.contains('open');closeAll(d);d.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false')});
- d.addEventListener('mouseenter',function(){if(!desk.matches)return;clearTimeout(t);closeAll(d);d.classList.add('open');b.setAttribute('aria-expanded','true')});
- d.addEventListener('mouseleave',function(){if(!desk.matches)return;t=setTimeout(function(){d.classList.remove('open');b.setAttribute('aria-expanded','false')},180)});
+function setOpen(d,o){d.classList.toggle('open',o);d.querySelector('button').setAttribute('aria-expanded',o?'true':'false')}
+dds.forEach(function(d){var b=d.querySelector('button'),t,hov=0;
+ /* toucher ou clic : ouvre / ferme. Si la souris vient d'ouvrir le sous-menu au survol, le clic le laisse ouvert. */
+ b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var o=d.classList.contains('open');if(o&&hov&&Date.now()-hov<1500){hov=0;return}hov=0;closeAll(d);setOpen(d,!o)});
+ /* survol : seulement avec une vraie souris sur grand écran (jamais au toucher) */
+ d.addEventListener('pointerenter',function(e){if(e.pointerType!=='mouse'||!desk.matches)return;clearTimeout(t);if(!d.classList.contains('open')){closeAll(d);setOpen(d,true);hov=Date.now()}});
+ d.addEventListener('pointerleave',function(e){if(e.pointerType!=='mouse'||!desk.matches)return;t=setTimeout(function(){setOpen(d,false);hov=0},250)});
 });
-burger.addEventListener('click',function(){var o=!bar.classList.contains('mob-open');bar.classList.toggle('mob-open',o);burger.setAttribute('aria-expanded',o?'true':'false');burger.setAttribute('aria-label',o?T.close:T.menu);document.documentElement.classList.toggle('cnm-lock',o)});
+burger.addEventListener('click',function(e){e.stopPropagation();var o=!bar.classList.contains('mob-open');bar.classList.toggle('mob-open',o);burger.setAttribute('aria-expanded',o?'true':'false');burger.setAttribute('aria-label',o?T.close:T.menu);document.documentElement.classList.toggle('cnm-lock',o)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){var op=bar.querySelector('.cnm-dd.open');closeAll();if(op)op.querySelector('button').focus();if(bar.classList.contains('mob-open')){burger.click();burger.focus()}}});
 document.addEventListener('click',function(e){if(!bar.contains(e.target))closeAll()});
 bar.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(a&&bar.classList.contains('mob-open')&&a.getAttribute('href').indexOf('#')>=0){burger.click()}});
@@ -110,8 +113,15 @@ CSS = r"""/* Menu commun Core & Nexus : généré par outils/menu.py */
 html.cnm .cnbar,html.cnm body>div.top,html.cnm body>header.top{display:none!important}
 html.cnm{scroll-padding-top:84px}
 html.cnm nav.scroll{top:68px!important;z-index:50}
-#cnm{position:sticky;top:0;z-index:100;background:rgba(238,241,243,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:2px solid #111418;font-family:Fredoka,system-ui,sans-serif;color:#111418}
+#cnm{position:sticky;top:0;z-index:1000;background:#EEF1F3;border-bottom:2px solid #111418;font-family:Fredoka,system-ui,sans-serif;color:#111418}
+#cnm{padding:0;margin:0;color:#111418;background-image:none;font-size:16px;line-height:1.4;text-align:left}
 #cnm *{box-sizing:border-box}
+#cnm div,#cnm nav,#cnm ul,#cnm li,#cnm p,#cnm span,#cnm small,#cnm b{margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;list-style:none;min-height:0;gap:0;transform:none;font:inherit;color:inherit;max-width:none}
+#cnm li,#cnm div,#cnm nav,#cnm p{display:block}
+#cnm li::before,#cnm li::after,#cnm ul::before{content:none;display:none}
+#cnm button{min-height:0;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;font:inherit;color:inherit;transform:none}
+#cnm a{color:#111418}
+#cnm svg{max-width:none}
 #cnm .cnm-in{max-width:1240px;margin:0 auto;padding:0 max(14px,3vw);height:66px;display:flex;align-items:center;gap:14px}
 #cnm a{color:#111418;text-decoration:none}
 #cnm .cnm-brand{display:flex;align-items:center;gap:10px;margin-right:auto;flex:none}
@@ -154,7 +164,7 @@ html.cnm nav.scroll{top:68px!important;z-index:50}
 @media(max-width:979px){
  #cnm .cnm-burger{display:inline-flex}
  #cnm .cnm-join{display:none}
- #cnm .cnm-nav{display:none;position:fixed;left:0;right:0;top:68px;bottom:0;overflow-y:auto;background:#fff;padding:12px max(14px,3vw) 40px;border-top:2px solid #111418}
+ #cnm .cnm-nav{display:none;position:absolute;left:0;right:0;top:100%;height:calc(100vh - 68px);height:calc(100dvh - 68px);overflow-y:auto;-webkit-overflow-scrolling:touch;background:#fff;padding:12px max(14px,3vw) 40px;border-bottom:2px solid #111418;z-index:1001}
  #cnm.mob-open .cnm-nav{display:block}
  #cnm .cnm-ul{flex-direction:column;align-items:stretch;gap:4px}
  #cnm .cnm-top{width:100%;justify-content:space-between;font-size:18px;padding:14px 12px;border-radius:12px;background:#EEF1F3}
