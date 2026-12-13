@@ -50,6 +50,7 @@ def head(title, desc, url, img, c, ct, depth):
 .unecards{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}}
 .uc{{display:flex;flex-direction:column;gap:8px;background:var(--pt);border:2px solid var(--ink);border-top:10px solid var(--pc);border-radius:18px;padding:18px 20px;text-decoration:none;color:var(--ink);transition:transform .2s}}
 .uc:hover{{transform:translateY(-3px)}}
+.uc .th{{width:112px;height:112px;border:2px solid var(--ink);border-radius:12px;object-fit:cover;background:#fff}}
 .uc .p{{font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--pc)}}
 .uc b{{font-size:20px;line-height:1.25}}.uc span.c{{color:#2c333b;font-size:15.5px}}
 .uc .v{{align-self:flex-start;margin-top:auto;font-weight:600;font-size:13px;background:#fff;color:var(--pc);padding:3px 10px;border-radius:999px}}
@@ -61,7 +62,8 @@ FOOT = '<footer><div class="wrap">Core &amp; Nexus · Engineering Community · U
 def card(c, up, video_flag=True):
     n, pc, pt, _, _ = POLES[c['pole']]
     v = '<span class="v">▶ Vidéo</span>' if video_flag and (c.get('video') or c.get('page_existante')) else ''
-    return (f'<a class="uc" style="--pc:{pc};--pt:{pt}" href="{up}{url_of(c)}"><span class="p">{c["pole"]:02d} · {E(n)}</span>'
+    th = f'<img class="th" src="{up}{E(c["image"])}" alt="" width="112" height="112" loading="lazy">' if c.get('image') else ''
+    return (f'<a class="uc" style="--pc:{pc};--pt:{pt}" href="{up}{url_of(c)}">{th}<span class="p">{c["pole"]:02d} · {E(n)}</span>'
             f'<b>{E(c["titre"])}</b><span class="c">{E(c["chapo"])}</span>{v}</a>')
 
 def article(c):

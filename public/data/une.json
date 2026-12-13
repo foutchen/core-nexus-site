@@ -62,7 +62,7 @@
       "a_lire": {"texte": "Le thème Électricité : le grand black-out de 2003", "url": "electricite/#p01"}
     },
     {
-      "slug": "agents-ia-petrole", "pole": 4, "etiquette": "Intelligence artificielle", "page_existante": true,
+      "slug": "agents-ia-petrole", "pole": 4, "etiquette": "Intelligence artificielle", "page_existante": true, "image": "actu/agents-ia-petrole/illustration.png",
       "titre": "Des milliers d'agents IA arrivent dans les compagnies pétrolières",
       "chapo": "À la grande conférence annuelle de la SPE, beaucoup d'intervenants ont décrit des agents IA qui travaillent aux côtés des opérateurs, et prennent parfois des décisions à leur place.",
       "chiffre": "IA", "chiffre_legende": "des agents qui agissent, pas seulement des outils qui analysent"
@@ -109,8 +109,8 @@
     }
   ],
   "deja_parus": [
-    {"slug": "presentateur-ia", "pole": 4, "etiquette": "Image et confiance", "titre": "Un présentateur télé généré par l'IA, chez China Petroleum News", "chapo": "Les avis étaient partagés : il avait été généré par l'IA.", "url": "actu/presentateur-ia/"},
-    {"slug": "huawei-infrastructure-ia", "pole": 4, "etiquette": "Infrastructure", "titre": "Huawei présente une infrastructure pour l'IA « agentique », pétrole et gaz compris", "chapo": "Une base, trois couches de sécurité, cinq types de coopération.", "url": "actu/huawei-infrastructure-ia/"},
+    {"slug": "presentateur-ia", "image": "actu/presentateur-ia/illustration.png", "pole": 4, "etiquette": "Image et confiance", "titre": "Un présentateur télé généré par l'IA, chez China Petroleum News", "chapo": "Les avis étaient partagés : il avait été généré par l'IA.", "url": "actu/presentateur-ia/"},
+    {"slug": "huawei-infrastructure-ia", "image": "actu/huawei-infrastructure-ia/illustration.png", "pole": 4, "etiquette": "Infrastructure", "titre": "Huawei présente une infrastructure pour l'IA « agentique », pétrole et gaz compris", "chapo": "Une base, trois couches de sécurité, cinq types de coopération.", "url": "actu/huawei-infrastructure-ia/"},
     {"slug": "comet", "pole": 1, "etiquette": "Étude de cas", "titre": "Le Comet, ou la leçon des coins de découpe", "chapo": "Le premier avion de ligne à réaction s'est disloqué en vol. La fissure est partie du coin d'une petite découpe du fuselage.", "url": "mecanique/#p01"},
     {"slug": "veille-fin-2026", "pole": 6, "etiquette": "Veille industrielle", "titre": "Cinq innovations qui changent l'industrie", "chapo": "Puits pilotés à l'électricité, robots en usine, petits réacteurs, énergie des vagues, impression 3D : l'essentiel, expliqué simplement.", "url": "veille-fin-2026/"}
   ]
