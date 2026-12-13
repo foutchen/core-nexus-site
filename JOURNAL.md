@@ -6,6 +6,15 @@
 
 Site : https://core-nexus-tkzi.onrender.com · Dépôt : foutchen/core-nexus-site · Hébergement : Render (site statique).
 
+## 13/12/2026 · Site plus vivant : photos réelles, animations, jeu
+- **Ce qui a changé :**
+  - **Photos du monde réel** (Wikimedia Commons, licences libres) : section « Sur le terrain » sur l'accueil (7 photos épinglées, une par pôle, avec cotes animées et ruban de chantier), photo dans chaque carte pôle, bandeau photo en haut des pages thème et pôle, bloc « Crédits photos » (auteur, licence, lien) en bas de chaque page concernée.
+  - **Jeu « Devine la machine »** sur l'accueil : zoom sur une photo, 3 réponses, indices qui dézooment, score, partage du score dans WhatsApp.
+  - **Animations** : barre de progression de lecture, apparition des photos, effet de zoom lent, parallaxe des bandeaux, petite explosion d'engrenages quand on trouve la bonne réponse. Tout s'arrête si le téléphone demande moins d'animations.
+  - **Charte** : grain de papier discret sur tout le site, ruban de chantier jaune moutarde et noir, scotch et tampon « Vu sur le terrain ».
+- **Comment :** un seul script, outils/vivant.py, à relancer en dernier (après menu.py). Il écrit public/vivant.css et public/vivant.js et ajoute les liens dans chaque page.
+- **Pourquoi :** demande de Thierry, un site plus réaliste, animé, ludique, moins « fait par l'IA ».
+
 ## 13/12/2026 à 21 h 05 · Série R+2 : liens visibles sur l'accueil, dans le menu et dans les pôles
 - **Commit :** f8e669c
 - **Pourquoi :** Thierry ne trouvait pas la série sur le site : elle n'était reliée qu'à la page du pôle Architecture en français.

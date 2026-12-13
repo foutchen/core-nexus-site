@@ -21,7 +21,8 @@ python3 outils/poles.py    # pages des pôles (l'article à la une de chaque pô
 # selon outils/TRADUCTION-EN.md ; vérifier avec python3 outils/verif_en.py public/<page>/index.html ; traduire aussi
 # les nouvelles citations dans public/en/citations.js (même ordre, texte anglais d'origine quand il existe).
 python3 outils/en.py       # adresses, langue et liens hreflang des pages anglaises
-python3 outils/menu.py     # EN DERNIER : menu commun (FR et EN) et sélecteur de langue sur toutes les pages
+python3 outils/menu.py     # menu commun (FR et EN) et sélecteur de langue sur toutes les pages
+python3 outils/vivant.py   # EN DERNIER : photos réelles, animations, jeu « Devine la machine », crédits photos
 ```
 Puis : vérifier qu'aucun lien n'est cassé, ajouter une entrée en haut de JOURNAL.md, git pull --rebase, push sur main, déclencher le déploiement Render (srv-dcf2ud0m7kps73d1g23g) et attendre « live ».
 
