@@ -27,27 +27,27 @@ C = 'https://commons.wikimedia.org/wiki/File:'
 
 # id: (vignette, fiche Commons, auteur, licence, légende FR, légende EN)
 PHOTOS = {
-    'turbine': (W + '6/6a/2018._Sotavento._Steam_turbine_rotor_3.jpg/1280px-2018._Sotavento._Steam_turbine_rotor_3.jpg',
-                C + '2018._Sotavento._Steam_turbine_rotor_3.jpg', 'Luis Miguel Bugallo Sánchez (Lmbuga)', 'CC BY-SA 4.0',
-                'Rotor de turbine à vapeur (Sotavento, Galice)', 'Steam turbine rotor (Sotavento, Galicia)'),
+    'turbine': (W + 'd/d7/Dampfturbine_Laeufer01.jpg/1280px-Dampfturbine_Laeufer01.jpg',
+                C + 'Dampfturbine_Laeufer01.jpg', 'Siemens Pressebild', 'CC BY-SA 3.0',
+                "Montage du rotor d'une turbine à vapeur", 'Assembling a steam turbine rotor'),
     'turbine2': (W + 'b/ba/Steam_turbine_rotor_1970.jpg/1280px-Steam_turbine_rotor_1970.jpg',
                  C + 'Steam_turbine_rotor_1970.jpg', 'Ka23 13', 'CC BY-SA 4.0',
-                 'Rotor de turbine à vapeur des années 1970', 'Steam turbine rotor from the 1970s'),
-    'raffinerie': (W + 'e/e1/Snowfall_at_night_over_Brofjorden_and_Preemraff_oil_refinery.jpg/1920px-Snowfall_at_night_over_Brofjorden_and_Preemraff_oil_refinery.jpg',
-                   C + 'Snowfall_at_night_over_Brofjorden_and_Preemraff_oil_refinery.jpg', 'W.carter', 'CC0',
-                   'La raffinerie de Preemraff, une nuit de neige (Suède)', 'Preemraff oil refinery on a snowy night (Sweden)'),
-    'raffinerie2': (W + '0/0c/Moscow_Oil_Refinery_01.jpg/1920px-Moscow_Oil_Refinery_01.jpg',
-                    C + 'Moscow_Oil_Refinery_01.jpg', 'MBH', 'CC BY 4.0',
-                    'Une raffinerie de pétrole', 'An oil refinery'),
+                 'Aubes d\'un rotor de turbine à vapeur des années 1970', 'Blades of a 1970s steam turbine rotor'),
+    'raffinerie': (W + '7/7d/Blue_hour_fog_over_Preemraff_oil_refinery_by_Brofjorden.jpg/1920px-Blue_hour_fog_over_Preemraff_oil_refinery_by_Brofjorden.jpg',
+                   C + 'Blue_hour_fog_over_Preemraff_oil_refinery_by_Brofjorden.jpg', 'W.carter', 'CC BY-SA 4.0',
+                   "La raffinerie de Preemraff à l'heure bleue (Suède)", 'Preemraff oil refinery at blue hour (Sweden)'),
+    'raffinerie2': ('https://upload.wikimedia.org/wikipedia/commons/1/1d/Mina-Al-Ahmadi_oil_refinery_night.jpg',
+                    C + 'Mina-Al-Ahmadi_oil_refinery_night.jpg', 'Grubb', 'Domaine public',
+                    'La raffinerie de Mina Al-Ahmadi, la nuit (Koweït)', 'Mina Al-Ahmadi refinery at night (Kuwait)'),
     'transfo': (W + '0/0a/High-voltage_transformer_750_kV_%D0%A2%D1%80%D0%B0%D0%BD%D1%81%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D0%BE%D1%80_750_%D0%BA%D0%92.jpg/1280px-High-voltage_transformer_750_kV_%D0%A2%D1%80%D0%B0%D0%BD%D1%81%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D0%BE%D1%80_750_%D0%BA%D0%92.jpg',
                 C + 'High-voltage_transformer_750_kV_%D0%A2%D1%80%D0%B0%D0%BD%D1%81%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D0%BE%D1%80_750_%D0%BA%D0%92.jpg',
                 'Novoklimov', 'CC0', 'Transformateur haute tension 750 kV', '750 kV high-voltage transformer'),
-    'poste': (W + '2/21/Electrical_substation%2C_Parvomaitsi.jpg/1280px-Electrical_substation%2C_Parvomaitsi.jpg',
-              C + 'Electrical_substation,_Parvomaitsi.jpg', 'Powerfox', 'CC BY-SA 4.0',
-              'Poste électrique (Parvomaïtsi, Bulgarie)', 'Electrical substation (Parvomaitsi, Bulgaria)'),
+    'poste': (W + '6/6c/Electrical_substation_in_%C4%8Cerepova%2C_Daugavpils.jpg/1280px-Electrical_substation_in_%C4%8Cerepova%2C_Daugavpils.jpg',
+              C + 'Electrical_substation_in_%C4%8Cerepova,_Daugavpils.jpg', 'mihalich.barak', 'CC BY 3.0',
+              'Poste électrique sous la neige (Daugavpils, Lettonie)', 'Electrical substation in the snow (Daugavpils, Latvia)'),
     'puces': ('https://upload.wikimedia.org/wikipedia/commons/4/4e/Energy_Efficient_Processors.jpg',
               C + 'Energy_Efficient_Processors.jpg', 'Intel Free Press', 'CC BY 2.0',
-              'Processeurs pour centres de données', 'Data centre processors'),
+              'Devant une baie de serveurs', 'In front of a server rack'),
     'salle': (W + 'd/db/Control_Room_%28MSA%29_%2820763863759%29.jpg/1280px-Control_Room_%28MSA%29_%2820763863759%29.jpg',
               C + 'Control_Room_(MSA)_(20763863759).jpg', 'Missouri State Archives', 'Sans restriction connue',
               "Une salle de contrôle d'autrefois", 'A control room of the past'),
@@ -59,44 +59,25 @@ PHOTOS = {
                   "Pompiers industriels à l'entraînement", 'Industrial firefighters in training'),
     'chantier': (W + '8/8a/Engineers_at_the_Construction_Site_01.jpg/1280px-Engineers_at_the_Construction_Site_01.jpg',
                  C + 'Engineers_at_the_Construction_Site_01.jpg', 'Manu4ster', 'CC BY-SA 4.0',
-                 'Des ingénieurs sur un chantier', 'Engineers on a construction site'),
+                 "Façonnage des armatures sur un chantier", 'Bending rebar on a building site'),
     'chantier2': (W + 'e/e1/Engineers_at_the_Construction_Site_02.jpg/1280px-Engineers_at_the_Construction_Site_02.jpg',
                   C + 'Engineers_at_the_Construction_Site_02.jpg', 'Manu4ster', 'CC BY-SA 4.0',
-                  'Réunion de chantier', 'Site meeting'),
+                  'À deux sur les armatures', 'Two men working on the rebar'),
     'chantier6': (W + 'd/d5/Engineers_at_the_Construction_Site_06.jpg/1280px-Engineers_at_the_Construction_Site_06.jpg',
                   C + 'Engineers_at_the_Construction_Site_06.jpg', 'Manu4ster', 'CC BY-SA 4.0',
-                  'Ingénieurs sur un chantier de bâtiment', 'Engineers on a building site'),
+                  "Les fouilles et les fondations d'un bâtiment", 'Trenches and foundations of a building'),
     'chantier8': (W + 'f/f0/Engineers_at_the_Construction_Site_08.jpg/1280px-Engineers_at_the_Construction_Site_08.jpg',
                   C + 'Engineers_at_the_Construction_Site_08.jpg', 'Manu4ster', 'CC BY-SA 4.0',
-                  'Du plan au chantier', 'From drawing to site'),
+                  'Le tracé des fondations sur le terrain', 'Foundations set out on the ground'),
     'chantier13': (W + 'c/c9/Engineers_at_the_Construction_Site_13.jpg/1280px-Engineers_at_the_Construction_Site_13.jpg',
                    C + 'Engineers_at_the_Construction_Site_13.jpg', 'Manu4ster', 'CC BY-SA 4.0',
-                   'Un bâtiment en construction', 'A building under construction'),
-    'offshore': (W + '4/48/00_3783_Oil_and_gas_platform_in_Norway.jpg/1280px-00_3783_Oil_and_gas_platform_in_Norway.jpg',
-                 C + '00_3783_Oil_and_gas_platform_in_Norway.jpg', 'W. Bulach', 'CC BY-SA 4.0',
-                 'Plateforme pétrolière et gazière (Norvège)', 'Oil and gas platform (Norway)'),
+                   "Les armatures d'un poteau avant le béton", 'Column rebar before the concrete'),
+    'offshore': (W + '2/27/Oil_Platform_Crew_Transfer.jpg/1280px-Oil_Platform_Crew_Transfer.jpg',
+                 C + 'Oil_Platform_Crew_Transfer.jpg', 'GuavaTrain', 'CC0',
+                 'Une plateforme pétrolière en mer et son navire de relève', 'An offshore oil platform and its crew boat'),
     'p51': (W + 'a/ab/Oil_platform_P-51_%28Brazil%29.jpg/1280px-Oil_platform_P-51_%28Brazil%29.jpg',
             C + 'Oil_platform_P-51_(Brazil).jpg', 'Divulgação Petrobras / ABr', 'CC BY 3.0 BR',
             'La plateforme P-51 de Petrobras (Brésil)', 'Petrobras P-51 platform (Brazil)'),
-}
-
-# Candidats provisoires, à trier sur la planche /credits-photos/
-CANDIDATS = {
-    'c_dampf': W + 'd/d7/Dampfturbine_Laeufer01.jpg/1280px-Dampfturbine_Laeufer01.jpg',
-    'c_sot2': W + '6/6f/2018._Sotavento._Steam_turbine_rotor._Galiza-2.jpg/1280px-2018._Sotavento._Steam_turbine_rotor._Galiza-2.jpg',
-    'c_rot70b': W + '5/58/Steam_turbine_rotor_1970_b.jpg/1280px-Steam_turbine_rotor_1970_b.jpg',
-    'c_mina': 'https://upload.wikimedia.org/wikipedia/commons/1/1d/Mina-Al-Ahmadi_oil_refinery_night.jpg',
-    'c_blue': W + '7/7d/Blue_hour_fog_over_Preemraff_oil_refinery_by_Brofjorden.jpg/1920px-Blue_hour_fog_over_Preemraff_oil_refinery_by_Brofjorden.jpg',
-    'c_mos2': W + '7/7b/Moscow_Oil_Refinery_02.jpg/1920px-Moscow_Oil_Refinery_02.jpg',
-    'c_valero': W + '9/96/Night_at_Valero_Refinery_in_Chalmette_Louisiana_02.jpg/1920px-Night_at_Valero_Refinery_in_Chalmette_Louisiana_02.jpg',
-    'c_lodz': W + 'f/f0/Electrical_substation_%C5%81%C3%B3d%C5%BA-Retkinia.JPG/1280px-Electrical_substation_%C5%81%C3%B3d%C5%BA-Retkinia.JPG',
-    'c_daug': W + '6/6c/Electrical_substation_in_%C4%8Cerepova%2C_Daugavpils.jpg/1280px-Electrical_substation_in_%C4%8Cerepova%2C_Daugavpils.jpg',
-    'c_pomp2': W + '6/6c/Preemraff_firefighters_training_in_Gr%C3%B6t%C3%B6_industrial_area_2.jpg/1280px-Preemraff_firefighters_training_in_Gr%C3%B6t%C3%B6_industrial_area_2.jpg',
-    'c_pomp3': W + '1/1a/Preemraff_firefighters_training_in_Gr%C3%B6t%C3%B6_industrial_area_3.jpg/1280px-Preemraff_firefighters_training_in_Gr%C3%B6t%C3%B6_industrial_area_3.jpg',
-    'c_pomp6': W + '0/0d/Preemraff_firefighters_training_in_Gr%C3%B6t%C3%B6_industrial_area_6.jpg/1280px-Preemraff_firefighters_training_in_Gr%C3%B6t%C3%B6_industrial_area_6.jpg',
-    'c_crew': W + '2/27/Oil_Platform_Crew_Transfer.jpg/1280px-Oil_Platform_Crew_Transfer.jpg',
-    'c_risers': W + '0/0f/Risers_going_below_a_offshore_oil_platform.jpg/1280px-Risers_going_below_a_offshore_oil_platform.jpg',
-    'c_soud': W + 'b/b5/Shower_of_sparks_110524-N-TC501-018.jpg/1280px-Shower_of_sparks_110524-N-TC501-018.jpg',
 }
 
 # Bandeau photo des pages (chemin sans /en/) : id de la photo
@@ -109,10 +90,10 @@ PAGES = {
     'architecture-bioclimatique/': 'chantier13', 'bim-et-plans/': 'chantier8',
     'poles/': 'raffinerie', 'poles/mecanique-et-structures/': 'turbine', 'poles/energie-et-procedes/': 'raffinerie',
     'poles/electricite-et-automatisme/': 'transfo', 'poles/numerique-et-ia/': 'puces', 'poles/securite-et-hse/': 'pompiers',
-    'poles/management-strategie-et-veille/': 'chantier', 'poles/architecture/': 'chantier13',
+    'poles/management-strategie-et-veille/': 'chantier2', 'poles/architecture/': 'chantier13',
 }
 # Photo de chaque carte pôle de l'accueil, dans l'ordre des pôles 01 à 07
-CARTES = ['turbine', 'raffinerie', 'transfo', 'puces', 'pompiers', 'chantier', 'chantier13']
+CARTES = ['turbine', 'raffinerie', 'transfo', 'puces', 'pompiers', 'chantier2', 'chantier13']
 
 # ---------------------------------------------------------------- « Sur le terrain »
 TERRAIN = [
@@ -123,9 +104,9 @@ TERRAIN = [
      'Hub 01 · Mechanics', 'A steam turbine rotor',
      'Each row of blades takes a little energy from the steam. The blades grow from one stage to the next: as the steam expands, it takes up more and more room.'),
     ('raffinerie', '#A2492F', 'procedes/', 'Pôle 02 · Procédés',
-     'Une raffinerie, une nuit de neige',
+     "Une raffinerie à l'heure bleue",
      'Les grandes colonnes séparent le pétrole brut par distillation : les produits légers montent vers le haut, les lourds restent en bas. Le site tourne jour et nuit.',
-     'Hub 02 · Process', 'A refinery on a snowy night',
+     'Hub 02 · Process', 'A refinery at blue hour',
      'The tall columns separate crude oil by distillation: light products rise to the top, heavy ones stay at the bottom. The site runs day and night.'),
     ('transfo', '#8A6200', 'electricite/', 'Pôle 03 · Électricité',
      'Un transformateur de 750 000 volts',
@@ -142,11 +123,11 @@ TERRAIN = [
      "Sur un site industriel, l'équipe d'intervention s'entraîne souvent. C'est la dernière barrière de sécurité : celle qu'on espère ne jamais utiliser.",
      'Hub 05 · Safety', "A refinery fire crew's drill",
      'On an industrial site the response team trains often. It is the last safety barrier: the one you hope never to use.'),
-    ('chantier', '#6A4C93', 'management/', 'Pôle 06 · Management',
-     'Des ingénieurs sur le chantier',
-     'Un projet se gagne ou se perd sur le terrain : le planning, les interfaces entre métiers et les décisions prises vite, casque sur la tête.',
-     'Hub 06 · Management', 'Engineers on site',
-     'A project is won or lost on site: the schedule, the interfaces between trades and the quick decisions made with a hard hat on.'),
+    ('chantier2', '#6A4C93', 'management/', 'Pôle 06 · Management',
+     'Le projet se joue sur le chantier',
+     'Un projet se gagne ou se perd sur le terrain : le planning, les interfaces entre métiers et les décisions prises vite, au plus près de ceux qui font.',
+     'Hub 06 · Management', 'The project is decided on site',
+     'A project is won or lost on site: the schedule, the interfaces between trades and the quick decisions made close to the people doing the work.'),
     ('chantier13', '#8B3A4E', 'bim-et-plans/', 'Pôle 07 · Architecture',
      "Du plan d'architecte au béton",
      "Entre le dessin et le bâtiment, il y a le plan d'exécution : chaque armature, chaque gaine et chaque trémie doivent trouver leur place avant de couler.",
@@ -167,8 +148,8 @@ DEVINE = [
      'The tall insulating bushings bring the very-high-voltage conductors out, far from the oil-filled tank.'),
     ('offshore', 2, ['Un pont suspendu', 'Une grue portuaire', 'Une plateforme en mer'],
      ['A suspension bridge', 'A harbour crane', 'An offshore platform'],
-     "Une usine posée sur des jambes d'acier : forage, traitement du pétrole et du gaz, logements et hélistation, au milieu de la mer.",
-     'A factory on steel legs: drilling, oil and gas processing, living quarters and a helideck, out at sea.'),
+     "Une usine posée sur des jambes d'acier : traitement du pétrole et du gaz, logements et hélistation, au milieu de la mer.",
+     'A factory on steel legs: oil and gas processing, living quarters and a helideck, out at sea.'),
     ('poste', 0, ['Un poste électrique', 'Une antenne relais', 'Une raffinerie'],
      ['An electrical substation', 'A mobile phone mast', 'A refinery'],
      "Disjoncteurs, sectionneurs et jeux de barres : le poste aiguille l'électricité et change sa tension entre les lignes.",
@@ -177,10 +158,10 @@ DEVINE = [
      ['A nuclear power plant', 'A refinery', 'A paper mill'],
      'Colonnes de distillation, fours et kilomètres de tuyauteries : on y transforme le pétrole brut en carburants et en bases pour la chimie.',
      'Distillation columns, furnaces and miles of piping: crude oil becomes fuels and feedstocks for chemistry.'),
-    ('chantier13', 2, ['Une carrière', 'Un port', 'Un chantier de bâtiment'],
-     ['A quarry', 'A harbour', 'A building site'],
-     "Poteaux, dalles et coffrages : la structure en béton armé monte étage par étage, selon les plans d'exécution.",
-     'Columns, slabs and formwork: the reinforced concrete frame rises floor by floor, following the construction drawings.'),
+    ('chantier6', 2, ['Une carrière', 'Un champ labouré', 'Les fondations d\'un bâtiment'],
+     ['A quarry', 'A ploughed field', 'The foundations of a building'],
+     "Des fouilles, des semelles et des armatures en attente : avant de monter, un bâtiment commence par ce qu'on ne verra plus.",
+     'Trenches, footings and starter bars: before it rises, a building begins with what will no longer be seen.'),
 ]
 
 T = {
@@ -273,7 +254,7 @@ html.vv body::after{content:"";position:fixed;inset:0;pointer-events:none;z-inde
 .vv-stamp{position:absolute;right:clamp(10px,4vw,40px);top:clamp(30px,5vw,60px);font:700 15px Fredoka,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--vv-gold);border:3px double var(--vv-gold);padding:8px 14px;border-radius:8px;transform:rotate(8deg) scale(2.2);opacity:0;transition:transform .45s cubic-bezier(.3,1.6,.5,1),opacity .2s}
 .vv-terrain.in .vv-stamp{opacity:.9;transform:rotate(8deg) scale(1)}
 @media (max-width:640px){.vv-stamp{display:none}}
-.vv-reel{display:flex;gap:clamp(18px,3vw,34px);overflow-x:auto;scroll-snap-type:x mandatory;padding:26px 6px 30px;margin:8px -6px 0;scrollbar-width:thin;scrollbar-color:var(--vv-gold) transparent;outline:none}
+.vv-reel{display:flex;gap:clamp(18px,3vw,34px);overflow-x:auto;scroll-snap-type:x mandatory;padding:26px 6px 30px;overflow-y:hidden;margin:8px -6px 0;scrollbar-width:thin;scrollbar-color:var(--vv-gold) transparent;outline:none}
 .vv-tc{flex:0 0 min(84vw,430px);margin:0;scroll-snap-align:center;background:#fff;color:var(--vv-ink);border-radius:18px;padding:12px 12px 18px;transform:rotate(var(--rot));box-shadow:0 18px 30px -12px rgba(0,0,0,.6);transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s;opacity:0;translate:0 40px}
 .vv-tc.in{opacity:1;translate:0 0;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s,opacity .6s,translate .7s cubic-bezier(.2,.7,.2,1)}
 .vv-tc:hover,.vv-tc:focus-within{transform:rotate(0) translateY(-8px) scale(1.02);box-shadow:0 30px 40px -14px rgba(0,0,0,.7)}
@@ -470,8 +451,7 @@ def main():
             open(f, 'w', encoding='utf-8').write(s2)
             n += 1
     # planche de toutes les photos, avec leurs crédits
-    cells = ''.join(f'<figure><img src="{e(p[0])}" alt="{e(p[4])}" loading="lazy" referrerpolicy="no-referrer"><figcaption><b>{k}</b> · <a href="{e(p[1])}">{e(p[4])}</a><br>{e(p[2])}, {e(p[3])}</figcaption></figure>' for k, p in PHOTOS.items())
-    cells += ''.join(f'<figure><img src="{e(u)}" alt="" referrerpolicy="no-referrer"><figcaption><b>{k}</b></figcaption></figure>' for k, u in CANDIDATS.items())
+    cells = ''.join(f'<figure><img src="{e(p[0])}" alt="{e(p[4])}" loading="lazy" referrerpolicy="no-referrer"><figcaption><a href="{e(p[1])}">{e(p[4])}</a><br>{e(p[2])}, {e(p[3])}</figcaption></figure>' for k, p in PHOTOS.items())
     os.makedirs('public/credits-photos', exist_ok=True)
     open('public/credits-photos/index.html', 'w', encoding='utf-8').write(
         '<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">'
