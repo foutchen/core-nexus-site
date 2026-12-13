@@ -6,6 +6,17 @@
 
 Site : https://core-nexus-tkzi.onrender.com · Dépôt : foutchen/core-nexus-site · Hébergement : Render (site statique).
 
+## 13/12/2026 à 16 h 45 · Menu commun en tête de toutes les pages
+- **Commit :** fd25810
+- **Pourquoi :** demande de Thierry : un menu en tête de toutes les pages, avec des sous-rubriques, pour naviguer plus facilement.
+- **Ce qui a changé :**
+  - Une barre de menu unique, la même sur les 51 pages : Accueil · Pôles (les 6 pôles et, sous chacun, ses thèmes) · Concepts clés (les fiches, rangées par pôle) · L'actu (À la une, L'actu de la semaine, Déjà parus) · Le défi · bouton « Rejoindre le groupe ».
+  - Sur ordinateur : sous-menus qui s'ouvrent au survol ou au clic. Sur téléphone : bouton « menu » (trois traits) qui ouvre un menu plein écran, rubrique par rubrique. Utilisable au clavier (Tab, Entrée, Échap).
+  - La page en cours est mise en évidence dans le menu. Les anciennes barres du haut de chaque page sont masquées (elles restent dans le code, au cas où le menu ne se charge pas).
+  - Le sélecteur de langue FR / EN est prévu dans le menu : il apparaîtra sur chaque page dès que sa version anglaise existera.
+- **Source unique :** outils/menu.py écrit public/menu.js et public/menu.css et ajoute la ligne qui charge le menu dans chaque page. À relancer en dernier après tout autre générateur (ajouté à outils/MISE-A-JOUR-HEBDO.md).
+- **Fichiers :** public/menu.js, public/menu.css, toutes les pages public/**/index.html (une ligne dans l'en-tête), home_tpl.html.
+
 ## 13/12/2026 à 16 h 20 · Nouvelle rubrique « Concepts clés » (13 fiches)
 - **Commit :** 16f9953
 - **Pourquoi :** demande de Thierry (appel du 13/12) : une rubrique qui explique simplement les concepts clés par pôle, avec pour chacun une définition, des exemples, comment c'est utilisé, un peu d'historique, le dimensionnement et le choix des composants (ou, en informatique et en IA, une méthode de choix), et une fiche illustrée « Comment choisir un modèle d'IA ».
