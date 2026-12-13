@@ -6,6 +6,15 @@
 
 Site : https://core-nexus-tkzi.onrender.com · Dépôt : foutchen/core-nexus-site · Hébergement : Render (site statique).
 
+## 13/12/2026 à 15 h 52 · Actus IA : les illustrations sont sur le site
+- **Commit :** c878f56
+- **Pourquoi :** demande de Thierry, qui ne voyait pas sur le site les images faites le matin pour les trois actus IA.
+- **Ce qui a changé :**
+  - Les trois images carrées (agents IA, Huawei, présentateur IA) sont en haut de leur page : /actu/agents-ia-petrole/, /actu/huawei-infrastructure-ia/, /actu/presentateur-ia/ (fichier illustration.png dans chaque dossier). Elles remplacent le croquis du haut de page.
+  - Une vignette de l'image apparaît sur la carte de ces actus : « À la une » de l'accueil et /actu/ (agents IA), /actu/deja-parus/ (Huawei et présentateur IA), et « Les autres articles à la une » des autres articles.
+  - Nouveau champ facultatif « image » dans public/data/une.json, lu par outils/une.py.
+- **Fichiers :** public/actu/agents-ia-petrole/, public/actu/huawei-infrastructure-ia/, public/actu/presentateur-ia/, public/data/une.json, outils/une.py, public/index.html, home_tpl.html, pages générées de /actu/.
+
 ## 13/12/2026 à 9 h 20 · Citation du jour : bouton et numérotation retirés
 - **Commit :** ec82ad4
 - **Pourquoi :** demande de Thierry, ne garder que la citation avec son auteur et sa référence.
