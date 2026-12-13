@@ -6,6 +6,14 @@
 
 Site : https://core-nexus-tkzi.onrender.com · Dépôt : foutchen/core-nexus-site · Hébergement : Render (site statique).
 
+## 13/12/2026 à 8 h 32 · L'automate rangé en Électricité et automatisme, textes WhatsApp retirés du site
+- **Commit :** COMMIT
+- **Pourquoi :** Thierry a répondu « Oui pour les deux » aux deux choix laissés par l'audit.
+- **Ce qui a changé :**
+  - L'automate (lundi 28 décembre) est rangé dans le pôle 03 Électricité et automatisme : étiquette sur l'article de la page Informatique, « Déjà en ligne » sur le thème Instrumentation et automatisme (passé « Rubrique ouverte », « 1 article » à l'accueil et sur la page du pôle). Notion le classait déjà dans ce pôle.
+  - Les blocs « Copier le texte WhatsApp / Voir le texte WhatsApp » sont retirés des pages Mécanique, Électricité, Informatique et Procédés (24 blocs), ainsi que la « Version courte pour WhatsApp » de l'article de veille. Le contenu des pages ne change pas. Les textes restent dans Notion ; copie de sauvegarde : textes-whatsapp-retires-du-site.md (dossier du projet et Drive, dossier Archive).
+- **Fichiers :** public/index.html, home_tpl.html, public/informatique/, public/instrumentation/, public/mecanique/, public/electricite/, public/procedes/, public/veille-fin-2026/, public/poles/.
+
 ## 13/12/2026 à 8 h 22 · Audit complet du site et corrections
 - **Commit :** e225541
 - **Archive avant ces changements :** site-public-avant-audit-2026-12-13.zip (Drive Core & Nexus, dossier Archive, et dossier du projet).
