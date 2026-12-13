@@ -109,6 +109,13 @@ for n, slug, name, c, t, d, ths in POLES:
     items = [x for x in CAL if x[3] == n]
     li = "".join(f'<li><a href="/actu/{c["slug"]}/"><span class="d">À la une</span><span>{html.escape(c["titre"])}</span><span class="t">L\'actu de la semaine</span></a></li>' for c in une)
     li += "".join(f'<li><a href="/{u}"><span class="d">{html.escape(typ)}</span><span>{html.escape(title)}</span></a></li>' for _, dl, typ, _, title, u in items)
+    # série « Concevoir un R+2 à Pointe-Noire » : épisodes publiés du pôle (outils/serie_r2.py)
+    try:
+        from serie_r2 import EPISODES as _SE
+        _pub = _j.load(open('a-paraitre/serie-r-plus-2/publies.json', encoding='utf-8'))
+        li += "".join(f'<li><a href="/serie-r-plus-2/{sl}/"><span class="d">Série R+2 · épisode {k}</span><span>{html.escape(tt)}</span></a></li>' for k, sl, pp, tt, _q in _SE if pp == n and k in _pub)
+    except FileNotFoundError:
+        pass
     cal = f'<section class="cal"><h2>Les articles du pôle</h2><ol>{li}</ol><p>L\'actu de la semaine, puis les concepts et les études de cas déjà sur le site.</p></section>' if li else '<section class="cal"><h2>Les articles du pôle</h2><p style="margin:0">Les sujets proposés arriveront au fil des semaines.</p></section>'
     others = "".join(f'<a style="--oc:{o[3]}" href="/poles/{o[1]}/">{o[0]:02d} · {html.escape(o[2])}</a>' for o in POLES if o[0] != n)
     title = f"{name} · Core & Nexus"

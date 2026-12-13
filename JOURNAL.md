@@ -6,6 +6,17 @@
 
 Site : https://core-nexus-tkzi.onrender.com · Dépôt : foutchen/core-nexus-site · Hébergement : Render (site statique).
 
+## 13/12/2026 à 20 h 30 · Série « Concevoir un R+2 à Pointe-Noire » : sommaire et épisode 1
+- **Commit :** (voir le commit « Série R+2 : sommaire et épisode 1 »)
+- **Pourquoi :** demande de Thierry (appel du 13/12) : une série d'articles, un par semaine, qui suit un même immeuble R+2 de la conception de l'architecte au calcul béton armé (BAEL 91 et Eurocode 2), puis la plomberie, la climatisation et l'électricité, avec plans, feuilles de calcul et livrables comparés (Afrique centrale, France, États-Unis).
+- **Ce qui change :**
+  - Nouvelle page /serie-r-plus-2/ (sommaire des 13 épisodes ; les épisodes à venir sont marqués « À venir », sans lien) et sa version anglaise /en/serie-r-plus-2/.
+  - Épisode 1 « Le projet et la parcelle » (pôle 07 Architecture) : /serie-r-plus-2/01-le-projet-et-la-parcelle/ et sa version anglaise, avec le plan de masse (SVG et PDF A3).
+  - Les pages des pôles listent les épisodes publiés dans « Les articles du pôle » (outils/poles.py).
+  - Style commun : public/concepts/serie.css.
+- **Outils :** générateur outils/serie_r2.py ; épisodes à paraître, plans, figures et scripts de calcul dans a-paraitre/serie-r-plus-2/ (procédure dans son README.md).
+- **Rien n'a été supprimé.**
+
 ## 13/12/2026 à 16 h 55 · Dossier « Dimensionner un échangeur de chaleur » (pôle 02)
 - **Commit :** a686279
 - **Pourquoi :** demande de Thierry (appel du 13/12) : un article sur le dimensionnement des échangeurs, avec définitions et mots-clés, étapes numérotées, méthode de Kern, et comme exemple une unité type de préchauffe et de dessalage de brut (E-101 et E-102). Aucun nom ni logo d'établissement d'enseignement sur le site ; le schéma de procédé est redessiné.

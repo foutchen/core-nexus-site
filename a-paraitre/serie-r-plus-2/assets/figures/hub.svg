@@ -1,0 +1,15 @@
+<svg viewBox="0 0 480 360" role="img" aria-label="Croquis d'un petit immeuble de trois niveaux avec balcons au sud, poteaux et poutres en béton armé, tuyaux et câbles"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk"/></marker></defs>
+<path class="ln thick" d="M40 300H440"/>
+<rect x="90" y="80" width="290" height="220" class="ln" fill="#fff"/>
+<path class="ln" d="M90 153H380M90 226H380"/>
+<path class="ln" d="M90 80V70H380V80"/>
+<rect x="60" y="153" width="230" height="8" class="fy"/><rect x="60" y="226" width="230" height="8" class="fy"/>
+<path class="ln" d="M60 133V153M60 206V226"/><path class="ln dash" d="M60 133H290M60 206H290"/>
+<rect x="120" y="100" width="40" height="38" class="bx"/><rect x="190" y="100" width="40" height="38" class="bx"/><rect x="310" y="100" width="40" height="38" class="bx"/>
+<rect x="120" y="174" width="40" height="38" class="bx"/><rect x="190" y="174" width="40" height="38" class="bx"/><rect x="310" y="174" width="40" height="38" class="bx"/>
+<rect x="120" y="247" width="40" height="38" class="bx"/><rect x="190" y="247" width="40" height="53" class="bx"/><rect x="310" y="247" width="40" height="38" class="bx"/>
+<path class="lc thick" d="M265 80V300"/><path class="lc" d="M255 300V318H275V300"/>
+<rect x="245" y="310" width="40" height="14" class="fi"/>
+<text x="400" y="120" class="sk">archi</text><text x="400" y="190" class="sk c">structure</text><text x="400" y="262" class="sk">eau, clim,</text><text x="400" y="284" class="sk">électricité</text>
+<text x="235" y="345" class="sk sm" text-anchor="middle">un même bâtiment, 13 épisodes</text>
+</svg>
