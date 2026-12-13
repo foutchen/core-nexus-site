@@ -6,6 +6,19 @@
 
 Site : https://core-nexus-tkzi.onrender.com · Dépôt : foutchen/core-nexus-site · Hébergement : Render (site statique).
 
+## 13/12/2026 à 16 h 20 · Nouvelle rubrique « Concepts clés » (13 fiches)
+- **Commit :** 16f9953
+- **Pourquoi :** demande de Thierry (appel du 13/12) : une rubrique qui explique simplement les concepts clés par pôle, avec pour chacun une définition, des exemples, comment c'est utilisé, un peu d'historique, le dimensionnement et le choix des composants (ou, en informatique et en IA, une méthode de choix), et une fiche illustrée « Comment choisir un modèle d'IA ».
+- **Ce qui a changé :**
+  - Nouvelle page /concepts/, rangée par pôle, et 13 fiches /concepts/<nom>/ : contrainte et limite d'élasticité, flambement (pôle 01) ; cavitation et NPSH, soupape de sécurité (02) ; capteur intelligent, automate programmable (03) ; l'IA c'est quoi, agent IA, comment choisir un modèle d'IA (04) ; atmosphère explosive ATEX, barrières de sécurité (05) ; chemin critique, loi de Pareto (06).
+  - Chaque fiche : définition, image à retenir, exemples, usage sur le terrain, « Dimensionnement et choix des composants » avec un exemple de calcul pas à pas (ou « Méthode de choix » pas à pas pour l'IA et le management), repères historiques vérifiés, sources, liens vers le site, croquis dans le style des planches.
+  - Fiche « Comment choisir un modèle d'IA » : lexique de 13 mots avec une image pour chacun, arbre de décision illustré, 5 familles de modèles avec un exemple de terrain et un croquis, démarche en 6 étapes sur un exemple fil rouge (pompes de transfert).
+  - Accueil : lien « Concepts clés » dans le menu et nouvelle section « Concepts clés » sous les pôles.
+  - Pages des pôles : section « Les concepts clés du pôle ».
+  - Boutons « Comprendre le concept » sur les actus agents IA, Huawei, présentateur IA, explosion de Fremont, et sur les thèmes Mécanique, Procédés, Informatique ; liste « Les concepts clés » sur les pages Instrumentation, Intelligence artificielle, HSE, Management, Génie civil.
+- **Outils :** contenu dans outils/donnees_concepts.py et outils/donnees_concept_modele_ia.py ; générer avec python3 outils/concepts.py. outils/poles.py ne recrée plus les images d'aperçu si elles existent déjà ; outils/une.py sait afficher le champ facultatif « concept » d'une carte.
+- **Fichiers :** public/concepts/, public/data/concepts.json, public/index.html, home_tpl.html, public/poles/*, public/actu/* (4 pages), pages de thème et de rubrique citées.
+
 ## 13/12/2026 à 15 h 54 · Actu agents IA : planches et document de mise en œuvre en carrousels
 - **Commit :** 25518c8
 - **Pourquoi :** demande de Thierry, qui ne voyait pas sur le site les planches de l'actu IA ni le document de mise en œuvre, et qui préfère des pages séparées à un PDF unique pour qu'on voie chaque page.
