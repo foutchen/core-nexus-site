@@ -7,7 +7,7 @@
 Site : https://core-nexus-tkzi.onrender.com · Dépôt : foutchen/core-nexus-site · Hébergement : Render (site statique).
 
 ## 13/12/2026 à 16 h 55 · Dossier « Dimensionner un échangeur de chaleur » (pôle 02)
-- **Commit :** (voir le commit « Dossier échangeurs de chaleur »)
+- **Commit :** a686279
 - **Pourquoi :** demande de Thierry (appel du 13/12) : un article sur le dimensionnement des échangeurs, avec définitions et mots-clés, étapes numérotées, méthode de Kern, et comme exemple une unité type de préchauffe et de dessalage de brut (E-101 et E-102). Aucun nom ni logo d'établissement d'enseignement sur le site ; le schéma de procédé est redessiné.
 - **Ce qui change :**
   - Nouvelle page /procedes/echangeurs-de-chaleur/ : 20 définitions, les 4 familles d'échangeurs (tubes-calandre, plaques, aéroréfrigérant, double tube), la désignation TEMA AES, le schéma de procédé redessiné, les principes, les 13 étapes appliquées à E-101 (bilan, DTLM et F, estimation de U, géométrie, Dittus-Boelter, Kern, U encrassé, surface et marge, pertes de charge, contrôle NTU, vérification mécanique ASME VIII UG-27 et rupture de tube API 521, fiche technique), E-102 côte à côte, sécurités, tuyauterie, normes, livrables, logiciels, histoire sourcée, sources.
