@@ -85,7 +85,8 @@
       "question": "Sur vos sites (ciment, farine, bois, soufre, charbon…), qui évalue le risque d'explosion de poussières, et la salle de pause est-elle hors de portée ?",
       "video": {"id": "pAVvSK_NXRo", "titre": "New report on deadly Fremont plant explosion cites dust hazards, poor maintenance", "chaine": "KETV NewsWatch 7 (télévision locale du Nebraska)", "langue": "en anglais, 2 minutes", "note": "Reportage sur le même rapport. Pour comprendre le phénomène, le CSB a aussi publié une vidéo pédagogique sur une autre explosion de poussières, à la raffinerie de sucre Imperial Sugar.", "complement": {"id": "Jg7mLSG-Yws", "titre": "Inferno: Dust Explosion at Imperial Sugar (chaîne officielle du CSB)"}},
       "source": {"media": "U.S. Chemical Safety Board (CSB), communiqué officiel", "titre": "Final Report on Fatal 2025 Combustible Dust Explosion and Fires at Horizon Biofuels Facility in Fremont, Nebraska", "auteur": "CSB, 9 décembre 2026", "url": "https://www.csb.gov/-final-report-on-fatal-2025-combustible-dust-explosion-and-fires-at-horizon-biofuels-facility-in-fremont-nebraska/"},
-      "a_lire": {"texte": "Le thème Procédés : la raffinerie de Texas City", "url": "procedes/#p11"}
+      "a_lire": {"texte": "Le thème Procédés : la raffinerie de Texas City", "url": "procedes/#p11"},
+      "concept": {"slug": "atmosphere-explosive-atex", "titre": "L'atmosphère explosive (ATEX)"}
     },
     {
       "slug": "fid-argentina-lng", "pole": 6, "etiquette": "Grands projets",

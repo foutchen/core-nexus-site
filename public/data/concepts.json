@@ -1,0 +1,93 @@
+[
+ {
+  "slug": "contrainte-et-limite-elastique",
+  "pole": 1,
+  "titre": "La contrainte et la limite d'élasticité",
+  "sous": "Comment savoir si une pièce va tenir ?",
+  "mode": "dim"
+ },
+ {
+  "slug": "flambement",
+  "pole": 1,
+  "titre": "Le flambement",
+  "sous": "Pourquoi un poteau peut-il plier d'un coup ?",
+  "mode": "dim"
+ },
+ {
+  "slug": "cavitation-et-npsh",
+  "pole": 2,
+  "titre": "La cavitation et le NPSH",
+  "sous": "Pourquoi une pompe peut-elle se ronger toute seule ?",
+  "mode": "dim"
+ },
+ {
+  "slug": "soupape-de-securite",
+  "pole": 2,
+  "titre": "La soupape de sécurité",
+  "sous": "Qui protège un équipement quand tout le reste a lâché ?",
+  "mode": "dim"
+ },
+ {
+  "slug": "capteur-intelligent",
+  "pole": 3,
+  "titre": "Le capteur intelligent",
+  "sous": "Un capteur qui mesure, et qui se surveille lui-même",
+  "mode": "dim"
+ },
+ {
+  "slug": "automate-programmable",
+  "pole": 3,
+  "titre": "L'automate programmable",
+  "sous": "Qui prend les décisions automatiques dans une usine ?",
+  "mode": "dim"
+ },
+ {
+  "slug": "intelligence-artificielle",
+  "pole": 4,
+  "titre": "L'intelligence artificielle, c'est quoi ?",
+  "sous": "Des programmes qui apprennent à partir d'exemples",
+  "mode": "methode"
+ },
+ {
+  "slug": "agent-ia",
+  "pole": 4,
+  "titre": "L'agent IA",
+  "sous": "Une IA qui ne fait pas que répondre : elle agit",
+  "mode": "methode"
+ },
+ {
+  "slug": "choisir-un-modele-d-ia",
+  "pole": 4,
+  "titre": "Comment choisir un modèle d'IA",
+  "sous": "Ouvrir la « boîte noire » : partir du problème et des données",
+  "mode": "methode"
+ },
+ {
+  "slug": "atmosphere-explosive-atex",
+  "pole": 5,
+  "titre": "L'atmosphère explosive (ATEX)",
+  "sous": "Pourquoi une étincelle suffit-elle parfois à tout faire sauter ?",
+  "mode": "dim"
+ },
+ {
+  "slug": "barrieres-de-securite",
+  "pole": 5,
+  "titre": "Les barrières de sécurité",
+  "sous": "Pourquoi un accident n'arrive-t-il presque jamais pour une seule raison ?",
+  "mode": "dim"
+ },
+ {
+  "slug": "chemin-critique",
+  "pole": 6,
+  "titre": "Le chemin critique",
+  "sous": "Quelles tâches font vraiment la date de fin d'un projet ?",
+  "mode": "methode"
+ },
+ {
+  "slug": "loi-de-pareto",
+  "pole": 6,
+  "titre": "La loi de Pareto, ou règle des 80/20",
+  "sous": "Par où commencer quand tout semble prioritaire ?",
+  "mode": "methode"
+ }
+]

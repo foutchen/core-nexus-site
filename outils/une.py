@@ -84,13 +84,14 @@ def article(c):
                f'<div class="vcap"><b>{E(v["titre"])}</b><span>Chaîne {E(v["chaine"])}, {E(v["langue"])} · <a href="https://www.youtube.com/watch?v={E(v["id"])}" rel="noopener">voir sur YouTube</a></span></div>'
                f'<div class="note"><strong>À propos de cette vidéo</strong><p>{E(v["note"])}</p></div>{comp}</div></div></section>')
     s = c['source']
+    cpt = (f'<a class="cpt" href="/concepts/{E(c["concept"]["slug"])}/" style="display:inline-flex;align-items:center;gap:8px;margin:18px 0 0;padding:12px 20px;border-radius:999px;background:var(--c);color:#fff;text-decoration:none;font-weight:600">Comprendre le concept : {E(c["concept"]["titre"])}</a>') if c.get('concept') else ''
     others = ''.join(card(o, '../../') for o in D['semaine'] if o['slug'] != c['slug'])
     alire = f'<a href="../../{E(c["a_lire"]["url"])}">{E(c["a_lire"]["texte"])}</a>' if c.get('a_lire') else ''
     body = f"""<header class="hero grid tint"><div class="wrap"><div><div class="pills"><a href="../../poles/{pslug}/">Pôle {c['pole']:02d} · {E(n)}</a><span>À la une · {E(c['etiquette'])}</span></div><h1>{E(c['titre'])}</h1><p class="lede">{E(c['chapo'])}</p></div>
 <div class="fig"><b>{E(c['chiffre'])}</b><span>{E(c['chiffre_legende'])}</span></div></div></header>
 <main>
 <section class="blk"><div class="wrap"><h2>Ce qui s'est passé</h2><ol class="steps">{steps}</ol></div></section>
-<section class="blk p"><div class="wrap"><div class="col"><h2>Pourquoi ça compte pour un ingénieur</h2>{why}<div class="note"><strong>Ce que dit la source, et ce qu'elle ne dit pas</strong><p>{E(c['limite'])}</p></div>
+<section class="blk p"><div class="wrap"><div class="col"><h2>Pourquoi ça compte pour un ingénieur</h2>{why}<div class="note"><strong>Ce que dit la source, et ce qu'elle ne dit pas</strong><p>{E(c['limite'])}</p></div>{cpt}
 <div class="ask"><span>La question au groupe</span><p>{E(c['question'])}</p><a href="../../#rejoindre">Répondre dans le groupe WhatsApp</a></div></div></div></section>
 {vid}
 <section class="blk p"><div class="wrap"><div class="col"><h2>Source</h2>

@@ -98,8 +98,12 @@ def themecard(t):
 os.makedirs('public/poles', exist_ok=True)
 for n, slug, name, c, t, d, ths in POLES:
     os.makedirs(f'public/poles/{slug}', exist_ok=True)
-    og_png(f'public/poles/{slug}/apercu.png', f'Pôle {n:02d}', name, c)
+    if not os.path.exists(f'public/poles/{slug}/apercu.png'): og_png(f'public/poles/{slug}/apercu.png', f'Pôle {n:02d}', name, c)
     cards = "".join(themecard(x) for x in ths)
+    import json as _jc
+    _cs = [x for x in _jc.load(open('public/data/concepts.json', encoding='utf-8')) if x['pole'] == n]
+    ccards = "".join(f'<a class="th" href="/concepts/{x["slug"]}/"><em class="on">{"Dimensionnement" if x["mode"] == "dim" else "Méthode de choix"}</em><b>{html.escape(x["titre"])}</b><span>{html.escape(x["sous"])}</span></a>' for x in _cs)
+    csec = f'<section><h2>Les concepts clés du pôle</h2><div class="themes">{ccards}</div><p style="margin:14px 0 0"><a href="/concepts/" style="color:var(--c);font-weight:600">Tous les concepts clés</a></p></section>' if _cs else ''
     import json as _j
     une=[c for c in _j.load(open('public/data/une.json',encoding='utf-8'))['semaine'] if c['pole']==n]
     items = [x for x in CAL if x[3] == n]
@@ -116,6 +120,7 @@ for n, slug, name, c, t, d, ths in POLES:
 <header><div class="w"><div class="ic"><svg viewBox="0 0 48 48">{ICON[POLE_ICON[n]]}</svg></div><span class="k">Pôle {n:02d}</span><h1>{html.escape(name)}</h1><p>{html.escape(d)}</p></div></header>
 <main><div class="w">
 <section><h2>Les thèmes du pôle</h2><div class="themes">{cards}</div></section>
+{csec}
 {cal}
 <section><h2>Les autres pôles</h2><div class="others">{others}</div></section>
 <a class="b i" href="/#rejoindre">Rejoindre le groupe</a><a class="b" href="/">Retour à l'accueil</a>
@@ -125,7 +130,7 @@ for n, slug, name, c, t, d, ths in POLES:
     open(f'public/poles/{slug}/index.html', 'w', encoding='utf-8').write(pg)
 
 # index des pôles
-og_png('public/poles/apercu.png', 'Les six pôles', 'Six pôles, une même curiosité', '#8A6200')
+if not os.path.exists('public/poles/apercu.png'): og_png('public/poles/apercu.png', 'Les six pôles', 'Six pôles, une même curiosité', '#8A6200')
 tiles = "".join(f'<a class="th" style="--c:{c};--ct:{t}" href="/poles/{s}/"><span class="ti"><svg viewBox="0 0 48 48">{ICON[POLE_ICON[n]]}</svg></span><em class="on">Pôle {n:02d}</em><b>{html.escape(nm)}</b><span>{html.escape(d)}</span><small>{len(ths)} thème{"s" if len(ths)>1 else ""} : {html.escape(", ".join(THEMES[x][0] for x in ths))}</small></a>' for n, s, nm, c, t, d, ths in POLES)
 title = "Les six pôles · Core & Nexus"; desc = "Les six pôles de Core & Nexus et leurs seize thèmes : mécanique, énergie, électricité, numérique, sécurité, management."
 pg = f"""<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>{E(title)}</title>
