@@ -148,6 +148,26 @@ h2{font-size:clamp(32px,4.6vw,52px)}
 .task:hover .tb,.task:focus-visible .tb{fill:var(--paper)}
 .task.ok .tb{fill:var(--soft)}.task.no .tb{fill:var(--g2)}
 
+/* citation du jour */
+.qday{--qc:#2F5D8A;background:#fff;border-bottom:2px solid var(--ink);background-image:radial-gradient(circle at 92% 20%,color-mix(in srgb,var(--qc) 10%,transparent) 0,transparent 42%),linear-gradient(color-mix(in srgb,var(--qc) 7%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--qc) 7%,transparent) 1px,transparent 1px);background-size:auto,24px 24px,24px 24px;transition:background-color .6s}
+.qfig{margin:0;padding:clamp(30px,5vw,64px) 0 clamp(26px,4vw,48px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(14px,3vw,36px);align-items:start}
+.qmark{width:clamp(46px,7vw,96px);height:auto;fill:var(--qc);transition:fill .6s;margin-top:6px}
+.qkick{margin:0 0 12px;display:flex}
+.qkick span{font-weight:600;font-size:14px;color:#fff;background:var(--qc);padding:5px 13px;border-radius:999px;transition:background .6s}
+.qtext{margin:0;font-weight:500;font-size:clamp(25px,3.7vw,46px);line-height:1.18;letter-spacing:-.01em;color:var(--ink);max-width:26em;text-wrap:balance}
+.qtext .w{display:inline-block;opacity:0;transform:translateY(10px);animation:qw .6s var(--ease) forwards}
+@keyframes qw{to{opacity:1;transform:none}}
+.qwho{margin:18px 0 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.qwho b{font-weight:600;font-size:clamp(18px,2vw,22px);color:var(--qc);transition:color .6s}
+.qwho span{color:var(--sec);font-size:16px}
+.qsrc{margin:6px 0 0;color:var(--sec);font-size:14px}
+.qsrc a{color:var(--sec)}
+.qact{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px}
+.qbtn{font:600 15px Fredoka,sans-serif;min-height:44px;padding:9px 18px;border-radius:999px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;transition:background .2s,transform .2s var(--ease)}
+.qbtn:hover{background:var(--paper);transform:translateY(-2px)}
+.qnote{font-size:14px;color:var(--sec)}
+@media(max-width:560px){.qfig{grid-template-columns:minmax(0,1fr)}.qmark{width:44px}}
+
 /* dessin animé */
 .dr{fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .thin{stroke-width:1.4;stroke:var(--sec)}
@@ -372,6 +392,21 @@ footer{border-top:6px solid transparent;border-image:linear-gradient(90deg,#2F5D
   <a class="btn btn-ink" href="#rejoindre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg><span>Rejoindre</span></a>
  </div>
 </header>
+
+<section class="qday" id="citation" aria-label="Citation du jour">
+ <div class="wrap">
+  <figure class="qfig" id="qfig">
+   <svg class="qmark" viewBox="0 0 64 48" aria-hidden="true"><path d="M4 46V28C4 14 11 5 26 2l2 6C19 11 15 17 15 24h12v22zM36 46V28c0-14 7-23 22-26l2 6c-9 3-13 9-13 16h12v22z"/></svg>
+   <div class="qbody">
+    <p class="qkick"><span id="qpole">Citation du jour</span></p>
+    <blockquote class="qtext" id="qtext">Dans les champs de l’observation le hasard ne favorise que les esprits préparés.</blockquote>
+    <figcaption class="qwho"><b id="qauth">Louis Pasteur</b><span id="qqual">chimiste et biologiste français</span></figcaption>
+    <p class="qsrc"><span id="qsrc">Discours prononcé à la Faculté des sciences de Lille, 7 décembre 1854</span><span id="qtr"></span> · <a id="qurl" href="https://en.wikiquote.org/wiki/Louis_Pasteur" target="_blank" rel="noopener">vérifier la source</a></p>
+    <div class="qact"><button type="button" class="qbtn" id="qnext">Une autre citation</button><span class="qnote" id="qnote">Une nouvelle citation chaque jour</span></div>
+   </div>
+  </figure>
+ </div>
+</section>
 
 <section class="hero grid">
  <div class="wrap">
@@ -783,6 +818,7 @@ footer{border-top:6px solid transparent;border-image:linear-gradient(90deg,#2F5D
  <span><a href="mecanique/">Mécanique</a> · <a href="electricite/">Électricité</a> · <a href="informatique/">Informatique</a> · <a href="procedes/">Procédés</a> · <a href="veille/">Veille</a> · <a href="actu/">L'actu</a> · <a href="poles/">Tous les pôles</a></span>
 </div></footer>
 
+<script src="citations.js"></script>
 <script>
 (()=>{
 const top=document.getElementById('top');
@@ -898,6 +934,22 @@ a.innerHTML=ok===4?"<b>Parfait.</b> Inspection et formation empêchent la fuite 
 const f=t=>{ts.forEach(x=>x.classList.remove('ok','no'));const k=t.dataset.k,g=k==='peinture';t.classList.add(g?'ok':'no');
 a.innerHTML=g?"<b>Oui !</b> La peinture finit une semaine avant le début du montage : elle a une semaine de marge. Les tâches en rouge n'en ont aucune, c'est le chemin critique.":`<b>Non.</b> La tâche « ${k} » est sur le chemin critique, en rouge : une semaine de retard, et la mise en service recule d'une semaine.`;a.classList.toggle('good',g)};
 ts.forEach(t=>{t.addEventListener('click',()=>f(t));t.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f(t)}})})}}
+
+{const Q=window.CITATIONS||[];const t=document.getElementById('qtext');if(t&&Q.length){
+const C={mecanique:['#2F5D8A','Pôle 01 · Mécanique et structures'],energie:['#A2492F','Pôle 02 · Énergie et procédés'],electricite:['#8A6200','Pôle 03 · Électricité et automatisme'],numerique:['#2E7D6B','Pôle 04 · Numérique et IA'],securite:['#6E6A1F','Pôle 05 · Sécurité et HSE'],management:['#6B4C8A','Pôle 06 · Management, stratégie et veille']};
+const L={en:'l’anglais',it:'l’italien',la:'le latin',grc:'le grec ancien',de:'l’allemand',pl:'le polonais'};
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches,$=id=>document.getElementById(id),sec=document.querySelector('.qday');
+const d=new Date(),day=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5),today=day%Q.length;let cur=today;
+const show=i=>{const q=Q[i],c=C[q.pole]||C.mecanique;sec.style.setProperty('--qc',c[0]);
+ $('qpole').textContent=(i===today?'Citation du jour · ':'')+c[1];
+ t.textContent='';const ws=String(q.fr).split(/\s+/);ws.forEach((w,k)=>{const s=document.createElement('span');s.className='w';s.textContent=w;if(!still)s.style.animationDelay=(k*0.045).toFixed(3)+'s';else s.style.opacity=1;t.appendChild(s);if(k<ws.length-1)t.appendChild(document.createTextNode(' '))});
+ $('qauth').textContent=q.auteur;$('qqual').textContent=q.qualite;$('qsrc').textContent=q.source;
+ $('qtr').textContent=q.lang&&q.lang!=='fr'?' · traduit de '+(L[q.lang]||'la langue d’origine'):'';
+ const u=String(q.url||'');const a=$('qurl');if(/^https:\/\//.test(u)){a.href=u;a.hidden=false}else a.hidden=true;
+ if(q.orig)t.title=q.orig;else t.removeAttribute('title');
+ $('qnote').textContent=i===today?'Une nouvelle citation chaque jour':'Citation '+(i+1)+' sur '+Q.length};
+$('qnext').addEventListener('click',()=>{cur=(cur+1)%Q.length;show(cur)});
+show(cur)}}
 </script>
 </body>
 </html>
