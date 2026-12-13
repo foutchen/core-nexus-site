@@ -6,6 +6,15 @@
 
 Site : https://core-nexus-tkzi.onrender.com · Dépôt : foutchen/core-nexus-site · Hébergement : Render (site statique).
 
+## 13/12/2026 à 15 h 54 · Actu agents IA : planches et document de mise en œuvre en carrousels
+- **Commit :** 25518c8
+- **Pourquoi :** demande de Thierry, qui ne voyait pas sur le site les planches de l'actu IA ni le document de mise en œuvre, et qui préfère des pages séparées à un PDF unique pour qu'on voie chaque page.
+- **Ce qui a changé (page /actu/agents-ia-petrole/ seulement) :**
+  - En haut de page, un carrousel des 3 planches « L'actu du jour » (1/3 à 3/3), à faire défiler avec les flèches, les points ou au doigt. Il remplace l'image carrée du haut de page (qui reste la vignette des cartes).
+  - Sous « Pourquoi ça compte », nouvelle section « Mise en œuvre : la méthode en 6 étapes » : carrousel des 8 pages du document « Agents IA : comment les mettre en œuvre ? » et bouton « Télécharger les 8 pages (PDF) ».
+  - Images allégées pour le web (1080 px de large, environ 150 Ko chacune) : dossiers planches/ et mise-en-oeuvre/ de la page ; PDF d'origine : mise-en-oeuvre/agents-ia-mise-en-oeuvre.pdf.
+- **Fichiers :** public/actu/agents-ia-petrole/ (index.html, planches/, mise-en-oeuvre/).
+
 ## 13/12/2026 à 15 h 52 · Actus IA : les illustrations sont sur le site
 - **Commit :** c878f56
 - **Pourquoi :** demande de Thierry, qui ne voyait pas sur le site les images faites le matin pour les trois actus IA.
