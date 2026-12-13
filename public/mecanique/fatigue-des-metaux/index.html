@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>La fatigue des métaux · Core &amp; Nexus</title>
+<meta name="claude:search" content="Page explicative animée sur la fatigue des métaux, pour le pôle Mécanique de Core &amp; Nexus. On y voit un arbre qui tourne sous charge, une courbe de Wöhler réglable au curseur, les trois étapes d'une rupture pas à pas et l'effet d'un trou ou d'une fente sur la contrainte. Style planche technique sur papier quadrillé, encre noire et bleu acier.">
+<meta name="description" content="La fatigue des métaux expliquée en schémas animés : un arbre qui tourne, la courbe de Wöhler, la cassure en trois étapes et l'effet d'un trou sur la contrainte.">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Core &amp; Nexus"><meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="La fatigue des métaux · Core &amp; Nexus">
+<meta property="og:description" content="La fatigue des métaux expliquée en schémas animés et interactifs.">
+<meta property="og:url" content="https://core-nexus-tkzi.onrender.com/mecanique/fatigue-des-metaux/">
+<meta property="og:image" content="https://core-nexus-tkzi.onrender.com/mecanique/apercu.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../../logo.png">
+<style>
+@font-face{font-family:Fredoka;src:url(../../fonts/Fredoka-400.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:Fredoka;src:url(../../fonts/Fredoka-500.ttf) format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:Fredoka;src:url(../../fonts/Fredoka-600.ttf) format("truetype");font-weight:600 700;font-display:swap}
+@font-face{font-family:Kalam;src:url(../../fonts/Kalam-400.ttf) format("truetype");font-weight:400;font-display:swap}
+:root{--c:#2F5D8A;--ct:#E3ECF5;--paper:#EEF1F3;--ink:#111418;--sec:#45505B;--mus:#8A6200;--gold:#C99A2E;--brick:#A2492F;--g1:#E2E7EB;--g2:#D3DAE0;--line:#C3CBD2;--ease:cubic-bezier(.2,.7,.2,1);color-scheme:light}
+:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.6 Fredoka,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+svg{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-weight:600;line-height:1.06;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(30px,4.2vw,46px)}
+p{margin:0 0 12px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(18px,4vw)}
+.grid{background-color:var(--paper);background-image:linear-gradient(var(--g2) 1.2px,transparent 1.2px),linear-gradient(90deg,var(--g2) 1.2px,transparent 1.2px),linear-gradient(var(--g1) 1px,transparent 1px),linear-gradient(90deg,var(--g1) 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px}
+.kick{font-weight:600;font-size:15px;color:var(--c);margin:0 0 12px;display:flex;align-items:center;gap:10px}
+.kick::before{content:"";width:28px;height:3px;border-radius:3px;background:currentColor}
+:focus-visible{outline:3px solid var(--mus);outline-offset:3px}
+
+.top{position:sticky;top:0;z-index:20;background:rgba(238,241,243,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto;font-weight:600;font-size:18px}
+.brand img{width:38px;height:38px;border-radius:50%}
+.crumb{color:var(--sec);font-weight:500;font-size:15px;text-decoration:none}
+.crumb:hover{color:var(--ink)}
+.join{background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:10px 16px;border-radius:999px}
+@media(max-width:560px){.crumb{display:none}}
+
+.hero{padding:clamp(36px,6vw,84px) 0 clamp(40px,6vw,76px);border-bottom:2px solid var(--ink)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(24px,4vw,60px);align-items:center}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(44px,6.6vw,78px);line-height:1}
+.lede{font-size:clamp(18px,1.9vw,21px);color:var(--sec);margin:22px 0 22px;max-width:30em}
+.keys{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.keys li{display:flex;gap:12px;align-items:baseline;font-weight:500}
+.keys b{flex:none;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;font-size:14px;transform:translateY(-2px)}
+.sheet{position:relative;background:#fff;border-radius:22px;border:2px solid var(--ink);box-shadow:12px 12px 0 -2px var(--ink);padding:12px 12px 34px}
+.sheet .tag{position:absolute;right:16px;bottom:10px;font:600 11px Fredoka;letter-spacing:.14em;color:var(--sec)}
+.sheet .tag.l{left:16px;right:auto;color:var(--c);letter-spacing:.04em;font-size:13px}
+
+.blk{padding:clamp(56px,8vw,104px) 0;border-bottom:2px solid var(--ink)}
+.two{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,60px);align-items:center}
+.two.rev{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+.two.rev .txt{order:2}
+@media(max-width:900px){.two,.two.rev{grid-template-columns:minmax(0,1fr)}.two.rev .txt{order:0}}
+.txt p{color:var(--sec);max-width:34em}
+.txt h2{margin-bottom:18px}
+.txt strong{color:var(--ink);font-weight:600}
+.note{font-size:15px;color:var(--sec);border-left:3px solid var(--gold);padding:2px 0 2px 12px;margin-top:16px}
+.panel{background:#fff;border:2px solid var(--ink);border-radius:20px;padding:clamp(12px,2vw,20px)}
+
+/* contrôles */
+.ctl{display:grid;gap:6px;margin-top:14px}
+.ctl label{font-weight:600;font-size:15px;display:flex;justify-content:space-between;gap:10px}
+.ctl output{color:var(--c)}
+input[type=range]{width:100%;height:44px;accent-color:var(--c);margin:0;cursor:pointer}
+.read{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.read div{background:var(--ct);border-radius:14px;padding:10px 14px}
+.read span{display:block;font-size:14px;color:var(--sec)}
+.read b{display:block;font-size:clamp(22px,2.8vw,30px);font-weight:600;line-height:1.15}
+.verdict{margin:12px 0 0;font-weight:500;min-height:3.2em}
+.verdict.safe{color:#2E6B57}.verdict.risk{color:var(--brick)}
+
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 16px}
+button{font:600 16px Fredoka,sans-serif;min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;transition:background .2s,color .2s,transform .2s var(--ease)}
+button:hover{transform:translateY(-2px)}
+button[aria-pressed=true]{background:var(--ink);color:#fff}
+.stepx{min-height:9.5em}
+.stepx h3{font-size:clamp(22px,2.6vw,28px);margin-bottom:8px}
+.nav2{display:flex;gap:10px;margin-top:8px}
+
+.kt{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:10px}
+.kt b{font-size:clamp(40px,5vw,58px);font-weight:600;line-height:1;color:var(--brick)}
+.kt span{color:var(--sec);font-weight:500}
+
+.rules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:clamp(26px,4vw,40px)}
+@media(max-width:980px){.rules{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.rules{grid-template-columns:minmax(0,1fr)}}
+.rule{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:18px}
+.rule svg{width:100%;max-width:220px;margin-bottom:10px}
+.rule h3{font-size:20px;margin-bottom:6px}
+.rule p{color:var(--sec);font-size:15.5px;margin:0}
+
+.dark{background:var(--ink);color:#EEF1F3}
+.dark .kick{color:#8FB1D3}
+.dark p{color:#C9D1D9}
+.ask{font-size:clamp(20px,2.4vw,26px);font-weight:500;max-width:34em;color:#EEF1F3!important}
+.cta{display:inline-flex;margin-top:14px;background:#fff;color:var(--ink);text-decoration:none;font-weight:600;padding:14px 22px;border-radius:999px;box-shadow:0 6px 0 -2px var(--gold)}
+
+footer{padding:40px 0 56px;color:var(--sec);font-size:15px}
+footer h2{font-size:22px;color:var(--ink);margin-bottom:12px}
+footer ol{padding-left:1.2em;margin:0 0 18px;max-width:60em}
+footer li{margin:5px 0}
+
+/* dessin */
+.dr{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.thin{fill:none;stroke:var(--sec);stroke-width:1.2}
+.axis{fill:none;stroke:var(--sec);stroke-width:1.2;stroke-dasharray:16 5 3 5}
+.hand{font:400 18px Kalam,cursive;fill:var(--ink)}
+.handc{font:400 18px Kalam,cursive;fill:var(--c)}
+.handm{font:400 18px Kalam,cursive;fill:var(--brick)}
+.lbl{font:500 13px Fredoka,sans-serif;fill:var(--sec)}
+.lblb{font:600 13px Fredoka,sans-serif;fill:var(--ink)}
+.shaft{fill:var(--ct);stroke:var(--ink);stroke-width:2.4;stroke-linejoin:round}
+.gen{fill:none;stroke:var(--c);stroke-width:1.6}
+.sup{fill:#fff;stroke:var(--ink);stroke-width:2.4;stroke-linejoin:round}
+.hatch{stroke:var(--ink);stroke-width:1.4}
+.arrow{fill:var(--ink)}
+.trace{fill:none;stroke:var(--c);stroke-width:2.6;stroke-linecap:round}
+.crack{fill:none;stroke:var(--brick);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.d{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.4s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.fadein{opacity:0;animation:fi .7s var(--ease) forwards}
+@keyframes fi{to{opacity:1}}
+.beach{fill:none;stroke:var(--c);stroke-width:1.6;opacity:0;transition:opacity .35s}
+.beach.on{opacity:.9}
+.smooth{fill:#DCE6EF;transition:opacity .5s}
+.rough{transition:opacity .5s}
+.origin{fill:var(--brick);transform-box:fill-box;transform-origin:center}
+.ping{fill:none;stroke:var(--brick);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:ping 1.8s var(--ease) infinite}
+@keyframes ping{0%{transform:scale(.4);opacity:1}100%{transform:scale(2.6);opacity:0}}
+.flow{fill:none;stroke:var(--c);stroke-width:1.5;opacity:.85}
+.plate{fill:#F7F9FB;stroke:var(--ink);stroke-width:2.4}
+.hole{fill:#fff;stroke:var(--ink);stroke-width:2.4}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.d{stroke-dashoffset:0}.fadein{opacity:1}}
+</style></head>
+<body>
+
+<header class="top"><div class="wrap">
+ <a class="brand" href="../../"><img src="../../logo.png" alt="">Core &amp; Nexus</a>
+ <a class="crumb" href="../">← Pôle Mécanique</a>
+ <a class="join" href="https://chat.whatsapp.com/H6y0mu3HgSd5MqufIbWA4s">Rejoindre le groupe</a>
+</div></header>
+
+<section class="hero grid"><div class="wrap">
+ <div>
+  <p class="kick"><a href="../" style="text-decoration:none">Pôle Mécanique et structures</a>&nbsp;· Thème</p>
+  <h1>La fatigue des métaux</h1>
+  <p class="lede">Une pièce peut casser sous une charge qu'elle supporte sans peine une fois, si cette charge se répète des milliers ou des millions de fois.</p>
+  <ul class="keys">
+   <li><b>1</b>Chaque tour, chaque vibration, chaque mise en pression est un cycle.</li>
+   <li><b>2</b>Une fissure naît là où la contrainte est la plus forte, puis avance un peu à chaque cycle.</li>
+   <li><b>3</b>Quand il ne reste plus assez de métal, la pièce casse d'un coup.</li>
+  </ul>
+ </div>
+ <div class="sheet">
+  <svg id="hero" viewBox="0 0 520 360" role="img" aria-label="Arbre en rotation posé sur deux paliers et chargé en son milieu. Un point de la surface passe de la compression à la traction à chaque tour, et une fissure apparaît au changement de diamètre.">
+   <defs><clipPath id="clipL"><rect x="62" y="108" width="240" height="64"/></clipPath><clipPath id="clipR"><rect x="300" y="116" width="160" height="48"/></clipPath></defs>
+   <line x1="40" y1="140" x2="480" y2="140" class="axis"/>
+   <path class="shaft" d="M62 108 H290 Q300 108 300 116 H458 V164 H300 Q300 172 290 172 H62 Z"/>
+   <g id="gens"></g>
+   <path id="crk" class="crack" d=""/>
+   <circle id="pt" cx="300" cy="140" r="6" fill="#A2492F"/>
+   <!-- paliers -->
+   <g><path class="sup" d="M92 172 l-18 30 h36 z"/><path class="sup" d="M428 164 l-18 38 h36 z"/>
+    <path class="hatch" d="M68 206 h48 M72 206 l-6 8 M84 206 l-6 8 M96 206 l-6 8 M108 206 l-6 8 M404 206 h48 M408 206 l-6 8 M420 206 l-6 8 M432 206 l-6 8 M444 206 l-6 8"/></g>
+   <!-- charge -->
+   <g><line x1="200" y1="44" x2="200" y2="96" class="dr"/><path class="arrow" d="M191 92 L200 106 L209 92 Z"/></g>
+   <text x="212" y="62" class="hand">charge</text>
+   <path class="thin" d="M300 98 C320 78 340 74 362 74"/><text x="366" y="72" class="handm">changement</text><text x="366" y="92" class="handm">de diamètre</text>
+   <!-- courbe de contrainte -->
+   <line x1="62" y1="292" x2="458" y2="292" class="thin"/>
+   <text x="62" y="244" class="lbl">traction</text><text x="62" y="350" class="lbl">compression</text>
+   <path id="tr" class="trace" d=""/>
+   <circle id="trp" cx="458" cy="292" r="5.5" fill="#A2492F"/>
+   <text x="458" y="248" class="lblb" text-anchor="end">Contrainte au point rouge</text>
+   <text id="cnt" x="20" y="34" class="lblb" style="font-size:16px">0 cycle</text>
+  </svg>
+  <span class="tag l">Un tour = un cycle traction / compression</span>
+  <span class="tag">PLANCHE 01</span>
+ </div>
+</div></section>
+
+<section class="blk"><div class="wrap two">
+ <div class="txt">
+  <p class="kick">Pourquoi un arbre qui tourne se fatigue</p>
+  <h2>Le métal ne s'use pas : il compte.</h2>
+  <p>Regardez le point rouge sur l'arbre ci-dessus. L'arbre plie un peu sous la charge : le dessus est comprimé, le dessous est tendu. En tournant, le point passe en haut, puis en bas, puis en haut. <strong>À chaque tour, il est comprimé puis étiré.</strong></p>
+  <p>Une pompe qui tourne à 1 500 tr/min fait 1 500 cycles par minute, soit plus de 2 millions par jour. Même faible, une contrainte répétée autant de fois finit par ouvrir une fissure là où elle se concentre, souvent au changement de diamètre.</p>
+  <p class="note">Ce comptage a été étudié en premier par August Wöhler, ingénieur ferroviaire allemand, chargé en 1852 de comprendre pourquoi les essieux de train cassaient.</p>
+ </div>
+ <div class="panel">
+  <p class="kick" style="margin-bottom:4px">La courbe de Wöhler</p>
+  <svg id="sn" viewBox="0 0 640 360" role="img" aria-label="Courbe de Wöhler : contrainte répétée en fonction du nombre de cycles avant rupture, pour un acier."></svg>
+  <div class="ctl">
+   <label for="amp">Contrainte répétée, en % de la résistance du métal <output id="ampo">70 %</output></label>
+   <input id="amp" type="range" min="35" max="90" step="1" value="70">
+  </div>
+  <div class="read">
+   <div><span>Cycles avant rupture</span><b id="nb">…</b></div>
+   <div><span>Durée pour un arbre à 1 500 tr/min</span><b id="du">…</b></div>
+  </div>
+  <p id="vd" class="verdict" aria-live="polite"></p>
+  <p class="note" style="margin-top:4px">Estimation des manuels de conception pour une éprouvette d'acier polie. Une vraie pièce, avec soudures, entailles ou corrosion, tient beaucoup moins. L'aluminium n'a pas de palier : il finit par casser même sous une faible contrainte.</p>
+ </div>
+</div></section>
+
+<section class="blk grid"><div class="wrap two rev">
+ <div class="txt">
+  <p class="kick">Ce que voit l'expert sur la cassure</p>
+  <h2>Une rupture en trois temps</h2>
+  <div class="steps" role="group" aria-label="Étapes">
+   <button type="button" data-s="0" aria-pressed="true">1. Amorçage</button>
+   <button type="button" data-s="1" aria-pressed="false">2. Propagation</button>
+   <button type="button" data-s="2" aria-pressed="false">3. Rupture</button>
+  </div>
+  <div class="stepx" aria-live="polite"><h3 id="sth"></h3><p id="stp"></p></div>
+  <div class="nav2"><button type="button" id="prev">Précédent</button><button type="button" id="next">Suivant</button></div>
+ </div>
+ <div class="panel">
+  <svg id="fx" viewBox="0 0 520 400" role="img" aria-label="Surface de cassure d'un arbre vue de face : origine de la fissure, lignes d'arrêt, puis zone de rupture finale.">
+   <defs>
+    <clipPath id="disc"><circle cx="250" cy="200" r="150"/></clipPath>
+    <pattern id="rgh" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#C7CFD7"/><circle cx="2" cy="3" r="1.4" fill="#8E99A4"/><circle cx="6.5" cy="7" r="1.1" fill="#9FA9B3"/><circle cx="7" cy="1.5" r=".8" fill="#7D8892"/></pattern>
+   </defs>
+   <circle cx="250" cy="200" r="150" fill="#EEF2F6"/>
+   <g clip-path="url(#disc)">
+    <path id="rgz" class="rough" fill="url(#rgh)" d="" opacity="0"/>
+    <path id="smz" class="smooth" d="" opacity="0"/>
+    <g id="bm"></g>
+   </g>
+   <circle cx="250" cy="200" r="150" class="dr" style="stroke-width:3"/>
+   <circle id="org" cx="250" cy="350" r="6" class="origin"/>
+   <circle cx="250" cy="350" r="9" class="ping" id="png"/>
+   <path class="thin" d="M262 356 C300 372 330 376 360 376"/><text x="364" y="381" class="handm">origine</text>
+   <g id="lb2" opacity="0"><path class="thin" d="M300 268 C350 250 390 246 420 246"/><text x="424" y="251" class="handc">lignes</text><text x="424" y="271" class="handc">d'arrêt</text></g>
+   <g id="lb3" opacity="0"><path class="thin" d="M262 62 C290 46 330 42 360 44"/><text x="364" y="51" class="hand">rupture finale</text><text x="364" y="71" class="lbl">terne, rugueuse</text></g>
+  </svg>
+ </div>
+</div></section>
+
+<section class="blk"><div class="wrap two">
+ <div class="txt">
+  <p class="kick">Pourquoi les angles sont dangereux</p>
+  <h2>Un trou, et la contrainte triple.</h2>
+  <p>Imaginez les efforts comme un courant qui traverse la tôle. Devant un trou, il doit le contourner : les lignes se serrent sur les bords, et la contrainte y monte.</p>
+  <p>Autour d'un <strong>trou rond</strong>, elle est 3 fois plus forte que dans le reste de la tôle, quelle que soit la taille du trou. Plus la forme est pointue, plus c'est grave : au bout d'une fente, ou d'une fissure, la contrainte explose.</p>
+  <p class="note">C'est exactement ce qui a fissuré le fuselage du Comet en 1954 : la fissure est partie du coin d'une découpe. Voir l'étude de cas sur la page Mécanique.</p>
+ </div>
+ <div class="panel">
+  <svg id="pl" viewBox="0 0 600 320" role="img" aria-label="Tôle tirée de chaque côté avec un trou au centre. Les lignes d'effort contournent le trou et se resserrent sur ses bords."></svg>
+  <div class="ctl">
+   <label for="shp">Forme du trou <output id="shpo">rond</output></label>
+   <input id="shp" type="range" min="0" max="100" step="1" value="0">
+  </div>
+  <div class="kt"><b id="ktv">× 3,0</b><span>contrainte au bord du trou, par rapport au reste de la tôle</span></div>
+ </div>
+</div></section>
+
+<section class="blk grid"><div class="wrap">
+ <p class="kick">Comment les ingénieurs s'en protègent</p>
+ <h2>Quatre réflexes, partout.</h2>
+ <div class="rules">
+  <div class="rule"><svg viewBox="0 0 220 110" aria-hidden="true"><path class="dr" d="M20 30 H110 V80 H200"/><path d="M20 30 H96 Q120 30 120 54 V56 Q120 80 144 80 H200" fill="none" stroke="#2F5D8A" stroke-width="2.4" stroke-dasharray="6 5" transform="translate(0 0)"/><circle cx="110" cy="30" r="7" fill="none" stroke="#A2492F" stroke-width="2.4"/><text x="20" y="104" class="lbl">angle vif, puis rayon</text></svg><h3>Arrondir les angles</h3><p>Un rayon de raccordement généreux au changement de diamètre ou au coin d'une découpe.</p></div>
+  <div class="rule"><svg viewBox="0 0 220 110" aria-hidden="true"><path class="dr" d="M20 70 H200"/><path d="M80 70 Q110 40 140 70" fill="#E3ECF5" stroke="#111418" stroke-width="2.4"/><path d="M84 66 l6 -8 l6 6 l6 -9 l6 7 l6 -8 l6 7 l6 -6 l6 8" fill="none" stroke="#2F5D8A" stroke-width="1.6"/><text x="20" y="104" class="lbl">cordon de soudure meulé</text></svg><h3>Soigner surfaces et soudures</h3><p>Pas de rayure, de coup d'outil ni de défaut de soudure : ce sont des amorces de fissure.</p></div>
+  <div class="rule"><svg viewBox="0 0 220 110" aria-hidden="true"><path d="M20 55 q12 -40 24 0 t24 0 t24 0 t24 0" fill="none" stroke="#A2492F" stroke-width="2.4"/><path d="M116 55 q12 -12 24 0 t24 0 t24 0" fill="none" stroke="#2F5D8A" stroke-width="2.4"/><text x="20" y="104" class="lbl">amplitude réduite</text></svg><h3>Réduire les vibrations</h3><p>Équilibrer, aligner, supporter les tuyauteries : une contrainte plus faible, c'est une vie beaucoup plus longue.</p></div>
+  <div class="rule"><svg viewBox="0 0 220 110" aria-hidden="true"><rect x="20" y="50" width="180" height="26" rx="4" fill="#E3ECF5" stroke="#111418" stroke-width="2.4"/><path d="M104 50 l3 9 l-4 6 l3 8" class="crack"/><circle cx="105" cy="34" r="16" fill="none" stroke="#111418" stroke-width="2.4"/><line x1="117" y1="22" x2="134" y2="6" class="dr"/><text x="20" y="104" class="lbl">contrôle non destructif</text></svg><h3>Inspecter</h3><p>Ressuage, magnétoscopie, ultrasons : trouver la fissure tant qu'elle est petite.</p></div>
+ </div>
+</div></section>
+
+<section class="blk dark"><div class="wrap">
+ <p class="kick">À vous</p>
+ <p class="ask">Dans votre métier, avez-vous déjà vu une pièce casser « sans raison » après des années de service ? Où avait démarré la fissure ?</p>
+ <a class="cta" href="https://chat.whatsapp.com/H6y0mu3HgSd5MqufIbWA4s">Répondre dans le groupe</a> <a class="cta" style="background:transparent;color:#fff;border:2px solid #fff;box-shadow:none;margin-left:8px" href="../">Retour au pôle Mécanique</a>
+</div></section>
+
+<footer><div class="wrap">
+ <h2>Sources</h2>
+ <ol>
+  <li>Limite d'endurance des aciers, environ la moitié de la résistance à la traction, et absence de palier pour l'aluminium : <a href="https://en.wikipedia.org/wiki/Fatigue_limit">Wikipedia, Fatigue limit</a>.</li>
+  <li>Estimation de la courbe de Wöhler d'un acier (0,9 × Rm à 1 000 cycles, 0,5 × Rm à 1 million de cycles) : <a href="https://www.me.psu.edu/sommer/me360/n06_fatigue.pdf">Penn State, ME 360, notes de cours sur la fatigue (d'après Norton)</a>.</li>
+  <li>Surface de cassure : départ sur un défaut de surface, zone de propagation lente marquée de lignes, zone de rupture finale terne et fibreuse : <a href="https://www.princeton.edu/~maelabs/mae324/08/08mae_33.htm">Princeton, MAE 324, fatigue</a>.</li>
+  <li>Concentration de contrainte : facteur 3 pour un trou rond, 1 + 2a/b pour un trou elliptique : <a href="https://www.polyu.edu.hk/aae/AAEVirtualLab/modules/fatigue-crack-growth/stress-concentration.html">PolyU, Stress concentration</a>.</li>
+  <li>August Wöhler et les essieux de chemin de fer (1852) : <a href="https://en.wikipedia.org/wiki/August_W%C3%B6hler">Wikipedia, August Wöhler</a>.</li>
+  <li>Comet, fissure partie du coin d'une découpe : <a href="https://www.faa.gov/lessons_learned/transport_airplane/accidents/G-ALYV">FAA, Lessons Learned : Comet 1</a>.</li>
+ </ol>
+ <p>Les schémas sont dessinés pour cette page. Les lignes d'effort autour du trou sont une image d'écoulement, utilisée pour se représenter le chemin des efforts.</p>
+</div></footer>
+
+<script>{
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id);
+const fr=(n,d=0)=>n.toLocaleString('fr-FR',{maximumFractionDigits:d,minimumFractionDigits:d});
+
+/* ---------- 1. arbre en rotation ---------- */
+{
+ const gens=$('gens'),pt=$('pt'),tr=$('tr'),trp=$('trp'),cnt=$('cnt'),crk=$('crk');
+ const cy=140,RL=32,RR=24,X0=62,X1=458,FX=300;
+ const lines=[];
+ for(let i=0;i<4;i++){const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('class','gen');gens.appendChild(p);lines.push(p)}
+ let a=0,last=0,shown=-1;
+ const sig=t=>-Math.cos(t);
+ function frame(t){
+  const dt=last?Math.min(t-last,50):16;last=t;
+  if(!still)a+=dt*0.0052;
+  lines.forEach((p,i)=>{const b=a+i*Math.PI/2,s=Math.sin(b);
+   const yl=cy-(RL-2)*Math.cos(b),yr=cy-(RR-2)*Math.cos(b);
+   p.setAttribute('d',`M${X0+4} ${yl.toFixed(1)} H${FX-10} M${FX+4} ${yr.toFixed(1)} H${X1-4}`);
+   p.setAttribute('opacity',s>0?(0.15+0.7*s).toFixed(2):'0')});
+  const s=Math.sin(a),c=Math.cos(a),py=cy-28*c;
+  pt.setAttribute('cy',py.toFixed(1));
+  pt.setAttribute('opacity',s>0?1:0.18);
+  const v=sig(a);pt.setAttribute('fill',v>0?'#A2492F':'#2F5D8A');trp.setAttribute('fill',v>0?'#A2492F':'#2F5D8A');
+  const n=Math.floor(a/(2*Math.PI));
+  const L=2+20*(1-Math.exp(-n/45));
+  const z=[];for(let k=0;k<=6;k++){const yy=py-L/2+L*k/6;z.push(`${k?'L':'M'}${(FX+(k%2?3.5:-3.5)).toFixed(1)} ${yy.toFixed(1)}`)}
+  crk.setAttribute('d',z.join(' '));crk.setAttribute('opacity',s>0?(n>2?1:0):0.12);
+  let d='';const W=X1-X0;for(let x=0;x<=W;x+=4){const ph=a-(W-x)*0.028;d+=`${x?'L':'M'}${X0+x} ${(292-40*sig(ph)).toFixed(1)}`}
+  tr.setAttribute('d',d);trp.setAttribute('cy',(292-40*v).toFixed(1));
+  if(n!==shown){shown=n;cnt.textContent=fr(n)+(n>1?' cycles':' cycle')}
+  if(!still)requestAnimationFrame(frame);
+ }
+ requestAnimationFrame(frame);
+}
+
+/* ---------- 2. courbe de Wöhler ---------- */
+{
+ const sv=$('sn'),amp=$('amp');
+ const L=72,R=616,T=24,B=300,x=l=>L+(l-3)*(R-L)/5,y=p=>B-p*(B-T)/100;
+ const b=Math.log10(0.5/0.9)/3;
+ const logN=S=>S>=90?3:3+Math.log10(S/90)/b;
+ let g=`<rect x="${x(3)}" y="${T}" width="${R-L}" height="${B-T}" fill="#fff"/>`;
+ g+=`<path d="M${x(3)} ${y(90)} L${x(6)} ${y(50)} L${R} ${y(50)} L${R} ${T} L${x(3)} ${T}Z" fill="#F6E2DB" opacity=".7"/>`;
+ g+=`<path d="M${x(3)} ${y(90)} L${x(6)} ${y(50)} L${R} ${y(50)} L${R} ${B} L${x(3)} ${B}Z" fill="#E3ECF5" opacity=".8"/>`;
+ for(let l=3;l<=8;l++){g+=`<line x1="${x(l)}" y1="${T}" x2="${x(l)}" y2="${B}" class="thin" opacity=".5"/>`;
+  const lab=['1 000','10 000','100 000','1 million','10 millions','100 millions'][l-3];
+  g+=`<text x="${x(l)}" y="${B+20}" class="lbl" text-anchor="middle">${lab}</text>`}
+ for(let p=0;p<=100;p+=25){g+=`<line x1="${L}" y1="${y(p)}" x2="${R}" y2="${y(p)}" class="thin" opacity=".35"/><text x="${L-8}" y="${y(p)+4}" class="lbl" text-anchor="end">${p} %</text>`}
+ g+=`<text x="${(L+R)/2}" y="${B+44}" class="lblb" text-anchor="middle">Nombre de cycles (échelle logarithmique)</text>`;
+ g+=`<path d="M${x(3)} ${y(90)} L${x(6)} ${y(50)} L${R} ${y(50)}" fill="none" stroke="#111418" stroke-width="3" stroke-linejoin="round" class="d" pathLength="1"/>`;
+ g+=`<text x="${x(4.3)}" y="${y(88)}" class="handm">zone de rupture</text>`;
+ g+=`<text x="${x(6.15)}" y="${y(50)-10}" class="handc">limite d'endurance</text>`;
+ g+=`<text x="${x(3.3)}" y="${y(20)}" class="handc">la pièce tient</text>`;
+ g+=`<line id="gh" class="thin" stroke-dasharray="4 4"/><line id="gv" class="thin" stroke-dasharray="4 4"/><circle id="gp" r="9" fill="#A2492F" stroke="#fff" stroke-width="3"/>`;
+ sv.innerHTML=g;
+ const gh=$('gh'),gv=$('gv'),gp=$('gp');
+ function dur(N){const m=N/1500;
+  if(m<1)return fr(m*60)+' s';if(m<60)return fr(m)+' min';const h=m/60;if(h<48)return fr(h,h<10?1:0)+' h';
+  const d=h/24;if(d<365)return fr(d)+' jours';return fr(d/365,1)+' ans'}
+ function sig2(N){const e=Math.floor(Math.log10(N))-1,p=10**Math.max(e,0);return Math.round(N/p)*p}
+ function up(){const S=+amp.value;$('ampo').textContent=S+' %';
+  const inf=S<=50,l=inf?8:logN(S),px=inf?R-8:x(l),py=y(S);
+  gp.setAttribute('cx',px);gp.setAttribute('cy',py);
+  gh.setAttribute('x1',L);gh.setAttribute('x2',px);gh.setAttribute('y1',py);gh.setAttribute('y2',py);
+  gv.setAttribute('x1',px);gv.setAttribute('x2',px);gv.setAttribute('y1',py);gv.setAttribute('y2',B);
+  const vd=$('vd');
+  if(inf){$('nb').textContent='Illimité';$('du').textContent='Illimitée';vd.className='verdict safe';
+   vd.textContent="Sous la limite d'endurance : en théorie, l'acier poli ne casse jamais par fatigue, quel que soit le nombre de cycles."}
+  else{const N=sig2(10**l);$('nb').textContent='≈ '+fr(N);$('du').textContent='≈ '+dur(N);vd.className='verdict risk';
+   vd.textContent=S>=80?"Très au-dessus de la limite : la rupture arrive vite, en quelques heures de marche ou moins.":"Au-dessus de la limite d'endurance : la rupture finira par arriver. Baisser un peu la contrainte allonge beaucoup la durée de vie."}
+ }
+ amp.addEventListener('input',up);up();
+}
+
+/* ---------- 3. cassure pas à pas ---------- */
+{
+ const C={x:250,y:200,r:150},O={x:250,y:350};
+ const bm=$('bm'),radii=[];for(let i=1;i<=9;i++)radii.push(26*i-4+i*i*0.5);
+ bm.innerHTML=radii.map((r,i)=>`<circle class="beach" data-i="${i}" cx="${O.x}" cy="${O.y}" r="${r.toFixed(1)}"/>`).join('');
+ const arcs=[...bm.children];
+ const last=radii[radii.length-1]+6;
+ $('smz').setAttribute('d',`M${O.x-last} ${O.y} a${last} ${last} 0 1 0 ${2*last} 0 a${last} ${last} 0 1 0 ${-2*last} 0Z`);
+ $('rgz').setAttribute('d',`M${C.x-C.r} ${C.y} a${C.r} ${C.r} 0 1 0 ${2*C.r} 0 a${C.r} ${C.r} 0 1 0 ${-2*C.r} 0Z M${O.x-last} ${O.y} a${last} ${last} 0 1 1 ${2*last} 0 a${last} ${last} 0 1 1 ${-2*last} 0Z`);
+ $('rgz').setAttribute('fill-rule','evenodd');
+ const T=[["Amorçage","Une microfissure naît en surface, là où la contrainte est la plus forte : un angle vif, une rayure, un défaut de soudure. À l'œil nu, on ne voit encore rien."],
+  ["Propagation","À chaque cycle, la fissure avance un tout petit peu. Les arrêts et les reprises de la machine laissent sur la cassure des lignes courbes, comme le sable marqué par les vagues. Elles pointent vers l'origine : l'expert remonte ainsi jusqu'au point de départ."],
+  ["Rupture finale","Le métal restant ne suffit plus à porter la charge : il casse d'un coup, sans prévenir. Cette dernière zone est terne et rugueuse. Plus elle est petite, plus la pièce était peu chargée : la fissure a eu le temps de traverser presque tout l'arbre."]];
+ const btns=[...document.querySelectorAll('[data-s]')];let cur=0,timers=[];
+ function show(s){cur=s;timers.forEach(clearTimeout);timers=[];
+  btns.forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===s));
+  $('sth').textContent=T[s][0];$('stp').textContent=T[s][1];
+  $('png').style.display=s===0?'':'none';
+  $('lb2').setAttribute('opacity',s>=1?1:0);$('lb3').setAttribute('opacity',s>=2?1:0);
+  $('smz').setAttribute('opacity',s>=1?1:0);$('rgz').setAttribute('opacity',s>=2?1:0);
+  arcs.forEach((c,i)=>{c.classList.remove('on');
+   if(s===1){if(still)c.classList.add('on');else timers.push(setTimeout(()=>c.classList.add('on'),180*i))}
+   else if(s===2)c.classList.add('on')});
+  if(s===1&&!still){$('smz').setAttribute('opacity',0);timers.push(setTimeout(()=>$('smz').setAttribute('opacity',1),180*arcs.length))}
+  $('prev').disabled=s===0;$('next').disabled=s===2;
+ }
+ btns.forEach(b=>b.addEventListener('click',()=>show(+b.dataset.s)));
+ $('prev').addEventListener('click',()=>show(Math.max(0,cur-1)));
+ $('next').addEventListener('click',()=>show(Math.min(2,cur+1)));
+ show(0);
+}
+
+/* ---------- 4. trou et lignes d'effort ---------- */
+{
+ const sv=$('pl'),shp=$('shp');
+ const cx=300,cy=160,U=56,X0=36,X1=564,Y0=28,Y1=292;
+ sv.innerHTML=`<defs><clipPath id="plc"><rect x="${X0}" y="${Y0}" width="${X1-X0}" height="${Y1-Y0}"/></clipPath>
+  <radialGradient id="hot"><stop offset="0" stop-color="#A2492F" stop-opacity=".85"/><stop offset=".45" stop-color="#C99A2E" stop-opacity=".45"/><stop offset="1" stop-color="#C99A2E" stop-opacity="0"/></radialGradient></defs>
+  <rect x="${X0}" y="${Y0}" width="${X1-X0}" height="${Y1-Y0}" class="plate"/>
+  <g clip-path="url(#plc)"><g id="fl"></g><circle id="h1" r="30" fill="url(#hot)"/><circle id="h2" r="30" fill="url(#hot)"/></g>
+  <ellipse id="hl" class="hole" cx="${cx}" cy="${cy}"/>
+  ${[80,130,190,240].map(yy=>`<path class="arrow" d="M${X0-4} ${yy} l-22 0 m0 -7 l-12 7 l12 7z" stroke="#111418" stroke-width="2.4"/><path class="arrow" d="M${X1+4} ${yy} l22 0 m0 -7 l12 7 l-12 7z" stroke="#111418" stroke-width="2.4"/>`).join('')}
+  <text x="${X0+8}" y="${Y0+22}" class="lbl">tôle tirée des deux côtés</text>`;
+ const fl=$('fl'),hl=$('hl'),h1=$('h1'),h2=$('h2');
+ const ks=[];for(let i=1;i<=9;i++)ks.push(0.085*i+0.004*i*i*i/9);
+ function lineFor(k,r0,c2){
+  const pts=[];
+  for(let j=0;j<=160;j++){const u=j<=80?j:160-j,t0=1e-5*Math.pow(Math.PI/2/1e-5,u/80),th=j<=80?t0:Math.PI-t0,s=Math.sin(th),q=k/s;
+   const rho=(q+Math.sqrt(q*q+4*r0*r0))/2;
+   const zr=rho*Math.cos(th),zi=rho*s,m=rho*rho;
+   const X=zr-c2*zr/m,Y=zi+c2*zi/m;
+   if(Math.abs(X)>6.5)continue;
+   pts.push([cx+X*U,Y*U])}
+  return pts}
+ function draw(){
+  const t=+shp.value/100,bx=1-0.93*t,ay=1;
+  const r0=(ay+bx)/2,c2=r0*(ay-bx)/2;
+  hl.setAttribute('rx',(bx*U).toFixed(1));hl.setAttribute('ry',(ay*U).toFixed(1));
+  let d='';
+  for(const k of ks){const p=lineFor(k,r0,c2);
+   for(const sg of [-1,1]){d+=p.map((q,i)=>`${i?'L':'M'}${q[0].toFixed(1)} ${(cy-sg*q[1]).toFixed(1)}`).join('')}}
+  d+=`M${X0} ${cy} H${cx-bx*U} M${cx+bx*U} ${cy} H${X1}`;
+  fl.innerHTML=`<path class="flow" d="${d}"/>`;
+  const kt=1+2*ay/bx;
+  $('ktv').textContent='× '+fr(kt,1);
+  $('shpo').textContent=t<0.05?'rond':t<0.6?'ovale':'fente';
+  const rr=18+Math.min(kt,20)*1.7;
+  for(const [h,sg] of [[h1,-1],[h2,1]]){h.setAttribute('cx',cx);h.setAttribute('cy',cy+sg*ay*U);h.setAttribute('r',rr.toFixed(1))}
+ }
+ shp.addEventListener('input',draw);draw();
+}
+}</script>
+</body></html>
