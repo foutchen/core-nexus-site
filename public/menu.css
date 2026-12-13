@@ -63,6 +63,7 @@ html.cnm nav.scroll{top:68px!important;z-index:50}
  #cnm.mob-open .cnm-ul::after{content:"";display:block;height:8px}
  #cnm .cnm-nav::after{content:"";display:block}
 }
+@media(min-width:980px) and (max-width:1179px){#cnm .cnm-in{gap:8px}#cnm .cnm-top{padding:10px 7px;font-size:14.5px}#cnm .cnm-join{padding:9px 12px;font-size:14px}#cnm .cnm-brand small{display:none}}
 @media(max-width:420px){#cnm .cnm-brand small{display:none}#cnm .cnm-brand b{font-size:15.5px}}
 html.cnm-lock{overflow:hidden}
 @media print{#cnm{display:none}}

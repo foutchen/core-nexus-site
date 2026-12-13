@@ -6,6 +6,11 @@
 
 Site : https://core-nexus-tkzi.onrender.com · Dépôt : foutchen/core-nexus-site · Hébergement : Render (site statique).
 
+## 13/12/2026 à 21 h 05 · Série R+2 : liens visibles sur l'accueil, dans le menu et dans les pôles
+- **Commit :** (voir le commit suivant dans l'historique)
+- **Pourquoi :** Thierry ne trouvait pas la série sur le site : elle n'était reliée qu'à la page du pôle Architecture en français.
+- **Ce qui change :** accueil FR et EN : un bandeau « Concevoir un R+2 à Pointe-Noire » (boutons « Voir la série » et « Lire l'épisode 1 ») juste avant les pôles ; menu commun : nouvelle entrée « Série R+2 » / « R+2 series », avec un réglage plus compact du menu entre 980 et 1180 px de large pour que tout tienne ; pages des pôles 01, 02, 03 et 07 (FR et EN) : le sommaire de la série en tête des articles, et l'épisode 1 dans le pôle Architecture en anglais. Fichiers : public/index.html, public/en/index.html, home_tpl.html, public/poles/*, public/en/poles/*, outils/poles.py, outils/menu.py, public/menu.js, public/menu.css et le lien du menu dans chaque page.
+
 ## 13/12/2026 à 21 h 00 · Série R+2 : épisodes 2 à 13 rédigés (à paraître), classeur Excel, images des posts
 - **Commit :** 2db8840
 - **Pourquoi :** suite de la série demandée par Thierry : tous les épisodes prêts d'avance, un par semaine.

@@ -110,6 +110,8 @@ for n, slug, name, c, t, d, ths in POLES:
     li = "".join(f'<li><a href="/actu/{c["slug"]}/"><span class="d">À la une</span><span>{html.escape(c["titre"])}</span><span class="t">L\'actu de la semaine</span></a></li>' for c in une)
     li += "".join(f'<li><a href="/{u}"><span class="d">{html.escape(typ)}</span><span>{html.escape(title)}</span></a></li>' for _, dl, typ, _, title, u in items)
     # série « Concevoir un R+2 à Pointe-Noire » : épisodes publiés du pôle (outils/serie_r2.py)
+    if n in (1, 2, 3, 7):  # sommaire de la série, visible dans les pôles concernés
+        li += '<li><a href="/serie-r-plus-2/"><span class="d">Série R+2</span><span>Concevoir un R+2 à Pointe-Noire : le sommaire de la série</span><span class="t">Un épisode par semaine</span></a></li>'
     try:
         from serie_r2 import EPISODES as _SE
         _pub = _j.load(open('a-paraitre/serie-r-plus-2/publies.json', encoding='utf-8'))
