@@ -1,0 +1,117 @@
+{
+  "regle": "Fichier unique de la rubrique « À la une ». Chaque semaine : déplacer les cartes de « semaine » vers le début de « deja_parus » (sans le contenu détaillé), écrire 6 nouvelles cartes (une par pôle), puis lancer : python3 outils/une.py. Aucune date n'est affichée sur le site.",
+  "semaine": [
+    {
+      "slug": "pont-galafoot-beton", "pole": 1, "etiquette": "Ouvrages d'art",
+      "titre": "Pont de Galafoot : trois fois plus de béton à réparer que prévu",
+      "chapo": "En Écosse, en retirant l'enrobé d'un pont routier, les équipes ont découvert une dalle de béton bien plus abîmée qu'attendu. Les travaux sont prolongés.",
+      "chiffre": "×3", "chiffre_legende": "de béton à réparer par rapport à l'estimation de départ",
+      "etapes": [
+        {"titre": "Le chantier", "texte": "Le pont Galafoot (route A6091) franchit la rivière Tweed à Galashiels, en Écosse. Il n'est ouvert que dans un sens pendant les travaux de l'entreprise Bear Scotland pour Transport Scotland : retrait du revêtement et de l'étanchéité, réparation du béton, nouvelle étanchéité, garde-corps améliorés."},
+        {"titre": "La surprise", "texte": "Sous l'enrobé, la dalle du tablier est dans un état bien pire que prévu : il y a plus de trois fois plus de béton à réparer que ce qui avait été estimé."},
+        {"titre": "La suite", "texte": "Le sens concerné reste fermé jusqu'à fin janvier 2027. Une inconnue demeure : l'état du béton sous l'autre voie, et l'effet de la météo sur le chantier."}
+      ],
+      "pourquoi": [
+        "On ne voit l'état réel d'un béton qu'après l'avoir découvert. Un planning de réhabilitation doit donc garder une marge pour ce que l'inspection n'a pas pu montrer.",
+        "Le responsable du chantier l'explique ainsi : il est essentiel de faire ces réparations à fond pour préserver l'intégrité de la structure du pont."
+      ],
+      "limite": "Les chiffres viennent de New Civil Engineer, qui cite le gestionnaire de la route. L'article ne détaille pas la cause de la dégradation du béton.",
+      "question": "Sur vos chantiers de réhabilitation (béton, charpente, tuyauterie), comment chiffrez-vous les réparations avant d'avoir tout découvert ?",
+      "video": {"id": "Z9GIvi_uPZw", "titre": "The Problem with Concrete", "chaine": "The Efficient Engineer", "langue": "en anglais", "note": "Cette vidéo ne parle pas du pont Galafoot : elle explique les faiblesses du béton armé à partir de l'effondrement du pont Morandi, à Gênes. Même sujet, autre ouvrage."},
+      "source": {"media": "New Civil Engineer (presse professionnelle, Royaume-Uni)", "titre": "Scottish Borders' Galafoot Bridge requires repair after concrete deck slab 'in much worse condition' than anticipated", "auteur": "Thomas Johnson, 17 novembre 2026", "url": "https://www.newcivilengineer.com/latest/scottish-borders-galafoot-bridge-requires-repair-after-concrete-deck-slab-in-much-worse-condition-then-anticipated-17-11-2026/"},
+      "a_lire": {"texte": "Le thème Mécanique : le coefficient de sécurité", "url": "mecanique/#p10"}
+    },
+    {
+      "slug": "flng-standardisees-wison", "pole": 2, "etiquette": "GNL flottant",
+      "titre": "Usines de GNL flottantes : le constructeur de l'unité du Congo propose des modèles standard",
+      "chapo": "Wison, qui a livré l'unité Nguya installée au large de Pointe-Noire, lance une gamme de conceptions prêtes à adapter, de 0,6 à 6 millions de tonnes de GNL par an.",
+      "chiffre": "0,6 → 6", "chiffre_legende": "millions de tonnes de GNL par an, en six tailles",
+      "etapes": [
+        {"titre": "L'annonce", "texte": "Wison New Energies (Chine) présente des conceptions standard d'usines flottantes de liquéfaction de gaz (FLNG), en six tailles de 0,6 à 6 millions de tonnes par an, avec des options d'ingénierie préparées d'avance et adaptables à chaque gisement."},
+        {"titre": "Le procédé", "texte": "Les deux plus grandes tailles (3,6 et 6 millions de tonnes par an) existent avec deux procédés de liquéfaction au choix : à réfrigérant mixte simple ou double. Options : contrôle avancé du procédé, maintenance assistée par l'IA, électricité en cycle combiné, entraînements électriques, captage et stockage du CO₂."},
+        {"titre": "Le lien avec le Congo", "texte": "Wison a construit dans son chantier de Nantong l'unité Nguya FLNG (2,4 millions de tonnes par an) du projet Congo LNG d'Eni, au large de Pointe-Noire, qui a chargé sa première cargaison de GNL en février 2026."}
+      ],
+      "pourquoi": [
+        "Standardiser, c'est partir d'une conception déjà étudiée au lieu de tout redessiner : les premières études vont plus vite et les risques baissent. C'est la même logique qui a permis de livrer rapidement l'unité installée au Congo.",
+        "Le revers : une conception standard est moins optimisée pour un gisement précis. Tout l'art est de savoir quoi figer et quoi adapter."
+      ],
+      "limite": "Cette page résume l'annonce du constructeur, telle que rapportée par Splash247. Les gains de délai ou de coût ne sont pas chiffrés dans l'article.",
+      "question": "Faut-il standardiser les installations de procédé (unités flottantes, skids, modules), au risque de perdre l'optimisation propre à chaque gisement ?",
+      "video": {"id": "050wn7w4oHE", "titre": "From Construction to First LNG Cargo: The Nguya FLNG Journey", "chaine": "Wison New Energies", "langue": "en anglais", "note": "Vidéo de la chaîne du constructeur (présentation d'entreprise) sur l'unité Nguya du Congo, de sa construction à sa première cargaison. Elle ne présente pas la nouvelle gamme standard."},
+      "source": {"media": "Splash247 (presse maritime et offshore)", "titre": "Wison rolls out standardised FLNG designs for projects up to 6 mtpa", "auteur": "Bojan Lepic, 11 décembre 2026", "url": "https://splash247.com/wison-rolls-out-standardised-flng-designs-for-projects-up-to-6-mtpa/"},
+      "a_lire": {"texte": "Le thème Procédés : la cavitation dans les pompes", "url": "procedes/#p00"}
+    },
+    {
+      "slug": "black-out-repsol-plainte", "pole": 3, "etiquette": "Réseau électrique",
+      "titre": "Black-out ibérique : Repsol réclame 120 millions d'euros aux électriciens",
+      "chapo": "La coupure géante d'avril 2025 avait arrêté toutes les usines du groupe pétrolier en Espagne. Il se tourne aujourd'hui vers la justice.",
+      "chiffre": "120 M€", "chiffre_legende": "réclamés par Repsol pour l'arrêt de ses usines",
+      "etapes": [
+        {"titre": "La coupure", "texte": "Le 28 avril 2025, l'Espagne et le Portugal perdent tout le courant. Selon Repsol, la coupure a arrêté complètement l'activité de toutes ses usines."},
+        {"titre": "La plainte", "texte": "Repsol poursuit le gestionnaire du réseau Red Eléctrica et les distributeurs Iberdrola, Endesa et Naturgy : une demande par site, auprès du distributeur local (A Coruña, Bilbao, Carthagène, Tarragone, Puertollano). La plainte a été déposée en octobre 2026, après l'échec d'un règlement à l'amiable."},
+        {"titre": "Les montants", "texte": "Repsol estimait d'abord ses pertes jusqu'à 175 millions d'euros, puis a limité sa demande à environ 120 millions. Le ministère de l'Économie chiffre l'impact net du black-out à environ 415 millions d'euros pour l'Espagne ; le patronat avance environ 1,6 milliard de coût direct pour les entreprises."}
+      ],
+      "pourquoi": [
+        "Une raffinerie dépend entièrement de son alimentation électrique. Quand le réseau tombe, tout s'arrête, et le redémarrage d'unités de procédé prend du temps.",
+        "La fiabilité du réseau, la sélectivité des protections et les moyens de secours sont donc à la fois des sujets de sécurité et des sujets d'argent."
+      ],
+      "limite": "L'article de RTVE est juridique et économique : il ne revient pas sur les causes techniques du black-out. Les montants sont ceux réclamés par Repsol.",
+      "question": "Si le réseau tombait d'un coup, combien de temps votre installation tiendrait-elle sur ses moyens de secours ?",
+      "video": {"id": "vLmQRdWye2U", "titre": "Repsol lleva a los tribunales a Endesa, Iberdrola, Naturgy y Red Eléctrica por el apagón", "chaine": "Europa Press (agence de presse espagnole)", "langue": "en espagnol, 1 minute", "note": "Vidéo d'agence sur la même plainte."},
+      "source": {"media": "RTVE Noticias (télévision publique espagnole)", "titre": "Repsol demanda a las eléctricas por el apagón de abril de 2025 y les pide 120 millones de euros", "auteur": "RTVE Noticias, 16 novembre 2026", "url": "https://www.rtve.es/noticias/20261116/repsol-demanda-red-electrica-iberdrola-endesa-naturgy-apagon-abril-2025-pide-120-millones/17315579.shtml"},
+      "a_lire": {"texte": "Le thème Électricité : le grand black-out de 2003", "url": "electricite/#p01"}
+    },
+    {
+      "slug": "agents-ia-petrole", "pole": 4, "etiquette": "Intelligence artificielle", "page_existante": true,
+      "titre": "Des milliers d'agents IA arrivent dans les compagnies pétrolières",
+      "chapo": "À la grande conférence annuelle de la SPE, beaucoup d'intervenants ont décrit des agents IA qui travaillent aux côtés des opérateurs, et prennent parfois des décisions à leur place.",
+      "chiffre": "IA", "chiffre_legende": "des agents qui agissent, pas seulement des outils qui analysent"
+    },
+    {
+      "slug": "explosion-poussieres-fremont", "pole": 5, "etiquette": "Enquête accident",
+      "titre": "Explosion de poussières de bois : le rapport final de l'enquêteur américain",
+      "chapo": "Le CSB publie ses conclusions sur l'explosion d'une usine de granulés de bois du Nebraska, qui a fait trois morts en 2025.",
+      "chiffre": "NFPA 660", "chiffre_legende": "la norme sur laquelle le CSB veut fonder une règle nationale",
+      "etapes": [
+        {"titre": "L'accident", "texte": "Le 29 juillet 2025, une explosion de poussière de bois frappe l'usine de granulés Horizon Biofuels à Fremont (Nebraska). Un employé et ses deux filles, de 8 et 12 ans, sont tués."},
+        {"titre": "La cause probable", "texte": "Selon le CSB, un événement a remis en suspension la poussière accumulée : elle a atteint une concentration explosive et rencontré une source d'inflammation. L'origine exacte n'est pas identifiée ; un élévateur à godets ou un équipement du sous-sol sont évoqués."},
+        {"titre": "Ce qui a été relevé", "texte": "Des équipements en mauvais état tournaient jusqu'à la panne, et des roulements surchauffés faisaient couver la poussière. Le nettoyage se faisait au souffleur et à l'air comprimé. La salle de pause, accolée à la tour de production, n'était pas conçue pour résister à une explosion."}
+      ],
+      "pourquoi": [
+        "Une poussière fine, de bois, de farine, de sucre ou de métal, peut exploser. L'entretien des machines, la façon de nettoyer et l'emplacement des locaux où se tiennent les gens sont des barrières de sécurité à part entière.",
+        "Le CSB demande de nouveau à l'OSHA, l'agence fédérale américaine de sécurité au travail, une norme sur les poussières combustibles fondée sur la norme NFPA 660. Le site ne comptait que trois salariés à temps plein, et aucune étude d'implantation des locaux n'avait été faite."
+      ],
+      "limite": "Cette page résume le communiqué officiel du CSB qui présente le rapport final, pas le rapport complet.",
+      "question": "Sur vos sites (ciment, farine, bois, soufre, charbon…), qui évalue le risque d'explosion de poussières, et la salle de pause est-elle hors de portée ?",
+      "video": {"id": "pAVvSK_NXRo", "titre": "New report on deadly Fremont plant explosion cites dust hazards, poor maintenance", "chaine": "KETV NewsWatch 7 (télévision locale du Nebraska)", "langue": "en anglais, 2 minutes", "note": "Reportage sur le même rapport. Pour comprendre le phénomène, le CSB a aussi publié une vidéo pédagogique sur une autre explosion de poussières, à la raffinerie de sucre Imperial Sugar.", "complement": {"id": "Jg7mLSG-Yws", "titre": "Inferno: Dust Explosion at Imperial Sugar (chaîne officielle du CSB)"}},
+      "source": {"media": "U.S. Chemical Safety Board (CSB), communiqué officiel", "titre": "Final Report on Fatal 2025 Combustible Dust Explosion and Fires at Horizon Biofuels Facility in Fremont, Nebraska", "auteur": "CSB, 9 décembre 2026", "url": "https://www.csb.gov/-final-report-on-fatal-2025-combustible-dust-explosion-and-fires-at-horizon-biofuels-facility-in-fremont-nebraska/"},
+      "a_lire": {"texte": "Le thème Procédés : la raffinerie de Texas City", "url": "procedes/#p11"}
+    },
+    {
+      "slug": "fid-argentina-lng", "pole": 6, "etiquette": "Grands projets",
+      "titre": "Argentina LNG : le feu vert d'un projet de plus de 50 milliards de dollars",
+      "chapo": "Eni, YPF et XRG ont pris la décision finale d'investissement : le projet de gaz liquéfié passe des études à la construction.",
+      "chiffre": "12 Mt/an", "chiffre_legende": "de GNL, en deux usines flottantes de 6 Mt/an",
+      "etapes": [
+        {"titre": "La décision", "texte": "Les trois partenaires annoncent la décision finale d'investissement (en anglais FID, le feu vert qui lance la construction). Le premier gaz est visé pour 2030."},
+        {"titre": "Le projet", "texte": "12 millions de tonnes de GNL par an, produites par deux usines flottantes de 6 millions de tonnes chacune ; une extension à 18 millions est à l'étude. Le gaz viendra du bassin de Vaca Muerta par plus de 520 km de pipelines jusqu'aux installations de la côte."},
+        {"titre": "Les partenaires", "texte": "YPF détient 36 %, Eni 32 % et XRG 32 %. L'investissement dépasse 50 milliards de dollars sur la durée du projet. XRG souligne la vitesse : en un an, on est passé d'un accord-cadre à la décision finale."}
+      ],
+      "pourquoi": [
+        "La décision finale d'investissement marque la fin des études d'avant-projet et le début de l'ingénierie détaillée, des achats et du chantier. Ce qui n'est pas figé à ce moment coûte beaucoup plus cher à changer ensuite.",
+        "Le lien avec Pointe-Noire : c'est le même opérateur, Eni, et la même technologie d'usines flottantes que le projet Congo LNG."
+      ],
+      "limite": "Les chiffres viennent du communiqué des entreprises elles-mêmes.",
+      "question": "Quels livrables d'ingénierie doivent être figés avant une décision finale d'investissement pour éviter les dérives de coûts et de délais ?",
+      "video": {"id": "RoGltjws7PA", "titre": "YPF, Eni y XRG firman la Decisión Final de Inversión del proyecto Argentina LNG", "chaine": "YPF (chaîne officielle)", "langue": "en espagnol, environ 1 h 30", "note": "Retransmission complète de la cérémonie de signature, sur la chaîne de YPF, l'un des partenaires."},
+      "source": {"media": "Eni, communiqué de presse officiel", "titre": "Eni, YPF and XRG announce the Final Investment Decision for Argentina LNG", "auteur": "Eni, 30 novembre 2026", "url": "https://www.eni.com/en-IT/media/press-release/2026/11/pr-eni-ypf-xrg-announce-investment-argentina-lng.html"},
+      "a_lire": {"texte": "Le pôle Management, stratégie et veille", "url": "poles/management-strategie-et-veille/"}
+    }
+  ],
+  "deja_parus": [
+    {"slug": "presentateur-ia", "pole": 4, "etiquette": "Image et confiance", "titre": "Un présentateur télé généré par l'IA, chez China Petroleum News", "chapo": "Les avis étaient partagés : il avait été généré par l'IA.", "url": "actu/presentateur-ia/"},
+    {"slug": "huawei-infrastructure-ia", "pole": 4, "etiquette": "Infrastructure", "titre": "Huawei présente une infrastructure pour l'IA « agentique », pétrole et gaz compris", "chapo": "Une base, trois couches de sécurité, cinq types de coopération.", "url": "actu/huawei-infrastructure-ia/"},
+    {"slug": "comet", "pole": 1, "etiquette": "Étude de cas", "titre": "Le Comet, ou la leçon des coins de découpe", "chapo": "Le premier avion de ligne à réaction s'est disloqué en vol. La fissure est partie du coin d'une petite découpe du fuselage.", "url": "mecanique/#p01"},
+    {"slug": "veille-fin-2026", "pole": 6, "etiquette": "Veille industrielle", "titre": "Cinq innovations qui changent l'industrie", "chapo": "Puits pilotés à l'électricité, robots en usine, petits réacteurs, énergie des vagues, impression 3D : l'essentiel, expliqué simplement.", "url": "veille-fin-2026/"}
+  ]
+}

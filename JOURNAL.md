@@ -6,6 +6,18 @@
 
 Site : https://core-nexus-tkzi.onrender.com · Dépôt : foutchen/core-nexus-site · Hébergement : Render (site statique).
 
+## 13/12/2026 à 8 h 51 · Plus de dates sur le site, nouvelle rubrique « À la une » (6 articles, un par pôle)
+- **Commit :** COMMIT
+- **Pourquoi :** demande de Thierry : « les dates c'est seulement sur Notion » ; « À la une » avec au moins un article par rubrique, qui change chaque semaine, avec une vidéo en support.
+- **Ce qui a changé :**
+  - Pages Mécanique, Électricité, Informatique, Procédés : plus de « Semaine 1, 2… » ni de dates de publication. Les sections s'appellent « Les bases » et « Pour aller plus loin », la barre du haut mène à chaque sujet. La fatigue des métaux reprend sa place en tête de la page Mécanique. L'encadré daté « Lundi 14 décembre » est retiré.
+  - Pages des pôles : la liste datée « Au programme dans le groupe » devient « Les articles du pôle », sans date, avec l'article à la une.
+  - Accueil, « À la une » : 6 cartes aux couleurs des pôles. 5 nouveaux articles (/actu/pont-galafoot-beton/, flng-standardisees-wison/, black-out-repsol-plainte/, explosion-poussieres-fremont/, fid-argentina-lng/) et l'article IA déjà en ligne, chacun avec sa vidéo et sa source.
+  - /actu/ devient la page de l'actu de la semaine (tous pôles) ; nouvelle page /actu/deja-parus/ avec les anciennes cartes (Comet, veille de fin 2026, deux actus IA).
+  - Fichier unique des cartes : public/data/une.json. Outils : outils/une.py, outils/poles.py, mode d'emploi outils/MISE-A-JOUR-HEBDO.md.
+  - Ancien calendrier daté gardé hors ligne : archive/calendrier-site-2026-12-13/ (pages thème et pages pôle telles qu'avant).
+- **Seule date restante :** celle de la source citée en bas de chaque actualité.
+
 ## 13/12/2026 à 8 h 38 · Accueil : le défi devient un carrousel de huit mini-jeux, et une planche de plus
 - **Commits :** b3cd8c6 (défis), 8853444 (planches)
 - **Pourquoi :** demande de Thierry, un défi « interactif, varié et dynamique comme un carrousel » ; et l'automate rangé en Électricité et automatisme par l'audit.
