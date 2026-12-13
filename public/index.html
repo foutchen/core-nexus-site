@@ -303,6 +303,20 @@ footer a:hover{color:var(--mus)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 .rv{opacity:1;transform:none}.marquee .track{animation:none}}
 </style>
+<style id="couleurs-1312">
+/* 13/12 : plus de couleur, sans toucher au carrousel */
+#semaine{background-color:#F4EAD0}
+#semaine .head p{color:#3d3a2e}
+.week .step:last-child .dot{border-style:dashed}
+.subs em,.brand small,.soon{font-size:12px}
+.card h3 a{color:inherit;text-decoration:none;background-image:linear-gradient(var(--c),var(--c));background-size:0 3px;background-repeat:no-repeat;background-position:0 100%;transition:background-size .3s}
+.card h3 a:hover,.card h3 a:focus-visible{background-size:100% 3px}
+.card .pole-go{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-weight:600;font-size:15px;color:var(--c);text-decoration:none;padding:8px 14px;border-radius:999px;background:var(--ct)}
+.card .pole-go:hover{background:var(--c);color:#fff}
+#une{background:linear-gradient(180deg,#fff 0,#E3ECF5 100%)}
+.story:nth-child(2){background:#ECE5F2;border-color:#6B4C8A}
+footer{border-top:6px solid transparent;border-image:linear-gradient(90deg,#2F5D8A 0 16.6%,#A2492F 0 33.3%,#8A6200 0 50%,#2A7262 0 66.6%,#6E6A1F 0 83.3%,#6B4C8A 0) 1}
+</style>
 </head>
 <body>
 
@@ -319,12 +333,12 @@ footer a:hover{color:var(--mus)}
   <div>
    <p class="kick">Communauté d'ingénieurs</p>
    <h1>L'ingénierie <span class="u">expliquée<svg viewBox="0 0 300 30" preserveAspectRatio="none"><path pathLength="1" d="M4 20 C 70 8, 150 6, 296 14"/></svg></span> simplement.</h1>
-   <p class="lede">Mécaniciens, électriciens, informaticiens, process et commerciaux : chaque semaine, un concept clair, une catastrophe célèbre décortiquée et vos retours de terrain. Compréhensible même si ce n'est pas votre métier.</p>
+   <p class="lede">Mécaniciens, électriciens, informaticiens, process et commerciaux : chaque semaine, un concept clair le lundi et une étude de cas célèbre le jeudi, décortiquée de la cause à la leçon. Compréhensible même si ce n'est pas votre métier.</p>
    <div class="cta-row">
     <a class="btn btn-ink" href="https://chat.whatsapp.com/H6y0mu3HgSd5MqufIbWA4s" target="_blank" rel="noopener">Rejoindre le groupe WhatsApp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     <a class="btn btn-line" href="#poles">Découvrir les pôles</a>
    </div>
-   <ul class="ticker"><li>6 pôles, 16 thèmes</li><li>3 rendez-vous par semaine</li><li>Gratuit, entre pros</li></ul>
+   <ul class="ticker"><li>6 pôles, 16 thèmes</li><li>2 rendez-vous par semaine</li><li>Gratuit, entre pros</li></ul>
   </div>
 
   <div class="sheet deck" role="region" aria-roledescription="carrousel" aria-label="Planches des pôles">
@@ -478,38 +492,44 @@ footer a:hover{color:var(--mus)}
    <div class="card rv" style="--c:#2F5D8A;--ct:#E3ECF5">
     <span class="no">PÔLE 01</span>
     <div class="ic"><svg viewBox="0 0 120 96"><g class="gear"><path class="s" d="M52 22l4-8h8l4 8 8 3 8-4 6 6-4 8 3 8 8 4v8l-8 4-3 8 4 8-6 6-8-4-8 3-4 8h-8l-4-8-8-3-8 4-6-6 4-8-3-8-8-4v-8l8-4 3-8-4-8 6-6 8 4z" transform="translate(-14 0) scale(.86)"/><circle class="s m" cx="46" cy="47" r="9"/></g><g class="gear2"><circle class="s" cx="92" cy="70" r="16" stroke-dasharray="5 4"/><circle class="s" cx="92" cy="70" r="5"/></g></svg></div>
-    <h3>Mécanique et structures</h3><p>Pièces, charpentes et matériaux : comment ça tient, et pourquoi ça casse.</p>
+    <h3><a href="poles/mecanique-et-structures/">Mécanique et structures</a></h3><p>Pièces, charpentes et matériaux : comment ça tient, et pourquoi ça casse.</p>
     <ul class="subs"><li><a href="mecanique/"><span>Mécanique</span><em class="on">En ligne</em></a></li><li><a href="genie-civil/"><span>Génie civil et structures</span><em class="">Bientôt</em></a></li><li><a href="materiaux/"><span>Matériaux et corrosion</span><em class="">Bientôt</em></a></li></ul>
+    <a class="pole-go" href="poles/mecanique-et-structures/">Voir le pôle</a>
    </div>
    <div class="card rv" style="--c:#A2492F;--ct:#F6E2DB">
     <span class="no">PÔLE 02</span>
     <div class="ic"><svg viewBox="0 0 120 96"><path class="s" d="M48 88V20a12 12 0 0 1 24 0V88M48 36h24M48 52h24M48 68h24M72 28h18v10M72 60h22M30 76h18M24 88h72"/><circle class="bub" cx="56" cy="80" r="2.6" fill="#8A6200"/><circle class="bub" style="animation-delay:-.9s" cx="64" cy="82" r="2.2" fill="#8A6200"/><circle class="bub" style="animation-delay:-1.8s" cx="60" cy="78" r="2.4" fill="#111418"/><path class="s m" d="M90 38v8l-4-3m4 3 4-3"/></svg></div>
-    <h3>Énergie et procédés</h3><p>De la raffinerie aux énergies nouvelles : transformer la matière et l&#x27;énergie.</p>
+    <h3><a href="poles/energie-et-procedes/">Énergie et procédés</a></h3><p>De la raffinerie aux énergies nouvelles : transformer la matière et l&#x27;énergie.</p>
     <ul class="subs"><li><a href="procedes/"><span>Procédés</span><em class="on">En ligne</em></a></li><li><a href="thermodynamique/"><span>Thermodynamique</span><em class="">Bientôt</em></a></li><li><a href="energies/"><span>Énergies et transition</span><em class="">Bientôt</em></a></li></ul>
+    <a class="pole-go" href="poles/energie-et-procedes/">Voir le pôle</a>
    </div>
    <div class="card rv" style="--c:#8A6200;--ct:#F4EAD0">
     <span class="no">PÔLE 03</span>
     <div class="ic"><svg viewBox="0 0 120 96"><path class="s" d="M8 48H112" stroke="#C3CBD2"/><path class="s wave" d="M8 48c10-30 20-30 30 0s20 30 30 0 20-30 30 0 14 20 14 20"/><path class="s wave m" style="animation-delay:-.5s" d="M8 30c10 16 16 30 28 34s22-16 30-34 20-14 30 4 16 26 16 26"/><path class="s wave" style="stroke:#45505B;animation-delay:-1s" d="M8 68c12-6 20-34 32-36s20 26 30 36 22-6 30-30 12-10 12-10"/></svg></div>
-    <h3>Électricité et automatisme</h3><p>Le courant, les capteurs et les automates qui pilotent les installations.</p>
+    <h3><a href="poles/electricite-et-automatisme/">Électricité et automatisme</a></h3><p>Le courant, les capteurs et les automates qui pilotent les installations.</p>
     <ul class="subs"><li><a href="electricite/"><span>Électricité</span><em class="on">En ligne</em></a></li><li><a href="instrumentation/"><span>Instrumentation et automatisme</span><em class="">Bientôt</em></a></li></ul>
+    <a class="pole-go" href="poles/electricite-et-automatisme/">Voir le pôle</a>
    </div>
-   <div class="card rv" style="--c:#2E7D6B;--ct:#DDEFEA">
+   <div class="card rv" style="--c:#2A7262;--ct:#DDEFEA">
     <span class="no">PÔLE 04</span>
     <div class="ic"><svg viewBox="0 0 120 96"><rect class="s" x="38" y="26" width="44" height="44" rx="6"/><path class="s" d="M48 18v8M60 18v8M72 18v8M48 70v8M60 70v8M72 70v8M30 36h8M30 48h8M30 60h8M82 36h8M82 48h8M82 60h8"/><path class="s m" d="M10 48H30M90 48h20"/><rect class="bit" x="50" y="38" width="8" height="8" rx="2" fill="#8A6200"/><rect class="bit" style="animation-delay:-.8s" x="62" y="38" width="8" height="8" rx="2" fill="#111418"/><rect class="bit" style="animation-delay:-1.6s" x="50" y="50" width="8" height="8" rx="2" fill="#111418"/><rect class="bit" style="animation-delay:-1.2s" x="62" y="50" width="8" height="8" rx="2" fill="#8A6200"/></svg></div>
-    <h3>Numérique et IA</h3><p>Informatique industrielle, logiciels d&#x27;ingénieur, intelligence artificielle et cybersécurité.</p>
-    <ul class="subs"><li><a href="informatique/"><span>Informatique</span><em class="on">En ligne</em></a></li><li><a href="outils-numeriques/"><span>Outils numériques de l&#x27;ingénieur</span><em class="">Bientôt</em></a></li><li><a href="intelligence-artificielle/"><span>Intelligence artificielle</span><em class="">Bientôt</em></a></li><li><a href="cybersecurite/"><span>Cybersécurité industrielle</span><em class="">Bientôt</em></a></li></ul>
+    <h3><a href="poles/numerique-et-ia/">Numérique et IA</a></h3><p>Informatique industrielle, logiciels d&#x27;ingénieur, intelligence artificielle et cybersécurité.</p>
+    <ul class="subs"><li><a href="informatique/"><span>Informatique</span><em class="on">En ligne</em></a></li><li><a href="outils-numeriques/"><span>Outils numériques de l&#x27;ingénieur</span><em class="">Bientôt</em></a></li><li><a href="intelligence-artificielle/"><span>Intelligence artificielle</span><em class="on">3 actus</em></a></li><li><a href="cybersecurite/"><span>Cybersécurité industrielle</span><em class="">Bientôt</em></a></li></ul>
+    <a class="pole-go" href="poles/numerique-et-ia/">Voir le pôle</a>
    </div>
    <div class="card rv" style="--c:#6E6A1F;--ct:#EEEDD8">
     <span class="no">PÔLE 05</span>
     <div class="ic"><svg class="sm" viewBox="0 0 48 48"><path d="M8 34h32M10 34a14 14 0 0 1 28 0"/><path d="M20 21v-6h8v6"/><path d="M6 38h36"/></svg></div>
-    <h3>Sécurité et HSE</h3><p>Santé, sécurité et environnement : prévenir l&#x27;accident avant qu&#x27;il arrive.</p>
+    <h3><a href="poles/securite-et-hse/">Sécurité et HSE</a></h3><p>Santé, sécurité et environnement : prévenir l&#x27;accident avant qu&#x27;il arrive.</p>
     <ul class="subs"><li><a href="hse/"><span>HSE et sécurité des procédés</span><em class="">Bientôt</em></a></li></ul>
+    <a class="pole-go" href="poles/securite-et-hse/">Voir le pôle</a>
    </div>
    <div class="card rv" style="--c:#6B4C8A;--ct:#ECE5F2">
     <span class="no">PÔLE 06</span>
     <div class="ic"><svg class="sm" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="10"/><circle cx="24" cy="24" r="3" class="f"/><path d="M24 24l14-14M33 9h5v5"/></svg></div>
-    <h3>Management, stratégie et veille</h3><p>Piloter les projets, prendre du recul et suivre les innovations.</p>
+    <h3><a href="poles/management-strategie-et-veille/">Management, stratégie et veille</a></h3><p>Piloter les projets, prendre du recul et suivre les innovations.</p>
     <ul class="subs"><li><a href="management/"><span>Management de projet et d&#x27;équipe</span><em class="">Bientôt</em></a></li><li><a href="strategie/"><span>Stratégie</span><em class="">Bientôt</em></a></li><li><a href="veille/"><span>Veille industrielle</span><em class="on">1 article</em></a></li></ul>
+    <a class="pole-go" href="poles/management-strategie-et-veille/">Voir le pôle</a>
    </div>
   </div>
  </div>
@@ -517,16 +537,16 @@ footer a:hover{color:var(--mus)}
 
 <section class="blk grid" id="semaine" style="border-block:2px solid var(--ink)">
  <div class="wrap">
-  <div class="head rv"><div><p class="kick">Le rythme</p><h2>Une semaine<br>Core &amp; Nexus.</h2></div><p>Trois rendez-vous courts, pensés pour être lus en deux minutes sur le téléphone.</p></div>
+  <div class="head rv"><div><p class="kick">Le rythme</p><h2>Une semaine<br>Core &amp; Nexus.</h2></div><p>Deux rendez-vous courts, pensés pour être lus en deux minutes sur le téléphone. De temps en temps, une actu en bonus.</p></div>
   <div class="week" id="wk">
    <div class="rail"><i></i></div>
    <div class="step rv"><div class="dot">LUN</div><h3>Le concept</h3><p>Une notion technique expliquée en images, comme à un collègue d'un autre métier.</p></div>
-   <div class="step rv"><div class="dot">JEU</div><h3>L'étude de cas</h3><p>Une catastrophe ou une prouesse célèbre, racontée de la cause à la leçon.</p></div>
-   <div class="step rv"><div class="dot">SAM</div><h3>Votre retour</h3><p>Une question au groupe : vos histoires de terrain font le meilleur contenu.</p></div>
+   <div class="step rv"><div class="dot">JEU</div><h3>L'étude de cas</h3><p>Une catastrophe ou une prouesse célèbre, racontée de la cause à la leçon. Ou un petit défi à résoudre.</p></div>
+   <div class="step rv"><div class="dot">BONUS</div><h3>L'actu</h3><p>Une actualité technique expliquée simplement, avec sa source. Et certains samedis, une question à tous.</p></div>
   </div>
   <div class="count rv">
    <div><b data-n="6">0</b><span>pôles</span></div>
-   <div><b data-n="3">0</b><span>rendez-vous par semaine</span></div>
+   <div><b data-n="2">0</b><span>rendez-vous par semaine</span></div>
    <div><b data-n="2">0</b><span>minutes de lecture</span></div>
   </div>
  </div>
@@ -587,7 +607,7 @@ footer a:hover{color:var(--mus)}
      <path class="wcrack" pathLength="1" style="animation-delay:1.3s" d="M70 140L60 150L52 146L40 160"/>
      <text class="labm" x="118" y="190">coin carré</text>
     </svg></div>
-    <div class="txt"><span class="badge" style="background:#E3ECF5;color:#2F5D8A">Étude de cas · Mécanique</span><h3>Le Comet, ou la leçon des hublots carrés</h3><p>Le premier avion de ligne à réaction s'est disloqué en vol. La cause tient dans un coin de fenêtre.</p><span class="more">Lire l'histoire</span></div>
+    <div class="txt"><span class="badge" style="background:#E3ECF5;color:#2F5D8A">Étude de cas · Mécanique</span><h3>Le Comet, ou la leçon des coins de découpe</h3><p>Le premier avion de ligne à réaction s'est disloqué en vol. La fissure est partie du coin d'une petite découpe du fuselage.</p><span class="more">Lire l'histoire</span></div>
    </a>
    <a class="story rv" href="veille-fin-2026/" style="grid-template-columns:1fr">
     <div class="txt"><span class="badge" style="background:#ECE5F2;color:#6B4C8A">Veille industrielle</span><h3>Cinq innovations qui changent l'industrie</h3><p>Puits pilotés à l'électricité, robots en usine, petits réacteurs, énergie des vagues, impression 3D : l'essentiel, expliqué simplement.</p><span class="more">Lire l'article</span></div>
@@ -611,7 +631,7 @@ footer a:hover{color:var(--mus)}
 
 <footer><div class="wrap">
  <span><b>Core &amp; Nexus</b> · Engineering Community</span>
- <span><a href="mecanique/">Mécanique</a> · <a href="electricite/">Électricité</a> · <a href="informatique/">Informatique</a> · <a href="procedes/">Procédés</a> · <a href="veille/">Veille</a> · <a href="#poles">Tous les pôles</a></span>
+ <span><a href="mecanique/">Mécanique</a> · <a href="electricite/">Électricité</a> · <a href="informatique/">Informatique</a> · <a href="procedes/">Procédés</a> · <a href="veille/">Veille</a> · <a href="actu/">L'actu</a> · <a href="poles/">Tous les pôles</a></span>
 </div></footer>
 
 <script>
@@ -628,7 +648,7 @@ document.querySelectorAll('.count').forEach(el=>co.observe(el));
 // quiz
 const msg={a:"<b>Pas tout à fait.</b> Au milieu d'une section lisse, l'effort se répartit bien. Cherchez l'endroit où la forme change brutalement.",
  c:"<b>Pas tout à fait.</b> L'extrémité est peu chargée. Regardez plutôt où le diamètre change d'un coup.",
- b:"<b>Bien vu !</b> L'angle vif au changement de diamètre concentre les contraintes : c'est là que la fissure de fatigue démarre. Un congé arrondi suffit souvent à l'éviter. Le Comet a cédé pour la même raison, au coin de ses hublots."};
+ b:"<b>Bien vu !</b> L'angle vif au changement de diamètre concentre les contraintes : c'est là que la fissure de fatigue démarre. Un congé arrondi suffit souvent à l'éviter. Le Comet a cédé pour la même raison, au coin d'une découpe de son fuselage."};
 const qa=document.getElementById('qa'),qc=document.getElementById('qc');
 document.querySelectorAll('.spot').forEach(s=>{const go=()=>{const k=s.dataset.k;document.querySelectorAll('.spot').forEach(x=>x.classList.remove('ok','no'));
  s.classList.add(k==='b'?'ok':'no');qa.innerHTML=msg[k];qa.classList.toggle('good',k==='b');qc.classList.toggle('on',k==='b');

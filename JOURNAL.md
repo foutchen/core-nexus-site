@@ -1,6 +1,28 @@
 # Journal des modifications du site
 
-Chaque modification du site est notée ici : date et heure (heure de Brazzaville), ce qui a changé, pourquoi, et l'identifiant du commit pour pouvoir revenir en arrière.
+**Règle : toute modification du site ajoute une entrée ici**, en haut de la liste : date et heure (heure de Brazzaville), ce qui a changé, pourquoi, et l'identifiant du commit.
+
+**Pour revenir en arrière :** chaque entrée donne l'identifiant du commit (par exemple cf4902c). Claude peut annuler ce commit précis (git revert), puis redéployer le site sur Render. Une copie de ce journal et des archives du site sont rangées dans le Drive « Core & Nexus », dossier Archive.
+
+Site : https://core-nexus-tkzi.onrender.com · Dépôt : foutchen/core-nexus-site · Hébergement : Render (site statique).
+
+## 13/12/2026 à 8 h 22 · Audit complet du site et corrections
+- **Commit :** AUDIT
+- **Archive avant ces changements :** site-public-avant-audit-2026-12-13.zip (Drive Core & Nexus, dossier Archive, et dossier du projet).
+- **Pourquoi :** demande de Thierry du 13/12 : audit complet, cohérence avec Notion et les nouvelles règles, plus de couleur et de variété.
+- **Ce qui a changé :**
+  - **Rythme aligné sur les règles Notion** : accueil passé de « 3 rendez-vous » à 2 (lundi concept, jeudi étude de cas ou défi) ; le samedi « Votre retour » devient « Bonus · L'actu » (et certains samedis, une question à tous) ; compteur à 2.
+  - **Dates alignées sur le calendrier Notion** : la fatigue des métaux passe du lundi 14 décembre au lundi 8 février (nouvelle « Semaine 9 » sur la page Mécanique), avec un encadré « Lundi 14 décembre · L'actu du jour » à sa place ; sa phrase de fin annonce maintenant le Comet « à relire » (aussi dans le texte WhatsApp de la page).
+  - **Samedis retirés** : les modèles « retour d'expérience » restent sur les pages thème mais portent « en pause, sans date » ; les deux samedis gardés (2 et 30 janvier) deviennent « La question à tous ». Bandeau « Samedi : votre expérience » remplacé par « Certains samedis : une question à tous ».
+  - **Comet** : l'accueil disait « la leçon des hublots carrés » alors que la page explique que c'est une idée reçue (la fissure part d'une découpe d'antenne) : titre et quiz corrigés.
+  - **Une page par pôle** (structure voulue, comme dans Notion) : /poles/ et six pages /poles/…/ avec les thèmes, leur état, le nombre de sujets proposés et les dates du calendrier ; liens depuis les cartes de l'accueil, les pages thème et les pages « Bientôt ».
+  - **Sujets du catalogue Notion** affichés sur chaque page « Bientôt » (« Les sujets proposés »).
+  - **Intelligence artificielle** : marquée « 3 actus » à l'accueil et « Rubrique ouverte » sur sa page (elle disait « en préparation ») ; textes « ouvrira bientôt » corrigés pour IA et Veille.
+  - **Couleur et variété** : fonds de section colorés (rythme en jaune moutarde doux, « À la une » en bleu, deuxième article en violet), sections alternées sur les pages thème, dates en pastilles, bandeau de couleur des pôles en pied de page, en-têtes des pages « Bientôt » soulignés de la couleur du pôle, bandeau du haut des pages thème aux couleurs des pôles (il était rouge et bleu vifs).
+  - **Lisibilité** : vert du pôle Numérique et IA un peu plus foncé (#2A7262) pour que le texte sur fond vert clair passe le contraste minimum ; petites étiquettes passées de 11 à 12 px.
+  - Pied de page de l'accueil : liens « L'actu » et « Tous les pôles ».
+  - Non touchés : le carrousel de l'accueil et la page animée de la fatigue des métaux.
+- **Détail de l'audit :** AUDIT.md dans le dépôt.
 
 ## 13/12/2026 à 8 h 27 · Accueil : planches plus colorées
 - **Ce qui a changé :** chaque planche du carrousel a maintenant un fond quadrillé à la couleur de son pôle, une pastille du pôle en couleur pleine et des dessins sur fond blanc qui ressortent.
@@ -20,3 +42,31 @@ Chaque modification du site est notée ici : date et heure (heure de Brazzaville
 - **Pourquoi :** demande de Thierry, du contenu animé qui explique vraiment chaque thème ; page pilote validée par lui avant mise en ligne.
 - **Fichiers :** public/mecanique/fatigue-des-metaux/index.html, public/mecanique/index.html.
 - **Commit :** 0bd2e50
+
+## 13/12/2026 à 7 h 59 · Vidéos des actus
+- **Ce qui a changé :** une vidéo YouTube sur chaque page d'actualité IA.
+- **Commit :** cf4902c
+
+## 13/12/2026 à 7 h 49 · L'actu du jour
+- **Ce qui a changé :** rubrique /actu/ et trois pages d'actualité IA (JPT, Huawei, China Petroleum News), liées depuis le thème Intelligence artificielle. Publié sur l'accord écrit de Thierry.
+- **Commit :** c7b5f6f
+
+## 13/12/2026 à 7 h 23 à 7 h 25 · Lien d'invitation WhatsApp
+- **Ce qui a changé :** les boutons « Rejoindre le groupe » ouvrent le lien d'invitation du groupe (c8ba0a1 est une simple fusion).
+- **Commit :** 1eea8a0, df3a778, c8ba0a1
+
+## 13/12/2026 à 7 h 19 · Note interne retirée
+- **Ce qui a changé :** une note de travail visible sous le bouton « Rejoindre » est retirée.
+- **Commit :** d311ae8
+
+## 13/12/2026 à 7 h 18 · Nouvelle version : six pôles
+- **Ce qui a changé :** accueil animé, organisation en six pôles et seize thèmes, pages « Bientôt » pour les thèmes pas encore ouverts.
+- **Commit :** e171f89
+
+## 13/12/2026 à 6 h 38 · Adresse du site dans les aperçus
+- **Ce qui a changé :** les aperçus de liens (image et titre affichés dans WhatsApp) pointent vers l'adresse Render.
+- **Commit :** c8f3ea8
+
+## 13/12/2026 à 6 h 31 · Première version du site
+- **Ce qui a changé :** accueil, quatre pages thème (Mécanique, Électricité, Informatique, Procédés), article de veille « Les innovations de fin 2026 », aperçus de liens.
+- **Commit :** 439e370
