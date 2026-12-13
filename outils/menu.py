@@ -42,10 +42,13 @@ en_pages = sorted('/' + os.path.relpath(os.path.dirname(f), 'public').replace(os
                   for f in glob.glob('public/en/**/index.html', recursive=True))
 en_pages = [p.replace('/./', '/') for p in en_pages]
 
+# rubriques à montrer dans le menu en plus des thèmes (lien direct vers une section d'une page)
+EXTRA = {1: [dict(slug='mecanique', u='/mecanique/#p20', fr="Impression 3D", en="3D printing")]}
+
 poles = []
 for n, slug, nom, c, t, d, ths in POLES:
     poles.append(dict(n=n, slug=slug, fr=nom, en=POLE_EN[n], c=c,
-                      themes=[dict(slug=x, fr=THEMES[x][0], en=THEME_EN[x]) for x in ths],
+                      themes=[dict(slug=x, fr=THEMES[x][0], en=THEME_EN[x]) for x in ths] + EXTRA.get(n, []),
                       concepts=[dict(slug=k['slug'], fr=k['titre'], en=CONCEPT_EN.get(k['slug'], k['titre'])) for k in concepts if k['pole'] == n]))
 
 DATA = dict(poles=poles, en=en_pages)
@@ -69,7 +72,7 @@ function link(u,t,cls){return '<a href="'+esc(href(u))+'"'+(cls?' class="'+cls+'
 function cur(u){if(u.indexOf('#')>=0)return false;var p=u.split('#')[0];return (en?'/en'+p:p)===path||(p===path&&!en)}
 var nm=function(o){return en?o.en:o.fr};
 // sous-menu Pôles : chaque pôle et ses thèmes
-var polesHTML=D.poles.map(function(p){return '<div class="cnm-col" style="--pc:'+p.c+'"><p class="cnm-h">'+link('/poles/'+p.slug+'/',T.pole+' '+('0'+p.n).slice(-2)+' · '+nm(p))+'</p>'+p.themes.map(function(t){return link('/'+t.slug+'/',nm(t))}).join('')+'</div>'}).join('');
+var polesHTML=D.poles.map(function(p){return '<div class="cnm-col" style="--pc:'+p.c+'"><p class="cnm-h">'+link('/poles/'+p.slug+'/',T.pole+' '+('0'+p.n).slice(-2)+' · '+nm(p))+'</p>'+p.themes.map(function(t){return link(t.u||('/'+t.slug+'/'),nm(t))}).join('')+'</div>'}).join('');
 var cptHTML=D.poles.map(function(p){return p.concepts.length?'<div class="cnm-col" style="--pc:'+p.c+'"><p class="cnm-h">'+esc(('0'+p.n).slice(-2)+' · '+nm(p))+'</p>'+p.concepts.map(function(k){return link('/concepts/'+k.slug+'/',nm(k))}).join('')+'</div>':''}).join('');
 var items=[
  {t:T.home,u:'/'},

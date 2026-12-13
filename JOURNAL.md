@@ -6,6 +6,9 @@
 
 Site : https://core-nexus-tkzi.onrender.com · Dépôt : foutchen/core-nexus-site · Hébergement : Render (site statique).
 
+## 13/12/2026 · Impression 3D visible depuis l'accueil, le pôle 01 et le menu
+- Ligne « Impression 3D · En ligne » dans la carte du pôle 01 de l'accueil (FR et EN), carte dans la page du pôle Mécanique et structures (outils/poles.py, CARTE_3D), entrée dans le menu (outils/menu.py, EXTRA). Toutes mènent à /mecanique/#p20.
+
 ## 13/12/2026, 23 h 10 · Atelier : analyse fonctionnelle et photos réelles
 - Chaque page /atelier/<projet>/ gagne une section « L'analyse fonctionnelle » (besoin en trois questions, fonctions FP/FC avec critères, chaîne d'information, chaîne d'énergie) et des photos réelles : une réalisation comparable au projet fini (sauf E4, aucune photo libre trouvée) et les composants dans « Le matériel ».
 - Photos Wikimedia Commons sous licence libre, vues une par une avant mise en ligne, crédit sous chaque photo. Planche complète : /atelier/photos/.
