@@ -1,0 +1,43 @@
+# Rubriques à venir : (slug, nom, couleur, teinte, description, sujets envisagés, icône svg)
+R = [
+ ("thermodynamique", "Thermodynamique", "#A2492F", "#F6E2DB", "Chaleur, pression et énergie : ce qui fait tourner les machines thermiques.",
+  ["Les grands principes, sans équations", "Échangeurs, chaudières et turbines", "Retours d'expérience terrain"],
+  '<path d="M20 6v18a7 7 0 1 0 8 0V6a4 4 0 0 0-8 0Z"/><path d="M24 14v13"/><circle cx="24" cy="31" r="3" class="f"/>'),
+ ("energies", "Énergies et transition", "#A2492F", "#F6E2DB", "D'où vient l'énergie de demain, et ce que la transition change sur le terrain.",
+  ["Le mix énergétique expliqué", "Solaire, éolien, stockage", "Ce que la transition change pour l'industrie"],
+  '<path d="M24 22V44"/><path d="M24 22L12 8M24 22l18-4M24 22l-6 18" /><circle cx="24" cy="22" r="3" class="f"/>'),
+ ("cybersecurite", "Cybersécurité industrielle", "#2E7D6B", "#DDEFEA", "Protéger les usines et les automates contre les attaques informatiques.",
+  ["Pourquoi une usine est une cible", "Les attaques célèbres sur l'industrie", "Les bons réflexes au quotidien"],
+  '<path d="M24 4l16 6v12c0 11-7 18-16 22C15 40 8 33 8 22V10Z"/><rect x="17" y="21" width="14" height="11" rx="2"/><path d="M20 21v-4a4 4 0 0 1 8 0v4"/>'),
+ ("genie-civil", "Génie civil et structures", "#2F5D8A", "#E3ECF5", "Ponts, charpentes et fondations : comment les structures tiennent debout.",
+  ["Les efforts dans une structure", "Charpentes métalliques et béton", "Les effondrements qui ont fait école"],
+  '<path d="M4 36h40M8 36V22h32v14M8 22l8 14 8-14 8 14 8-14"/>'),
+ ("instrumentation", "Instrumentation et automatisme", "#8A6200", "#F4EAD0", "Capteurs, vannes et régulation : les sens et les réflexes d'une installation.",
+  ["Mesurer pression, débit, niveau", "La boucle de régulation", "Automates et sécurité"],
+  '<path d="M8 32a16 16 0 1 1 32 0"/><path d="M24 32l9-10"/><circle cx="24" cy="32" r="3" class="f"/><path d="M12 24l3 2M24 16v4M36 24l-3 2"/>'),
+ ("materiaux", "Matériaux et corrosion", "#2F5D8A", "#E3ECF5", "Aciers, alliages et composites, et la lente bataille contre la rouille.",
+  ["Choisir le bon matériau", "Comprendre la corrosion", "Protéger et inspecter"],
+  '<path d="M24 6l15 9v18l-15 9-15-9V15Z"/><path d="M24 6v36M9 15l30 18M39 15L9 33"/>'),
+ ("hse", "HSE et sécurité des procédés", "#6E6A1F", "#EEEDD8", "Santé, sécurité et environnement : prévenir l'accident avant qu'il arrive.",
+  ["Analyse de risques en pratique", "Permis de travail et consignations", "Les leçons des grands accidents"],
+  '<path d="M8 34h32M10 34a14 14 0 0 1 28 0"/><path d="M20 21v-6h8v6"/><path d="M6 38h36"/>'),
+ ("outils-numeriques", "Outils numériques de l'ingénieur", "#2E7D6B", "#DDEFEA", "CAO, modélisation 3D et simulation : les logiciels du bureau d'études.",
+  ["Du plan 2D à la maquette 3D", "Simuler avant de construire", "Astuces de logiciels"],
+  '<rect x="6" y="8" width="36" height="24" rx="3"/><path d="M18 40h12M24 32v8"/><path d="M24 13l7 4v7l-7 4-7-4v-7Z"/><path d="M17 17l7 4 7-4M24 21v7"/>'),
+ ("intelligence-artificielle", "Intelligence artificielle pour l'ingénieur", "#2E7D6B", "#DDEFEA", "Ce que l'IA sait faire, et ne sait pas faire, dans le travail d'ingénieur.",
+  ["Comprendre l'IA sans jargon", "Cas d'usage en bureau d'études", "Limites et précautions"],
+  '<rect x="14" y="14" width="20" height="20" rx="4"/><path d="M19 8v6M29 8v6M19 34v6M29 34v6M8 19h6M8 29h6M34 19h6M34 29h6"/><circle cx="24" cy="24" r="3" class="f"/>'),
+
+ ("management", "Management de projet et d'équipe", "#6B4C8A", "#ECE5F2", "Piloter un projet, animer une équipe, tenir les délais et le budget.",
+  ["Planifier et suivre un projet", "Animer une équipe technique", "Gérer les interfaces et les imprévus"],
+  '<circle cx="24" cy="14" r="6"/><circle cx="10" cy="22" r="4.5"/><circle cx="38" cy="22" r="4.5"/><path d="M14 40a10 10 0 0 1 20 0M3 38a7 7 0 0 1 11-5M45 38a7 7 0 0 0-11-5"/>'),
+ ("strategie", "Stratégie", "#6B4C8A", "#ECE5F2", "Marchés, clients, positionnement : prendre du recul sur l'activité industrielle.",
+  ["Lire un marché industriel", "Se positionner face aux concurrents", "Décider avec peu d'informations"],
+  '<circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="10"/><circle cx="24" cy="24" r="3" class="f"/><path d="M24 24l14-14M33 9h5v5"/>'),
+ ("veille", "Veille industrielle", "#6B4C8A", "#ECE5F2", "Les innovations et les tendances de l'industrie, triées et expliquées simplement.",
+  ["Les innovations à suivre", "Les tendances par secteur", "Ce que ça change pour nos métiers"],
+  '<circle cx="21" cy="21" r="13"/><path d="M30.5 30.5L42 42"/><path d="M14 23l4-5 4 4 5-7"/>'),
+]
+
+POLE_OF = {'genie-civil': 1, 'materiaux': 1, 'thermodynamique': 2, 'energies': 2, 'instrumentation': 3, 'outils-numeriques': 4, 'intelligence-artificielle': 4, 'cybersecurite': 4, 'hse': 5, 'management': 6, 'strategie': 6, 'veille': 6}
+POLES = {1: ('Mécanique et structures', '#2F5D8A', '#E3ECF5'), 2: ('Énergie et procédés', '#A2492F', '#F6E2DB'), 3: ('Électricité et automatisme', '#8A6200', '#F4EAD0'), 4: ('Numérique et IA', '#2E7D6B', '#DDEFEA'), 5: ('Sécurité et HSE', '#6E6A1F', '#EEEDD8'), 6: ('Management, stratégie et veille', '#6B4C8A', '#ECE5F2')}

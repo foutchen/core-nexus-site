@@ -12,6 +12,24 @@ PAGES = [
 ART = ("veille-fin-2026", "Veille industrielle : les innovations de fin 2026",
        "Cinq innovations de fin 2026 expliquées simplement : puits pilotés à l'électricité, robots en usine, petits réacteurs, énergie des vagues, impression 3D.")
 shutil.copy("../logo_240.png", f"{OUT}/logo.png")
+os.makedirs(f"{OUT}/fonts")
+for f in ["Fredoka-400","Fredoka-500","Fredoka-600","Fredoka-700","Kalam-400"]:
+    shutil.copy(os.path.expanduser(f"~/.local/share/fonts/{f}.ttf"), f"{OUT}/fonts/{f}.ttf")
+PREVIEW = os.environ.get("PREVIEW") == "1"
+JOIN_URL = os.environ.get("JOIN_URL", "")
+HARMO = """<style>
+@font-face{font-family:Fredoka;src:url(../fonts/Fredoka-400.ttf);font-weight:400}@font-face{font-family:Fredoka;src:url(../fonts/Fredoka-600.ttf);font-weight:600 800}
+:root,:root[data-theme=dark]{color-scheme:light;--t:TCOL;--on:#fff;--bg:#fff;--card:TTINT}
+body{font-family:Fredoka,system-ui,sans-serif}
+header.band{background-color:#111418;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:24px 24px;--t:THEAD;--on:#EEF1F3}
+header.band .art{background:#EEF1F3;color:#111418;--on:#111418;--t:TCOL}
+h1,h2,h3,.week h2,article h3{font-weight:600}
+.cnbar{display:flex;align-items:center;gap:12px;padding:12px max(5vw,16px);background:#EEF1F3;border-bottom:2px solid #111418;font:600 17px Fredoka,sans-serif}
+.cnbar a{color:#111418;text-decoration:none;display:flex;align-items:center;gap:10px}.cnbar img{width:34px;height:34px;border-radius:50%}
+.cnbar .j{margin-left:auto;background:#111418;color:#fff;padding:9px 16px;border-radius:999px;font-size:15px}
+</style>"""
+BAR = '<div class="cnbar"><a href="../"><img src="../logo.png" alt="">Core &amp; Nexus</a><a class="j" href="../#rejoindre">Rejoindre le groupe</a></div>'
+
 
 def og_png(path, kicker, title):
     lines, cur = [], ""
@@ -54,6 +72,9 @@ for slug, src, name, desc in PAGES:
     h = open(src, encoding="utf-8").read()
     h = re.sub(r'<meta name="claude:search"[^>]*>\n?', '', h)
     h = h.replace('<meta name="viewport"', meta(slug, f"{name} · Core & Nexus", desc, f"{slug}/apercu.png") + '<meta name="viewport"', 1)
+    col, tint = {"mecanique":("#2F5D8A","#E3ECF5"),"electricite":("#8A6200","#F4EAD0"),"informatique":("#2E7D6B","#DDEFEA"),"procedes":("#A2492F","#F6E2DB")}[slug]
+    head = {"mecanique":"#8FB1D3","electricite":"#C99A2E","informatique":"#7CC0AE","procedes":"#D99A82"}[slug]
+    h = h.replace("</head>", HARMO.replace("TCOL", col).replace("TTINT", tint).replace("THEAD", head) + "</head>", 1).replace("<body>", "<body>" + BAR, 1)
     open(f"{OUT}/{slug}/index.html", "w", encoding="utf-8").write(h)
 
 # article
@@ -78,12 +99,52 @@ def page(slug, title, desc, img, inner):
 {inner}<footer>Core &amp; Nexus · Engineering Community · Une communauté dédiée à la collaboration, au partage de connaissances et à l'innovation.</footer></main></body></html>"""
 open(f"{OUT}/{slug}/index.html","w",encoding="utf-8").write(page(slug, title + " · Core & Nexus", desc, f"{slug}/apercu.png", body))
 
+
+# rubriques en préparation
+from rubriques import R as RUBS, POLE_OF, POLES
+RCSS = """@font-face{font-family:Fredoka;src:url(../fonts/Fredoka-400.ttf);font-weight:400}@font-face{font-family:Fredoka;src:url(../fonts/Fredoka-600.ttf);font-weight:600}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#111418;font:17px/1.6 Fredoka,system-ui,sans-serif}
+.cnbar{display:flex;align-items:center;gap:12px;padding:12px max(5vw,16px);background:#EEF1F3;border-bottom:2px solid #111418;font-weight:600}
+.cnbar a{color:#111418;text-decoration:none;display:flex;align-items:center;gap:10px}.cnbar img{width:34px;height:34px;border-radius:50%}
+.cnbar .j{margin-left:auto;background:#111418;color:#fff;padding:9px 16px;border-radius:999px;font-size:15px}
+header{background:#111418;color:#EEF1F3;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:24px 24px;padding:clamp(40px,7vw,90px) max(5vw,16px)}
+.w{max-width:900px;margin:0 auto}.ic{width:84px;height:84px;border-radius:20px;background:var(--ct);display:grid;place-items:center;margin-bottom:22px}
+.ic svg{width:50px;height:50px;fill:none;stroke:var(--c);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.ic .f{fill:var(--c)}
+.k{display:inline-block;font-weight:600;font-size:13px;letter-spacing:.1em;text-transform:uppercase;padding:5px 12px;border-radius:999px;background:var(--ct);color:var(--c)}
+h1{font-weight:600;font-size:clamp(36px,6vw,60px);line-height:1.05;margin:16px 0 14px}header p{font-size:20px;color:#C9D0D7;margin:0;max-width:34em}
+main{padding:clamp(36px,6vw,70px) max(5vw,16px)}h2{font-weight:600;font-size:28px;margin:0 0 16px}
+ul{list-style:none;padding:0;margin:0 0 34px;display:grid;gap:10px}li{display:flex;gap:12px;align-items:center;background:var(--ct);border-radius:14px;padding:14px 16px;font-weight:500}
+li::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--c)}
+.note{color:#45505B}.b{display:inline-flex;margin:8px 12px 0 0;padding:14px 22px;border-radius:999px;border:2px solid #111418;text-decoration:none;font-weight:600;color:#111418}
+.b.i{background:#111418;color:#fff}.b:hover{border-color:var(--c)}"""
+for s_, n_, c_, t_, d_, subj, ic in RUBS:
+    os.makedirs(f"{OUT}/{s_}")
+    og_png(f"{OUT}/{s_}/apercu.png", "Bientôt", n_)
+    li = "".join(f"<li>{html.escape(x)}</li>" for x in subj)
+    extra = '<h2>Déjà en ligne</h2><p><a class="b" href="../veille-fin-2026/">Les innovations de fin 2026</a></p>' if s_ == "veille" else ""
+    pg = f"""<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>{html.escape(n_)} · Core &amp; Nexus</title>
+{meta(s_, n_ + " · Core & Nexus", d_ + " Rubrique en préparation.", f"{s_}/apercu.png")}<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>:root{{--c:{c_};--ct:{t_}}}{RCSS}</style></head><body>
+<div class="cnbar"><a href="../"><img src="../logo.png" alt="">Core &amp; Nexus</a><a class="j" href="../#rejoindre">Rejoindre le groupe</a></div>
+<header><div class="w"><div class="ic"><svg viewBox="0 0 48 48">{ic}</svg></div><span class="k">Pôle {POLES[POLE_OF[s_]][0]} · {"Rubrique ouverte" if s_ == "veille" else "Rubrique en préparation"}</span><h1>{html.escape(n_)}</h1><p>{html.escape(d_)}</p></div></header>
+<main><div class="w"><h2>Les sujets envisagés</h2><ul>{li}</ul>
+{extra}<p class="note">Cette rubrique ouvrira bientôt dans le groupe. Vous avez un sujet ou un retour d'expérience à proposer ? Partagez-le dans le groupe WhatsApp.</p>
+<a class="b i" href="../#rejoindre">Rejoindre le groupe</a><a class="b" href="../">Retour à l'accueil</a></div></main>
+</body></html>"""
+    open(f"{OUT}/{s_}/index.html", "w", encoding="utf-8").write(pg)
 # home
 og_png(f"{OUT}/apercu.png", "Engineering Community", "L'ingénierie expliquée simplement")
-cards = "".join(f'<a class="card" href="/{s}/"><b>{n}</b><span>{html.escape(d)}</span></a>' for s,_,n,d in PAGES)
-cards += f'<a class="card" href="/{ART[0]}/"><b>Veille industrielle</b><span>{html.escape(ART[2])}</span></a>'
-home = f"""<h1>L'ingénierie expliquée simplement</h1><p>Core &amp; Nexus réunit des professionnels de l'industrie : mécaniciens, électriciens, informaticiens, commerciaux. Chaque semaine, un concept, une étude de cas et un retour d'expérience, compréhensibles même si ce n'est pas votre métier.</p>{cards}"""
-open(f"{OUT}/index.html","w",encoding="utf-8").write(page("", "Core & Nexus · L'ingénierie expliquée simplement",
-  "Communauté d'ingénieurs et de professionnels de l'industrie : concepts, études de cas et veille technique expliqués simplement.", "apercu.png", home))
+home = open("home_tpl.html", encoding="utf-8").read()
+home = home.replace("<!--META-->", meta("", "Core & Nexus · L'ingénierie expliquée simplement",
+  "Communauté d'ingénieurs et de professionnels de l'industrie : concepts, études de cas et veille technique expliqués simplement.", "apercu.png").rstrip())
+if JOIN_URL:
+    home = home.replace('id="joinbtn" href="#rejoindre"', f'id="joinbtn" href="{html.escape(JOIN_URL, quote=True)}" target="_blank" rel="noopener"')
+    home = home.replace("<!--JOINNOTE-->", "")
+else:
+    home = home.replace("<!--JOINNOTE-->", '<p class="tiny">Lien d\'invitation à ajouter avant la mise en ligne.</p>')
+if PREVIEW:
+    for sl in ["mecanique", "electricite", "informatique", "procedes", "veille-fin-2026"] + [r[0] for r in RUBS]:
+        home = home.replace(f'href="{sl}/', f'href="{sl}/index.html')
+open(f"{OUT}/index.html","w",encoding="utf-8").write(home)
 open(f"{OUT}/robots.txt","w").write("User-agent: *\nAllow: /\n")
 print("ok")
