@@ -1053,7 +1053,7 @@ const show=i=>{const q=Q[i],c=C[q.pole]||C.mecanique;sec.style.setProperty('--qc
  if(q.orig)t.title=q.orig;else t.removeAttribute('title');
  {const P=window.PORTRAITS||{},p=P[q.portrait],bx=$('qport'),im=$('qpimg'),cr=$('qpcr');bx.classList.remove('on');cr.textContent='';if(p&&bx&&im){im.onload=()=>bx.classList.add('on');im.src=p.src;const a=document.createElement('a');a.href=p.page;a.target='_blank';a.rel='noopener';a.textContent='Portrait : '+p.par+', '+(p.licence==='Domaine public'?'Domaine public':p.licence)+', Wikimedia Commons';cr.appendChild(a);cr.hidden=false}else{if(im)im.removeAttribute('src');if(cr)cr.hidden=true}}
 };
-show(today)}}
+const fq=parseInt(new URLSearchParams(location.search).get('citation'),10);show(fq>=1&&fq<=Q.length?fq-1:today)}}
 </script>
 </body>
 </html>
