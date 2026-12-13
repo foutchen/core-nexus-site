@@ -6,6 +6,11 @@
 
 Site : https://core-nexus-tkzi.onrender.com · Dépôt : foutchen/core-nexus-site · Hébergement : Render (site statique).
 
+## 13/12/2026, 23 h 20 · Citation du jour : portrait de l'auteur en filigrane
+- Derrière la citation du jour (accueil FR et EN), portrait de l'auteur en noir et blanc, haute définition, très clair et fondu dans le fond. Crédit « Portrait : auteur, licence » sous la source. 35 auteurs sur 36 (aucun portrait libre pour James Reason).
+- Données : public/portraits.js (Wikimedia Commons, licences libres) et champ « portrait » dans public/citations.js et public/en/citations.js. ?citation=N affiche une citation précise. Commit 7e159cd et suivants.
+- Pourquoi : demande de Thierry.
+
 ## 13/12/2026 · Impression 3D visible depuis l'accueil, le pôle 01 et le menu
 - Ligne « Impression 3D · En ligne » dans la carte du pôle 01 de l'accueil (FR et EN), carte dans la page du pôle Mécanique et structures (outils/poles.py, CARTE_3D), entrée dans le menu (outils/menu.py, EXTRA). Toutes mènent à /mecanique/#p20.
 
