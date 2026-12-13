@@ -6,6 +6,16 @@
 
 Site : https://core-nexus-tkzi.onrender.com · Dépôt : foutchen/core-nexus-site · Hébergement : Render (site statique).
 
+## 13/12/2026 à 16 h 40 · Menu : correctif sur téléphone
+- **Commit :** 47ffdc3
+- **Pourquoi :** Thierry a signalé que, sur son téléphone, toucher le menu n'affichait pas les rubriques.
+- **Cause :** la barre du menu avait un effet de flou d'arrière-plan ; sur les navigateurs, cet effet fait que le panneau du menu se mesure par rapport à la barre elle-même et non à l'écran : il s'ouvrait avec une hauteur nulle, donc invisible.
+- **Ce qui a changé :**
+  - Barre du menu en fond uni, sans flou ; le panneau du téléphone s'ouvre sous la barre et occupe le reste de l'écran.
+  - Toucher une rubrique (Pôles, Concepts clés, L'actu) ouvre ou ferme ses sous-rubriques. Sur ordinateur, le survol à la souris ouvre aussi le sous-menu, et un clic juste après ne le referme plus.
+  - Les styles propres à certaines pages (listes, en-têtes, boutons) ne peuvent plus déformer le menu.
+- **Fichiers :** outils/menu.py, public/menu.js, public/menu.css.
+
 ## 13/12/2026 à 16 h 10 · Version anglaise du site et sélecteur FR / EN
 - **Commit :** 60d63c0
 - **Pourquoi :** demande de Thierry : pouvoir lire le site en français ou en anglais.
