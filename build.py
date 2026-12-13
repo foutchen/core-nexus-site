@@ -16,7 +16,7 @@ os.makedirs(f"{OUT}/fonts")
 for f in ["Fredoka-400","Fredoka-500","Fredoka-600","Fredoka-700","Kalam-400"]:
     shutil.copy(os.path.expanduser(f"~/.local/share/fonts/{f}.ttf"), f"{OUT}/fonts/{f}.ttf")
 PREVIEW = os.environ.get("PREVIEW") == "1"
-JOIN_URL = os.environ.get("JOIN_URL", "")
+JOIN_URL = os.environ.get("JOIN_URL", "https://chat.whatsapp.com/H6y0mu3HgSd5MqufIbWA4s")
 HARMO = """<style>
 @font-face{font-family:Fredoka;src:url(../fonts/Fredoka-400.ttf);font-weight:400}@font-face{font-family:Fredoka;src:url(../fonts/Fredoka-600.ttf);font-weight:600 800}
 :root,:root[data-theme=dark]{color-scheme:light;--t:TCOL;--on:#fff;--bg:#fff;--card:TTINT}
