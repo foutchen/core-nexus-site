@@ -7,7 +7,7 @@
 Site : https://core-nexus-tkzi.onrender.com · Dépôt : foutchen/core-nexus-site · Hébergement : Render (site statique).
 
 ## 13/12/2026 à 8 h 22 · Audit complet du site et corrections
-- **Commit :** AUDIT
+- **Commit :** e225541
 - **Archive avant ces changements :** site-public-avant-audit-2026-12-13.zip (Drive Core & Nexus, dossier Archive, et dossier du projet).
 - **Pourquoi :** demande de Thierry du 13/12 : audit complet, cohérence avec Notion et les nouvelles règles, plus de couleur et de variété.
 - **Ce qui a changé :**
