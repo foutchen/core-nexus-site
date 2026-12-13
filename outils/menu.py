@@ -43,7 +43,8 @@ en_pages = sorted('/' + os.path.relpath(os.path.dirname(f), 'public').replace(os
 en_pages = [p.replace('/./', '/') for p in en_pages]
 
 # rubriques à montrer dans le menu en plus des thèmes (lien direct vers une section d'une page)
-EXTRA = {1: [dict(slug='mecanique', u='/mecanique/#p20', fr="Impression 3D", en="3D printing")]}
+EXTRA = {1: [dict(slug='mecanique', u='/mecanique/#p20', fr="Impression 3D", en="3D printing"),
+             dict(slug='genie-civil', u='/genie-civil/plans-cotes/', fr="Plans cotés de génie civil", en="Civil engineering drawings")]}
 
 poles = []
 for n, slug, nom, c, t, d, ths in POLES:

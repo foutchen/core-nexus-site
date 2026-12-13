@@ -6,6 +6,11 @@
 
 Site : https://core-nexus-tkzi.onrender.com · Dépôt : foutchen/core-nexus-site · Hébergement : Render (site statique).
 
+## 13/12/2026, 23 h 55 · Génie civil : plans cotés de coffrage et ferraillage du R+2
+- Nouvelle page /genie-civil/plans-cotes/ : poutre P1 20 × 40, poteau 25 × 25, semelle isolée S1 150 × 150, plancher 16+4 (bâtiment de la série R+2). Chaque plan : élévation ou vue en plan, coupes, vue 3D écorchée, cotes en cm, hypothèses et calcul BAEL 91 résumés, cartouche.
+- Visible depuis l'accueil (carte du pôle 01), la page du pôle, le menu et un encadré en tête de /genie-civil/ (FR et EN).
+- Fichiers : outils/plans_genie_civil.py (nouveau), outils/dessin_technique.py (dessin libre, coupes, couches 3D), outils/poles.py (CARTE_GC), outils/menu.py (EXTRA).
+
 ## 13/12/2026, 23 h 30 · Mécanique : « Plans à imprimer » (plans cotés 2D et 3D)
 - Nouvelle page /mecanique/plans-impression-3d/ : 4 pièces des projets de l'atelier (support de servo MG996R, boîtier de station météo, vanne à guillotine Ø100, plateau de balance), chacune avec planche cotée SVG (3 vues en projection européenne + vue 3D ombrée + cartouche), cotes clés, réglages d'impression, fichiers STL et STEP.
 - Générateurs : outils/pieces3d.py (modèles CadQuery), outils/dessin_technique.py (projection HLR, cotation, planche), outils/plans3d.py (planches et fichiers), outils/page_plans3d.py (page). Lien ajouté dans la rubrique #p20 (outils/impression3d.py).

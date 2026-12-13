@@ -89,12 +89,15 @@ def bornes(lignes):
 
 
 def facettes_iso(corps, vue='iso', tol=0.15):
+    tol = getattr(facettes_iso, 'tol', tol)
     """Triangles projetés, triés et ombrés. corps = [(shape, couleur_rgb)]."""
     d, x = VUES[vue]
     d = _norm(d); x = _norm(x); y = _cross(d, x)
     lumiere = _norm((0.35, -0.55, 0.85))
     tris = []
-    for shape, coul in corps:
+    for item in corps:
+        shape, coul = item[0], item[1]
+        couche = item[2] if len(item) > 2 else 0
         verts, faces = shape.tessellate(tol, 0.35)
         P = [(v.x, v.y, v.z) for v in verts]
         for a, b, c in faces:
@@ -111,7 +114,7 @@ def facettes_iso(corps, vue='iso', tol=0.15):
             k = min(1.0, k + 0.12 * max(0.0, _dot(n, d)))
             col = tuple(int(min(255, ch * k)) for ch in coul)
             pts = [(round(_dot(p, x), 2), round(_dot(p, y), 2)) for p in (pa, pb, pc)]
-            tris.append((prof, pts, col))
+            tris.append(((couche, prof), pts, col))
     tris.sort(key=lambda t: t[0])
     return tris
 
@@ -119,8 +122,9 @@ def facettes_iso(corps, vue='iso', tol=0.15):
 class Planche:
     """Une planche de dessin. Les vues sont placées en mm puis mises à l'échelle."""
 
-    def __init__(self, titre, sous_titre, echelle_px_mm, largeur=1000):
+    def __init__(self, titre, sous_titre, echelle_px_mm, largeur=1000, unite='mm'):
         self.titre, self.sous_titre = titre, sous_titre
+        self.unite = unite
         self.s = echelle_px_mm
         self.W = largeur
         self.el = []          # éléments SVG
@@ -169,7 +173,7 @@ class Planche:
             g.append(f'<polygon points="{p}" fill="{c}" stroke="{c}" stroke-width="0.6"/>')
         self.el.append('<g>' + ''.join(g) + '</g>')
         if aretes:
-            comp = cq.Compound.makeCompound([s for s, _ in corps])
+            comp = cq.Compound.makeCompound([c[0] for c in corps if not (len(c) > 3 and not c[3])])
             v, _ = projeter(comp, 'iso')
             for l in v:
                 self.el.append(self._poly(nom, l, ENCRE, 1.1))
@@ -178,6 +182,54 @@ class Planche:
             ys = [y for _, pts, _ in tris for _, y in pts]
             px, py = self.P(nom, (min(xs) + max(xs)) / 2, min(ys))
             self.el.append(f'<text x="{px:.1f}" y="{py + 30:.1f}" class="dl" text-anchor="middle">{escape(legende)}</text>')
+
+    # --- dessin libre (plans de génie civil : coffrage et ferraillage) ---------
+    def origine(self, nom, ox, oy, ech=None):
+        self.vues[nom] = (ox, oy)
+        if ech:
+            self.ech[nom] = ech
+
+    def trait(self, vue, pts, ep=1.7, coul=ENCRE, tirets=None, ferme=False):
+        if ferme:
+            pts = list(pts) + [pts[0]]
+        self.el.append(self._poly(vue, pts, coul, ep, tirets))
+
+    def rect(self, vue, x0, y0, x1, y1, ep=1.7, coul=ENCRE, fond=None, tirets=None):
+        (X0, Y0), (X1, Y1) = self.P(vue, x0, y0), self.P(vue, x1, y1)
+        f = fond or 'none'
+        da = f' stroke-dasharray="{tirets}"' if tirets else ''
+        self.el.append(f'<rect x="{min(X0, X1):.1f}" y="{min(Y0, Y1):.1f}" width="{abs(X1 - X0):.1f}" height="{abs(Y1 - Y0):.1f}" '
+                       f'fill="{f}" stroke="{coul}" stroke-width="{ep}"{da}/>')
+
+    def rond(self, vue, c, r, coul=MOUTARDE, plein=True, ep=1.2, rmin=2.2):
+        X, Y = self.P(vue, *c)
+        R = max(rmin, r * self.ech.get(vue, self.s))
+        f = coul if plein else 'none'
+        self.el.append(f'<circle cx="{X:.1f}" cy="{Y:.1f}" r="{R:.1f}" fill="{f}" stroke="{coul}" stroke-width="{ep}"/>')
+
+    def texte(self, vue, x, y, t, classe='ct', ancre='middle'):
+        X, Y = self.P(vue, x, y)
+        self.el.append(f'<text x="{X:.1f}" y="{Y:.1f}" class="{classe}" text-anchor="{ancre}">{escape(t)}</text>')
+
+    def coupe(self, vue, a, b, lettre):
+        """Trait de coupe : trait mixte, flèches de sens d'observation et lettres aux deux bouts."""
+        A, B = self.P(vue, *a), self.P(vue, *b)
+        self.el.append(f'<line x1="{A[0]:.1f}" y1="{A[1]:.1f}" x2="{B[0]:.1f}" y2="{B[1]:.1f}" stroke="{ENCRE}" stroke-width="0.8" stroke-dasharray="14 3 2 3"/>')
+        dx, dy = B[0] - A[0], B[1] - A[1]
+        n = math.hypot(dx, dy); ux, uy = dx / n, dy / n
+        nx, ny = uy, -ux   # sens d'observation : à droite du trait
+        for P0, sg in ((A, -1), (B, 1)):
+            e = (P0[0] + sg * ux * 2, P0[1] + sg * uy * 2)
+            self.el.append(f'<line x1="{P0[0]:.1f}" y1="{P0[1]:.1f}" x2="{P0[0] + sg * ux * 12:.1f}" y2="{P0[1] + sg * uy * 12:.1f}" stroke="{ENCRE}" stroke-width="2.6"/>')
+            q = (P0[0] + sg * ux * 8, P0[1] + sg * uy * 8)
+            self.el.append(f'<line x1="{q[0]:.1f}" y1="{q[1]:.1f}" x2="{q[0] + nx * 14:.1f}" y2="{q[1] + ny * 14:.1f}" stroke="{ENCRE}" stroke-width="1"/>')
+            self.el.append(self._fleche(q[0] + nx * 16, q[1] + ny * 16, math.atan2(ny, nx)))
+            self.el.append(f'<text x="{P0[0] + sg * ux * 24:.1f}" y="{P0[1] + sg * uy * 24 + 5:.1f}" class="cg" text-anchor="middle">{lettre}</text>')
+
+    def legende(self, vue, x, y, t):
+        """Titre de vue posé librement (coordonnées de la vue)."""
+        X, Y = self.P(vue, x, y)
+        self.el.append(f'<text x="{X:.1f}" y="{Y:.1f}" class="dl" text-anchor="middle">{escape(t)}</text>')
 
     # --- cotation ----------------------------------------------------------
     def _fleche(self, x, y, ang):
@@ -277,7 +329,7 @@ class Planche:
         sx, sy = 30, H - 46
         sym = (f'<g stroke="{ENCRE}" stroke-width="1.2" fill="none"><path d="M{sx} {sy - 8}L{sx + 26} {sy - 14}V{sy + 14}L{sx} {sy + 8}Z"/>'
                f'<circle cx="{sx + 52}" cy="{sy}" r="14"/><circle cx="{sx + 52}" cy="{sy}" r="7"/></g>'
-               f'<text x="{sx + 76}" y="{sy + 5}" class="cs">Projection européenne · cotes en mm</text>')
+               f'<text x="{sx + 76}" y="{sy + 5}" class="cs">Projection européenne · cotes en {self.unite}</text>')
         corps = ''.join(self.el)
         return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" aria-label="{escape(aria)}" class="plan">'
                 f'<style>{css}</style>{grille}<rect width="{W}" height="{H}" fill="{PAPIER}"/><rect width="{W}" height="{H}" fill="url(#gq)"/>'

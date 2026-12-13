@@ -91,6 +91,10 @@ CARTE_3D = ('<a class="th" href="/mecanique/#p20"><span class="ti"><svg viewBox=
             '<b>Impression 3D</b><em class="on">En ligne</em><span>Fabriquer couche par couche : les procédés, la buse du moteur LEAP, et des pièces à imprimer pour les projets de l\'atelier.</span>'
             '<small>Rubrique de la page Mécanique</small></a>')
 
+CARTE_GC = ('<a class="th" href="/genie-civil/plans-cotes/"><span class="ti"><svg viewBox="0 0 48 48"><path d="M6 40h36M10 40V14h28v26M10 22h28M18 14v26M30 14v26M6 8h36"/></svg></span>'
+            '<b>Plans cotés de génie civil</b><em class="on">En ligne</em><span>Coffrage et ferraillage du R+2 : poutre, poteau, semelle et plancher, en 2D et en 3D.</span>'
+            '<small>Rubrique Génie civil et structures</small></a>')
+
 def themecard(t):
     name, desc, st = THEMES[t]
     n = len(SUJETS.get(t, []))
@@ -104,7 +108,7 @@ os.makedirs('public/poles', exist_ok=True)
 for n, slug, name, c, t, d, ths in POLES:
     os.makedirs(f'public/poles/{slug}', exist_ok=True)
     if not os.path.exists(f'public/poles/{slug}/apercu.png'): og_png(f'public/poles/{slug}/apercu.png', f'Pôle {n:02d}', name, c)
-    cards = "".join(themecard(x) + (CARTE_3D if x == 'mecanique' else '') for x in ths)
+    cards = "".join(themecard(x) + (CARTE_3D if x == 'mecanique' else '') + (CARTE_GC if x == 'genie-civil' else '') for x in ths)
     import json as _jc
     _cs = [x for x in _jc.load(open('public/data/concepts.json', encoding='utf-8')) if x['pole'] == n]
     ccards = "".join(f'<a class="th" href="/concepts/{x["slug"]}/"><em class="on">{"Dimensionnement" if x["mode"] == "dim" else "Méthode de choix"}</em><b>{html.escape(x["titre"])}</b><span>{html.escape(x["sous"])}</span></a>' for x in _cs)
