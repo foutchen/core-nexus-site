@@ -215,7 +215,7 @@ def partie(k):
     return (f'<div class="part" id="{k}" style="--pc:{col}"><p class="kick">{kick}</p><h2>{E(nom)}</h2><p>{E(desc)}</p><div class="pj">{cards}</div></div>')
 
 rel = [(p['code'] + ' · ' + p['titre'],
-        " · ".join(f'<a href="{url(PAR[c])}">{c} {E(PAR[c]["titre"])}</a>' for c, _ in p['liens'] if c != '3D' and PAR[c]['partie'] == 'elec'),
+        " · ".join(f'<a href="{url(PAR[c])}">{c} {E(PAR[c]["titre"])}</a>' for c, _ in p['liens'] if c in PAR and PAR[c]['partie'] == 'elec'),
         next((E(t) for c, t in p['liens'] if c == '3D'), '')) for p in PROJETS if p['partie'] == 'meca']
 title = "L'atelier : projets pratiques Arduino et ESP32 · Core & Nexus"
 desc = "Huit projets à réaliser de bout en bout avec un Arduino ou un ESP32 : électronique, domotique, IA embarquée, menuiserie, robotique. Avec la datasheet expliquée, le câblage, le code et les sources."
