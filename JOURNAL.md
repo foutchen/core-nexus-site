@@ -7,7 +7,7 @@
 Site : https://core-nexus-tkzi.onrender.com · Dépôt : foutchen/core-nexus-site · Hébergement : Render (site statique).
 
 ## 13/12/2026 à 16 h 40 · Version anglaise du site et sélecteur FR / EN
-- **Commit :** voir le commit « Version anglaise du site » juste avant cette entrée dans l'historique du dépôt
+- **Commit :** 60d63c0
 - **Pourquoi :** demande de Thierry : pouvoir lire le site en français ou en anglais.
 - **Ce qui a changé :**
   - Les 50 pages du site existent en anglais, à la même adresse précédée de /en/ (ex. /en/concepts/flambement/) : accueil (citation du jour, carrousel des planches, mini-jeux du défi, À la une), pôles, thèmes, rubriques, actus, concepts clés, page animée de la fatigue des métaux, veille de fin 2026.
