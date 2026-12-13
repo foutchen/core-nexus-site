@@ -7,7 +7,7 @@
 Site : https://core-nexus-tkzi.onrender.com · Dépôt : foutchen/core-nexus-site · Hébergement : Render (site statique).
 
 ## 13/12/2026 à 8 h 51 · Plus de dates sur le site, nouvelle rubrique « À la une » (6 articles, un par pôle)
-- **Commit :** COMMIT
+- **Commit :** 1e3d10b
 - **Pourquoi :** demande de Thierry : « les dates c'est seulement sur Notion » ; « À la une » avec au moins un article par rubrique, qui change chaque semaine, avec une vidéo en support.
 - **Ce qui a changé :**
   - Pages Mécanique, Électricité, Informatique, Procédés : plus de « Semaine 1, 2… » ni de dates de publication. Les sections s'appellent « Les bases » et « Pour aller plus loin », la barre du haut mène à chaque sujet. La fatigue des métaux reprend sa place en tête de la page Mécanique. L'encadré daté « Lundi 14 décembre » est retiré.
