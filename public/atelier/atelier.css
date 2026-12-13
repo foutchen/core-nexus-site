@@ -1,0 +1,36 @@
+/* Rubrique Atelier : compléments à /concepts/concepts.css. Fichier généré par outils/atelier.py. */
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.meta span{font-weight:600;font-size:14px;padding:5px 12px;border-radius:999px;background:var(--ct);color:var(--c);border:1.5px solid var(--c)}
+.warn{border:2px solid #A2492F;border-left-width:10px;background:#F6E2DB;border-radius:14px;padding:16px 18px;margin:0 0 22px;color:#3a1d14}
+.warn b{color:#A2492F}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;border:2px solid var(--ink);border-radius:16px;overflow:hidden;background:#fff;margin:14px 0 6px;font-size:16px}
+.tbl th{background:var(--ink);color:#fff;font-weight:600;text-align:left;padding:10px 14px}
+.tbl td{padding:10px 14px;border-top:1px solid var(--line);vertical-align:top}
+.tbl td:first-child{font-weight:600}
+.tbl td.v{color:var(--c);font-weight:600}
+.tw{overflow-x:auto}
+@media(max-width:640px){.tbl{font-size:15px}.tbl th,.tbl td{padding:8px 10px}}
+.fx{border:2.5px solid var(--ink);border-radius:14px;background:#fff;box-shadow:6px 6px 0 -1px var(--c);padding:16px 18px;margin:20px 0 6px}
+.fx span{display:block;font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--c);margin-bottom:6px}
+.fx b{font-weight:600;font-size:19px;line-height:1.4}
+pre.code{background:#111418;color:#EEF1F3;border-radius:16px;padding:18px 20px;overflow-x:auto;font:14.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:14px 0 6px;tab-size:2}
+.mat{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.mat li{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px 10px 40px;position:relative}
+.mat li::before{content:"";position:absolute;left:14px;top:16px;width:14px;height:14px;border:2.5px solid var(--c);border-radius:4px}
+.lk{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:8px}
+.lk a{display:block;text-decoration:none;background:#fff;border:2px solid var(--ink);border-radius:16px;padding:14px 16px;border-left:10px solid var(--lc,var(--c))}
+.lk a:hover{box-shadow:6px 6px 0 -1px var(--ink)}
+.lk .t{display:block;font-weight:600;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--lc,var(--c))}
+.lk b{display:block;font-weight:600;font-size:18px;line-height:1.25;margin:2px 0 4px}
+.lk span.d{display:block;color:var(--sec);font-size:15.5px;line-height:1.45}
+.part{border-top:8px solid var(--pc);background:#fff;border-radius:20px;border-left:2px solid var(--ink);border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:22px 22px 26px;margin:0 0 30px}
+.part .kick{color:var(--pc)}
+.part>p{max-width:46em}
+.pj{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:18px}
+.pj a{display:flex;flex-direction:column;gap:6px;text-decoration:none;background:var(--paper);border:2px solid var(--ink);border-radius:18px;padding:16px 18px}
+.pj a:hover{box-shadow:8px 8px 0 -1px var(--pc)}
+.pj .n{font-weight:600;font-size:14px;color:#fff;background:var(--pc);border-radius:999px;padding:2px 12px;align-self:flex-start}
+.pj b{font-weight:600;font-size:21px;line-height:1.2}
+.pj span.d{color:var(--sec);font-size:16px;line-height:1.45}
+.pj small{font-weight:600;font-size:14px;color:var(--pc);margin-top:auto}
+.note{font-size:15.5px;color:var(--sec)}

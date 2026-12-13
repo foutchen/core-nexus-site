@@ -6,6 +6,14 @@
 
 Site : https://core-nexus-tkzi.onrender.com · Dépôt : foutchen/core-nexus-site · Hébergement : Render (site statique).
 
+## 13/12/2026 · Nouvelle rubrique « L'atelier » : projets pratiques Arduino et ESP32
+- **Ce qui a changé :**
+  - **Page /atelier/** : sommaire des 8 projets, en deux parties séparées mais reliées (électronique E1 à E4, mécanique M1 à M4), tableau « Ce qui relie les deux parties », parcours conseillé, rappel de sécurité.
+  - **8 pages de projet** (/atelier/<projet>/) : le concept, la datasheet du composant clé (tableau commenté), le matériel, le câblage, les étapes, un code de départ, les pièges, les projets liés de l'autre partie, les sources (tutoriels de référence et fiches des fabricants).
+  - Lien « L'atelier » dans le menu ; projets listés dans « Les articles du pôle » des pôles 01, 03 et 04 ; renvois vers la rubrique impression 3D (/mecanique/#p20).
+  - Générateur : outils/atelier.py, données : outils/donnees_atelier.py. Pas encore de version anglaise.
+- **Pourquoi :** demande de Thierry (projets réalisables de bout en bout, bien documentés ; mécanique et électronique séparées mais liées).
+
 ## 13/12/2026 · Site plus vivant : photos réelles, animations, jeu
 - **Ce qui a changé :**
   - **Photos du monde réel** (Wikimedia Commons, licences libres) : section « Sur le terrain » sur l'accueil (7 photos épinglées, une par pôle, avec cotes animées et ruban de chantier), photo dans chaque carte pôle, bandeau photo en haut des pages thème et pôle, bloc « Crédits photos » (auteur, licence, lien) en bas de chaque page concernée.

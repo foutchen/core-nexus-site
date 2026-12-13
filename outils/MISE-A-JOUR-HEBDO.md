@@ -16,6 +16,7 @@ Rythme : une fois par semaine. Règle : au moins une carte par pôle (7), chaque
 ## 3. Générer et publier
 ```
 python3 outils/une.py      # pages des nouveaux articles, bloc « À la une » de l'accueil, /actu/, /actu/deja-parus/
+python3 outils/atelier.py  # rubrique « L'atelier » (seulement si outils/donnees_atelier.py a changé)
 python3 outils/poles.py    # pages des pôles (l'article à la une de chaque pôle)
 # Version anglaise : traduire chaque nouvelle page (et les pages changées) en public/en/<même chemin>/index.html,
 # selon outils/TRADUCTION-EN.md ; vérifier avec python3 outils/verif_en.py public/<page>/index.html ; traduire aussi

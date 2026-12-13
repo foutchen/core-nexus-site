@@ -112,6 +112,11 @@ for n, slug, name, c, t, d, ths in POLES:
     # série « Concevoir un R+2 à Pointe-Noire » : épisodes publiés du pôle (outils/serie_r2.py)
     if n in (1, 2, 3, 7):  # sommaire de la série, visible dans les pôles concernés
         li += '<li><a href="/serie-r-plus-2/"><span class="d">Série R+2</span><span>Concevoir un R+2 à Pointe-Noire : le sommaire de la série</span><span class="t">Un épisode par semaine</span></a></li>'
+    # rubrique « Atelier » : projets pratiques Arduino / ESP32 du pôle (outils/atelier.py)
+    from donnees_atelier import PROJETS as _AT, PARTIES as _AP
+    li += "".join(f'<li><a href="/atelier/{a["slug"]}/"><span class="d">Atelier {a["code"]}</span><span>{html.escape(a["titre"])}</span><span class="t">Projet pratique · {html.escape(a["niveau"])}</span></a></li>' for a in _AT if a['pole'] == n)
+    if any(a['pole'] == n for a in _AT):
+        li += '<li><a href="/atelier/"><span class="d">L\'atelier</span><span>Tous les projets pratiques Arduino et ESP32</span><span class="t">Électronique et mécanique</span></a></li>'
     try:
         from serie_r2 import EPISODES as _SE
         _pub = _j.load(open('a-paraitre/serie-r-plus-2/publies.json', encoding='utf-8'))
