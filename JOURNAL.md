@@ -6,6 +6,16 @@
 
 Site : https://core-nexus-tkzi.onrender.com · Dépôt : foutchen/core-nexus-site · Hébergement : Render (site statique).
 
+## 13/12/2026 à 9 h 00 · Accueil : citation du jour en haut de page
+- **Commit :** a1591e6
+- **Pourquoi :** demande de Thierry, une grande citation d'un chercheur visible dès l'ouverture, qui change chaque jour, pour inspirer et donner envie de lire.
+- **Ce qui a changé :**
+  - Nouvelle bande en haut de l'accueil, juste sous la barre du haut : grande citation, auteur, qualité, source et lien pour vérifier ; couleur du pôle de l'auteur ; mots qui apparaissent un à un ; bouton « Une autre citation ».
+  - La citation change chaque jour toute seule, en suivant l'ordre de la liste (les pôles alternent).
+  - Réserve de 41 citations vérifiées dans des sources fiables avec leur référence d'origine (livre, discours, lettre, rapport), environ 7 par pôle ; les citations douteuses ou mal attribuées ont été écartées. Les traductions sont signalées.
+  - Pour en ajouter : fichier public/citations.js (mode d'emploi en tête du fichier).
+- **Fichiers :** public/index.html, home_tpl.html, public/citations.js.
+
 ## 13/12/2026 à 8 h 51 · Plus de dates sur le site, nouvelle rubrique « À la une » (6 articles, un par pôle)
 - **Commit :** 1e3d10b
 - **Pourquoi :** demande de Thierry : « les dates c'est seulement sur Notion » ; « À la une » avec au moins un article par rubrique, qui change chaque semaine, avec une vidéo en support.
