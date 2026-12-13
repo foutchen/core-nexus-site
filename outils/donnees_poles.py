@@ -12,6 +12,8 @@ POLES = [
    ['hse']),
  (6,'management-strategie-et-veille','Management, stratégie et veille','#6B4C8A','#ECE5F2',"Piloter les projets, prendre du recul et suivre les innovations.",
    ['management','strategie','veille']),
+ (7,'architecture','Architecture','#8B3A4E','#F3E6E9',"Concevoir des bâtiments sobres et confortables en climat tropical, et passer du plan d'architecte au plan d'exécution.",
+   ['architecture-bioclimatique','bim-et-plans']),
 ]
 THEMES = {  # slug: (nom Notion, description, statut affiché)
  'mecanique':('Mécanique',"Pourquoi les pièces cassent, et comment les ingénieurs l'évitent.",'En ligne'),
@@ -29,9 +31,13 @@ THEMES = {  # slug: (nom Notion, description, statut affiché)
  'hse':('HSE et sécurité des procédés',"Santé, sécurité et environnement : prévenir l'accident avant qu'il arrive.",'Bientôt'),
  'management':("Management de projet et d'équipe","Piloter un projet, animer une équipe, tenir les délais et le budget.",'Bientôt'),
  'strategie':('Stratégie',"Marchés, clients, positionnement : prendre du recul sur l'activité industrielle.",'Bientôt'),
+ 'architecture-bioclimatique':('Architecture bioclimatique et confort tropical',"Concevoir des bâtiments frais, ventilés et lumineux en climat chaud et humide, en consommant moins d'énergie.",'Bientôt'),
+ 'bim-et-plans':("Du plan d'architecte au plan d'exécution (BIM)","Maquette numérique, niveaux de détail et coordination entre architecte, ingénieurs et entreprises.",'Bientôt'),
  'veille':('Veille industrielle',"Les innovations et les tendances de l'industrie, triées et expliquées simplement.",'1 article'),
 }
 SUJETS = {
+ 'architecture-bioclimatique':["Pourquoi les maisons traditionnelles restent fraîches sans climatisation","Ventilation traversante : orienter et ouvrir un bâtiment au vent dominant"],
+ 'bim-et-plans':["Du plan d'architecte au plan d'exécution : qui dessine quoi ?","BIM et maquette 3D : coordonner architecture, structure et réseaux"],
  'management':["FEED, EPC, FID : le vocabulaire d'un projet pétrolier","Les 5 pourquoi : remonter à la vraie cause d'une panne","Coût, délai, qualité : le triangle impossible des projets","La courbe en S : lire l'avancement d'un projet","La règle des 80/20 : réparer d'abord ce qui coûte le plus"],
  'strategie':["Le contenu local : quand la loi oblige à faire travailler les entreprises du pays"],
  'veille':["Faire sa veille technique en 15 minutes par semaine"],

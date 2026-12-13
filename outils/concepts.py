@@ -125,7 +125,7 @@ h += (f'<header class="hero grid"><div class="wrap"><div><p class="kick">Concept
       f'<div class="chips">{chips}</div></div><div class="sheet">{CONCEPTS[0]["svg"]}<span class="tag">Un croquis dans chaque fiche</span></div></div></header>\n'
       f'<main><section class="blk"><div class="wrap">{blocks}'
       f'<div class="ask"><p>Un concept que vous aimeriez voir expliqué ici ?</p><a href="/#rejoindre">Le proposer dans le groupe WhatsApp</a></div>'
-      f'<div class="btns"><a class="b i" href="/">Retour à l\'accueil</a><a class="b" href="/poles/">Les six pôles</a></div></div></section></main>\n') + FOOT
+      f'<div class="btns"><a class="b i" href="/">Retour à l\'accueil</a><a class="b" href="/poles/">Les sept pôles</a></div></div></section></main>\n') + FOOT
 open('public/concepts/index.html', 'w', encoding='utf-8').write(h)
 
 json.dump([{'slug': c['slug'], 'pole': c['pole'], 'titre': c['titre'], 'sous': c['sous'], 'mode': c['choix']['mode']} for c in ALL],

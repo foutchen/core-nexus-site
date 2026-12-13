@@ -6,6 +6,20 @@
 
 Site : https://core-nexus-tkzi.onrender.com · Dépôt : foutchen/core-nexus-site · Hébergement : Render (site statique).
 
+## 13/12/2026 à 16 h 47 · Septième pôle « Architecture »
+- **Commit :** (voir l'entrée suivante du journal ou `git log`)
+- **Pourquoi :** Thierry a demandé d'ajouter l'architecture comme septième pôle (« Oui, septième pôle »).
+- **Ce qui change :**
+  - Nouveau pôle 07 « Architecture » (couleur bordeaux #8B3A4E) : page /poles/architecture/, et 2 thèmes de départ : /architecture-bioclimatique/ (« Architecture bioclimatique et confort tropical ») et /bim-et-plans/ (« Du plan d'architecte au plan d'exécution (BIM) »), marqués « Bientôt ».
+  - 2 fiches Concepts clés : /concepts/ventilation-naturelle/ (avec un calcul pas à pas du tirage thermique) et /concepts/bim/ (méthode de mise en place en 7 étapes), historique sourcé.
+  - Accueil : carte du pôle 07, planche 08 « Rafraîchir sans climatiseur » dans le carrousel, neuvième mini-jeu « Quelle maison reste la plus fraîche ? », « 7 pôles, 18 thèmes ».
+  - Citation du jour : 2 citations vérifiées ajoutées (Vitruve, De architectura I, 3, 2 ; Louis Sullivan, Lippincott's Magazine, mars 1896).
+  - Le pôle 07 apparaît partout où les pôles sont listés : menu, page des pôles, page Concepts clés, « Les autres pôles » sur chaque pôle, page L'actu (« Les sept pôles »).
+  - Version anglaise de tout cela sous /en/ (Division 07 · Architecture).
+  - Outils : une.py, poles.py, concepts.py, menu.py, MISE-A-JOUR-HEBDO.md et TRADUCTION-EN.md passent à 7 pôles ; nouvel outil outils/rubrique_page.py pour créer une page de thème.
+  - Pas de carte « À la une » pour l'architecture cette fois : la routine du samedi en ajoutera une quand une actualité récente et vérifiée existe.
+- **Rien n'a été supprimé.**
+
 ## 13/12/2026 à 16 h 31 · Menu : correctif sur téléphone
 - **Commit :** 47ffdc3
 - **Pourquoi :** Thierry a signalé que, sur son téléphone, toucher le menu n'affichait pas les rubriques.

@@ -11,7 +11,7 @@ BASE = "https://core-nexus-tkzi.onrender.com"
 E = lambda s: html.escape(s, quote=True)
 ICON = {r[0]: r[6] for r in RUBS}
 ICON.update({'mecanique': ICON['genie-civil'], 'procedes': ICON['thermodynamique'], 'electricite': ICON['instrumentation'], 'informatique': ICON['outils-numeriques']})
-POLE_ICON = {1: 'genie-civil', 2: 'thermodynamique', 3: 'instrumentation', 4: 'intelligence-artificielle', 5: 'hse', 6: 'strategie'}
+POLE_ICON = {1: 'genie-civil', 2: 'thermodynamique', 3: 'instrumentation', 4: 'intelligence-artificielle', 5: 'hse', 6: 'strategie', 7: 'architecture-bioclimatique'}
 INK, BG, SEC, G1, G2 = "#111418", "#EEF1F3", "#45505B", "#E2E7EB", "#D3DAE0"
 LOGO = os.path.abspath('public/logo.png')
 def og_png(path, kicker, title, col):
@@ -130,14 +130,14 @@ for n, slug, name, c, t, d, ths in POLES:
     open(f'public/poles/{slug}/index.html', 'w', encoding='utf-8').write(pg)
 
 # index des pôles
-if not os.path.exists('public/poles/apercu.png'): og_png('public/poles/apercu.png', 'Les six pôles', 'Six pôles, une même curiosité', '#8A6200')
+if not os.path.exists('public/poles/apercu.png'): og_png('public/poles/apercu.png', 'Les sept pôles', 'Sept pôles, une même curiosité', '#8A6200')
 tiles = "".join(f'<a class="th" style="--c:{c};--ct:{t}" href="/poles/{s}/"><span class="ti"><svg viewBox="0 0 48 48">{ICON[POLE_ICON[n]]}</svg></span><em class="on">Pôle {n:02d}</em><b>{html.escape(nm)}</b><span>{html.escape(d)}</span><small>{len(ths)} thème{"s" if len(ths)>1 else ""} : {html.escape(", ".join(THEMES[x][0] for x in ths))}</small></a>' for n, s, nm, c, t, d, ths in POLES)
-title = "Les six pôles · Core & Nexus"; desc = "Les six pôles de Core & Nexus et leurs seize thèmes : mécanique, énergie, électricité, numérique, sécurité, management."
+title = "Les sept pôles · Core & Nexus"; desc = "Les sept pôles de Core & Nexus et leurs dix-huit thèmes : mécanique, énergie, électricité, numérique, sécurité, management, architecture."
 pg = f"""<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>{E(title)}</title>
 {meta('poles', title, desc)}<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#111418">
 <style>:root{{--c:#8A6200;--ct:#F4EAD0}}{CSS}</style></head><body>
 {BAR}
-<header><div class="w"><span class="k">Six pôles, seize thèmes</span><h1>Les pôles de Core &amp; Nexus</h1><p>Chaque pôle regroupe des thèmes proches. Les thèmes déjà en ligne ont leur page complète, les autres ouvrent bientôt.</p></div></header>
+<header><div class="w"><span class="k">Sept pôles, dix-huit thèmes</span><h1>Les pôles de Core &amp; Nexus</h1><p>Chaque pôle regroupe des thèmes proches. Les thèmes déjà en ligne ont leur page complète, les autres ouvrent bientôt.</p></div></header>
 <main><div class="w"><section><div class="themes">{tiles}</div></section>
 <a class="b i" href="/#rejoindre">Rejoindre le groupe</a><a class="b" href="/">Retour à l'accueil</a></div></main>
 {FOOT}

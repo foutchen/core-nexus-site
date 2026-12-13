@@ -37,7 +37,13 @@ R = [
  ("veille", "Veille industrielle", "#6B4C8A", "#ECE5F2", "Les innovations et les tendances de l'industrie, triées et expliquées simplement.",
   ["Les innovations à suivre", "Les tendances par secteur", "Ce que ça change pour nos métiers"],
   '<circle cx="21" cy="21" r="13"/><path d="M30.5 30.5L42 42"/><path d="M14 23l4-5 4 4 5-7"/>'),
+ ("architecture-bioclimatique", "Architecture bioclimatique et confort tropical", "#8B3A4E", "#F3E6E9", "Concevoir des bâtiments frais, ventilés et lumineux en climat chaud et humide, en consommant moins d'énergie.",
+  ["Orienter et ouvrir un bâtiment au vent", "Se protéger du soleil", "Le confort thermique en climat tropical"],
+  '<path d="M6 24L24 10l18 14"/><path d="M11 20v20h26V20"/><path d="M2 30h9M37 30h9"/><path d="M18 40V30h12v10"/><circle cx="38" cy="8" r="4"/>'),
+ ("bim-et-plans", "Du plan d'architecte au plan d'exécution (BIM)", "#8B3A4E", "#F3E6E9", "Maquette numérique, niveaux de détail et coordination entre architecte, ingénieurs et entreprises.",
+  ["Qui dessine quoi, à quelle phase", "La maquette numérique partagée", "Détecter les conflits avant le chantier"],
+  '<path d="M24 4l16 9v18l-16 9-16-9V13Z"/><path d="M24 22l16-9M24 22L8 13M24 22v18"/><path d="M16 26v8M32 26v8"/>'),
 ]
 
-POLE_OF = {'genie-civil': 1, 'materiaux': 1, 'thermodynamique': 2, 'energies': 2, 'instrumentation': 3, 'outils-numeriques': 4, 'intelligence-artificielle': 4, 'cybersecurite': 4, 'hse': 5, 'management': 6, 'strategie': 6, 'veille': 6}
-POLES = {1: ('Mécanique et structures', '#2F5D8A', '#E3ECF5'), 2: ('Énergie et procédés', '#A2492F', '#F6E2DB'), 3: ('Électricité et automatisme', '#8A6200', '#F4EAD0'), 4: ('Numérique et IA', '#2E7D6B', '#DDEFEA'), 5: ('Sécurité et HSE', '#6E6A1F', '#EEEDD8'), 6: ('Management, stratégie et veille', '#6B4C8A', '#ECE5F2')}
+POLE_OF = {'architecture-bioclimatique': 7, 'bim-et-plans': 7, 'genie-civil': 1, 'materiaux': 1, 'thermodynamique': 2, 'energies': 2, 'instrumentation': 3, 'outils-numeriques': 4, 'intelligence-artificielle': 4, 'cybersecurite': 4, 'hse': 5, 'management': 6, 'strategie': 6, 'veille': 6}
+POLES = {1: ('Mécanique et structures', '#2F5D8A', '#E3ECF5'), 2: ('Énergie et procédés', '#A2492F', '#F6E2DB'), 3: ('Électricité et automatisme', '#8A6200', '#F4EAD0'), 4: ('Numérique et IA', '#2E7D6B', '#DDEFEA'), 5: ('Sécurité et HSE', '#6E6A1F', '#EEEDD8'), 6: ('Management, stratégie et veille', '#6B4C8A', '#ECE5F2'), 7: ('Architecture', '#8B3A4E', '#F3E6E9')}

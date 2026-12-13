@@ -12,21 +12,23 @@ from donnees_poles import POLES, THEMES
 
 # noms anglais (traduction des noms de pôles, thèmes et fiches)
 POLE_EN = {1: "Mechanics and structures", 2: "Energy and processes", 3: "Electrical and automation",
-           4: "Digital and AI", 5: "Safety and HSE", 6: "Management, strategy and watch"}
+           4: "Digital and AI", 5: "Safety and HSE", 6: "Management, strategy and watch", 7: "Architecture"}
 THEME_EN = {'mecanique': "Mechanics", 'genie-civil': "Civil and structural engineering", 'materiaux': "Materials and corrosion",
             'procedes': "Processes", 'thermodynamique': "Thermodynamics", 'energies': "Energy and transition",
             'electricite': "Electricity", 'instrumentation': "Instrumentation and automation",
             'informatique': "Computing", 'outils-numeriques': "Digital tools for engineers",
             'intelligence-artificielle': "Artificial intelligence", 'cybersecurite': "Industrial cybersecurity",
             'hse': "HSE and process safety", 'management': "Project and team management", 'strategie': "Strategy",
-            'veille': "Industry watch"}
+            'veille': "Industry watch", 'architecture-bioclimatique': "Bioclimatic architecture and tropical comfort",
+            'bim-et-plans': "From architect's drawings to construction drawings (BIM)"}
 CONCEPT_EN = {'contrainte-et-limite-elastique': "Stress and yield strength", 'flambement': "Buckling",
               'cavitation-et-npsh': "Cavitation and NPSH", 'soupape-de-securite': "The pressure safety valve",
               'capteur-intelligent': "The smart sensor", 'automate-programmable': "The programmable logic controller",
               'intelligence-artificielle': "What is artificial intelligence?", 'agent-ia': "The AI agent",
               'choisir-un-modele-d-ia': "How to choose an AI model", 'atmosphere-explosive-atex': "Explosive atmospheres (ATEX)",
               'barrieres-de-securite': "Safety barriers", 'chemin-critique': "The critical path",
-              'loi-de-pareto': "The Pareto principle (80/20 rule)"}
+              'loi-de-pareto': "The Pareto principle (80/20 rule)", 'ventilation-naturelle': "Natural ventilation",
+              'bim': "BIM, the digital building model"}
 
 concepts = json.load(open('public/data/concepts.json', encoding='utf-8'))
 # titre anglais : celui de la page anglaise quand elle existe
@@ -159,7 +161,7 @@ html.cnm nav.scroll{top:68px!important;z-index:50}
  #cnm .cnm-panel::before{content:"";position:absolute;left:0;right:0;top:-16px;height:16px}
  #cnm .cnm-dd.wide{position:static}
  #cnm .cnm-dd.wide>.cnm-panel{left:50%;transform:translateX(-50%);width:min(1180px,calc(100vw - 32px));top:72px}
- #cnm .cnm-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
+ #cnm .cnm-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:18px}
 }
 @media(max-width:979px){
  #cnm .cnm-burger{display:inline-flex}

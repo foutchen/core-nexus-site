@@ -18,7 +18,8 @@ POLES = {1: ('Mécanique et structures', '#2F5D8A', '#E3ECF5', 'mecanique-et-str
          3: ('Électricité et automatisme', '#8A6200', '#F4EAD0', 'electricite-et-automatisme', 'electricite'),
          4: ('Numérique et IA', '#2A7262', '#DDEFEA', 'numerique-et-ia', 'intelligence-artificielle'),
          5: ('Sécurité et HSE', '#6E6A1F', '#EEEDD8', 'securite-et-hse', 'hse'),
-         6: ('Management, stratégie et veille', '#6B4C8A', '#ECE5F2', 'management-strategie-et-veille', 'veille')}
+         6: ('Management, stratégie et veille', '#6B4C8A', '#ECE5F2', 'management-strategie-et-veille', 'veille'),
+         7: ('Architecture', '#8B3A4E', '#F3E6E9', 'architecture', 'architecture-bioclimatique')}
 E = lambda s: html.escape(s, quote=True)
 D = json.load(open('public/data/une.json', encoding='utf-8'))
 CSS = open('outils/actu.css', encoding='utf-8').read()
@@ -130,7 +131,7 @@ def listing(path, depth, title, kicker, intro, cards_html, extra):
 listing('actu/', 1, "L'actu", 'À la une cette semaine',
         "Une actualité par pôle, choisie chaque semaine : ce qui s'est passé, pourquoi ça compte pour un ingénieur, une vidéo et toujours la source.",
         ''.join(card(c, '../') for c in D['semaine']),
-        '<div class="btns"><a class="b i" href="deja-parus/">Déjà parus</a><a class="b" href="../poles/">Les six pôles</a></div>')
+        '<div class="btns"><a class="b i" href="deja-parus/">Déjà parus</a><a class="b" href="../poles/">Les sept pôles</a></div>')
 listing('actu/deja-parus/', 2, 'Déjà parus', "L'actu · Archives",
         "Les articles qui ont déjà été à la une. Les plus récents en premier.",
         ''.join(card(c, '../../', False) for c in D['deja_parus']),

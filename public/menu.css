@@ -48,7 +48,7 @@ html.cnm nav.scroll{top:68px!important;z-index:50}
  #cnm .cnm-panel::before{content:"";position:absolute;left:0;right:0;top:-16px;height:16px}
  #cnm .cnm-dd.wide{position:static}
  #cnm .cnm-dd.wide>.cnm-panel{left:50%;transform:translateX(-50%);width:min(1180px,calc(100vw - 32px));top:72px}
- #cnm .cnm-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
+ #cnm .cnm-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:18px}
 }
 @media(max-width:979px){
  #cnm .cnm-burger{display:inline-flex}

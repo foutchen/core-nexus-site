@@ -89,5 +89,19 @@
   "titre": "La loi de Pareto, ou règle des 80/20",
   "sous": "Par où commencer quand tout semble prioritaire ?",
   "mode": "methode"
+ },
+ {
+  "slug": "ventilation-naturelle",
+  "pole": 7,
+  "titre": "La ventilation naturelle",
+  "sous": "Comment rafraîchir un bâtiment sans climatiseur ?",
+  "mode": "dim"
+ },
+ {
+  "slug": "bim",
+  "pole": 7,
+  "titre": "Le BIM, ou maquette numérique du bâtiment",
+  "sous": "Pourquoi tout le monde travaille-t-il sur la même maquette 3D ?",
+  "mode": "methode"
  }
 ]

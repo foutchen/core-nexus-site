@@ -672,3 +672,121 @@ dict(
   '<text x="66" y="324" class="sk">garnitures</text><text x="150" y="344" class="sk">roulements</text>'
   '<text x="230" y="214" class="sk c">3 causes = 80 % des arrêts</text>')),
 ]
+
+# ---------------------------------------------------------------- Pôle 7
+CONCEPTS += [
+dict(
+ slug="ventilation-naturelle", pole=7,
+ titre="La ventilation naturelle",
+ sous="Comment rafraîchir un bâtiment sans climatiseur ?",
+ chapo="Le vent et la différence de température suffisent à renouveler l'air d'un bâtiment. Bien orientées et bien placées, les ouvertures ventilent et rafraîchissent, sans moteur ni électricité.",
+ definition=[
+  "La <b>ventilation naturelle</b> fait circuler l'air dans un bâtiment grâce à deux moteurs gratuits : le <b>vent</b>, qui pousse l'air d'une façade à l'autre (ventilation traversante), et le <b>tirage thermique</b>, ou effet cheminée : l'air chaud, plus léger, monte et sort par le haut, tandis que de l'air plus frais entre par le bas.",
+  "Elle sert à deux choses : apporter l'<b>air neuf</b> nécessaire à la santé des occupants, et <b>rafraîchir</b> les personnes et le bâtiment. En climat chaud et humide, c'est surtout la vitesse de l'air sur la peau qui donne une sensation de fraîcheur."],
+ image="Ouvrez deux fenêtres opposées : le courant d'air s'installe. Ouvrez une lucarne en haut d'une cage d'escalier : l'air chaud s'échappe par le haut, comme la fumée d'une cheminée.",
+ exemples=[
+  ("La base vie d'un chantier", "Des bungalows orientés face au vent dominant, avec des ouvertures sur deux façades opposées et une toiture ventilée, restent vivables avec moins de climatisation."),
+  ("Le local technique ou l'atelier", "Des grilles basses et des aérateurs en toiture évacuent la chaleur des machines et des armoires électriques."),
+  ("L'architecture traditionnelle", "Toits hauts et débordants, murs ajourés, maisons sur pilotis : les constructions traditionnelles des pays chauds utilisent ces principes depuis longtemps.")],
+ terrain=[
+  "On oriente les façades principales face au vent dominant et on perce des ouvertures sur deux façades opposées : c'est la ventilation traversante.",
+  "On prévoit des ouvertures hautes (lanterneau, faîtage ventilé) pour l'effet cheminée, et on protège les ouvertures du soleil et de la pluie (débords de toiture, brise-soleil).",
+  "Dans l'industrie, la ventilation naturelle d'un abri ou d'un local de compresseurs sert aussi à diluer une petite fuite de gaz : la norme IEC 60079-10-1 en tient compte pour classer les zones ATEX.",
+  "Quand l'air extérieur est trop chaud ou trop humide, la ventilation naturelle ne suffit plus : on la complète par des ventilateurs de plafond, ou une climatisation limitée aux heures les plus chaudes."],
+ choix=dict(mode="dim", titre="Dimensionnement et choix des composants",
+  intro="Dimensionner la ventilation naturelle, c'est choisir la place et la surface des ouvertures pour obtenir le débit d'air voulu, avec le vent et sans vent.",
+  criteres=[
+   "<b>Le besoin d'air neuf :</b> le débit minimal pour la santé, fixé par la réglementation. En France, par exemple, le Code du travail demande 25 m³/h par occupant dans un bureau.",
+   "<b>Le besoin de rafraîchissement :</b> évacuer la chaleur du soleil, des personnes et des équipements demande en général bien plus d'air que le seul besoin d'air neuf.",
+   "<b>Les moteurs disponibles :</b> la vitesse et la direction du vent dominant du site, et la hauteur entre les ouvertures basses et hautes pour le tirage thermique.",
+   "<b>La surface et la place des ouvertures :</b> calculées avec les formules des guides de conception. Règle courante : la ventilation traversante est efficace jusqu'à une profondeur d'environ cinq fois la hauteur sous plafond, celle d'un seul côté jusqu'à environ deux fois et demie.",
+   "<b>Les contraintes :</b> bruit, poussière, pluie battante, insectes, sécurité des ouvertures la nuit."],
+  calcul=dict(titre="Exemple : le débit d'un effet cheminée", etapes=[
+   "Données : un bureau de 10 m × 6 m × 3 m (180 m³), quatre occupants. Une ouverture basse et une ouverture haute, séparées de 3 m en hauteur ; surface efficace équivalente des deux ouvertures A = 1 m², coefficient de décharge Cd = 0,6. Air intérieur à 31 °C, air extérieur à 28 °C : écart ΔT = 3 K. Température moyenne absolue T ≈ 303 K.",
+   "Formule du tirage thermique (guides du CIBSE) : Q = Cd × A × √(2 × g × h × ΔT / T).",
+   "Calcul : 2 × 9,81 × 3 × 3 / 303 ≈ 0,58 ; √0,58 ≈ 0,76 m/s ; Q = 0,6 × 1 × 0,76 ≈ 0,46 m³/s, soit environ 1 650 m³/h.",
+   "Renouvellement d'air : 1 650 / 180 ≈ 9 volumes par heure, bien plus que le besoin d'air neuf des quatre occupants (4 × 25 = 100 m³/h).",
+   "Limite : en climat tropical, l'écart de température entre dedans et dehors est faible, et le débit baisse avec lui (il varie comme la racine carrée de ΔT). Le vent, quand il souffle, apporte souvent bien plus : on dimensionne les ouvertures pour les deux effets, et on vérifie le cas sans vent."]),
+  normes="CIBSE AM10 (ventilation naturelle des bâtiments non résidentiels) ; EN 16798-1 (critères d'ambiance intérieure) ; ANSI/ASHRAE 55 (confort thermique, modèle adaptatif) ; IEC 60079-10-1 (ventilation et classement des zones ATEX) ; Code du travail français, articles R4222-1 et suivants (aération des locaux de travail)."),
+ histoire=[
+  ("Ier siècle av. J.-C.", "Dans son traité <i>De architectura</i>, l'architecte romain Vitruve recommande d'adapter les maisons au climat de chaque région et de tracer les rues en tenant compte des vents."),
+  ("1963", "Victor Olgyay publie <i>Design with Climate</i>, qui pose les bases de l'architecture bioclimatique : partir du climat pour concevoir le bâtiment."),
+  ("1986", "L'architecte égyptien Hassan Fathy publie <i>Natural Energy and Vernacular Architecture</i>, sur les capteurs de vent, les cours et les autres procédés de l'architecture traditionnelle des pays chauds."),
+  ("1996", "À Harare, au Zimbabwe, ouvre l'Eastgate Centre de l'architecte Mick Pearce. Inspiré des termitières, il stocke la fraîcheur de la nuit dans ses murs massifs et fait monter l'air chaud par des cheminées, ce qui réduit fortement le besoin de climatisation."),
+  ("2004", "La norme américaine ASHRAE 55 adopte un modèle de confort « adaptatif », issu notamment des travaux de Richard de Dear et Gail Brager : dans un bâtiment ventilé naturellement, les occupants acceptent des températures plus élevées.")],
+ sources=[
+  ("Vitruve, <i>De architectura</i>, livre I, chap. 6, et livre VI, chap. 1 ; traduction anglaise de M. H. Morgan, <i>The Ten Books on Architecture</i>, Harvard University Press, 1914.", None),
+  ("V. Olgyay, <i>Design with Climate: Bioclimatic Approach to Architectural Regionalism</i>, Princeton University Press, 1963.", None),
+  ("H. Fathy, <i>Natural Energy and Vernacular Architecture</i>, University of Chicago Press, 1986.", None),
+  ("Article « Eastgate Centre, Harare », Wikipédia en anglais (consulté en décembre 2026).", "https://en.wikipedia.org/wiki/Eastgate_Centre,_Harare"),
+  ("R. de Dear et G. Brager, « Thermal comfort in naturally ventilated buildings: revisions to ASHRAE Standard 55 », <i>Energy and Buildings</i>, 2002 ; ANSI/ASHRAE Standard 55-2004.", None),
+  ("CIBSE, <i>AM10: Natural ventilation in non-domestic buildings</i> (guide de conception, formules du tirage thermique et de la ventilation par le vent).", None),
+  ("Code du travail (France), article R4222-6 : débits minimaux d'air neuf par occupant.", None)],
+ liens=[("Architecture bioclimatique et confort tropical", "/architecture-bioclimatique/"), ("L'atmosphère explosive (ATEX)", "/concepts/atmosphere-explosive-atex/"), ("Le BIM, ou maquette numérique du bâtiment", "/concepts/bim/")],
+ svg=S("Coupe d'un bâtiment : le vent entre par une ouverture basse, traverse la pièce, et l'air chaud monte et sort par une ouverture haute",
+  '<circle cx="62" cy="54" r="20" class="fy"/><path class="ln" d="M62 20v-8M62 96v-8M28 54h-8M104 54h-8M38 30l-6-6M86 78l6 6M38 78l-6 6M86 30l6-6"/>'
+  '<path d="M150 300V150L270 80L390 150V300Z" class="bx"/><path class="ln" d="M120 300H440"/>'
+  '<rect x="146" y="236" width="8" height="40" class="wbg"/><path class="ln" d="M146 236h8M146 276h8"/>'
+  '<rect x="252" y="80" width="36" height="14" class="wbg"/><path class="ln" d="M246 92h48M270 80v-8"/>'
+  '<path class="lc" style="stroke-width:3" d="M60 256H170" marker-end="url(#ah)"/><path class="lc" style="stroke-width:3" d="M184 256C250 256 260 220 266 120" marker-end="url(#ah)"/><path class="lc" style="stroke-width:3" d="M270 74V30" marker-end="url(#ah)"/>'
+  '<path class="ln dash" d="M330 270V170M350 270V190M310 270V190"/><path class="ln" d="M324 178l6-10 6 10M344 198l6-10 6 10M304 198l6-10 6 10"/>'
+  '<path class="ln" d="M420 160V280M412 160H428M412 280H428"/><text x="428" y="226" class="lb s">h</text>'
+  '<text x="18" y="236" class="sk c">vent dominant</text><text x="296" y="156" class="sk">air chaud</text><text x="286" y="40" class="sk c">sortie haute</text>'
+  '<text x="40" y="346" class="sk">entrée basse + sortie haute = air renouvelé</text>')),
+
+dict(
+ slug="bim", pole=7,
+ titre="Le BIM, ou maquette numérique du bâtiment",
+ sous="Pourquoi tout le monde travaille-t-il sur la même maquette 3D ?",
+ chapo="Le BIM remplace la pile de plans séparés par une maquette numérique partagée : chaque mur, poutre ou tuyau y est un objet avec ses informations. Architecte, ingénieurs et entreprises travaillent sur la même base et repèrent les conflits avant le chantier.",
+ definition=[
+  "Le <b>BIM</b> (<i>Building Information Modelling</i>, modélisation des informations du bâtiment) est une façon de travailler autour d'une <b>maquette numérique</b> en 3D. Chaque élément n'y est pas un simple trait : c'est un <b>objet</b> qui porte ses informations (dimensions, matériau, fabricant, prix, date de pose…).",
+  "Chaque métier produit sa maquette (architecture, structure, réseaux de fluides, électricité), et on les assemble régulièrement pour la <b>coordination</b> : on détecte les conflits, comme une gaine qui traverse une poutre, et on en tire les plans, les métrés et les nomenclatures. Le format ouvert <b>IFC</b> permet d'échanger les maquettes entre logiciels différents."],
+ image="Avant, chaque musicien répétait sa partition seul, et l'on découvrait les fausses notes le jour du concert, c'est-à-dire sur le chantier. Avec le BIM, tout l'orchestre répète sur la même partition.",
+ exemples=[
+  ("La détection de conflits", "Avant de lancer la fabrication, on superpose la maquette de structure et celle des tuyauteries : chaque collision trouvée à l'écran est une reprise évitée sur le chantier."),
+  ("Du modèle au plan d'exécution", "Plans d'exécution, plans d'atelier et nomenclatures sont extraits de la maquette : quand elle change, les plans suivent."),
+  ("Les usines et les plateformes", "Dans l'Oil & Gas, les maquettes 3D d'usine (Plant 3D, Smart 3D, PDMS…) suivent la même logique depuis longtemps : le BIM l'a apportée au bâtiment.")],
+ terrain=[
+  "Le maître d'ouvrage fixe ses exigences dans un cahier des charges BIM ; l'équipe y répond par une convention BIM (ou plan d'exécution BIM) : qui modélise quoi, avec quel niveau de détail, dans quel format, à quel moment.",
+  "Des réunions de coordination régulières passent en revue les conflits détectés et décident qui modifie quoi.",
+  "À la livraison, la maquette « telle que construite » sert à l'exploitation et à la maintenance du bâtiment."],
+ choix=dict(mode="methode", titre="Méthode de choix : mettre en place le BIM sur un projet",
+  intro="Le BIM ne se dimensionne pas comme une poutre : c'est une organisation et des outils numériques. On le met en place pas à pas, en partant des usages attendus.",
+  etapes=[
+   ("Définir les usages", "Pour quoi faire ? Coordination entre métiers, extraction des plans et des métrés, planning en 4D, exploitation du bâtiment… Chaque usage a un coût."),
+   ("Fixer le niveau de détail par phase", "Une maquette d'esquisse n'a pas besoin des boulons. On définit, phase par phase, le niveau de détail géométrique et d'information attendu de chaque objet."),
+   ("Choisir les formats d'échange", "Le format ouvert IFC pour échanger entre logiciels différents, et le format BCF pour signaler et suivre les problèmes de coordination."),
+   ("Choisir les logiciels", "Selon les métiers et les habitudes de l'équipe (Revit, ArchiCAD, Tekla, Advance Steel, Plant 3D…), en vérifiant qu'ils échangent proprement en IFC."),
+   ("Organiser le partage", "Un espace de travail commun, des règles de nommage et de versions, un responsable par maquette, selon la norme ISO 19650."),
+   ("Faire un essai et former", "Tester les échanges sur une petite partie du projet avant de généraliser, et former chacun à son rôle."),
+   ("Contrôler avant chaque remise", "Vérifier les maquettes (conflits, informations manquantes) avant de sortir chaque série de plans.")],
+  calcul=dict(titre="Exemple : le niveau de détail d'un escalier métallique selon la phase", etapes=[
+   "Esquisse : un simple volume qui montre l'emplacement et l'encombrement de l'escalier.",
+   "Avant-projet : les marches, le garde-corps et les dimensions principales, pour vérifier le passage et la hauteur libre.",
+   "Exécution : chaque limon, platine et boulon, avec les profilés et les nuances d'acier, pour sortir les plans d'atelier et la nomenclature.",
+   "Exploitation : l'objet garde les informations utiles (fabricant, protection anticorrosion, date de pose) pour la maintenance."]),
+  normes="ISO 19650 (organisation de l'information des projets en BIM) ; ISO 16739 (format IFC) ; BIMForum, <i>Level of Development Specification</i> (niveaux de développement des objets)."),
+ histoire=[
+  ("1974-1975", "Charles Eastman, chercheur américain, décrit le <i>Building Description System</i> : une base de données qui décrit un bâtiment par ses éléments, et d'où l'on tire les plans. C'est l'idée du BIM avant le mot."),
+  ("1987", "Lancement d'ArchiCAD, de la société hongroise Graphisoft, l'un des premiers logiciels de maquette 3D du bâtiment sur ordinateur personnel."),
+  ("Années 1990", "Des industriels du logiciel et de la construction s'associent dans ce qui deviendra buildingSMART, pour créer un format d'échange ouvert : l'IFC."),
+  ("2011", "Le gouvernement britannique annonce qu'il exigera le BIM collaboratif en 3D sur ses projets à partir de 2016."),
+  ("2013", "Le format IFC devient une norme internationale : ISO 16739."),
+  ("2018", "Publication de la norme internationale ISO 19650, qui organise le travail collaboratif en BIM.")],
+ sources=[
+  ("C. Eastman, « An Outline of the Building Description System », Carnegie-Mellon University, 1974 ; « The use of computers instead of drawings in building design », <i>AIA Journal</i>, 1975.", None),
+  ("Article « Building information modeling », Wikipédia en anglais, partie History (consulté en décembre 2026).", "https://en.wikipedia.org/wiki/Building_information_modeling"),
+  ("ISO 16739:2013, <i>Industry Foundation Classes (IFC) for data sharing in the construction and facility management industries</i>.", None),
+  ("ISO 19650-1, <i>Organization and digitization of information about buildings and civil engineering works, including building information modelling (BIM)</i>, 2018.", None)],
+ liens=[("Du plan d'architecte au plan d'exécution (BIM)", "/bim-et-plans/"), ("Comment choisir un modèle d'IA", "/concepts/choisir-un-modele-d-ia/"), ("La ventilation naturelle", "/concepts/ventilation-naturelle/")],
+ svg=S("Trois maquettes de métiers (architecture, structure, réseaux) assemblées en une maquette commune où un conflit entre une poutre et un tuyau est repéré",
+  '<rect x="14" y="40" width="120" height="44" rx="10" class="bx"/><text x="26" y="68" class="lb s">architecture</text>'
+  '<rect x="14" y="104" width="120" height="44" rx="10" class="bx"/><text x="34" y="132" class="lb s">structure</text>'
+  '<rect x="14" y="168" width="120" height="44" rx="10" class="bx"/><text x="40" y="196" class="lb s">réseaux</text>'
+  '<path class="ln" d="M134 62L190 120M134 126H190M134 190L190 140" /><path class="ln" d="M190 130H210" marker-end="url(#ah)"/>'
+  '<path d="M300 60L440 120V280L300 340L220 300V140Z" class="bx"/><path class="ln" d="M220 140L360 200V340M360 200L440 120"/>'
+  '<path class="ln" d="M230 220L350 272M230 236L350 288"/><path class="lc thick" d="M300 180V330"/>'
+  '<circle cx="300" cy="254" r="22" class="lc"/><text x="300" y="40" class="sk c">conflit repéré</text><path class="lc dash" d="M340 50L318 236"/>'
+  '<text x="14" y="256" class="sk">maquette commune</text><text x="14" y="282" class="sk">d\'où plans et métrés</text>')),
+]
