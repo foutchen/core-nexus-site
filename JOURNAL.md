@@ -6,6 +6,12 @@
 
 Site : https://core-nexus-tkzi.onrender.com · Dépôt : foutchen/core-nexus-site · Hébergement : Render (site statique).
 
+## 13/12/2026 à 9 h 20 · Citation du jour : bouton et numérotation retirés
+- **Commit :** ec82ad4
+- **Pourquoi :** demande de Thierry, ne garder que la citation avec son auteur et sa référence.
+- **Ce qui a changé :** le bouton « Une autre citation » et la mention « Citation x sur 41 » sont retirés. Il reste la citation, l'auteur, sa qualité, la source et le lien de vérification. La citation change toujours seule chaque jour.
+- **Fichiers :** public/index.html, home_tpl.html.
+
 ## 13/12/2026 à 9 h 00 · Accueil : citation du jour en haut de page
 - **Commit :** a1591e6
 - **Pourquoi :** demande de Thierry, une grande citation d'un chercheur visible dès l'ouverture, qui change chaque jour, pour inspirer et donner envie de lire.
