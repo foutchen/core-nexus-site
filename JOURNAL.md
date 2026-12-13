@@ -14,7 +14,7 @@ Site : https://core-nexus-tkzi.onrender.com · Dépôt : foutchen/core-nexus-sit
   - Barre du menu en fond uni, sans flou ; le panneau du téléphone s'ouvre sous la barre et occupe le reste de l'écran.
   - Toucher une rubrique (Pôles, Concepts clés, L'actu) ouvre ou ferme ses sous-rubriques. Sur ordinateur, le survol à la souris ouvre aussi le sous-menu, et un clic juste après ne le referme plus.
   - Les styles propres à certaines pages (listes, en-têtes, boutons) ne peuvent plus déformer le menu.
-- **Fichiers :** outils/menu.py, public/menu.js, public/menu.css.
+- **Fichiers :** outils/menu.py, public/menu.js, public/menu.css. Commit 11582a6 : un numéro de version est ajouté à l'adresse du menu dans chaque page, pour que les téléphones ne gardent pas l'ancienne copie.
 
 ## 13/12/2026 à 16 h 10 · Version anglaise du site et sélecteur FR / EN
 - **Commit :** 60d63c0
