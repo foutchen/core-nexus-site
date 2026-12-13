@@ -159,6 +159,9 @@ def lien(code, txt):
     if code == '3D':
         return (f'<a href="{IMPRESSION_3D}" style="--lc:#2F5D8A"><span class="t">Pôle Mécanique · impression 3D</span>'
                 f'<b>Imprimer les pièces en 3D</b><span class="d">{txt}</span></a>')
+    if code.startswith('PLAN#'):
+        return (f'<a href="/mecanique/plans-impression-3d/{code[4:]}" style="--lc:#2F5D8A"><span class="t">Pôle Mécanique · plans cotés</span>'
+                f'<b>Le plan de la pièce à imprimer</b><span class="d">{txt}</span></a>')
     q = PAR[code]; col = POLE[q['pole']][2]
     return (f'<a href="{url(q)}" style="--lc:{col}"><span class="t">Atelier {code} · {E(PARTIES[q["partie"]][1])}</span>'
             f'<b>{E(q["titre"])}</b><span class="d">{txt}</span></a>')
