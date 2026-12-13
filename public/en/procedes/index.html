@@ -1,0 +1,249 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Processes · Core &amp; Nexus</title>
+<meta name="description" content="Processes: the refinery, P&amp;IDs and famous industrial accidents, explained simply.">
+<link rel="icon" href="/logo.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Core &amp; Nexus">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Processes · Core &amp; Nexus">
+<meta property="og:description" content="Processes: the refinery, P&amp;IDs and famous industrial accidents, explained simply.">
+<meta property="og:url" content="https://core-nexus-tkzi.onrender.com/en/procedes/">
+<meta property="og:image" content="https://core-nexus-tkzi.onrender.com/procedes/apercu.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Processes · Core &amp; Nexus">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111418,#eef1f5);--mute:light-dark(#4a5260,#a6afbd);--line:light-dark(#dfe3e9,#2a303a);--card:light-dark(#f6f7f9,#161b22);--t:#1f9e6e;--on:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{background:var(--t);color:var(--on)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+.kick{font-weight:700;margin:0 0 6px;opacity:.85}
+h1{font-weight:800;font-size:clamp(38px,6vw,64px);line-height:1.02;margin:0 0 14px}
+.lede{font-size:clamp(17px,1.8vw,20px);margin:0 0 20px;max-width:34em}
+.rhythm{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.rhythm li{border:2px solid currentColor;border-radius:999px;padding:4px 14px;font-weight:600;font-size:15px}
+.art{background:light-dark(rgba(255,255,255,.14),rgba(0,0,0,.18));border-radius:24px;padding:clamp(10px,2vw,22px)}
+.art svg{width:100%;height:auto;display:block}
+.art p{margin:8px 4px 0;font-size:15px}
+.ctl{display:flex;align-items:center;gap:12px;margin:10px 4px 0;flex-wrap:wrap}
+.ctl label{font-weight:600;font-size:15px}
+.ctl input{flex:1;min-width:160px;accent-color:var(--on);height:44px}
+nav.scroll{display:flex;gap:10px;padding:14px max(5vw,16px);border-bottom:1px solid var(--line);white-space:nowrap;overflow-x:auto;position:sticky;top:0;background:var(--bg);z-index:5}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:8px 14px;border-radius:999px;background:var(--card)}
+nav.scroll a:focus-visible,button:focus-visible{outline:3px solid var(--t);outline-offset:2px}
+.week{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:0 0 8px}
+.week h2{font-weight:800;font-size:clamp(28px,4vw,42px);line-height:1.05;margin:0}
+.week span{color:var(--mute);font-weight:600}
+.line{position:relative;padding-left:clamp(34px,5vw,64px)}
+.line::before{content:"";position:absolute;left:clamp(10px,1.6vw,22px);top:8px;bottom:8px;width:10px;border-radius:6px;background:var(--t)}
+article{position:relative;margin:28px 0 40px;max-width:820px}
+article::before{content:"";position:absolute;left:calc(-1*clamp(34px,5vw,64px) + clamp(10px,1.6vw,22px) - 7px);top:6px;width:24px;height:24px;border-radius:50%;background:var(--bg);border:6px solid var(--t)}
+.meta{font-weight:700;color:var(--mute);margin:0}
+article h3{font-weight:800;font-size:clamp(24px,3vw,32px);line-height:1.1;margin:4px 0 14px}
+article h4{font-size:18px;margin:22px 0 6px}
+article p{margin:0 0 12px;max-width:68ch}
+article ul,article ol{margin:0 0 12px;padding-left:1.3em;max-width:68ch}
+article li{margin:4px 0}
+ul.ok{list-style:none;padding-left:0}
+ul.ok li{padding-left:30px;position:relative}
+ul.ok li::before{content:"";position:absolute;left:4px;top:.45em;width:12px;height:7px;border-left:3px solid var(--t);border-bottom:3px solid var(--t);transform:rotate(-45deg)}
+.ask{background:var(--t);color:var(--on);padding:14px 18px;border-radius:14px;font-size:17px}
+.next{font-weight:700;color:var(--mute)}
+.warn{border-left:6px solid var(--t);padding-left:14px}
+.facts{background:var(--card);border-radius:16px;padding:16px 18px;margin:16px 0}
+.facts b{display:block;margin-bottom:6px}
+.facts ul{margin:0 0 8px}
+.facts a{color:inherit}
+.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+button{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--t);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{background:var(--t);color:var(--on)}
+.msg{font-size:14px;color:var(--mute)}
+details{margin-top:8px}
+details pre{white-space:pre-wrap;background:var(--card);padding:14px;border-radius:12px;font:14px/1.5 ui-monospace,monospace;max-height:340px;overflow:auto}
+.dg{margin:18px 0;background:var(--card);border-radius:18px;padding:16px}
+.dg svg{width:100%;height:auto;display:block}
+.dg figcaption{font-size:15px;color:var(--mute);margin-top:8px}
+.bars{display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:15px}
+.bar i{display:block;height:22px;border-radius:6px;background:var(--mute);width:var(--w)}
+.bar i.acc{background:var(--t)}
+@media(max-width:520px){.bar{grid-template-columns:minmax(0,1fr) auto}.bar span{grid-column:1/-1}}
+.ov{position:relative;display:grid;gap:12px;padding-right:8px}
+.ovr{display:grid;grid-template-columns:5.5em minmax(0,1fr);align-items:center;gap:10px;font-weight:600}
+.ovr i{display:block;height:24px;border-radius:6px;background:var(--mute);width:var(--w)}
+.ovr i.acc{background:var(--t)}
+.lim{position:absolute;left:calc(5.5em + 10px + (100% - 5.5em - 18px)*.8);top:-6px;bottom:-6px;border-left:3px dashed var(--ink)}
+.lim em{position:absolute;top:-24px;left:-50px;font-size:13px;white-space:nowrap;font-style:normal}
+.dg svg text,.art svg text{font-family:Figtree,sans-serif}
+.sm{font-size:14px;fill:var(--ink)}.lb{font-size:16px;font-weight:700;fill:var(--ink)}.inv{fill:var(--on)}
+.acc{fill:var(--t)}.hotx{fill:#e6261f;font-weight:700;font-size:14px}
+.ln line{stroke:var(--ink);stroke-width:6}.rod{stroke:var(--mute);stroke-width:5}
+.deck{fill:var(--t)}.nut{fill:var(--ink)}.nut.hot{fill:#e6261f}
+.dom rect{fill:var(--t);transform-box:fill-box;transform-origin:100% 100%;animation:tip 4s infinite;animation-delay:var(--d)}
+@keyframes tip{0%,10%{transform:rotate(0)}22%,80%{transform:rotate(62deg)}92%,100%{transform:rotate(0)}}
+.sens rect,.box{fill:var(--bg);stroke:var(--ink);stroke-width:2}.sens.off rect{stroke-dasharray:6 4}
+.blink{animation:bl 1.6s infinite}@keyframes bl{50%{opacity:.35}}
+.wire{fill:none;stroke:var(--ink);stroke-width:3}.acc-fill{fill:var(--t)}
+.grow{animation:gw 3s ease-in-out infinite alternate}@keyframes gw{from{width:55%}to{width:100%}}
+.slice{fill:var(--t);opacity:.9}.hole{fill:var(--bg)}
+.flame{stroke:#e6261f;stroke-width:6;stroke-dasharray:24 14;animation:dash 1.4s linear infinite;fill:none}
+@keyframes dash{to{stroke-dashoffset:-38}}
+.spring{fill:none;stroke:var(--ink);stroke-width:3}.vent{stroke:var(--t);stroke-width:8;stroke-dasharray:14 10;animation:dash 1s linear infinite;fill:none}
+/* heroes */
+.hl{font-size:17px;font-weight:700;fill:currentColor}
+.cyl{fill:none;stroke:currentColor;stroke-width:5}.pis{fill:currentColor}.crk{fill:none;stroke:currentColor;stroke-width:6}
+.art .rod{stroke:currentColor;stroke-width:10;stroke-linecap:round}.hub{fill:currentColor}.pin{fill:var(--t);stroke:currentColor;stroke-width:4}
+.pl{fill:currentColor;opacity:.85}.tr{fill:none;stroke:currentColor;stroke-width:4}.py{fill:none;stroke:currentColor;stroke-width:3}
+.wr{fill:none;stroke:currentColor;stroke-width:3;opacity:.5}.flow{fill:none;stroke:currentColor;stroke-width:5;stroke-dasharray:6 22;animation:dash 1.2s linear infinite}
+.town rect{fill:currentColor}.town .win{fill:var(--t);animation:bl 2.4s infinite}.town .w2{animation-delay:.8s}
+.tank{fill:none;stroke:currentColor;stroke-width:4}.water{fill:currentColor;opacity:.55}.mark{stroke:currentColor;stroke-dasharray:5 5}
+.plc{fill:none;stroke:currentColor;stroke-width:4}.ring{fill:none;stroke:currentColor;stroke-width:3;opacity:.5}
+.st{font-size:16px;font-weight:700;fill:currentColor;opacity:.55}.st.on{opacity:1}.dotc{fill:currentColor}
+.art .wire{stroke:currentColor}.pump{fill:none;stroke:currentColor;stroke-width:4}.impl{stroke:currentColor;stroke-width:5}
+.vol{fill:none;stroke:currentColor;stroke-width:6}.pipe{fill:none;stroke:currentColor;stroke-width:4}.disc{fill:none;stroke:currentColor;stroke-width:2;opacity:.4}
+.blade{fill:none;stroke:currentColor;stroke-width:7;stroke-linecap:round}
+.rot{transform-box:view-box;transform-origin:200px 160px;animation:spin 1.6s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.b{fill:none;stroke:currentColor;stroke-width:3;opacity:0;transform-box:fill-box;transform-origin:center}
+.cav .b{animation:pop 1.8s infinite;animation-delay:var(--d)}
+@keyframes pop{0%{opacity:0;transform:scale(.2)}30%{opacity:1;transform:scale(1.2)}55%{opacity:1;transform:scale(.3)}60%,100%{opacity:0}}
+.brand{display:flex;align-items:center;gap:14px;margin:0 0 18px}
+.brand img{width:64px;height:64px;border-radius:50%;flex:none;box-shadow:0 0 0 3px rgba(255,255,255,.35)}
+.brand b{display:block;font-size:19px;font-weight:800;line-height:1.1}
+.brand span{display:block;font-size:14.5px;opacity:.9;line-height:1.35}
+.stripe{display:grid;grid-template-columns:repeat(4,1fr);height:8px}.stripe i:nth-child(1){background:#f5c33b}.stripe i:nth-child(2){background:#e0383e}.stripe i:nth-child(3){background:#1f9e6e}.stripe i:nth-child(4){background:#3f5fe0}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:15px}
+footer a{color:inherit}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style><style>
+@font-face{font-family:Fredoka;src:url(/fonts/Fredoka-400.ttf);font-weight:400}@font-face{font-family:Fredoka;src:url(/fonts/Fredoka-600.ttf);font-weight:600 800}
+:root,:root[data-theme=dark]{color-scheme:light;--t:#A2492F;--on:#fff;--bg:#fff;--card:#F6E2DB}
+body{font-family:Fredoka,system-ui,sans-serif}
+header.band{background-color:#111418;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:24px 24px;--t:#D99A82;--on:#EEF1F3}
+header.band .art{background:#EEF1F3;color:#111418;--on:#111418;--t:#A2492F}
+h1,h2,h3,.week h2,article h3{font-weight:600}
+.cnbar{display:flex;align-items:center;gap:12px;padding:12px max(5vw,16px);background:#EEF1F3;border-bottom:2px solid #111418;font:600 17px Fredoka,sans-serif}
+.cnbar a{color:#111418;text-decoration:none;display:flex;align-items:center;gap:10px}.cnbar img{width:34px;height:34px;border-radius:50%}
+.cnbar .j{margin-left:auto;background:#111418;color:#fff;padding:9px 16px;border-radius:999px;font-size:15px}
+</style><style id="couleurs-1312">
+.stripe i:nth-child(1){background:#2F5D8A!important}.stripe i:nth-child(2){background:#A2492F!important}.stripe i:nth-child(3){background:#8A6200!important}.stripe i:nth-child(4){background:#2A7262!important}
+.meta{display:inline-block;background:var(--card);color:#111418;padding:5px 14px;border-radius:999px;font-size:15px;margin-bottom:6px}
+section.band:nth-of-type(even){background:var(--card)}
+section.band:nth-of-type(even) .facts,section.band:nth-of-type(even) details pre,section.band:nth-of-type(even) .meta,section.band:nth-of-type(even) nav.scroll a{background:#fff}
+.pause{background:#fff;border:2px dashed var(--t);border-radius:14px;padding:12px 16px;font-weight:500;max-width:68ch}
+.ailleurs{display:block;background:#DDEFEA;border-left:6px solid #2A7262;border-radius:12px;padding:12px 16px;margin:18px 0 8px;max-width:68ch;color:#111418;text-decoration:none}
+.ailleurs b{color:#2A7262}
+.pole-link{display:inline-block;margin-top:10px;color:inherit;font-weight:600}
+</style>
+<!--MENU--><link rel="stylesheet" href="/menu.css"><script>document.documentElement.classList.add('cnm')</script><script src="/menu.js" defer></script><!--/MENU--><!--HREFLANG--><link rel="alternate" hreflang="fr" href="https://core-nexus-tkzi.onrender.com/procedes/"><link rel="alternate" hreflang="en" href="https://core-nexus-tkzi.onrender.com/en/procedes/"><link rel="alternate" hreflang="x-default" href="https://core-nexus-tkzi.onrender.com/procedes/"><!--/HREFLANG--></head><body><div class="cnbar"><a href="/en/"><img src="/logo.png" alt="">Core &amp; Nexus</a><a class="j" href="/en/#rejoindre">Join the group</a></div>
+<div class="stripe"><i></i><i></i><i></i><i></i></div><header class="band"><div class="wrap hero"><div><div class="brand"><img src="data:image/png;base64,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" alt="Core &amp; Nexus Engineering logo" width="64" height="64"><div><b>Core &amp; Nexus</b><span>A community dedicated to collaboration, knowledge sharing and innovation</span></div></div><h1>Processes</h1><p class="lede">In an oil or chemical plant, safety relies on barriers. Major accidents happen when several of them fail at the same time.</p>
+<a class="pole-link" href="/en/poles/energie-et-procedes/">Division 02 · Energy and processes</a>
+<ul class="rhythm"><li>Monday: the concept</li><li>Thursday: the case study</li><li>Some Saturdays: a question for everyone</li></ul></div>
+<div class="art"><svg viewBox="0 0 400 320" role="img" aria-label="Centrifugal pump and cavitation bubbles">
+<path d="M200 60 A100 100 0 1 1 110 205 L110 230 L60 230" class="vol"/>
+<rect x="300" y="20" width="40" height="70" class="pipe"/><rect x="10" y="135" width="110" height="40" class="pipe"/>
+<g id="imp2" class="rot"><circle cx="200" cy="160" r="70" class="disc"/><path d="M200 160 q30 -20 60 -10" transform="rotate(0 200 160)" class="blade"/><path d="M200 160 q30 -20 60 -10" transform="rotate(60 200 160)" class="blade"/><path d="M200 160 q30 -20 60 -10" transform="rotate(120 200 160)" class="blade"/><path d="M200 160 q30 -20 60 -10" transform="rotate(180 200 160)" class="blade"/><path d="M200 160 q30 -20 60 -10" transform="rotate(240 200 160)" class="blade"/><path d="M200 160 q30 -20 60 -10" transform="rotate(300 200 160)" class="blade"/><circle cx="200" cy="160" r="14" class="hub"/></g>
+<g id="bub"><circle cx="150" cy="150" r="6" class="b" style="--d:0s"/><circle cx="165" cy="175" r="6" class="b" style="--d:0.3s"/><circle cx="140" cy="165" r="6" class="b" style="--d:0.6s"/><circle cx="175" cy="140" r="6" class="b" style="--d:0.9s"/><circle cx="155" cy="185" r="6" class="b" style="--d:1.2s"/><circle cx="130" cy="150" r="6" class="b" style="--d:1.5s"/></g>
+<text x="20" y="125" class="hl">Suction</text><text x="300" y="110" class="hl">Discharge</text>
+<text x="20" y="300" class="hl" id="cav">Normal operation</text>
+</svg><p>Lower the suction pressure: below the vapour pressure, bubbles form at the impeller eye and collapse further on.</p><div class="ctl"><label for="npsh">Suction pressure</label><input id="npsh" type="range" min="0.2" max="2" step="0.1" value="1.4"><output id="npshv">1.4 bar</output></div></div></div></header>
+<nav class="scroll" aria-label="Topics on this page"><a href="#p00">Cavitation in pumps</a><a href="#p01">Piper Alpha</a><a href="#p10">The pressure safety valve</a><a href="#p11">The Texas City refinery</a></nav>
+<section class="band" id="s1"><div class="wrap"><div class="week"><h2>The basics</h2></div><div class="line"><article id="p00"><p class="meta">Monday's concept</p><h3>Cavitation in pumps</h3>
+<p>In the mountains, water boils below 100 °C, because the air pressure is lower. Remember this: <strong>when pressure drops, a liquid boils more easily</strong>, even when it is cold.</p>
+<h4><strong>In a pump</strong></h4>
+<p>At the impeller inlet, the pressure drops sharply. If it falls too low, the liquid starts to “boil” on the spot: vapour bubbles appear.</p>
+<p>A little further on, the pressure rises again and the bubbles <strong>implode</strong> violently against the metal. Millions of times per minute.</p>
+<h4><strong>The symptoms</strong></h4>
+<ul>
+<li>A noise like pebbles or gravel inside the pump</li>
+<li>A drop in flow and pressure</li>
+<li>Vibration</li>
+<li>And in the long run, an impeller eaten away like a sponge</li>
+</ul>
+<h4><strong>How to avoid it</strong></h4>
+<p>Engineers check that the pressure available at the pump inlet (the NPSH available) stays above what the pump requires (the NPSH required), with a margin: pump low enough relative to the tank, short and wide suction piping, clean strainer, liquid not too hot.</p>
+<p class="ask"><strong>Question:</strong> have you ever heard a pump “pumping gravel”? What was the cause?</p>
+<p style="margin:0"><a class="cpt" href="/en/concepts/cavitation-et-npsh/" style="display:inline-flex;align-items:center;gap:8px;margin:18px 0 0;padding:12px 20px;border-radius:999px;background:#A2492F;color:#fff;text-decoration:none;font-weight:600">Understand the concept: Cavitation and NPSH</a></p></article><article id="p01"><p class="meta">Thursday's case study</p><h3>Piper Alpha</h3>
+<h4><strong>The story</strong></h4>
+<p>On 6 July 1988, in the North Sea, the Piper Alpha oil platform was destroyed by a series of explosions and fires. 167 people died. It is still the deadliest accident in the history of the offshore industry.</p>
+<h4><strong>What happened</strong></h4>
+<ol>
+<li>During the day, the pressure safety valve of a condensate pump was removed for testing. The opening was closed with a simple blind flange, not properly tightened.</li>
+<li>The permit to work that said “do not start this pump” was mislaid. The night shift did not know.</li>
+<li>In the evening, the other pump tripped. The night shift started the one that no longer had its relief valve.</li>
+<li>The flange leaked, the gas ignited, and the explosion set off an oil fire.</li>
+<li>Neighbouring platforms kept sending gas into the pipelines connected to Piper Alpha, which fed the fire. A gas pipeline eventually ruptured.</li>
+</ol>
+<figure class="dg"><svg viewBox="0 0 520 200" role="img" aria-label="Safety barriers lined up">
+<g><rect x="50" y="25" width="34" height="150" rx="8" class="slice"/><ellipse cx="67" cy="100" rx="10" ry="16" class="hole"/><text x="67" y="194" text-anchor="middle" class="sm">Relief valve</text></g><g><rect x="160" y="25" width="34" height="150" rx="8" class="slice"/><ellipse cx="177" cy="100" rx="10" ry="16" class="hole"/><text x="177" y="194" text-anchor="middle" class="sm">Permit</text></g><g><rect x="270" y="25" width="34" height="150" rx="8" class="slice"/><ellipse cx="287" cy="100" rx="10" ry="16" class="hole"/><text x="287" y="194" text-anchor="middle" class="sm">Handover</text></g><g><rect x="380" y="25" width="34" height="150" rx="8" class="slice"/><ellipse cx="397" cy="100" rx="10" ry="16" class="hole"/><text x="397" y="194" text-anchor="middle" class="sm">Isolation</text></g>
+<path d="M10 100 L510 100" class="flame"/></svg><figcaption>Each barrier had a hole that day. Lined up, the holes let the accident through.</figcaption></figure><h4><strong>What we learned</strong></h4>
+<ul class="ok">
+<li>The permit to work and the shift handover are safety barriers</li>
+<li>A removed relief valve must be flagged both in the field and in the control room</li>
+<li>Every installation must demonstrate in writing that it controls its major hazards</li>
+<li>Provide a protected temporary refuge for personnel and means of evacuation</li>
+</ul>
+<p class="ask"><strong>The challenge:</strong> at your site, how does the night shift know that a piece of equipment is under maintenance?</p>
+<div class="facts"><b>Verified facts</b><ul><li>6 July 1988, North Sea: 167 dead</li><li>Relief valve removed, opening closed with a poorly tightened blind flange, permit mislaid</li><li>Pump without its relief valve started by the night shift</li></ul>Sources: <a href="https://en.wikipedia.org/wiki/Piper_Alpha">Wikipedia: Piper Alpha (based on the Cullen Report, 1990)</a></div><p style="margin:0"><a class="cpt" href="/en/concepts/barrieres-de-securite/" style="display:inline-flex;align-items:center;gap:8px;margin:18px 0 0;padding:12px 20px;border-radius:999px;background:#6E6A1F;color:#fff;text-decoration:none;font-weight:600">Understand the concept: Safety barriers</a></p></article><article id="p02"><p class="meta">Lessons learned · on hold</p><h3>Lessons learned</h3>
+<p class="pause">The Saturday lessons-learned post is on hold for now: we are first reviving the group with regular posts. This template stays ready for later.</p>
+<p><strong>The context</strong>: [where, when, which equipment]</p>
+<p><strong>The problem</strong>: [what happened]</p>
+<p><strong>What we did</strong>: [the diagnosis, the solution]</p>
+<p><strong>What I take away</strong>: [the lesson in one sentence]</p>
+<p class="ask">And you: has a permit to work or a lockout ever saved you from an accident?</p>
+</article></div></div></section><section class="band" id="s2"><div class="wrap"><div class="week"><h2>Going further</h2></div><div class="line"><article id="p10"><p class="meta">Monday's concept</p><h3>The pressure safety valve</h3>
+<p>A pressure cooker has a small valve that whistles. If the pressure rises too high, it opens and lets the steam out. Without it, the cooker could explode.</p>
+<p>Industry works the same way: every pressurised item of equipment (drum, column, boiler, piping) is protected by a <strong>pressure safety valve</strong>.</p>
+<h4><strong>How it works</strong></h4>
+<p>A spring holds a disc against its seat. When the pressure exceeds the set pressure, it pushes harder than the spring: the valve opens and relieves the excess. When the pressure drops again, it recloses.</p>
+<h4><strong>Three golden rules</strong></h4>
+<ol>
+<li>The relief valve is the <strong>last barrier</strong>: it is not there to control the process, it is there when everything else has failed.</li>
+<li>It must <strong>never be isolated or removed</strong> without equivalent protection and without telling everyone (remember Piper Alpha).</li>
+<li>What it discharges must go somewhere safe: a flare or a closed collection system, not into the middle of people.</li>
+</ol>
+<figure class="dg"><svg viewBox="0 0 520 210" role="img" aria-label="Pressure safety valve">
+<rect x="40" y="70" width="170" height="110" rx="40" class="box"/><text x="125" y="130" text-anchor="middle" class="lb">Pressure vessel</text>
+<path d="M190 80 L260 80 L260 60" class="wire"/>
+<rect x="240" y="20" width="40" height="40" rx="6" class="box"/><path d="M248 30 l8 -6 l8 6 l8 -6" class="spring"/>
+<path d="M280 40 L470 40" class="vent"/><text x="370" y="30" text-anchor="middle" class="sm">to the flare</text>
+<text x="300" y="120" class="sm">Pressure too high: the disc</text><text x="300" y="140" class="sm">pushes the spring and opens</text>
+</svg><figcaption>The valve opens on its own above its set pressure, and its discharge goes to a safe location.</figcaption></figure><p class="ask"><strong>Question:</strong> at your site, do you know where the relief valve discharges go?</p>
+<p class="next">Thursday: a refinery where the discharges went… straight to atmosphere.</p>
+<p style="margin:0"><a class="cpt" href="/en/concepts/soupape-de-securite/" style="display:inline-flex;align-items:center;gap:8px;margin:18px 0 0;padding:12px 20px;border-radius:999px;background:#A2492F;color:#fff;text-decoration:none;font-weight:600">Understand the concept: The pressure safety valve</a></p></article><article id="p11"><p class="meta">Thursday's case study</p><h3>The Texas City refinery</h3>
+<h4><strong>The story</strong></h4>
+<p>On 23 March 2005, at a large refinery in Texas City (United States), a unit was restarting after a shutdown. A few hours later, an explosion killed 15 people and injured 180.</p>
+<h4><strong>What happened</strong></h4>
+<ol>
+<li>During the startup, a distillation column was filled with liquid far above its normal level. The level indicator gave false information.</li>
+<li>The pressure rose, the relief valves opened and sent the liquid to a blowdown drum.</li>
+<li>That drum overflowed through its stack, which was open to atmosphere: a geyser of hydrocarbons fell back to the ground and formed a vapour cloud.</li>
+<li>The cloud ignited, probably on contact with a vehicle whose engine was running.</li>
+<li>Many of the victims were in temporary offices (portable trailers) set up too close to the unit.</li>
+</ol>
+<h4><strong>What we learned</strong></h4>
+<ul class="ok">
+<li>Relief valve discharges must go to a flare, not to atmosphere</li>
+<li>Startups and shutdowns are high-risk phases: they need suitable procedures and staffing</li>
+<li>No offices or portable buildings near hazardous units</li>
+<li>A good occupational injury rate does not prove that major hazards are under control</li>
+</ul>
+<p class="ask"><strong>The challenge:</strong> in your company, do you measure “everyday” safety (falls, cuts) or also process safety (leaks, trips, relief valve lifts)?</p>
+<div class="facts"><b>Verified facts</b><ul><li>23 March 2005, Texas City: 15 dead and 180 injured</li><li>Column overfilled during startup</li><li>Overflow from a blowdown stack open to atmosphere, vapour cloud ignited</li></ul>Sources: <a href="https://www.csb.gov/bp-america-texas-city-refinery-explosion/">CSB: Texas City Refinery Explosion</a> · <a href="https://en.wikipedia.org/wiki/Texas_City_refinery_explosion">Wikipedia: Texas City refinery explosion</a></div><p style="margin:0"><a class="cpt" href="/en/concepts/barrieres-de-securite/" style="display:inline-flex;align-items:center;gap:8px;margin:18px 0 0;padding:12px 20px;border-radius:999px;background:#6E6A1F;color:#fff;text-decoration:none;font-weight:600">Understand the concept: Safety barriers</a></p></article><article id="p12"><p class="meta">Lessons learned · on hold</p><h3>Lessons learned</h3>
+<p class="pause">The Saturday lessons-learned post is on hold for now: we are first reviving the group with regular posts. This template stays ready for later.</p>
+<p><strong>The context</strong>: [where, when, which equipment]</p>
+<p><strong>The problem</strong>: [what happened]</p>
+<p><strong>What we did</strong>: [the diagnosis, the solution]</p>
+<p><strong>What I take away</strong>: [the lesson in one sentence]</p>
+<p class="ask">And you: what is the most tense unit startup you have ever been through?</p>
+</article></div></div></section>
+<footer class="band"><div class="wrap"><p><b>Core &amp; Nexus Engineering</b>: a community dedicated to collaboration, knowledge sharing and innovation.</p>The facts in the case studies are checked against the sources cited under each case. The images are drawn for this page.</div></footer>
+<script>{const r=document.getElementById('npsh'),g=document.getElementById('bub'),c=document.getElementById('cav'),o=document.getElementById('npshv');function u(){const v=+r.value;o.textContent=v.toFixed(1)+' bar';const on=v<0.9;g.classList.toggle('cav',on);c.textContent=on?'Cavitation: gravel noise':'Normal operation';}r.addEventListener('input',u);u();}
+{for(const b of document.querySelectorAll('button[data-copy]')){b.addEventListener('click',()=>{const pre=document.getElementById(b.dataset.copy);const m=b.parentElement.querySelector('.msg');navigator.clipboard.writeText(pre.textContent).then(()=>{m.textContent='Text copied. Paste it into WhatsApp.';}).catch(()=>{const d=pre.closest('details');d.open=true;const s=getSelection(),rg=document.createRange();rg.selectNodeContents(pre);s.removeAllRanges();s.addRange(rg);m.textContent='Text selected: copy it with your phone.';});});}}</script></body></html>

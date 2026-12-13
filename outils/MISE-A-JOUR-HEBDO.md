@@ -17,7 +17,11 @@ Rythme : une fois par semaine. Règle : au moins une carte par pôle (6), chaque
 ```
 python3 outils/une.py      # pages des nouveaux articles, bloc « À la une » de l'accueil, /actu/, /actu/deja-parus/
 python3 outils/poles.py    # pages des pôles (l'article à la une de chaque pôle)
-python3 outils/menu.py     # EN DERNIER : ajoute le menu commun (en tête de page) aux nouvelles pages
+# Version anglaise : traduire chaque nouvelle page (et les pages changées) en public/en/<même chemin>/index.html,
+# selon outils/TRADUCTION-EN.md ; vérifier avec python3 outils/verif_en.py public/<page>/index.html ; traduire aussi
+# les nouvelles citations dans public/en/citations.js (même ordre, texte anglais d'origine quand il existe).
+python3 outils/en.py       # adresses, langue et liens hreflang des pages anglaises
+python3 outils/menu.py     # EN DERNIER : menu commun (FR et EN) et sélecteur de langue sur toutes les pages
 ```
 Puis : vérifier qu'aucun lien n'est cassé, ajouter une entrée en haut de JOURNAL.md, git pull --rebase, push sur main, déclencher le déploiement Render (srv-dcf2ud0m7kps73d1g23g) et attendre « live ».
 

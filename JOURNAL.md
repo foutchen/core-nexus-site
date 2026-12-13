@@ -6,7 +6,19 @@
 
 Site : https://core-nexus-tkzi.onrender.com · Dépôt : foutchen/core-nexus-site · Hébergement : Render (site statique).
 
-## 13/12/2026 à 16 h 45 · Menu commun en tête de toutes les pages
+## 13/12/2026 à 16 h 40 · Version anglaise du site et sélecteur FR / EN
+- **Commit :** voir le commit « Version anglaise du site » juste avant cette entrée dans l'historique du dépôt
+- **Pourquoi :** demande de Thierry : pouvoir lire le site en français ou en anglais.
+- **Ce qui a changé :**
+  - Les 50 pages du site existent en anglais, à la même adresse précédée de /en/ (ex. /en/concepts/flambement/) : accueil (citation du jour, carrousel des planches, mini-jeux du défi, À la une), pôles, thèmes, rubriques, actus, concepts clés, page animée de la fatigue des métaux, veille de fin 2026.
+  - Sélecteur FR / EN dans le menu de chaque page : il mène à la même page dans l'autre langue, et le choix est mémorisé sur l'appareil.
+  - Le français reste la langue par défaut. Liens hreflang entre les deux versions pour les moteurs de recherche.
+  - Citations : les citations dont l'original est en anglais (Faraday, Turing…) sont données dans leur texte original ; les autres sont traduites, avec la mention « translated from French » (ou de la langue d'origine).
+  - Restent en français : les images qui contiennent du texte (planches de l'actu agents IA, document de mise en œuvre) ; seul leur texte de description est traduit.
+- **Outils :** règles de traduction outils/TRADUCTION-EN.md ; contrôle de structure outils/verif_en.py ; outils/en.py (adresses, langue, hreflang) ; outils/menu.py (menu bilingue). Procédure du samedi mise à jour (outils/MISE-A-JOUR-HEBDO.md).
+- **Fichiers :** public/en/ (50 pages et citations.js), public/menu.js, ligne hreflang ajoutée dans l'en-tête des pages françaises.
+
+## 13/12/2026 à 16 h 06 · Menu commun en tête de toutes les pages
 - **Commit :** fd25810
 - **Pourquoi :** demande de Thierry : un menu en tête de toutes les pages, avec des sous-rubriques, pour naviguer plus facilement.
 - **Ce qui a changé :**
@@ -17,7 +29,7 @@ Site : https://core-nexus-tkzi.onrender.com · Dépôt : foutchen/core-nexus-sit
 - **Source unique :** outils/menu.py écrit public/menu.js et public/menu.css et ajoute la ligne qui charge le menu dans chaque page. À relancer en dernier après tout autre générateur (ajouté à outils/MISE-A-JOUR-HEBDO.md).
 - **Fichiers :** public/menu.js, public/menu.css, toutes les pages public/**/index.html (une ligne dans l'en-tête), home_tpl.html.
 
-## 13/12/2026 à 16 h 20 · Nouvelle rubrique « Concepts clés » (13 fiches)
+## 13/12/2026 à 16 h 04 · Nouvelle rubrique « Concepts clés » (13 fiches)
 - **Commit :** 16f9953
 - **Pourquoi :** demande de Thierry (appel du 13/12) : une rubrique qui explique simplement les concepts clés par pôle, avec pour chacun une définition, des exemples, comment c'est utilisé, un peu d'historique, le dimensionnement et le choix des composants (ou, en informatique et en IA, une méthode de choix), et une fiche illustrée « Comment choisir un modèle d'IA ».
 - **Ce qui a changé :**

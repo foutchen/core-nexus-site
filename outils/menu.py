@@ -29,6 +29,12 @@ CONCEPT_EN = {'contrainte-et-limite-elastique': "Stress and yield strength", 'fl
               'loi-de-pareto': "The Pareto principle (80/20 rule)"}
 
 concepts = json.load(open('public/data/concepts.json', encoding='utf-8'))
+# titre anglais : celui de la page anglaise quand elle existe
+for k in concepts:
+    f = f"public/en/concepts/{k['slug']}/index.html"
+    if os.path.isfile(f):
+        m = re.search(r'<h1>(.*?)</h1>', open(f, encoding='utf-8').read(), re.S)
+        if m: CONCEPT_EN[k['slug']] = re.sub(r'<[^>]+>', '', m.group(1)).replace('&#x27;', "'").replace('&amp;', '&').strip()
 # pages qui existent en anglais (sous /en/), pour que le sélecteur de langue mène à la bonne page
 en_pages = sorted('/' + os.path.relpath(os.path.dirname(f), 'public').replace(os.sep, '/') + '/'
                   for f in glob.glob('public/en/**/index.html', recursive=True))
@@ -47,6 +53,8 @@ JS = r"""/* Menu commun Core & Nexus : fichier généré par outils/menu.py, ne 
 var D=__DATA__;
 var path=location.pathname.replace(/index\.html$/,'');
 var en=path==='/en/'||path.indexOf('/en/')===0;
+try{var want=localStorage.getItem('cn-lang');var alt=en?(path.slice(3)||'/'):('/en'+path);
+ if(want&&want!==(en?'en':'fr')&&(en||D.en.indexOf(alt)>=0)&&!/[?&]lang=/.test(location.search)){location.replace(alt+location.hash);return}}catch(_){}
 var L=en?'en':'fr', P=en?'/en':'';
 var T={fr:{home:'Accueil',poles:'Pôles',allp:'Tous les pôles',cpt:'Concepts clés',allc:'Tous les concepts clés',actu:"L'actu",une:'À la une',week:"L'actu de la semaine",past:'Déjà parus',defi:'Le défi',join:'Rejoindre le groupe',menu:'Menu',close:'Fermer',pole:'Pôle',sw:'English',swl:'Read this page in English'},
        en:{home:'Home',poles:'Divisions',allp:'All divisions',cpt:'Key concepts',allc:'All key concepts',actu:'News',une:'Featured',week:"This week's news",past:'Past news',defi:'The challenge',join:'Join the group',menu:'Menu',close:'Close',pole:'Division',sw:'Français',swl:'Lire cette page en français'}}[L];
