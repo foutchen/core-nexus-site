@@ -110,6 +110,43 @@ h2{font-size:clamp(32px,4.6vw,52px)}
 .sweep{animation:sweep 8s linear infinite}
 @keyframes sweep{from{transform:translateX(0)}to{transform:translateX(340px)}}
 
+.gwrap{position:relative}
+.gtrack{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 2px 6px}
+.gtrack::-webkit-scrollbar{display:none}
+.game{flex:0 0 calc(50% - 11px);scroll-snap-align:start;border-top:8px solid var(--pc)}
+@media(max-width:900px){.game{flex-basis:100%}}
+.gtop{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.gpole{font-weight:600;font-size:13px;color:#fff;background:var(--pc);padding:4px 11px;border-radius:999px}
+.gweek{font-weight:600;font-size:13px;color:var(--ink);background:var(--soft);border:1.5px solid var(--gold);padding:3px 10px;border-radius:999px}
+.gnav{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:18px}
+.dark .dots button::before{background:#45505B}
+.dark .dots button[aria-current=true]::before{background:#fff}
+.opt{cursor:pointer}.opt .ob{fill:var(--paper);stroke:transparent;stroke-width:2.4;transition:fill .25s,stroke .25s}
+.opt:hover .ob,.opt:focus-visible .ob{stroke:var(--pc)}
+.opt.ok .ob{fill:var(--soft);stroke:var(--mus)}.opt.no .ob{fill:var(--g2)}
+.opt .olab{font:700 17px Fredoka;fill:var(--ink)}
+.tk2{font:500 13px Fredoka;fill:var(--sec)}
+.bars2{display:grid;gap:10px;margin:4px 0 2px}
+.bars2 div{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.4em;gap:10px;align-items:center;font-weight:500;font-size:15px}
+.bars2 i{display:block;height:20px;background:var(--paper);border-radius:6px;overflow:hidden}
+.bars2 b{display:block;height:100%;background:var(--pc);border-radius:6px;transition:width .35s var(--ease)}
+.bars2 b.hot{background:#A2492F}
+.bars2 em{font-style:normal;font-weight:600;text-align:right}
+@media(max-width:480px){.bars2 div{grid-template-columns:minmax(0,1fr) 3.4em}.bars2 span{grid-column:1/-1}}
+.seq,.bw{display:grid;gap:10px}
+.seq button,.bw button,.chk{font:500 16px Fredoka;min-height:48px;padding:10px 16px;border-radius:14px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:10px;transition:background .2s,transform .2s var(--ease)}
+.seq button:hover,.bw button:hover{transform:translateX(3px)}
+.seq button:disabled{opacity:.35;cursor:default;transform:none}
+.bw em{font-style:normal;font-weight:600;font-size:13px;padding:3px 10px;border-radius:999px;background:var(--paper);white-space:nowrap}
+.bw button[data-v=p] em{background:#DDEFEA;color:#1F5A4C}.bw button[data-v=r] em{background:#F6E2DB;color:#7A3420}
+.bw button.bad{border-color:#A2492F;background:#FBEFEA}.bw button.good{border-color:#2E7D6B}
+.row2{margin-top:10px}.chk{background:var(--ink);color:#fff;justify-content:center;width:100%}
+.seqo{list-style:none;margin:10px 0 0;padding:0;display:flex;gap:8px;flex-wrap:wrap;min-height:34px}
+.seqo li{background:var(--soft);border-radius:999px;padding:5px 12px;font-weight:500;font-size:14px}
+.task{cursor:pointer}.task .tb{fill:transparent;transition:fill .2s}
+.task:hover .tb,.task:focus-visible .tb{fill:var(--paper)}
+.task.ok .tb{fill:var(--soft)}.task.no .tb{fill:var(--g2)}
+
 /* dessin animé */
 .dr{fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .thin{stroke-width:1.4;stroke:var(--sec)}
@@ -255,11 +292,11 @@ section.blk{padding:clamp(64px,9vw,120px) 0}
 .res span{font-size:14px;color:var(--sec)}
 .note{font-size:13px;color:var(--sec);margin:12px 0 0}
 .curve{fill:none;stroke:var(--blue);stroke-width:3;stroke-linecap:round}
-.endl{stroke:var(--mus);stroke-width:2;stroke-dasharray:6 6}
-.ax{stroke:var(--sec);stroke-width:1.6}
+.endl{fill:none;stroke:var(--mus);stroke-width:2;stroke-dasharray:6 6}
+.ax{fill:none;stroke:var(--sec);stroke-width:1.6}
 .tk{font:500 13px Fredoka;fill:var(--sec)}
 #pt{transition:cx .25s var(--ease),cy .25s var(--ease)}
-#guide1,#guide2{stroke:var(--mus);stroke-width:1.6;stroke-dasharray:4 5;transition:all .25s var(--ease)}
+#guide1,#guide2{fill:none;stroke:var(--mus);stroke-width:1.6;stroke-dasharray:4 5;transition:all .25s var(--ease)}
 
 /* à la une */
 .feat{display:grid;grid-template-columns:1.3fr 1fr;gap:22px}
@@ -554,9 +591,11 @@ footer{border-top:6px solid transparent;border-image:linear-gradient(90deg,#2F5D
 
 <section class="blk dark" id="defi">
  <div class="wrap">
-  <div class="head rv"><div><p class="kick">Le défi</p><h2>À vous de jouer.</h2></div><p>Deux mini-jeux pour tester votre œil d'ingénieur. Aucune inscription, juste un clic.</p></div>
-  <div class="duo">
-   <div class="panel rv">
+  <div class="head rv"><div><p class="kick">Le défi</p><h2>À vous de jouer.</h2></div><p>Huit mini-jeux, dans tous les pôles, pour tester votre œil d'ingénieur. Un défi mis en avant chaque semaine. Aucune inscription, juste un clic.</p></div>
+  <div class="gwrap" role="region" aria-roledescription="carrousel" aria-label="Mini-jeux">
+   <div class="gtrack" id="gtrack">
+   <article class="panel game" style="--pc:#2F5D8A" data-g="casse">
+    <div class="gtop"><span class="gpole">Pôle 01 · Mécanique et structures</span><span class="gweek" hidden>Défi de la semaine</span></div>
     <h3>Où cette pièce va-t-elle casser ?</h3>
     <p class="sub">L'arbre tourne et subit des millions de cycles. Touchez le point le plus fragile.</p>
     <svg viewBox="0 0 520 250" id="quiz">
@@ -571,18 +610,18 @@ footer{border-top:6px solid transparent;border-image:linear-gradient(90deg,#2F5D
      <path d="M296 220C282 214 270 206 262 200" fill="none" stroke="#45505B" stroke-width="1.6"/>
     </svg>
     <div class="ans" id="qa" aria-live="polite">Choisissez A, B ou C.</div>
-   </div>
-
-   <div class="panel rv">
+   </article>
+   <article class="panel game" style="--pc:#2F5D8A" data-g="tours">
+    <div class="gtop"><span class="gpole">Pôle 01 · Mécanique et structures</span><span class="gweek" hidden>Défi de la semaine</span></div>
     <h3>Combien de tours avant la rupture ?</h3>
     <p class="sub">Faites varier l'effort sur un arbre en acier et regardez sa durée de vie fondre.</p>
-    <svg viewBox="0 0 520 260" id="sn">
+    <svg viewBox="0 0 520 262" id="sn">
      <path class="ax" d="M60 20V210H500"/>
      <text class="tk" x="18" y="32">MPa</text>
      <g id="yt"></g><g id="xt"></g>
-     <text class="tk" x="420" y="248">cycles (échelle log)</text>
+     <text class="tk" x="500" y="252" text-anchor="end">cycles (échelle log)</text>
      <path class="endl" id="endl" d="M60 0H500"/>
-     <text class="tk" id="endt" x="380" y="0" style="fill:#8A6200">limite d'endurance</text>
+     <text class="tk" id="endt" x="66" y="0" style="fill:#8A6200">limite d'endurance</text>
      <path class="curve" id="cv" d=""/>
      <path id="guide1" d=""/><path id="guide2" d=""/>
      <circle id="pt" r="9" fill="#8A6200" stroke="#fff" stroke-width="3"/>
@@ -590,7 +629,102 @@ footer{border-top:6px solid transparent;border-image:linear-gradient(90deg,#2F5D
     <div class="sl"><label for="s">Contrainte</label><input id="s" type="range" min="160" max="420" value="300" step="5"><output id="so">300 MPa</output></div>
     <div class="res"><div><b id="rn">–</b><span>cycles avant rupture</span></div><div><b id="rt">–</b><span>à 1 500 tours par minute</span></div></div>
     <p class="note">Courbe de Wöhler simplifiée, valeurs indicatives pour un acier courant.</p>
+   </article>
+      <article class="panel game" style="--pc:#A2492F" data-g="cav">
+    <div class="gtop"><span class="gpole">Pôle 02 · Énergie et procédés</span><span class="gweek" hidden>Défi de la semaine</span></div>
+    <h3>Quelle pompe va caviter ?</h3>
+    <p class="sub">Trois pompes identiques, même débit. Touchez l'installation qui risque le plus la cavitation.</p>
+    <svg viewBox="0 0 520 230" id="cavq" role="group" aria-label="Trois installations de pompe">
+     <g class="opt" data-k="a" tabindex="0" role="button" aria-label="Installation A : bac en haut, eau froide">
+      <rect class="ob" x="4" y="8" width="160" height="206" rx="14"/>
+      <rect x="24" y="40" width="60" height="64" rx="4" fill="#fff" stroke="#111418" stroke-width="2.2"/>
+      <rect x="26" y="58" width="56" height="44" fill="#8FB1D3" opacity=".75"/>
+      <path d="M84 96 H108 V150" fill="none" stroke="#111418" stroke-width="2.6"/>
+      <circle cx="116" cy="162" r="16" fill="#fff" stroke="#111418" stroke-width="2.4"/>
+      <path d="M108 162 h16" stroke="#111418" stroke-width="2"/>
+      <path d="M14 196 H154" stroke="#45505B" stroke-width="1.4" stroke-dasharray="6 4"/>
+      <text class="olab" x="84" y="30" text-anchor="middle">A</text>
+      <text class="tk2" x="84" y="212" text-anchor="middle">bac en haut, eau froide</text>
+     </g>
+     <g class="opt" data-k="b" tabindex="0" role="button" aria-label="Installation B : bac en bas, eau froide">
+      <rect class="ob" x="180" y="8" width="160" height="206" rx="14"/>
+      <rect x="200" y="110" width="60" height="64" rx="4" fill="#fff" stroke="#111418" stroke-width="2.2"/>
+      <rect x="202" y="128" width="56" height="44" fill="#8FB1D3" opacity=".75"/>
+      <path d="M260 166 H284 V52" fill="none" stroke="#111418" stroke-width="2.6"/>
+      <circle cx="292" cy="64" r="16" fill="#fff" stroke="#111418" stroke-width="2.4"/>
+      <path d="M284 64 h16" stroke="#111418" stroke-width="2"/>
+      <path d="M190 196 H330" stroke="#45505B" stroke-width="1.4" stroke-dasharray="6 4"/>
+      <text class="olab" x="260" y="100" text-anchor="middle">B</text>
+      <text class="tk2" x="260" y="212" text-anchor="middle">bac en bas, eau froide</text>
+     </g>
+     <g class="opt" data-k="c" tabindex="0" role="button" aria-label="Installation C : bac en bas, eau chaude">
+      <rect class="ob" x="356" y="8" width="160" height="206" rx="14"/>
+      <rect x="376" y="110" width="60" height="64" rx="4" fill="#fff" stroke="#111418" stroke-width="2.2"/>
+      <rect x="378" y="128" width="56" height="44" fill="#D99A82" opacity=".75"/>
+      <path d="M436 166 H460 V52" fill="none" stroke="#111418" stroke-width="2.6"/>
+      <circle cx="468" cy="64" r="16" fill="#fff" stroke="#111418" stroke-width="2.4"/>
+      <path d="M460 64 h16" stroke="#111418" stroke-width="2"/>
+      <path d="M366 196 H506" stroke="#45505B" stroke-width="1.4" stroke-dasharray="6 4"/>
+      <text class="olab" x="436" y="100" text-anchor="middle">C</text>
+      <text class="tk2" x="436" y="212" text-anchor="middle">bac en bas, eau chaude</text>
+     </g>
+    </svg>
+    <div class="ans" id="cava" aria-live="polite">Choisissez A, B ou C.</div>
+   </article>
+      <article class="panel game" style="--pc:#8A6200" data-g="ht">
+    <div class="gtop"><span class="gpole">Pôle 03 · Électricité et automatisme</span><span class="gweek" hidden>Défi de la semaine</span></div>
+    <h3>Monter la tension, gagner sur les pertes ?</h3>
+    <p class="sub">Même puissance à transporter, même câble. Multipliez la tension et regardez le courant et les pertes.</p>
+    <div class="bars2">
+     <div><span>Tension</span><i><b id="htu" style="width:10%"></b></i><em id="htu2">× 1</em></div>
+     <div><span>Courant</span><i><b id="hti" style="width:100%"></b></i><em id="hti2">× 1</em></div>
+     <div><span>Pertes dans le câble</span><i><b id="htp" class="hot" style="width:100%"></b></i><em id="htp2">× 1</em></div>
+    </div>
+    <div class="sl"><label for="hts">Tension</label><input id="hts" type="range" min="1" max="10" step="1" value="1"><output id="htso">× 1</output></div>
+    <p class="note">P = U × I, donc à puissance égale le courant est divisé par le même facteur. Les pertes valent R × I² : elles baissent avec le carré.</p>
+   </article>
+      <article class="panel game" style="--pc:#8A6200" data-g="seq">
+    <div class="gtop"><span class="gpole">Pôle 03 · Électricité et automatisme</span><span class="gweek" hidden>Défi de la semaine</span></div>
+    <h3>Dans quel ordre pense un automate ?</h3>
+    <p class="sub">Touchez les trois étapes de son cycle dans le bon ordre.</p>
+    <div class="seq" id="seq">
+     <button type="button" data-k="2">Exécuter le programme</button>
+     <button type="button" data-k="3">Écrire les sorties</button>
+     <button type="button" data-k="1">Lire les entrées</button>
+    </div>
+    <ol class="seqo" id="seqo"></ol>
+    <div class="ans" id="seqa" aria-live="polite">Commencez par la première étape.</div>
+   </article>
+      <article class="panel game" style="--pc:#2E7D6B" data-g="red">
+    <div class="gtop"><span class="gpole">Pôle 04 · Numérique et IA</span><span class="gweek" hidden>Défi de la semaine</span></div>
+    <h3>Deux machines valent-elles mieux qu'une ?</h3>
+    <p class="sub">Un serveur de supervision est disponible une partie du temps. On en met un deuxième en secours.</p>
+    <div class="sl"><label for="rds">Disponibilité d'un serveur</label><input id="rds" type="range" min="900" max="999" step="1" value="990"><output id="rdso">99 %</output></div>
+    <div class="res"><div><b id="rd1">–</b><span>de panne par an avec un serveur</span></div><div><b id="rd2">–</b><span>avec deux serveurs en secours mutuel</span></div></div>
+    <p class="note">Calcul valable si les deux pannes sont indépendantes. Lors du vol 501 d'Ariane 5, les deux centrales de navigation, identiques, ont planté pour la même erreur logicielle : le secours n'a servi à rien.</p>
+   </article>
+      <article class="panel game" style="--pc:#6E6A1F" data-g="bar">
+    <div class="gtop"><span class="gpole">Pôle 05 · Sécurité et HSE</span><span class="gweek" hidden>Défi de la semaine</span></div>
+    <h3>Prévention ou protection ?</h3>
+    <p class="sub">Événement redouté : une fuite de gaz. Touchez chaque barrière pour la ranger, puis vérifiez.</p>
+    <div class="bw" id="bw">
+     <button type="button" data-k="p">Inspection contre la corrosion<em>?</em></button>
+     <button type="button" data-k="p">Procédure et formation des opérateurs<em>?</em></button>
+     <button type="button" data-k="r">Détecteur de gaz qui coupe l'alimentation<em>?</em></button>
+     <button type="button" data-k="r">Point de rassemblement et évacuation<em>?</em></button>
+    </div>
+    <div class="row2"><button type="button" class="chk" id="bwc">Vérifier</button></div>
+    <div class="ans" id="bwa" aria-live="polite">Prévention : empêche la fuite. Protection : limite ses conséquences.</div>
+   </article>
+      <article class="panel game" style="--pc:#6B4C8A" data-g="crit">
+    <div class="gtop"><span class="gpole">Pôle 06 · Management, stratégie et veille</span><span class="gweek" hidden>Défi de la semaine</span></div>
+    <h3>Quel retard ne coûte rien ?</h3>
+    <p class="sub">Une case = une semaine. Touchez la tâche qui peut prendre une semaine de retard sans décaler la mise en service.</p>
+    <svg viewBox="0 0 560 214" id="crq"><line x1="120" y1="6" x2="120" y2="200" stroke="#C3CBD2" stroke-width="1"/><line x1="156" y1="6" x2="156" y2="200" stroke="#C3CBD2" stroke-width="1"/><line x1="192" y1="6" x2="192" y2="200" stroke="#C3CBD2" stroke-width="1"/><line x1="228" y1="6" x2="228" y2="200" stroke="#C3CBD2" stroke-width="1"/><line x1="264" y1="6" x2="264" y2="200" stroke="#C3CBD2" stroke-width="1"/><line x1="300" y1="6" x2="300" y2="200" stroke="#C3CBD2" stroke-width="1"/><line x1="336" y1="6" x2="336" y2="200" stroke="#C3CBD2" stroke-width="1"/><line x1="372" y1="6" x2="372" y2="200" stroke="#C3CBD2" stroke-width="1"/><line x1="408" y1="6" x2="408" y2="200" stroke="#C3CBD2" stroke-width="1"/><line x1="444" y1="6" x2="444" y2="200" stroke="#C3CBD2" stroke-width="1"/><line x1="480" y1="6" x2="480" y2="200" stroke="#C3CBD2" stroke-width="1"/><g class="task" data-k="études" tabindex="0" role="button" aria-label="études"><rect x="2" y="10" width="548" height="32" rx="6" class="tb"/><text class="tk2" x="10" y="31" style="font-size:15px">études</text><rect x="120" y="14" width="72" height="22" rx="5" fill="#A2492F" stroke="#111418" stroke-width="1.8"/></g><g class="task" data-k="achats" tabindex="0" role="button" aria-label="achats"><rect x="2" y="46" width="548" height="32" rx="6" class="tb"/><text class="tk2" x="10" y="67" style="font-size:15px">achats</text><rect x="192" y="50" width="108" height="22" rx="5" fill="#A2492F" stroke="#111418" stroke-width="1.8"/></g><g class="task" data-k="fabrication" tabindex="0" role="button" aria-label="fabrication"><rect x="2" y="82" width="548" height="32" rx="6" class="tb"/><text class="tk2" x="10" y="103" style="font-size:15px">fabrication</text><rect x="300" y="86" width="108" height="22" rx="5" fill="#A2492F" stroke="#111418" stroke-width="1.8"/></g><g class="task" data-k="peinture" tabindex="0" role="button" aria-label="peinture"><rect x="2" y="118" width="548" height="32" rx="6" class="tb"/><text class="tk2" x="10" y="139" style="font-size:15px">peinture</text><rect x="300" y="122" width="72" height="22" rx="5" fill="#B9A9CB" stroke="#111418" stroke-width="1.8"/></g><g class="task" data-k="montage" tabindex="0" role="button" aria-label="montage"><rect x="2" y="154" width="548" height="32" rx="6" class="tb"/><text class="tk2" x="10" y="175" style="font-size:15px">montage</text><rect x="408" y="158" width="72" height="22" rx="5" fill="#A2492F" stroke="#111418" stroke-width="1.8"/></g><path d="M185 36 V44" fill="none" stroke="#111418" stroke-width="1.5"/><path d="M180 42 l5 7 5 -7z" fill="#111418"/><path d="M293 72 V80" fill="none" stroke="#111418" stroke-width="1.5"/><path d="M288 78 l5 7 5 -7z" fill="#111418"/><path d="M401 108 V152" fill="none" stroke="#111418" stroke-width="1.5"/><path d="M396 150 l5 7 5 -7z" fill="#111418"/><path d="M372 133 H384 V169 H405" fill="none" stroke="#111418" stroke-width="1.5"/><path d="M399 164 l7 5 -7 5z" fill="#111418"/><path d="M480 188 l10 10 -10 10 -10 -10z" fill="#6B4C8A" stroke="#111418" stroke-width="1.8"/><text class="tk2" x="464" y="203" text-anchor="end">mise en service</text></svg>
+    <div class="ans" id="cra" aria-live="polite">La peinture doit être finie avant le montage.</div>
+   </article>
    </div>
+   <div class="gnav"><button type="button" class="darr" id="gprev" aria-label="Défi précédent"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="dots" id="gdots"></div><button type="button" class="darr" id="gnext" aria-label="Défi suivant"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
   </div>
  </div>
 </section>
@@ -697,6 +831,58 @@ requestAnimationFrame(()=>go(start,false));
 addEventListener('resize',()=>go(cur,false));
 if(!still)timer=setInterval(()=>{if(!hold&&seen&&!document.hidden&&Date.now()-idle>9000)go(cur+1)},6500);
 }}
+
+{const tr=document.getElementById('gtrack');if(tr){
+const cs=[...tr.children],n=cs.length,dots=document.getElementById('gdots'),sec=document.getElementById('defi');
+dots.innerHTML=cs.map((c,i)=>`<button type="button" aria-label="Défi ${i+1}"></button>`).join('');
+const db=[...dots.children];let cur=0,used=false,seen=false;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wk=()=>{const d=new Date(),t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const day=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-day);const y=new Date(Date.UTC(t.getUTCFullYear(),0,1));return Math.ceil(((t-y)/864e5+1)/7)+t.getUTCFullYear()*53};
+const mark=i=>{cur=i;db.forEach((b,k)=>b.setAttribute('aria-current',k===i))};
+const go=(i,sm=true)=>{i=(i+n)%n;tr.scrollTo({left:cs[i].offsetLeft-tr.offsetLeft-2,behavior:sm&&!still?'smooth':'auto'});mark(i)};
+let st;tr.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{let b=0,bd=1e9;cs.forEach((c,k)=>{const dd=Math.abs(c.offsetLeft-tr.offsetLeft-2-tr.scrollLeft);if(dd<bd){bd=dd;b=k}});if(b!==cur)mark(b)},90)},{passive:true});
+db.forEach((b,i)=>b.addEventListener('click',()=>{used=true;go(i)}));
+document.getElementById('gprev').addEventListener('click',()=>{used=true;go(cur-1)});
+document.getElementById('gnext').addEventListener('click',()=>{used=true;go(cur+1)});
+['pointerdown','keydown','focusin'].forEach(e=>tr.addEventListener(e,()=>used=true));
+new IntersectionObserver(es=>{seen=es[0].isIntersecting}).observe(tr);
+const start=wk()%n;cs[start].querySelector('.gweek').hidden=false;
+requestAnimationFrame(()=>go(start,false));addEventListener('resize',()=>go(cur,false));
+if(!still)setInterval(()=>{if(!used&&seen&&!document.hidden)go(cur+1)},9000);
+}}
+// cavitation
+{const a=document.getElementById('cava');if(a){const m={a:"<b>Pas tout à fait.</b> Le liquide arrive en charge : la pression à l'aspiration est confortable, c'est la situation la plus sûre.",
+b:"<b>Presque.</b> La pompe doit aspirer l'eau vers le haut, la pression baisse à l'entrée. Mais une autre installation est encore plus risquée.",
+c:"<b>Bien vu !</b> La pression à l'aspiration est basse et l'eau chaude se vaporise plus facilement que l'eau froide : des bulles de vapeur se forment dans la roue, puis implosent contre les aubes."};
+const os=document.querySelectorAll('#cavq .opt');os.forEach(o=>{const f=()=>{os.forEach(x=>x.classList.remove('ok','no'));o.classList.add(o.dataset.k==='c'?'ok':'no');a.innerHTML=m[o.dataset.k];a.classList.toggle('good',o.dataset.k==='c')};
+o.addEventListener('click',f);o.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}})})}}
+// haute tension
+{const s=document.getElementById('hts');if(s){const fr=v=>v.toLocaleString('fr-FR',{maximumFractionDigits:2});
+const u=()=>{const k=+s.value;document.getElementById('htso').textContent='× '+k;
+document.getElementById('htu').style.width=(k*10)+'%';document.getElementById('htu2').textContent='× '+k;
+document.getElementById('hti').style.width=(100/k)+'%';document.getElementById('hti2').textContent=k===1?'× 1':'÷ '+k;
+document.getElementById('htp').style.width=Math.max(100/k/k,1)+'%';document.getElementById('htp2').textContent=k===1?'× 1':'÷ '+(k*k)};
+s.addEventListener('input',u);u()}}
+// cycle automate
+{const q=document.getElementById('seq');if(q){const o=document.getElementById('seqo'),a=document.getElementById('seqa');let nx=1;
+const bs=[...q.children];bs.forEach(b=>b.addEventListener('click',()=>{if(+b.dataset.k===nx){b.disabled=true;const li=document.createElement('li');li.textContent=nx+'. '+b.textContent;o.appendChild(li);nx++;
+if(nx>3){a.innerHTML="<b>Exact.</b> L'automate lit l'état des capteurs, calcule avec son programme, puis commande les actionneurs. Et il recommence, plusieurs fois par seconde.";a.classList.add('good')}else a.textContent='Bien. Étape suivante ?'}
+else{a.innerHTML="<b>Pas encore.</b> Avant de décider, l'automate doit savoir ce qui se passe. On recommence.";a.classList.remove('good');nx=1;o.innerHTML='';bs.forEach(x=>x.disabled=false)}}))}}
+// redondance
+{const s=document.getElementById('rds');if(s){const h=x=>{const H=x*8760;if(H>=24)return Math.round(H).toLocaleString('fr-FR')+' h';if(H>=1)return H.toLocaleString('fr-FR',{maximumFractionDigits:1})+' h';const m=H*60;return m>=1?Math.round(m)+' min':Math.max(1,Math.round(m*60))+' s'};
+const u=()=>{const a=+s.value/1000,un=1-a;document.getElementById('rdso').textContent=(a*100).toLocaleString('fr-FR',{maximumFractionDigits:1})+' %';
+document.getElementById('rd1').textContent='≈ '+h(un);document.getElementById('rd2').textContent='≈ '+h(un*un)};s.addEventListener('input',u);u()}}
+// barrières
+{const w=document.getElementById('bw');if(w){const a=document.getElementById('bwa'),bs=[...w.children];
+bs.forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.v==='p'?'r':'p';b.dataset.v=v;b.querySelector('em').textContent=v==='p'?'prévention':'protection';b.classList.remove('bad','good')}));
+document.getElementById('bwc').addEventListener('click',()=>{if(bs.some(b=>!b.dataset.v)){a.textContent='Rangez d\'abord les quatre barrières.';return}
+let ok=0;bs.forEach(b=>{const g=b.dataset.v===b.dataset.k;b.classList.toggle('good',g);b.classList.toggle('bad',!g);ok+=g});
+a.innerHTML=ok===4?"<b>Parfait.</b> Inspection et formation empêchent la fuite : prévention. Détection et évacuation limitent ses effets une fois qu'elle a lieu : protection.":`<b>${ok} sur 4.</b> Une barrière de prévention agit avant la fuite, une barrière de protection après.`;a.classList.toggle('good',ok===4)})}}
+// chemin critique
+{const q=document.getElementById('crq');if(q){const a=document.getElementById('cra'),ts=q.querySelectorAll('.task');
+const f=t=>{ts.forEach(x=>x.classList.remove('ok','no'));const k=t.dataset.k,g=k==='peinture';t.classList.add(g?'ok':'no');
+a.innerHTML=g?"<b>Oui !</b> La peinture finit une semaine avant le début du montage : elle a une semaine de marge. Les tâches en rouge n'en ont aucune, c'est le chemin critique.":`<b>Non.</b> La tâche « ${k} » est sur le chemin critique, en rouge : une semaine de retard, et la mise en service recule d'une semaine.`;a.classList.toggle('good',g)};
+ts.forEach(t=>{t.addEventListener('click',()=>f(t));t.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f(t)}})})}}
 </script>
 </body>
 </html>
