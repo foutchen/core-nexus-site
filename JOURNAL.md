@@ -6,7 +6,7 @@
 
 Site : https://core-nexus-tkzi.onrender.com · Dépôt : foutchen/core-nexus-site · Hébergement : Render (site statique).
 
-## 13/12/2026 à 16 h 40 · Menu : correctif sur téléphone
+## 13/12/2026 à 16 h 31 · Menu : correctif sur téléphone
 - **Commit :** 47ffdc3
 - **Pourquoi :** Thierry a signalé que, sur son téléphone, toucher le menu n'affichait pas les rubriques.
 - **Cause :** la barre du menu avait un effet de flou d'arrière-plan ; sur les navigateurs, cet effet fait que le panneau du menu se mesure par rapport à la barre elle-même et non à l'écran : il s'ouvrait avec une hauteur nulle, donc invisible.
