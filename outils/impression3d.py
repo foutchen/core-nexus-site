@@ -45,6 +45,7 @@ def css():
             '.vid3d a span{flex:none;width:34px;height:34px;border-radius:50%;background:#8A6200;color:#fff;display:grid;place-items:center;font-size:14px}'
             '.vid3d p{margin:8px 0 0;font-size:14px;color:var(--mute)}'
             '.at3d{background:#F4EAD0;border-left:6px solid #8A6200;border-radius:12px;padding:12px 18px;margin:18px 0;max-width:68ch}'
+            '.at3d .pl3d a{display:inline-block;background:#111418;color:#fff;border-radius:999px;padding:9px 18px;text-decoration:none;margin:4px 0}'
             '.at3d b{color:#8A6200}.at3d p{margin:6px 0}.at3d ul{margin:6px 0}.at3d a{color:#111418;font-weight:600}'
             '@media (max-width:640px){.p3d svg .sm{font-size:18px}.p3d svg .lb{font-size:21px}.p3d svg .wide{display:none}}'
             '@media (prefers-reduced-motion:reduce){.p3d *{animation:none!important}}'
@@ -133,9 +134,11 @@ ATELIER = [('station-meteo-esp32', 'E1'), ('aspiration-atelier-automatique', 'M1
 def atelier(t):
     liens = ''.join(f'<li><a href="/atelier/{slug}/">{t["at_" + code]}</a></li>' for slug, code in ATELIER)
     return (f'<div class="at3d"><b>{t["at_titre"]}</b><p>{t["at_intro"]}</p><ul>{liens}</ul>'
+            f'<p class="pl3d"><a href="/mecanique/plans-impression-3d/">{t["plans"]}</a></p>'
             f'<p><a href="/atelier/">{t["at_tout"]}</a></p></div>')
 
 FR = dict(
+    plans="Voir les plans cotés 2D et 3D des 4 pièces, avec les fichiers STL et STEP",
     nav1="L'impression 3D", nav2="La buse du moteur LEAP", section="L'impression 3D",
     lede_old="les marges de sécurité et les modifications non vérifiées.",
     lede_new="les marges de sécurité, les modifications non vérifiées et l'impression 3D.",
@@ -209,6 +212,7 @@ FR['corps2'] = f'''<h4><strong>L'histoire</strong></h4>
 @@videos@@<div class="facts"><b>Faits vérifiés</b><ul><li>20 pièces soudées remplacées par une seule pièce imprimée, environ 25 % plus légère, cinq fois plus durable, 30 % moins chère (GE)</li><li>Plus de 3 000 couches de poudre métallique fondue au laser</li><li>19 buses par moteur LEAP, températures jusqu'à 3 000 °F (environ 1 650 °C)</li><li>Usine d'Auburn : plus de 40 imprimantes, 8 000 buses en 2017, plus de 33 000 fin 2018</li></ul>Sources : <a href="https://www.ge.com/news/reports/transformation-3d-walnut-sized-part-changed-way-ge-aviation-builds-jet-engines">GE Reports : la pièce grosse comme une noix</a> · <a href="https://fortune.com/2015/03/05/ge-engine-3d-printing/">Fortune : le moteur LEAP et l'impression 3D</a> · <a href="https://webstore.ansi.org/preview-pages/ISO/preview_ISO+ASTM+52900-2021.pdf">ISO/ASTM 52900 : terminologie de la fabrication additive</a></div>'''
 
 EN = dict(
+    plans="See the dimensioned 2D and 3D drawings of the 4 parts, with STL and STEP files (page in French)",
     nav1="3D printing", nav2="The LEAP engine fuel nozzle", section="3D printing",
     lede_old="safety margins and unchecked modifications.",
     lede_new="safety margins, unchecked modifications and 3D printing.",

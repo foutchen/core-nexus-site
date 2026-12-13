@@ -6,6 +6,10 @@
 
 Site : https://core-nexus-tkzi.onrender.com · Dépôt : foutchen/core-nexus-site · Hébergement : Render (site statique).
 
+## 13/12/2026, 23 h 30 · Mécanique : « Plans à imprimer » (plans cotés 2D et 3D)
+- Nouvelle page /mecanique/plans-impression-3d/ : 4 pièces des projets de l'atelier (support de servo MG996R, boîtier de station météo, vanne à guillotine Ø100, plateau de balance), chacune avec planche cotée SVG (3 vues en projection européenne + vue 3D ombrée + cartouche), cotes clés, réglages d'impression, fichiers STL et STEP.
+- Générateurs : outils/pieces3d.py (modèles CadQuery), outils/dessin_technique.py (projection HLR, cotation, planche), outils/plans3d.py (planches et fichiers), outils/page_plans3d.py (page). Lien ajouté dans la rubrique #p20 (outils/impression3d.py).
+
 ## 13/12/2026, 23 h 20 · Citation du jour : portrait de l'auteur en filigrane
 - Derrière la citation du jour (accueil FR et EN), portrait de l'auteur en noir et blanc, haute définition, très clair et fondu dans le fond. Crédit « Portrait : auteur, licence » sous la source. 35 auteurs sur 36 (aucun portrait libre pour James Reason).
 - Données : public/portraits.js (Wikimedia Commons, licences libres) et champ « portrait » dans public/citations.js et public/en/citations.js. ?citation=N affiche une citation précise. Commit 7e159cd et suivants.
