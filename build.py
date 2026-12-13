@@ -16,7 +16,7 @@ os.makedirs(f"{OUT}/fonts")
 for f in ["Fredoka-400","Fredoka-500","Fredoka-600","Fredoka-700","Kalam-400"]:
     shutil.copy(os.path.expanduser(f"~/.local/share/fonts/{f}.ttf"), f"{OUT}/fonts/{f}.ttf")
 PREVIEW = os.environ.get("PREVIEW") == "1"
-JOIN_URL = os.environ.get("JOIN_URL", "")
+JOIN_URL = os.environ.get("JOIN_URL", "https://chat.whatsapp.com/H6y0mu3HgSd5MqufIbWA4s")
 HARMO = """<style>
 @font-face{font-family:Fredoka;src:url(../fonts/Fredoka-400.ttf);font-weight:400}@font-face{font-family:Fredoka;src:url(../fonts/Fredoka-600.ttf);font-weight:600 800}
 :root,:root[data-theme=dark]{color-scheme:light;--t:TCOL;--on:#fff;--bg:#fff;--card:TTINT}
@@ -139,6 +139,7 @@ home = home.replace("<!--META-->", meta("", "Core & Nexus · L'ingénierie expli
   "Communauté d'ingénieurs et de professionnels de l'industrie : concepts, études de cas et veille technique expliqués simplement.", "apercu.png").rstrip())
 if JOIN_URL:
     home = home.replace('id="joinbtn" href="#rejoindre"', f'id="joinbtn" href="{html.escape(JOIN_URL, quote=True)}" target="_blank" rel="noopener"')
+    home = home.replace('<a class="btn btn-ink" href="#rejoindre">Rejoindre le groupe WhatsApp', f'<a class="btn btn-ink" href="{html.escape(JOIN_URL, quote=True)}" target="_blank" rel="noopener">Rejoindre le groupe WhatsApp', 1)
     home = home.replace("<!--JOINNOTE-->", "")
 else:
     home = home.replace("<!--JOINNOTE-->", '<p class="tiny">Lien d\'invitation à ajouter avant la mise en ligne.</p>' if PREVIEW else "")
