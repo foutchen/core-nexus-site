@@ -163,6 +163,14 @@ h2{font-size:clamp(32px,4.6vw,52px)}
 .qsrc{margin:6px 0 0;color:var(--sec);font-size:14px}
 .qsrc a{color:var(--sec)}
 @media(max-width:560px){.qfig{grid-template-columns:minmax(0,1fr)}.qmark{width:44px}}
+.qday{position:relative;overflow:hidden}
+.qday>.wrap{position:relative;z-index:1}
+.qport{position:absolute;top:0;right:0;bottom:0;width:min(48%,640px);pointer-events:none;opacity:0;transition:opacity 1.4s var(--ease)}
+.qport.on{opacity:1}
+.qport img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 22%;filter:grayscale(1) contrast(1.12) brightness(1.06);mix-blend-mode:multiply;opacity:.24;-webkit-mask-image:radial-gradient(ellipse 62% 78% at 62% 42%,#000 30%,transparent 78%);mask-image:radial-gradient(ellipse 62% 78% at 62% 42%,#000 30%,transparent 78%)}
+.qpcr{margin:4px 0 0;color:var(--sec);font-size:12px;opacity:.85}
+.qpcr a{color:inherit}
+@media(max-width:760px){.qport{width:78%}.qport img{opacity:.14}}
 
 /* dessin animé */
 .dr{fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
@@ -391,6 +399,7 @@ footer{border-top:6px solid transparent;border-image:linear-gradient(90deg,#2F5D
 </header>
 
 <section class="qday" id="citation" aria-label="Quote of the day">
+ <div class="qport" id="qport" aria-hidden="true"><img id="qpimg" alt="" decoding="async"></div>
  <div class="wrap">
   <figure class="qfig" id="qfig">
    <svg class="qmark" viewBox="0 0 64 48" aria-hidden="true"><path d="M4 46V28C4 14 11 5 26 2l2 6C19 11 15 17 15 24h12v22zM36 46V28c0-14 7-23 22-26l2 6c-9 3-13 9-13 16h12v22z"/></svg>
@@ -399,6 +408,7 @@ footer{border-top:6px solid transparent;border-image:linear-gradient(90deg,#2F5D
     <blockquote class="qtext" id="qtext">In the fields of observation chance favors only the prepared mind.</blockquote>
     <figcaption class="qwho"><b id="qauth">Louis Pasteur</b><span id="qqual">French chemist and biologist</span></figcaption>
     <p class="qsrc"><span id="qsrc">Speech at the Faculty of Sciences in Lille, 7 December 1854</span><span id="qtr"> · translated from French</span> · <a id="qurl" href="https://en.wikiquote.org/wiki/Louis_Pasteur" target="_blank" rel="noopener">check the source</a></p>
+    <p class="qpcr" id="qpcr" hidden></p>
    </div>
   </figure>
  </div>
@@ -905,6 +915,7 @@ footer{border-top:6px solid transparent;border-image:linear-gradient(90deg,#2F5D
 </div></footer>
 
 <script src="/en/citations.js"></script>
+<script src="../portraits.js"></script>
 <script>
 (()=>{
 const top=document.getElementById('top');
@@ -1038,7 +1049,9 @@ const show=i=>{const q=Q[i],c=C[q.pole]||C.mecanique;sec.style.setProperty('--qc
  $('qauth').textContent=q.auteur;$('qqual').textContent=q.qualite;$('qsrc').textContent=q.source;
  $('qtr').textContent=q.lang&&q.lang!=='en'?' · translated from '+(L[q.lang]||'the original language'):'';
  const u=String(q.url||'');const a=$('qurl');if(/^https:\/\//.test(u)){a.href=u;a.hidden=false}else a.hidden=true;
- if(q.orig)t.title=q.orig;else t.removeAttribute('title');};
+ if(q.orig)t.title=q.orig;else t.removeAttribute('title');
+ {const P=window.PORTRAITS||{},p=P[q.portrait],bx=$('qport'),im=$('qpimg'),cr=$('qpcr');bx.classList.remove('on');cr.textContent='';if(p&&bx&&im){im.onload=()=>bx.classList.add('on');im.src=p.src;const a=document.createElement('a');a.href=p.page;a.target='_blank';a.rel='noopener';a.textContent='Portrait : '+p.par+', '+(p.licence==='Domaine public'?'Public domain':p.licence)+', Wikimedia Commons';cr.appendChild(a);cr.hidden=false}else{if(im)im.removeAttribute('src');if(cr)cr.hidden=true}}
+};
 show(today)}}
 </script>
 </body>
