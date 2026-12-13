@@ -80,6 +80,25 @@ PHOTOS = {
             'La plateforme P-51 de Petrobras (Brésil)', 'Petrobras P-51 platform (Brazil)'),
 }
 
+# Candidats provisoires, à trier sur la planche /credits-photos/
+CANDIDATS = {
+    'c_dampf': W + 'd/d7/Dampfturbine_Laeufer01.jpg/1280px-Dampfturbine_Laeufer01.jpg',
+    'c_sot2': W + '6/6f/2018._Sotavento._Steam_turbine_rotor._Galiza-2.jpg/1280px-2018._Sotavento._Steam_turbine_rotor._Galiza-2.jpg',
+    'c_rot70b': W + '5/58/Steam_turbine_rotor_1970_b.jpg/1280px-Steam_turbine_rotor_1970_b.jpg',
+    'c_mina': 'https://upload.wikimedia.org/wikipedia/commons/1/1d/Mina-Al-Ahmadi_oil_refinery_night.jpg',
+    'c_blue': W + '7/7d/Blue_hour_fog_over_Preemraff_oil_refinery_by_Brofjorden.jpg/1920px-Blue_hour_fog_over_Preemraff_oil_refinery_by_Brofjorden.jpg',
+    'c_mos2': W + '7/7b/Moscow_Oil_Refinery_02.jpg/1920px-Moscow_Oil_Refinery_02.jpg',
+    'c_valero': W + '9/96/Night_at_Valero_Refinery_in_Chalmette_Louisiana_02.jpg/1920px-Night_at_Valero_Refinery_in_Chalmette_Louisiana_02.jpg',
+    'c_lodz': W + 'f/f0/Electrical_substation_%C5%81%C3%B3d%C5%BA-Retkinia.JPG/1280px-Electrical_substation_%C5%81%C3%B3d%C5%BA-Retkinia.JPG',
+    'c_daug': W + '6/6c/Electrical_substation_in_%C4%8Cerepova%2C_Daugavpils.jpg/1280px-Electrical_substation_in_%C4%8Cerepova%2C_Daugavpils.jpg',
+    'c_pomp2': W + '6/6c/Preemraff_firefighters_training_in_Gr%C3%B6t%C3%B6_industrial_area_2.jpg/1280px-Preemraff_firefighters_training_in_Gr%C3%B6t%C3%B6_industrial_area_2.jpg',
+    'c_pomp3': W + '1/1a/Preemraff_firefighters_training_in_Gr%C3%B6t%C3%B6_industrial_area_3.jpg/1280px-Preemraff_firefighters_training_in_Gr%C3%B6t%C3%B6_industrial_area_3.jpg',
+    'c_pomp6': W + '0/0d/Preemraff_firefighters_training_in_Gr%C3%B6t%C3%B6_industrial_area_6.jpg/1280px-Preemraff_firefighters_training_in_Gr%C3%B6t%C3%B6_industrial_area_6.jpg',
+    'c_crew': W + '2/27/Oil_Platform_Crew_Transfer.jpg/1280px-Oil_Platform_Crew_Transfer.jpg',
+    'c_risers': W + '0/0f/Risers_going_below_a_offshore_oil_platform.jpg/1280px-Risers_going_below_a_offshore_oil_platform.jpg',
+    'c_soud': W + 'b/b5/Shower_of_sparks_110524-N-TC501-018.jpg/1280px-Shower_of_sparks_110524-N-TC501-018.jpg',
+}
+
 # Bandeau photo des pages (chemin sans /en/) : id de la photo
 PAGES = {
     'mecanique/': 'turbine', 'genie-civil/': 'chantier6', 'materiaux/': 'turbine2',
@@ -450,6 +469,17 @@ def main():
         if s2 != s:
             open(f, 'w', encoding='utf-8').write(s2)
             n += 1
+    # planche de toutes les photos, avec leurs crédits
+    cells = ''.join(f'<figure><img src="{e(p[0])}" alt="{e(p[4])}" loading="lazy" referrerpolicy="no-referrer"><figcaption><b>{k}</b> · <a href="{e(p[1])}">{e(p[4])}</a><br>{e(p[2])}, {e(p[3])}</figcaption></figure>' for k, p in PHOTOS.items())
+    cells += ''.join(f'<figure><img src="{e(u)}" alt="" referrerpolicy="no-referrer"><figcaption><b>{k}</b></figcaption></figure>' for k, u in CANDIDATS.items())
+    os.makedirs('public/credits-photos', exist_ok=True)
+    open('public/credits-photos/index.html', 'w', encoding='utf-8').write(
+        '<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">'
+        '<title>Crédits photos · Core &amp; Nexus</title><link rel="icon" href="/logo.png"><style>'
+        '@font-face{font-family:Fredoka;src:url(/fonts/Fredoka-500.ttf) format("truetype")}body{margin:0;background:#EEF1F3;color:#111418;font:500 15px/1.4 Fredoka,system-ui,sans-serif;padding:24px}'
+        'h1{margin:0 0 6px}main{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:18px}figure{margin:0;background:#fff;border:2px solid #111418;border-radius:14px;overflow:hidden}'
+        'img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}figcaption{padding:8px 10px;font-size:13px}a{color:inherit}</style></head><body>'
+        '<h1>Crédits photos</h1><p>Toutes les photos du site viennent de Wikimedia Commons, sous licence libre. <a href="/">Retour au site</a></p><main>' + cells + '</main></body></html>')
     print(f'vivant : {n} fichiers mis à jour (version {v})')
 
 
