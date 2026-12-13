@@ -7,9 +7,9 @@
 Site : https://core-nexus-tkzi.onrender.com · Dépôt : foutchen/core-nexus-site · Hébergement : Render (site statique).
 
 ## 13/12/2026 à 21 h 00 · Série R+2 : épisodes 2 à 13 rédigés (à paraître), classeur Excel, images des posts
-- **Commit :** (voir l'entrée suivante du journal)
+- **Commit :** 2db8840
 - **Pourquoi :** suite de la série demandée par Thierry : tous les épisodes prêts d'avance, un par semaine.
-- **Ce qui change :** aucune page en ligne ne change. Ajouts dans a-paraitre/serie-r-plus-2/ (hors du site) : episodes/ep02.py à ep13.py, assets/calculs/r-plus-2-calculs.xlsx (formules actives, vérifié contre les scripts de calcul), posts/epNN.png (images des posts WhatsApp), calendrier.json et README.md (procédure et calendrier pour la routine du samedi), classeur_build.py et posts_images.py.
+- **Ce qui change :** aucune page en ligne ne change. Les 13 posts WhatsApp (citation, image, texte, lien) sont dans le calendrier Notion, un épisode par semaine du samedi 19/12 au samedi 13/03 (épisodes 3 et 7 le dimanche). Ajouts dans a-paraitre/serie-r-plus-2/ (hors du site) : episodes/ep02.py à ep13.py, assets/calculs/r-plus-2-calculs.xlsx (formules actives, vérifié contre les scripts de calcul), posts/epNN.png (images des posts WhatsApp), calendrier.json et README.md (procédure et calendrier pour la routine du samedi), classeur_build.py et posts_images.py.
 - **Rien n'a été supprimé.**
 
 ## 13/12/2026 à 20 h 30 · Série « Concevoir un R+2 à Pointe-Noire » : sommaire et épisode 1
