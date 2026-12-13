@@ -1,5 +1,5 @@
 import os, re, html, shutil, cairosvg
-BASE = "https://core-nexus.onrender.com"
+BASE = "https://core-nexus-tkzi.onrender.com"
 OUT = "public"
 shutil.rmtree(OUT, ignore_errors=True); os.makedirs(OUT)
 INK, BG, SEC, ACC, G1, G2 = "#111418", "#EEF1F3", "#45505B", "#8A6200", "#E2E7EB", "#D3DAE0"
