@@ -6,6 +6,11 @@
 
 Site : https://core-nexus-tkzi.onrender.com · Dépôt : foutchen/core-nexus-site · Hébergement : Render (site statique).
 
+## 13/12/2026 · Mécanique : rubrique « L'impression 3D »
+- Nouvelle section sur /mecanique/ (FR et EN) : concept « L'impression 3D : fabriquer couche par couche » (procédés, avantages, anisotropie et fatigue) et étude de cas « La buse de carburant du moteur LEAP » (GE : 20 pièces → 1, -25 % de masse).
+- Trois croquis animés, cinq photos réelles (Wikimedia Commons, licences libres, crédits sous chaque photo), deux vidéos (ASME, GE Aviation), encadré de liens vers les projets de l'atelier qui utilisent des pièces imprimées (E1, M1, M3, M4).
+- Générateur idempotent : outils/impression3d.py (sources GE Reports, Fortune, ISO/ASTM 52900).
+
 ## 13/12/2026 · Nouvelle rubrique « L'atelier » : projets pratiques Arduino et ESP32
 - **Ce qui a changé :**
   - **Page /atelier/** : sommaire des 8 projets, en deux parties séparées mais reliées (électronique E1 à E4, mécanique M1 à M4), tableau « Ce qui relie les deux parties », parcours conseillé, rappel de sécurité.
