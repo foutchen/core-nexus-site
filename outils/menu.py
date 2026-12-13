@@ -182,7 +182,9 @@ html.cnm-lock{overflow:hidden}
 open('public/menu.js', 'w', encoding='utf-8').write(JS.replace('__DATA__', json.dumps(DATA, ensure_ascii=False)))
 open('public/menu.css', 'w', encoding='utf-8').write(CSS)
 
-SNIP = '<!--MENU--><link rel="stylesheet" href="/menu.css"><script>document.documentElement.classList.add(\'cnm\')</script><script src="/menu.js" defer></script><!--/MENU-->'
+import hashlib
+V = hashlib.sha1((open('public/menu.js', encoding='utf-8').read() + CSS).encode()).hexdigest()[:8]  # nouvelle version = nouvelle adresse, pas d'ancienne copie en cache
+SNIP = f'<!--MENU--><link rel="stylesheet" href="/menu.css?v={V}"><script>document.documentElement.classList.add(\'cnm\')</script><script src="/menu.js?v={V}" defer></script><!--/MENU-->'
 n = 0
 for f in glob.glob('public/**/index.html', recursive=True) + ['home_tpl.html']:
     s = open(f, encoding='utf-8').read()
