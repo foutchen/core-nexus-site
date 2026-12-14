@@ -6,7 +6,7 @@
 
 Site : https://core-nexus-tkzi.onrender.com · Dépôt : foutchen/core-nexus-site · Hébergement : Render (site statique).
 
-## 14/12/2026, 6 h 35 · Chaîne WhatsApp « Engineering Core & Nexus »
+## 14/12/2026, 6 h 28 · Chaîne WhatsApp « Engineering Core & Nexus »
 - Lien de la chaîne ajouté : bouton « Suivre la chaîne WhatsApp » à côté de « Rejoindre le groupe » sur l'accueil (FR, EN, home_tpl.html), avec une phrase qui explique la différence groupe/chaîne.
 - Menu (outils/menu.py) : bouton « Chaîne » sur ordinateur (masqué entre 980 et 1119 px faute de place), deux gros boutons chaîne et groupe en bas du menu mobile, et une petite carte animée « Nouveau : la chaîne WhatsApp » en bas de page, qui revient au plus une fois par semaine si on la ferme.
 - Demande de Thierry du 14/12.
