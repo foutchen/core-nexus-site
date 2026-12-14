@@ -8,42 +8,43 @@ SITE = 'https://core-nexus-tkzi.onrender.com'
 V = __import__('hashlib').sha1(open('public/formules.js', 'rb').read() + open('public/formules.css', 'rb').read()).hexdigest()[:8]
 ASSETS = f'<link rel="stylesheet" href="/formules.css?v={V}"><script src="/formules.js?v={V}" defer></script>'
 
-LISTE = [('ohm', "Loi d'Ohm", "Ohm's law"), ('traction', 'Contrainte (Hooke)', "Stress (Hooke)"), ('fleche', "Flèche d'une poutre", 'Beam deflection'),
-         ('euler', 'Flambement (Euler)', 'Buckling (Euler)'), ('debit', 'Débit et Bernoulli', 'Flow and Bernoulli'),
-         ('pompe', "Puissance d'une pompe", 'Pump power'), ('paroi', 'Chaleur à travers une paroi', 'Heat through a wall'),
-         ('moment', 'Moment et couple de serrage', 'Moment and torque')]
+LISTE = [('meca', 'Mécanique', 'Mechanics'), ('auto', 'Automatique', 'Control engineering'), ('autom', 'Automatisme', 'Automation'),
+         ('elec', 'Électricité', 'Electrical'), ('electronique', 'Électronique', 'Electronics'), ('thermique', 'Thermique', 'Heat transfer'), ('energie', 'Énergie', 'Energy'),
+         ('thermo', 'Thermodynamique', 'Thermodynamics'), ('rdm', 'Résistance des matériaux', 'Strength of materials'),
+         ('fluides', 'Mécanique des fluides', 'Fluid mechanics'), ('info', 'Informatique', 'Computing')]
+N = 17
 
 TX = {
  'fr': dict(lang='fr', loc='fr_FR', url='/formules/', home='/', titre="Les formules d'ingénierie, animées",
-            desc="Huit formules d'ingénierie à manipuler : loi d'Ohm, contrainte, flèche, flambement, Bernoulli, pompe, chaleur, couple. Bougez les curseurs, le schéma réagit.",
+            desc="17 formules d'ingénierie à manipuler, de la mécanique à l'informatique : engrenages, réponse d'un système, logique à contacts, triphasé, LED, éolienne, gaz parfaits, Reynolds, flambement… Bougez les curseurs, le schéma réagit.",
             kick='Formules animées · Tous les pôles', q='Bougez les curseurs, regardez la formule travailler',
-            lede="Chaque formule est posée comme au bureau d'études : le schéma, la formule encadrée, les valeurs de départ. Changez une valeur et le schéma, le calcul et le verdict se mettent à jour. Les valeurs sont réalistes (profilés IPE, tubes, pompes), les déformations sont exagérées pour être visibles.",
+            lede="Chaque formule est posée comme au bureau d'études : le schéma, la formule encadrée, les valeurs de départ. Changez une valeur et le schéma, le calcul et le verdict se mettent à jour. Elles sont rangées par domaine : choisissez le vôtre dans la barre de filtres. Les valeurs sont réalistes (profilés IPE, tubes, pompes, LED, moteurs), les déformations sont exagérées pour être visibles.",
             lire='Comment lire', lire_l=["Les <b>curseurs</b> changent les données. Le résultat en gras est recalculé à chaque mouvement.",
                                          "Les <b>flèches jaune moutarde</b> sont les efforts ou les flux ; le <b>bordeaux</b> signale un dépassement (plastification, flambement, flèche trop grande).",
                                          "Le bouton <b>❚❚</b> en haut à droite du schéma met l'animation en pause.",
                                          "Ces calculs sont pédagogiques : un vrai dimensionnement suit les normes (Eurocodes, BAEL, NF EN) et prend des coefficients de sécurité."],
             fin="Une formule à ajouter ? Proposez-la dans le groupe WhatsApp.", b1='Les concepts clés', b2='Rejoindre le groupe',
             crumb='Formules animées', foot='Accueil', cpt='/concepts/',
-            hk='Formules animées', hh="Les formules,<br>en mouvement.", hp="Huit formules d'ingénierie à manipuler : bougez un curseur, le schéma et le calcul réagissent. Essayez ici la flèche d'une poutre.",
-            hb="Voir les 8 formules animées", box_k='Formule animée', box_h='Manipulez la formule', box_a='Toutes les formules animées'),
+            hk='Formules animées', hh="Les formules,<br>en mouvement.", hp="17 formules d'ingénierie, rangées par domaine (mécanique, automatique, automatisme, électricité, électronique, thermique, énergie, thermodynamique, RDM, mécanique des fluides, informatique). Bougez un curseur, le schéma et le calcul réagissent. Essayez ici la flèche d'une poutre.",
+            hb="Voir les 17 formules animées", box_k='Formule animée', box_h='Manipulez la formule', box_a='Toutes les formules animées'),
  'en': dict(lang='en', loc='en_GB', url='/en/formules/', home='/en/', titre='Engineering formulas, animated',
-            desc="Eight engineering formulas to play with: Ohm's law, stress, deflection, buckling, Bernoulli, pump, heat, torque. Move the sliders, the drawing responds.",
+            desc="17 engineering formulas to play with, from mechanics to computing: gears, step response, ladder logic, three-phase, LEDs, wind turbines, ideal gas, Reynolds, buckling… Move the sliders, the drawing responds.",
             kick='Animated formulas · All divisions', q='Move the sliders, watch the formula at work',
-            lede="Each formula is laid out as in a design office: the drawing, the boxed formula, starting values. Change a value and the drawing, the calculation and the verdict update. Values are realistic (IPE sections, tubes, pumps); deformations are exaggerated so you can see them.",
+            lede="Each formula is laid out as in a design office: the drawing, the boxed formula, starting values. Change a value and the drawing, the calculation and the verdict update. They are grouped by field: pick yours in the filter bar. Values are realistic (IPE sections, tubes, pumps, LEDs, motors); deformations are exaggerated so you can see them.",
             lire='How to read', lire_l=["The <b>sliders</b> change the inputs. The bold result is recalculated as you move.",
                                         "<b>Mustard arrows</b> are forces or flows; <b>burgundy</b> flags a limit exceeded (yielding, buckling, excessive deflection).",
                                         "The <b>❚❚</b> button at the top right of the drawing pauses the animation.",
                                         "These calculations are for learning: real design follows the codes (Eurocodes, EN standards) and uses safety factors."],
             fin="A formula to add? Suggest it in the WhatsApp group.", b1='Key concepts', b2='Join the group',
             crumb='Animated formulas', foot='Home', cpt='/en/concepts/',
-            hk='Animated formulas', hh="Formulas,<br>in motion.", hp="Eight engineering formulas to play with: move a slider, the drawing and the calculation respond. Try a beam deflection here.",
-            hb="See all 8 animated formulas", box_k='Animated formula', box_h='Play with the formula', box_a='All animated formulas'),
+            hk='Animated formulas', hh="Formulas,<br>in motion.", hp="17 engineering formulas grouped by field (mechanics, control, automation, electrical, electronics, heat, energy, thermodynamics, strength of materials, fluids, computing). Move a slider, the drawing and the calculation respond. Try a beam deflection here.",
+            hb="See all 17 animated formulas", box_k='Animated formula', box_h='Play with the formula', box_a='All animated formulas'),
 }
 
 
 def page(L):
     t = TX[L]
-    idx = ''.join(f'<a href="#{k}">{fr if L == "fr" else en}</a>' for k, fr, en in LISTE)
+    idx = ''.join(f'<a href="#d-{k}">{fr if L == "fr" else en}</a>' for k, fr, en in LISTE)
     alt_fr, alt_en = SITE + TX['fr']['url'], SITE + TX['en']['url']
     lire = ''.join(f'<li>{x}</li>' for x in t['lire_l'])
     return f'''<!DOCTYPE html><html lang="{t['lang']}"><head><meta charset="utf-8"><title>{t['titre']} · Core &amp; Nexus</title>
@@ -74,7 +75,7 @@ def page(L):
 
 def bloc_accueil(L):
     t = TX[L]
-    chips = ''.join(f'<a href="{t["url"]}#{k}">{x[0] if L == "fr" else x[1]}</a>' for k, *x in LISTE)
+    chips = ''.join(f'<a href="{t["url"]}#d-{k}">{x[0] if L == "fr" else x[1]}</a>' for k, *x in LISTE)
     return (f'<!--FORMULES--><section class="blk" id="formules" style="border-top:2px solid var(--ink)">{ASSETS}'
             f'<div class="wrap"><div class="head rv"><div><p class="kick">{t["hk"]}</p><h2>{t["hh"]}</h2></div><p>{t["hp"]}</p></div>'
             f'<div class="fx" data-f="fleche" data-court></div><nav class="fx-idx" style="margin-bottom:22px">{chips}</nav>'

@@ -6,6 +6,11 @@
 
 Site : https://core-nexus-tkzi.onrender.com · Dépôt : foutchen/core-nexus-site · Hébergement : Render (site statique).
 
+## 14/12/2026, 6 h 15 · Formules animées : 17 formules rangées par domaine
+- 9 formules ajoutées : engrenages (mécanique), réponse d'un système du premier ordre (automatique), logique à contacts ET/OU (automatisme), puissance triphasée (électricité), résistance d'une LED (électronique), puissance d'une éolienne (énergie), gaz parfaits (thermodynamique), nombre de Reynolds (mécanique des fluides), temps de transfert d'un fichier (informatique).
+- Page /formules/ rangée par domaine (11 domaines) avec une barre de filtres ; liens directs /formules/#d-<domaine> depuis l'accueil.
+- Demande de Thierry du 14/12.
+
 ## 14/12/2026, 5 h 45 · Impression 3D : actualités et salons
 - Nouvelle page /mecanique/impression-3d-actualites/ (FR et EN) : à la une Formnext 2026 (38 477 visiteurs, 765 exposants), 4 actualités expliquées (quais de gare imprimés JR West, Snapmaker U1, tuiles en tungstène pour la fusion, injecteur imprimé pour turbines à hydrogène), calendrier de 10 salons jusqu'à Formnext 2027 (26 au 29 octobre), conseils de visite. Chaque info a sa source.
 - Visible depuis : bouton dans la rubrique #p20 de /mecanique/, ligne sur la carte du pôle 01 de l'accueil, menu (Pôles, Mécanique et structures).
