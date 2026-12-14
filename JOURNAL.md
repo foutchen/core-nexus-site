@@ -6,7 +6,7 @@
 
 Site : https://core-nexus-tkzi.onrender.com · Dépôt : foutchen/core-nexus-site · Hébergement : Render (site statique).
 
-## 14/12/2026, 6 h 15 · Formules animées : 17 formules rangées par domaine
+## 14/12/2026, 6 h 00 · Formules animées : 17 formules rangées par domaine
 - 9 formules ajoutées : engrenages (mécanique), réponse d'un système du premier ordre (automatique), logique à contacts ET/OU (automatisme), puissance triphasée (électricité), résistance d'une LED (électronique), puissance d'une éolienne (énergie), gaz parfaits (thermodynamique), nombre de Reynolds (mécanique des fluides), temps de transfert d'un fichier (informatique).
 - Page /formules/ rangée par domaine (11 domaines) avec une barre de filtres ; liens directs /formules/#d-<domaine> depuis l'accueil.
 - Demande de Thierry du 14/12.
