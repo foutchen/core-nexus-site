@@ -1,4 +1,4 @@
-/* Série « Concevoir un R+2 à Pointe-Noire » : compléments au style des fiches (concepts.css) */
+/* Série « Concevoir un R+2 » : compléments au style des fiches (concepts.css) */
 .tbl{overflow-x:auto;margin:18px 0;border:2px solid var(--ink);border-radius:16px;background:#fff}
 .tbl table{border-collapse:collapse;width:100%;min-width:560px;font-size:15.5px}
 .tbl th,.tbl td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}

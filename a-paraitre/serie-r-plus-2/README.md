@@ -1,4 +1,4 @@
-# Série « Concevoir un R+2 à Pointe-Noire » : épisodes à paraître
+# Série « Concevoir un R+2 » : épisodes à paraître
 
 13 épisodes, un par semaine. L'épisode 1 et le sommaire (/serie-r-plus-2/) sont en ligne ; les épisodes 2 à 13 sont rédigés et testés, et attendent ici.
 

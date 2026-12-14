@@ -3,7 +3,7 @@ EP = dict(
 num=1, slug='01-le-projet-et-la-parcelle', pole=7,
 titre="Le projet et la parcelle",
 question="Que peut-on construire sur une parcelle de 500 m² en ville ?",
-chapo="Premier épisode de la série : un propriétaire de Pointe-Noire veut un petit immeuble de trois logements. Avant de dessiner une seule pièce, l'architecte lit la parcelle, les règles de la ville et le programme.",
+chapo="Premier épisode de la série : un propriétaire veut un petit immeuble de trois logements. Avant de dessiner une seule pièce, l'architecte lit la parcelle, les règles de la ville et le programme.",
 hero_svg='''<svg viewBox="0 0 480 360" role="img" aria-label="Une parcelle de 20 par 25 mètres vue du dessus, avec la rue au sud, le bâtiment en retrait de 6 mètres et les reculs de 2 mètres sur les côtés"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk"/></marker></defs>
 <rect x="110" y="20" width="200" height="250" class="ln" fill="#fff"/>
 <rect x="133" y="113" width="154" height="83" class="bx"/>
@@ -20,7 +20,7 @@ hero_svg='''<svg viewBox="0 0 480 360" role="img" aria-label="Une parcelle de 20
 </svg>''',
 sections=[
 dict(id='programme', toc='Le programme', titre='Le programme : ce que veut le propriétaire', html='''<div class="col def">
-<p>Tout projet commence par un <b>programme</b> : la liste de ce que le maître d'ouvrage (le client) attend. Ici, un propriétaire de Pointe-Noire veut construire un petit <b>immeuble de rapport</b> : trois appartements à louer, un par niveau, sur une parcelle qu'il possède en ville.</p>
+<p>Tout projet commence par un <b>programme</b> : la liste de ce que le maître d'ouvrage (le client) attend. Ici, un propriétaire veut construire un petit <b>immeuble de rapport</b> : trois appartements à louer, un par niveau, sur une parcelle qu'il possède en ville.</p>
 <ul class="lst">
 <li><b>Trois logements F3</b> : un séjour, une cuisine, deux chambres, une salle de bains, une salle d'eau, une buanderie, environ 100 m² chacun.</li>
 <li><b>Un escalier commun</b> pour desservir les étages, sans ascenseur (bâtiment bas).</li>
@@ -32,12 +32,12 @@ dict(id='programme', toc='Le programme', titre='Le programme : ce que veut le pr
 <div class="img"><span>L'image à retenir</span><p>Le programme, c'est la commande. Le terrain et les règles de la ville disent ensuite ce qu'il est possible de faire de cette commande.</p></div>
 </div>'''),
 dict(id='parcelle', toc='La parcelle', titre='La parcelle : 20 × 25 m en ville', html='''<div class="col">
-<p>Les parcelles urbaines vendues à Pointe-Noire font souvent 400 à 600 m², et l'on rencontre fréquemment le format « 20 sur 25 » (500 m²), d'après les annonces publiques. Nous prenons donc une parcelle de <b>20 m de façade sur 25 m de profondeur</b>, plate, desservie par une rue au <b>sud</b>.</p>
+<p>Les parcelles urbaines vendues en ville font souvent 400 à 600 m², et l'on rencontre fréquemment le format « 20 sur 25 » (500 m²), d'après les annonces publiques. Nous prenons donc une parcelle de <b>20 m de façade sur 25 m de profondeur</b>, plate, desservie par une rue au <b>sud</b>.</p>
 <p>Avant tout dessin, l'architecte relève ce que la parcelle impose :</p>
 <ol class="meth">
 <li><b>Les accès</b><p>Une parcelle à bâtir doit être desservie par une voie qui permet l'intervention des secours (loi congolaise n° 6-2019, article 4).</p></li>
 <li><b>Les réseaux</b><p>Un logement doit avoir l'eau potable et l'électricité, et un assainissement qui évite de rejeter les eaux usées en surface (article 5). On repère donc le compteur d'eau, la ligne électrique et l'existence ou non d'un égout.</p></li>
-<li><b>Le sol</b><p>À Pointe-Noire, de nombreux terrains sont sableux. La nature exacte du sol, sa portance et la présence d'eau ne se devinent pas : il faut une étude géotechnique. Elle conditionne les fondations (épisode 9).</p></li>
+<li><b>Le sol</b><p>En ville, de nombreux terrains sont sableux. La nature exacte du sol, sa portance et la présence d'eau ne se devinent pas : il faut une étude géotechnique. Elle conditionne les fondations (épisode 9).</p></li>
 <li><b>Le soleil et le vent</b><p>Le vent dominant vient du sud-sud-ouest et le soleil passe au nord une partie de l'année, car la ville est dans l'hémisphère sud, près de l'équateur. Ces deux données orientent tout le projet (épisode 2).</p></li>
 <li><b>Le voisinage</b><p>Hauteur des maisons voisines, vues, bruit de la rue, arbres à garder : ils guident l'implantation et la place des fenêtres.</p></li>
 </ol>
@@ -96,17 +96,17 @@ liens=[("Concept clé : la ventilation naturelle", "/concepts/ventilation-nature
 fichiers=['plans/A01-plan-de-masse.svg', 'plans/A01-plan-de-masse.pdf'],
 post=dict(citation="Le plan est le générateur. Sans plan, il y a désordre, arbitraire.", auteur="Le Corbusier", qualite="architecte",
           source="Vers une architecture, Paris, Crès, 1923, chapitre « Trois rappels à MM. les architectes : le plan »", url_source=None, traduit=False, langue="français",
-          texte="🏗️ *Nouvelle série · Concevoir un R+2 à Pointe-Noire* (épisode 1 sur 13)\n\nUn propriétaire veut 3 appartements sur une parcelle de 20 × 25 m. Avant de dessiner une pièce, que doit regarder l'architecte ?\n\n✅ le programme\n✅ les règles de la ville (reculs de 4 m et 2 m, loi n° 6-2019)\n✅ le soleil, le vent, le sol et les réseaux\n\nChaque semaine, un épisode : architecture, structure béton armé (BAEL et Eurocode 2), plomberie, clim, électricité.\n\n👉 https://core-nexus-tkzi.onrender.com/serie-r-plus-2/01-le-projet-et-la-parcelle/"),
+          texte="🏗️ *Nouvelle série · Concevoir un R+2* (épisode 1 sur 13)\n\nUn propriétaire veut 3 appartements sur une parcelle de 20 × 25 m. Avant de dessiner une pièce, que doit regarder l'architecte ?\n\n✅ le programme\n✅ les règles de la ville (reculs de 4 m et 2 m, loi n° 6-2019)\n✅ le soleil, le vent, le sol et les réseaux\n\nChaque semaine, un épisode : architecture, structure béton armé (BAEL et Eurocode 2), plomberie, clim, électricité.\n\n👉 https://core-nexus-tkzi.onrender.com/serie-r-plus-2/01-le-projet-et-la-parcelle/"),
 )
 
 EP['en'] = dict(
 titre="The project and the plot",
 question="What can be built on a 500 m² urban plot?",
-chapo="First episode of the series: a landowner in Pointe-Noire wants a small building with three flats. Before drawing a single room, the architect reads the plot, the town's rules and the brief.",
+chapo="First episode of the series: a landowner wants a small building with three flats. Before drawing a single room, the architect reads the plot, the town's rules and the brief.",
 hero_svg=EP['hero_svg'].replace("Une parcelle de 20 par 25 mètres vue du dessus, avec la rue au sud, le bâtiment en retrait de 6 mètres et les reculs de 2 mètres sur les côtés", "A 20 by 25 metre plot seen from above, with the street to the south, the building set back 6 metres and 2 metre side setbacks").replace('>la rue, au sud<', '>the street, to the south<').replace('>3 logements<', '>3 flats<').replace('>recul 6 m<', '>setback 6 m<').replace('>(4 m minimum)<', '>(4 m minimum)<').replace('>vent SSO<', '>SSW wind<').replace('>R+2<', '>G+2<'),
 sections=[
 dict(id='programme', toc='The brief', titre='The brief: what the owner wants', html='''<div class="col def">
-<p>Every project starts with a <b>brief</b> (in French, the <i>programme</i>): the list of what the client expects. Here, a landowner in Pointe-Noire wants to build a small <b>rental building</b>: three flats to let, one per level, on a plot he owns in town.</p>
+<p>Every project starts with a <b>brief</b> (in French, the <i>programme</i>): the list of what the client expects. Here, a landowner wants to build a small <b>rental building</b>: three flats to let, one per level, on a plot he owns in town.</p>
 <ul class="lst">
 <li><b>Three two-bedroom flats</b>: a living room, a kitchen, two bedrooms, a bathroom, a shower room, a laundry room, about 100 m² each.</li>
 <li><b>A shared staircase</b> to serve the upper floors, with no lift (low-rise building).</li>
@@ -118,12 +118,12 @@ dict(id='programme', toc='The brief', titre='The brief: what the owner wants', h
 <div class="img"><span>The picture to remember</span><p>The brief is the order. The plot and the town's rules then say what can actually be done with that order.</p></div>
 </div>'''),
 dict(id='parcelle', toc='The plot', titre='The plot: 20 × 25 m in town', html='''<div class="col">
-<p>Urban plots sold in Pointe-Noire are often 400 to 600 m², and the "20 by 25" format (500 m²) is common, according to public listings. We therefore take a flat plot <b>20 m wide and 25 m deep</b>, served by a street on the <b>south</b> side.</p>
+<p>Urban plots sold in town are often 400 to 600 m², and the "20 by 25" format (500 m²) is common, according to public listings. We therefore take a flat plot <b>20 m wide and 25 m deep</b>, served by a street on the <b>south</b> side.</p>
 <p>Before any drawing, the architect records what the plot imposes:</p>
 <ol class="meth">
 <li><b>Access</b><p>A building plot must be served by a road that allows emergency services to reach it (Congolese Law No. 6-2019, article 4).</p></li>
 <li><b>Utilities</b><p>A dwelling must have drinking water and electricity, and sanitation that avoids discharging waste water at the surface (article 5). So we locate the water meter, the power line and whether there is a sewer.</p></li>
-<li><b>The soil</b><p>In Pointe-Noire, many plots are sandy. The exact soil type, its bearing capacity and the groundwater cannot be guessed: a geotechnical investigation is needed. It governs the foundations (episode 9).</p></li>
+<li><b>The soil</b><p>In town, many plots are sandy. The exact soil type, its bearing capacity and the groundwater cannot be guessed: a geotechnical investigation is needed. It governs the foundations (episode 9).</p></li>
 <li><b>Sun and wind</b><p>The prevailing wind blows from the south-south-west, and the sun passes to the north for part of the year, because the city lies in the southern hemisphere, close to the equator. These two facts shape the whole design (episode 2).</p></li>
 <li><b>The neighbours</b><p>Height of the surrounding houses, overlooking, street noise, trees worth keeping: they guide where the building and its windows go.</p></li>
 </ol>

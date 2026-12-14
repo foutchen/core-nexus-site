@@ -6,6 +6,11 @@
 
 Site : https://core-nexus-tkzi.onrender.com · Dépôt : foutchen/core-nexus-site · Hébergement : Render (site statique).
 
+## 14/12/2026, 5 h 45 · Série R+2 : image sur la carte d'accueil, « Pointe-Noire » retiré
+- Carte « Concevoir un R+2 » de l'accueil (FR et EN) : photo de chantier (armatures d'un poteau, Commons CC BY-SA 4.0) avec le croquis de la série en secours si la photo ne charge pas.
+- « Pointe-Noire » retiré du nom de la série et des textes (accueil, page de la série, épisodes publiés, générateurs). Gardés : actualités (Nguya, Eni), citations de sources, données climatiques des épisodes non publiés.
+- Demande de Thierry du 14/12.
+
 ## 13/12/2026, 23 h 55 · Génie civil : plans cotés de coffrage et ferraillage du R+2
 - Nouvelle page /genie-civil/plans-cotes/ : poutre P1 20 × 40, poteau 25 × 25, semelle isolée S1 150 × 150, plancher 16+4 (bâtiment de la série R+2). Chaque plan : élévation ou vue en plan, coupes, vue 3D écorchée, cotes en cm, hypothèses et calcul BAEL 91 résumés, cartouche.
 - Visible depuis l'accueil (carte du pôle 01), la page du pôle, le menu et un encadré en tête de /genie-civil/ (FR et EN).

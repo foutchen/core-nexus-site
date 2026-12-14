@@ -58,7 +58,7 @@ class S:
 
 # ---------- Lisez-moi
 s = S('Lisez-moi', (150, 10, 10, 10))
-s.title("Classeur de calcul · Série « Concevoir un R+2 à Pointe-Noire » · Core & Nexus",
+s.title("Classeur de calcul · Série « Concevoir un R+2 » · Core & Nexus",
         "Document pédagogique : ne pas utiliser pour construire. Un projet réel est calculé et signé par un ingénieur habilité, avec une étude de sol.")
 for t in [
  "À quoi sert ce classeur : refaire, pas à pas et avec des formules visibles, tous les calculs de la série : descente de charges, poutre P2, poteau B2, semelle et longrine au BAEL 91 révisé 99 et à l'Eurocode 2 (EN 1992-1-1), puis les lots techniques (plomberie, climatisation, électricité).",

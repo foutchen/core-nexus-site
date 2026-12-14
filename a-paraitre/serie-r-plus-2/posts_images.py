@@ -35,7 +35,7 @@ def card(ep):
     grid = ''.join(f'<path d="M{i} 0V1080" stroke="#E2E7EB" stroke-width="1"/>' for i in range(40, 1080, 40)) + ''.join(f'<path d="M0 {i}H1080" stroke="#E2E7EB" stroke-width="1"/>' for i in range(40, 1080, 40))
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080"><style>{css(p["c"], p["ct"])}</style>'
            f'<rect width="1080" height="1080" fill="#EEF1F3"/>{grid}<rect width="1080" height="16" fill="{p["c"]}"/>'
-           f'<text x="80" y="110" style="font-family:\'Fredoka Light\';font-weight:600;font-size:30px;fill:{p["c"]}">Concevoir un R+2 à Pointe-Noire</text>'
+           f'<text x="80" y="110" style="font-family:\'Fredoka Light\';font-weight:600;font-size:30px;fill:{p["c"]}">Concevoir un R+2</text>'
            f'<text x="80" y="155" style="font-family:\'Fredoka Light\';font-weight:500;font-size:26px;fill:#45505B">Épisode {ep["num"]} sur 13 · {p["nom"]}</text>'
            f'{tt}<rect x="{x0-20:.0f}" y="{y0-10:.0f}" width="{vw*s+40:.0f}" height="{vh*s+20:.0f}" rx="22" fill="#fff" stroke="#111418" stroke-width="3"/>'
            f'<g transform="translate({x0:.1f},{y0:.1f}) scale({s:.4f})">{inner}</g>'

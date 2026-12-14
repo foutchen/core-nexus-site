@@ -3,7 +3,7 @@
 
 Quatre planches SVG (élévation, coupe, vue en plan, vue 3D) et une page :
   public/genie-civil/plans-cotes/index.html, plans/<element>.svg
-Bâtiment de la série « Concevoir un R+2 à Pointe-Noire » : trame 3,80 × 4,00 m, poteaux 25 × 25,
+Bâtiment de la série « Concevoir un R+2 » : trame 3,80 × 4,00 m, poteaux 25 × 25,
 poutres 20 × 40, planchers 16+4, semelles isolées. Les sections sont un pré-dimensionnement
 pédagogique (hypothèses écrites sur chaque planche), pas une note de calcul d'exécution.
 Usage : python3 outils/plans_genie_civil.py   (nécessite cadquery) ; puis outils/menu.py et outils/vivant.py
@@ -359,7 +359,7 @@ def page():
 {css}</style></head><body>
 <div class="top"><div class="wrap"><a class="brand" href="/"><img src="/logo.png" alt="">Core &amp; Nexus</a><a class="crumb" href="/genie-civil/">Génie civil et structures</a><a class="join" href="/#rejoindre">Rejoindre le groupe</a></div></div>
 <header class="hero"><div class="wrap"><div><p class="kick">Génie civil et structures · Pôle 01</p><h1>Plans cotés : coffrage et ferraillage</h1><p class="q">Ce que le chef de chantier a sous les yeux</p>
-<p class="lede">Les quatre éléments porteurs du petit immeuble de la série « Concevoir un R+2 à Pointe-Noire », dessinés comme un bureau d'études les livre au chantier : élévation, coupes, vue en plan, vue 3D, et le calcul qui justifie chaque section.</p>
+<p class="lede">Les quatre éléments porteurs du petit immeuble de la série « Concevoir un R+2 », dessinés comme un bureau d'études les livre au chantier : élévation, coupes, vue en plan, vue 3D, et le calcul qui justifie chaque section.</p>
 <div class="idx">{idx}</div></div></div></header>
 <main>
 <section class="blk"><div class="wrap"><div class="col"><h2>Lire un plan de béton armé</h2>
@@ -373,7 +373,7 @@ def page():
 <li>Règles BAEL 91 révisées 99 : calcul du béton armé aux états limites (méthode utilisée dans les notes de calcul de ces plans).</li>
 <li>Eurocode 2 (NF EN 1992-1-1) : le règlement européen qui remplace le BAEL, comparé dans les épisodes 7 à 9 de la série.</li>
 <li>NF EN ISO 3766 : représentation simplifiée des armatures de béton sur les dessins.</li></ul></div>
-<div class="btns"><a class="b i" href="/serie-r-plus-2/">La série R+2 à Pointe-Noire</a><a class="b" href="/genie-civil/">Génie civil et structures</a><a class="b" href="/mecanique/plans-impression-3d/">Plans de pièces à imprimer</a></div></div></section>
+<div class="btns"><a class="b i" href="/serie-r-plus-2/">La série R+2</a><a class="b" href="/genie-civil/">Génie civil et structures</a><a class="b" href="/mecanique/plans-impression-3d/">Plans de pièces à imprimer</a></div></div></section>
 </main>
 <footer><div class="wrap">Core &amp; Nexus · Engineering Community · <a href="/">Accueil</a> · <a href="/genie-civil/">Génie civil</a> · <a href="/serie-r-plus-2/">Série R+2</a></div></footer>
 </body></html>'''

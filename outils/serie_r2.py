@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Série « Concevoir un R+2 à Pointe-Noire » (13 épisodes, un par semaine).
+"""Série « Concevoir un R+2 » (13 épisodes, un par semaine).
 Données : a-paraitre/serie-r-plus-2/episodes/epNN.py (un fichier par épisode) ;
 fichiers à copier (plans PDF/SVG, classeur Excel, figures) : a-paraitre/serie-r-plus-2/assets/.
 Liste des épisodes publiés : a-paraitre/serie-r-plus-2/publies.json  (ex. [1, 2]).
@@ -16,7 +16,7 @@ OUT_EN = OUT.replace('public/', 'public/en/', 1) if OUT.startswith('public/') el
 BASE = "https://core-nexus-tkzi.onrender.com"
 E = lambda s: html.escape(s, quote=True)
 P = {n: dict(n=n, slug=s, nom=nm, c=c, ct=t) for n, s, nm, c, t, d, _ in POLES}
-SERIE = "Concevoir un R+2 à Pointe-Noire"
+SERIE = "Concevoir un R+2"
 
 # n, slug, pôle, titre court, question
 EPISODES = [
@@ -31,7 +31,7 @@ EPISODES = [
  (9, '09-semelles-et-longrines', 1, "Semelles et longrines : BAEL 91 et Eurocode 2", "Comment poser le bâtiment sur le sol ?"),
  (10, '10-livrables-et-outils-structure', 1, "Les livrables et les outils de l'ingénieur structure", "Qu'est-ce qu'une note de calcul, et qui la signe ?"),
  (11, '11-plomberie', 2, "La plomberie du R+2", "Quel diamètre de tuyau pour alimenter trois logements ?"),
- (12, '12-climatisation-et-ventilation', 2, "Climatisation et ventilation", "Quelle puissance de climatiseur pour un séjour à Pointe-Noire ?"),
+ (12, '12-climatisation-et-ventilation', 2, "Climatisation et ventilation", "Quelle puissance de climatiseur pour un séjour en climat tropical ?"),
  (13, '13-electricite-du-batiment', 3, "L'électricité du bâtiment", "Quelle section de câble et quelles protections pour un logement ?"),
 ]
 N = len(EPISODES)
@@ -47,7 +47,7 @@ EN_T = {  # titres et questions en anglais (sommaire et navigation de la version
  9: ("Footings and ground beams: BAEL 91 and Eurocode 2", "How do we set the building on the ground?"),
  10: ("The structural engineer's deliverables and tools", "What is a calculation report, and who signs it?"),
  11: ("Plumbing for the three-storey building", "Which pipe diameter supplies three flats?"),
- 12: ("Air conditioning and ventilation", "How powerful should the air conditioner of a living room in Pointe-Noire be?"),
+ 12: ("Air conditioning and ventilation", "How powerful should the air conditioner of a living room in a tropical climate be?"),
  13: ("The building's electrical installation", "Which cable size and which protective devices for a flat?"),
 }
 POLE_EN = {1: 'Mechanics and structures', 2: 'Energy and processes', 3: 'Electrical and automation', 7: 'Architecture'}
@@ -56,7 +56,7 @@ L = {
             somm='Sommaire', les=f'Les {N} épisodes', avenir='à venir', AVENIR='À venir', crumb='Série R+2 · épisode {n} sur {N}', tag='Croquis Core &amp; Nexus',
             avert="Document pédagogique : les valeurs de l'exemple illustrent une démarche. Un projet réel doit être conçu, calculé et signé par des professionnels habilités, avec une étude de sol.",
             join='Rejoindre le groupe', foot_home='Accueil', foot_serie='La série R+2', foot_poles='Tous les pôles', foot_cpt='Concepts clés', locale='fr_FR'),
- 'en': dict(serie='Designing a three-storey building in Pointe-Noire', ep='episode', sur='of', pole='Division', srcs='Sources', suite='The rest of the series', prev='Previous', next='Next',
+ 'en': dict(serie='Designing a three-storey building', ep='episode', sur='of', pole='Division', srcs='Sources', suite='The rest of the series', prev='Previous', next='Next',
             somm='Contents', les=f'The {N} episodes', avenir='coming soon', AVENIR='Coming soon', crumb='Three-storey series · episode {n} of {N}', tag='Core &amp; Nexus sketch',
             avert="Teaching material: the values of the example illustrate a method. A real project must be designed, calculated and signed by qualified professionals, with a soil investigation.",
             join='Join the group', foot_home='Home', foot_serie='The three-storey series', foot_poles='All divisions', foot_cpt='Key concepts', locale='en_GB'),
@@ -151,7 +151,7 @@ HUB = {
    intro=("Les épisodes d'architecture sont rangés dans le pôle 07 Architecture, ceux de structure dans le pôle 01 Mécanique et structures, "
           "la plomberie et la climatisation dans le pôle 02 Énergie et procédés, l'électricité dans le pôle 03 Électricité et automatisme. Un nouvel épisode chaque semaine."),
    bat="Le bâtiment de la série",
-   batl=["<b>Lieu :</b> une parcelle de 20 × 25 m (500 m²) en ville, à Pointe-Noire, rue au sud.",
+   batl=["<b>Lieu :</b> une parcelle de 20 × 25 m (500 m²) en ville, rue au sud.",
          "<b>Programme :</b> un petit immeuble R+2 de trois logements de type F3 (environ 98 m² habitables chacun), un par niveau, avec un escalier commun.",
          "<b>Structure :</b> ossature en béton armé, trame de 4 travées de 3,80 m sur 2 travées de 4,00 m, poteaux 25 × 25, poutres 20 × 40, planchers à corps creux 16+4, semelles isolées et longrines.",
          "<b>Fil rouge :</b> chaque épisode reprend le même bâtiment, de la parcelle jusqu'au tableau électrique."],
@@ -161,7 +161,7 @@ HUB = {
          "Les règles citées viennent des textes (lois, normes) ou de sources publiques nommées ; ce qui n'a pas pu être vérifié est dit comme tel.",
          "Document pédagogique : un projet réel doit être conçu, calculé et signé par des professionnels habilités."]),
  'en': dict(
-   title=f"Designing a three-storey building in Pointe-Noire · {N}-episode series · Core & Nexus", crumb="Series · A three-storey building",
+   title=f"Designing a three-storey building · {N}-episode series · Core & Nexus", crumb="Series · A three-storey building",
    desc=("A ground-plus-two building with three flats on a 500 m² plot, from the architect's design to the structural calculation "
          "to BAEL 91 and Eurocode 2, then plumbing, air conditioning and electrical work. One episode a week."),
    kick=f"Series · {N} episodes · one a week", q="From the architect's drawings to the engineer's calculations, on a single building.",
@@ -169,7 +169,7 @@ HUB = {
    intro=("The architecture episodes belong to Division 07 Architecture, the structural ones to Division 01 Mechanics and structures, "
           "plumbing and air conditioning to Division 02 Energy and processes, electrical work to Division 03 Electrical and automation. A new episode every week. The episodes are published in French first."),
    bat="The building of the series",
-   batl=["<b>Site:</b> a 20 × 25 m (500 m²) urban plot in Pointe-Noire, Republic of Congo, with the street on the south side.",
+   batl=["<b>Site:</b> a 20 × 25 m (500 m²) urban plot, with the street on the south side.",
          "<b>Brief:</b> a small ground-plus-two building with three two-bedroom flats (about 98 m² of living area each), one per level, with a shared staircase.",
          "<b>Structure:</b> reinforced concrete frame, grid of 4 bays of 3.80 m by 2 bays of 4.00 m, 25 × 25 columns, 20 × 40 beams, 16+4 hollow-block floors, pad footings and ground beams.",
          "<b>Common thread:</b> every episode works on the same building, from the plot to the distribution board."],

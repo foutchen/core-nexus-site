@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Calcul de contrôle, indépendant du classeur Excel : R+2 de Pointe-Noire.
+"""Calcul de contrôle, indépendant du classeur Excel : R+2 de la série.
 BAEL 91 révisé 99 (fascicule 62 titre I section I) et Eurocode 2 (NF EN 1992-1-1).
 Sortie : resultats_structure.json"""
 import math, json
