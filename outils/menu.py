@@ -44,6 +44,7 @@ en_pages = [p.replace('/./', '/') for p in en_pages]
 
 # rubriques à montrer dans le menu en plus des thèmes (lien direct vers une section d'une page)
 EXTRA = {1: [dict(slug='mecanique', u='/mecanique/#p20', fr="Impression 3D", en="3D printing"),
+             dict(slug='mecanique', u='/mecanique/impression-3d-actualites/', fr="Impression 3D : actus et salons", en="3D printing: news and shows"),
              dict(slug='genie-civil', u='/genie-civil/plans-cotes/', fr="Plans cotés de génie civil", en="Civil engineering drawings")]}
 
 poles = []

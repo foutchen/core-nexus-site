@@ -6,6 +6,11 @@
 
 Site : https://core-nexus-tkzi.onrender.com · Dépôt : foutchen/core-nexus-site · Hébergement : Render (site statique).
 
+## 14/12/2026, 7 h 00 · Impression 3D : actualités et salons
+- Nouvelle page /mecanique/impression-3d-actualites/ (FR et EN) : à la une Formnext 2026 (38 477 visiteurs, 765 exposants), 4 actualités expliquées (quais de gare imprimés JR West, Snapmaker U1, tuiles en tungstène pour la fusion, injecteur imprimé pour turbines à hydrogène), calendrier de 10 salons jusqu'à Formnext 2027 (26 au 29 octobre), conseils de visite. Chaque info a sa source.
+- Visible depuis : bouton dans la rubrique #p20 de /mecanique/, ligne sur la carte du pôle 01 de l'accueil, menu (Pôles, Mécanique et structures).
+- Fichiers : outils/actu_impression3d.py (nouveau, données ACTUS et SALONS à mettre à jour), outils/impression3d.py (bouton), outils/menu.py (EXTRA).
+
 ## 14/12/2026, 6 h 30 · Formules animées
 - Nouvelle page /formules/ (et /en/formules/) : 8 formules d'ingénierie interactives (loi d'Ohm, contrainte et loi de Hooke, flèche d'une poutre IPE, flambement d'Euler, débit et Bernoulli, puissance d'une pompe, chaleur à travers une paroi, moment et couple de serrage). Curseurs, schéma animé au style calque, calcul détaillé et verdict.
 - Visible depuis : le menu (entrée « Formules »), un encart sur l'accueil après les concepts clés (flèche d'une poutre en direct), et un encart « Manipulez la formule » dans les fiches contrainte, flambement, coefficient d'échange global et cavitation (FR et EN).
