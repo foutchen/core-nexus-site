@@ -62,8 +62,8 @@ var en=path==='/en/'||path.indexOf('/en/')===0;
 try{var want=localStorage.getItem('cn-lang');var alt=en?(path.slice(3)||'/'):('/en'+path);
  if(want&&want!==(en?'en':'fr')&&(en||D.en.indexOf(alt)>=0)&&!/[?&]lang=/.test(location.search)){location.replace(alt+location.hash);return}}catch(_){}
 var L=en?'en':'fr', P=en?'/en':'';
-var T={fr:{home:'Accueil',poles:'Pôles',allp:'Tous les pôles',cpt:'Concepts clés',allc:'Tous les concepts clés',actu:"L'actu",une:'À la une',week:"L'actu de la semaine",past:'Déjà parus',defi:'Le défi',r2:'Série R+2',atelier:"L'atelier",join:'Rejoindre le groupe',menu:'Menu',close:'Fermer',pole:'Pôle',sw:'English',swl:'Read this page in English'},
-       en:{home:'Home',poles:'Divisions',allp:'All divisions',cpt:'Key concepts',allc:'All key concepts',actu:'News',une:'Featured',week:"This week's news",past:'Past news',defi:'The challenge',r2:'R+2 series',atelier:'Workshop',join:'Join the group',menu:'Menu',close:'Close',pole:'Division',sw:'Français',swl:'Lire cette page en français'}}[L];
+var T={fr:{home:'Accueil',poles:'Pôles',allp:'Tous les pôles',cpt:'Concepts clés',fx:'Formules',allc:'Tous les concepts clés',actu:"L'actu",une:'À la une',week:"L'actu de la semaine",past:'Déjà parus',defi:'Le défi',r2:'Série R+2',atelier:"L'atelier",join:'Rejoindre le groupe',menu:'Menu',close:'Fermer',pole:'Pôle',sw:'English',swl:'Read this page in English'},
+       en:{home:'Home',poles:'Divisions',allp:'All divisions',cpt:'Key concepts',fx:'Formulas',allc:'All key concepts',actu:'News',une:'Featured',week:"This week's news",past:'Past news',defi:'The challenge',r2:'R+2 series',atelier:'Workshop',join:'Join the group',menu:'Menu',close:'Close',pole:'Division',sw:'Français',swl:'Lire cette page en français'}}[L];
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 function has(u){return !en||D.en.indexOf(u)>=0}
 function href(u){ /* u : adresse française, ex. /concepts/flambement/ ; en anglais, on reste en anglais seulement si la page existe */
@@ -79,6 +79,7 @@ var items=[
  {t:T.home,u:'/'},
  {t:T.poles,id:'poles',wide:1,html:'<div class="cnm-grid">'+polesHTML+'</div><p class="cnm-all">'+link('/poles/',T.allp)+'</p>'},
  {t:T.cpt,id:'cpt',wide:1,html:'<div class="cnm-grid">'+cptHTML+'</div><p class="cnm-all">'+link('/concepts/',T.allc)+'</p>'},
+ {t:T.fx,u:'/formules/'},
  {t:T.actu,id:'actu',html:'<div class="cnm-list">'+link('/#une',T.une)+link('/actu/',T.week)+link('/actu/deja-parus/',T.past)+'</div>'},
  {t:T.atelier,u:'/atelier/'},
  {t:T.r2,u:'/serie-r-plus-2/'},
@@ -182,7 +183,7 @@ html.cnm nav.scroll{top:68px!important;z-index:50}
  #cnm.mob-open .cnm-ul::after{content:"";display:block;height:8px}
  #cnm .cnm-nav::after{content:"";display:block}
 }
-@media(min-width:980px) and (max-width:1179px){#cnm .cnm-in{gap:8px}#cnm .cnm-top{padding:10px 7px;font-size:14.5px}#cnm .cnm-join{padding:9px 12px;font-size:14px}#cnm .cnm-brand small{display:none}}
+@media(min-width:980px){#cnm .cnm-top{white-space:nowrap}}@media(min-width:980px) and (max-width:1379px){#cnm .cnm-in{gap:8px}#cnm .cnm-top{padding:10px 7px;font-size:14.5px}#cnm .cnm-join{padding:9px 12px;font-size:14px}#cnm .cnm-brand small{display:none}}
 @media(max-width:420px){#cnm .cnm-brand small{display:none}#cnm .cnm-brand b{font-size:15.5px}}
 html.cnm-lock{overflow:hidden}
 @media print{#cnm{display:none}}

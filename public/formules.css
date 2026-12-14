@@ -1,0 +1,27 @@
+/* Formules animées Core & Nexus (voir /formules.js) */
+.fx{margin:0 0 28px;scroll-margin-top:90px}
+.fx-card{background:#fff;border:2px solid #111418;border-radius:20px;padding:clamp(16px,2.6vw,26px);box-shadow:6px 6px 0 #E9DDBA}
+.fx-h{margin-bottom:14px}.fx-h h3{font:600 clamp(21px,2.4vw,27px)/1.15 Fredoka,system-ui,sans-serif;margin:4px 0 6px;color:#111418}
+.fx-h p{margin:0;color:#45505B;max-width:72ch}
+.fx-k{font:600 12.5px Fredoka,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8A6200}
+.fx-b{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px 24px;align-items:start}
+@media (max-width:820px){.fx-b{grid-template-columns:1fr}}
+.fx-cv{position:relative;border:2px solid #111418;border-radius:14px;overflow:hidden;line-height:0}
+.fx-cv canvas{width:100%;aspect-ratio:560/340;display:block}
+.fx-pl{position:absolute;right:8px;top:8px;width:34px;height:34px;border-radius:50%;border:2px solid #111418;background:#fff;font:600 12px Fredoka,sans-serif;cursor:pointer;line-height:1;color:#111418}
+.fx-eq{border:2.5px solid #111418;border-radius:12px;background:#FBF6E8;padding:12px 16px;font:500 clamp(20px,2.3vw,25px)/1.6 Fredoka,system-ui,sans-serif;text-align:center;margin-bottom:14px;color:#111418}
+.fx-eq b{color:#8A6200;font-weight:600}
+.fq{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.86em;line-height:1.25;margin:0 2px}
+.fq>span:first-child{border-bottom:2px solid currentColor;padding:0 4px 1px}.fq>span:last-child{padding:1px 4px 0}
+.fx-ctl{display:grid;gap:10px;margin-bottom:12px}
+.fx-c{display:grid;gap:3px;font:500 15px Fredoka,system-ui,sans-serif;color:#111418}
+.fx-c output{font-weight:600;color:#8A6200}
+.fx-c input[type=range]{width:100%;accent-color:#8A6200;height:26px}
+.fx-c select{font:500 15px Fredoka,system-ui,sans-serif;padding:7px 10px;border:2px solid #111418;border-radius:10px;background:#fff;color:#111418}
+.fx-out{border-top:2px dashed #C3CBD2;padding-top:10px;font:400 15.5px/1.45 Fredoka,system-ui,sans-serif}
+.fx-out p{margin:0 0 4px}.fx-out b{font-weight:600}
+.fx-out .ok{color:#2A7262;font-weight:600}.fx-out .ko{color:#8B3A4E;font-weight:600}
+.fx-n{margin:14px 0 0;padding:10px 14px;background:#F4EAD0;border-radius:12px;font-size:15.5px}
+.fx-idx{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.fx-idx a{border:2px solid #111418;border-radius:999px;padding:6px 14px;background:#fff;text-decoration:none;font:500 15px Fredoka,sans-serif;color:#111418}
+.fx-idx a:hover{background:#F4EAD0}
