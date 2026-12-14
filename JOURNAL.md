@@ -6,6 +6,12 @@
 
 Site : https://core-nexus-tkzi.onrender.com · Dépôt : foutchen/core-nexus-site · Hébergement : Render (site statique).
 
+## 14/12/2026, 6 h 15 · Formules : 10 par domaine (110) et convertisseur d'unités
+- 93 formules ajoutées dans public/formules-plus.js (cartes à courbe animée : le résultat tracé en fonction de la première donnée, point bordeaux = le calcul en cours). Avec les 17 formules à schéma, chaque domaine en compte 10.
+- Un convertisseur d'unités avec tableau en bas de chaque domaine (20 grandeurs : longueur, pression, énergie, puissance, température, débit, couple, données…).
+- Barre de filtres défilante sur mobile. Textes de la page et de l'accueil mis à jour (110 formules).
+- Demande de Thierry du 14/12.
+
 ## 14/12/2026, 6 h 00 · Formules animées : 17 formules rangées par domaine
 - 9 formules ajoutées : engrenages (mécanique), réponse d'un système du premier ordre (automatique), logique à contacts ET/OU (automatisme), puissance triphasée (électricité), résistance d'une LED (électronique), puissance d'une éolienne (énergie), gaz parfaits (thermodynamique), nombre de Reynolds (mécanique des fluides), temps de transfert d'un fichier (informatique).
 - Page /formules/ rangée par domaine (11 domaines) avec une barre de filtres ; liens directs /formules/#d-<domaine> depuis l'accueil.

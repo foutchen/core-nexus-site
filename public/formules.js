@@ -352,16 +352,57 @@ F.transfert={d:'info',
   c.strokeStyle=INK;c.lineWidth=2.4;c.strokeRect(60,250,440,26);c.fillStyle=GOLD;c.fillRect(63,253,434*f,20);tx(c,Math.round(f*100)+' %',280,263,{s:14,w:600,a:'center'});
   tx(c,EN?'(progress bar sped up)':'(barre accélérée)',280,296,{s:12,c:SEC,a:'center'});tx(c,num(p.d,0)+' Mbit/s',280,96,{s:15,w:600,c:MUS,a:'center'})}};
 
+/* ---------- formules complémentaires (formules-plus.js) : carte à courbe animée ---------- */
+function sci(y){if(!isFinite(y))return '∞';if(y===0)return '0';var a=Math.abs(y);if(a!==0&&(a>=1e7||a<1e-3)){var e=Math.floor(Math.log10(a)),m=y/Math.pow(10,e);return num(m,2)+' × 10<sup>'+e+'</sup>'}
+ return num(y,a>=1000?0:undefined)}
+function sciT(y){return sci(y).replace(/<sup>(-?\d+)<\/sup>/,'^$1')}
+function plus(s){var k0=s.v[0][0];
+ var m={d:s.d,gen:1,t:{fr:s.t[0],en:s.t[1]},eq:s.eq,note:{fr:s.n[0],en:s.n[1]},
+  p:s.v.map(function(a){return {k:a[0],l:{fr:a[1],en:a[2]},u:a[3],min:a[4],max:a[5],st:a[6],v:a[7]}}),
+  calc:function(p){var y=s.f(p),l=[(s.r[0]?s.r[0]+' = ':'')+'<b>'+sci(y)+' '+s.r[1]+'</b>'];if(s.x)try{l=l.concat(s.x(p,y))}catch(e){}return {y:y,lines:l}},
+  draw:function(c,t,p,st){var q=m.p[0],lo=q.min,hi=q.max,lg=lo>0&&hi/lo>=1000,X0=78,X1=530,Y0=44,Y1=282,N=80,xs=[],ys=[],i,pp={};
+   for(var kk in p)pp[kk]=p[kk];
+   for(i=0;i<=N;i++){var u=i/N,x=lg?lo*Math.pow(hi/lo,u):lo+(hi-lo)*u;pp[k0]=x;var y=s.f(pp);xs.push(x);ys.push(isFinite(y)?y:NaN)}
+   var mn=0,mx=0;ys.forEach(function(y){if(y===y){mn=Math.min(mn,y);mx=Math.max(mx,y)}});if(mx===mn)mx=mn+1;var pad=(mx-mn)*.08;mx+=pad;if(mn<0)mn-=pad;
+   function sx(x){return X0+(X1-X0)*(lg?Math.log(x/lo)/Math.log(hi/lo):(x-lo)/(hi-lo))}function sy(y){return Y1-(Y1-Y0)*(y-mn)/(mx-mn)}
+   c.fillStyle=SOFT;c.beginPath();c.moveTo(sx(xs[0]),sy(Math.max(mn,0)));for(i=0;i<=N;i++)if(ys[i]===ys[i])c.lineTo(sx(xs[i]),sy(ys[i]));c.lineTo(sx(xs[N]),sy(Math.max(mn,0)));c.closePath();c.globalAlpha=.7;c.fill();c.globalAlpha=1;
+   arrow(c,X0,Y1+6,X1+18,Y1+6,INK,2);arrow(c,X0,Y1+6,X0,Y0-24,INK,2);if(mn<0)ln(c,[X0,sy(0),X1,sy(0)],SEC,1,[4,4]);
+   c.strokeStyle=GOLD;c.lineWidth=3.4;c.lineJoin='round';c.beginPath();var on=0;for(i=0;i<=N;i++){if(ys[i]!==ys[i]){on=0;continue}var X=sx(xs[i]),Y=sy(ys[i]);if(on)c.lineTo(X,Y);else c.moveTo(X,Y);on=1}c.stroke();
+   tx(c,num(lo,dec(q.st)),X0,Y1+24,{s:12,c:SEC,a:'center'});tx(c,num(hi,dec(q.st)),X1,Y1+24,{s:12,c:SEC,a:'center'});
+   tx(c,T(q.l)+(q.u?' ('+q.u+')':'')+(lg?(EN?' · log scale':' · échelle log'):''),(X0+X1)/2,Y1+40,{s:13,w:600,a:'center'});
+   tx(c,(s.r[0]||'')+' ('+s.r[1]+')',X0+8,Y0-20,{s:13,w:600});tx(c,sciT(mx-pad),X0-8,sy(mx-pad),{s:11,c:SEC,a:'right'});tx(c,sciT(Math.max(mn,0)===0&&mn>=0?0:mn),X0-8,sy(mn<0?mn:0),{s:11,c:SEC,a:'right'});
+   if(!RM){var v=(t/4200)%1,j=Math.min(N,Math.floor(v*N));if(ys[j]===ys[j]){c.fillStyle=INK;c.globalAlpha=.55;c.beginPath();c.arc(sx(xs[j]),sy(ys[j]),4.5,0,7);c.fill();c.globalAlpha=1}}
+   var cy=st.y;if(isFinite(cy)){var cx=sx(Math.min(hi,Math.max(lo,p[k0]))),Y=sy(cy);ln(c,[cx,Y1+6,cx,Y],RED,1.3,[5,4]);ln(c,[X0,Y,cx,Y],RED,1.3,[5,4]);
+    var r=7+(RM?0:Math.sin(t/260)*1.6);c.fillStyle='#fff';c.strokeStyle=RED;c.lineWidth=3;c.beginPath();c.arc(cx,Y,r,0,7);c.fill();c.stroke();
+    tx(c,sciT(cy)+' '+s.r[1],cx>X1-120?cx-14:cx+14,Math.max(Y0,Y-18),{s:14,w:600,c:RED,a:cx>X1-120?'right':'left',bg:'#fff'})}}};
+ return m}
+var PLUS=(window.CNPlus&&window.CNPlus.formules)||[],UN=(window.CNPlus&&window.CNPlus.unites)||{},UD=(window.CNPlus&&window.CNPlus.unitesDomaine)||{};
+PLUS.forEach(function(s){if(!F[s.id])F[s.id]=plus(s)});
+
+/* ---------- convertisseur d'unités ---------- */
+function toBase(g,i,v){if(!g.t)return v*g.u[i][1];return i===0?v+273.15:i===1?v:(v-32)*5/9+273.15}
+function fromBase(g,i,b){if(!g.t)return b/g.u[i][1];return i===0?b-273.15:i===1?b:(b-273.15)*9/5+32}
+function cf(v){var a=Math.abs(v);if(a<1e-12)return '0';if(a>=1e7||a<1e-3)return sci(v);return (+v.toPrecision(5)).toLocaleString(EN?'en-GB':'fr-FR',{maximumFractionDigits:6})}
+function convHTML(gs){return '<div class="fx-conv"><h3>'+(EN?'Unit converter':'Convertisseur d\'unités')+'</h3><p class="fx-cvh">'+(EN?'Pick a quantity, type a value: the table gives it in every unit.':'Choisissez une grandeur, tapez une valeur : le tableau la donne dans toutes les unités usuelles.')+'</p>'+
+ '<div class="fx-cvr"><label class="fx-c"><span>'+(EN?'Quantity':'Grandeur')+'</span><select data-r="g">'+gs.map(function(k){return '<option value="'+k+'">'+T(UN[k])+'</option>'}).join('')+'</select></label>'+
+ '<label class="fx-c"><span>'+(EN?'Value':'Valeur')+'</span><input type="number" data-r="v" value="1" step="any"></label><label class="fx-c"><span>'+(EN?'Unit':'Unité')+'</span><select data-r="u"></select></label></div>'+
+ '<table class="fx-tab"><thead><tr><th>'+(EN?'Unit':'Unité')+'</th><th>'+(EN?'Value':'Valeur')+'</th></tr></thead><tbody></tbody></table></div>'}
+function convInit(el){var sg=el.querySelector('[data-r=g]'),sv=el.querySelector('[data-r=v]'),su=el.querySelector('[data-r=u]'),tb=el.querySelector('tbody');
+ function fill(){var g=UN[sg.value];su.innerHTML=g.u.map(function(u,i){return '<option value="'+i+'">'+u[0]+'</option>'}).join('');sv.value=g.t?20:1;calc()}
+ function calc(){var g=UN[sg.value],i=+su.value,v=parseFloat(String(sv.value).replace(',','.'));if(!isFinite(v)){tb.innerHTML='';return}var b=toBase(g,i,v);
+  tb.innerHTML=g.u.map(function(u,j){return '<tr'+(j===i?' class="on"':'')+'><td>'+u[0]+'</td><td>'+cf(fromBase(g,j,b))+'</td></tr>'}).join('')}
+ sg.addEventListener('change',fill);su.addEventListener('change',calc);sv.addEventListener('input',calc);fill()}
+
 var DOM=[['meca',{fr:'Mécanique',en:'Mechanics'}],['auto',{fr:'Automatique',en:'Control engineering'}],['autom',{fr:'Automatisme',en:'Automation'}],['elec',{fr:'Électricité',en:'Electrical'}],['electronique',{fr:'Électronique',en:'Electronics'}],['thermique',{fr:'Thermique',en:'Heat transfer'}],['energie',{fr:'Énergie',en:'Energy'}],['thermo',{fr:'Thermodynamique',en:'Thermodynamics'}],['rdm',{fr:'Résistance des matériaux',en:'Strength of materials'}],['fluides',{fr:'Mécanique des fluides',en:'Fluid mechanics'}],['info',{fr:'Informatique',en:'Computing'}]];
 var DN={};DOM.forEach(function(x){DN[x[0]]=x[1]});
 /* ---------- construction des cartes ---------- */
-var ORDER=['moment','engrenage','ordre1','logique','ohm','triphase','led','paroi','pompe','eolienne','gaz','traction','fleche','euler','debit','reynolds','transfert'];
+var ORDER=[];DOM.forEach(function(d){Object.keys(F).forEach(function(k){if(F[k].d===d[0]&&!F[k].gen)ORDER.push(k)});PLUS.forEach(function(x){if(x.d===d[0])ORDER.push(x.id)})});
 function build(el){var id=el.getAttribute('data-f'),m=F[id];if(!m||el._fx)return;el._fx=1;
  var p={};m.p.forEach(function(q){p[q.k]=q.v});
  var ctl=m.p.map(function(q,i){if(q.ch)return '<label class="fx-c"><span>'+T(q.l)+'</span><select data-k="'+q.k+'">'+q.ch.map(function(o,j){return '<option value="'+j+'"'+(j===q.v?' selected':'')+'>'+T(o)+'</option>'}).join('')+'</select></label>';
   return '<label class="fx-c"><span>'+T(q.l)+' <output>'+num(q.v,dec(q.st))+'</output> '+q.u+'</span><input type="range" data-k="'+q.k+'" min="'+q.min+'" max="'+q.max+'" step="'+q.st+'" value="'+q.v+'"></label>'}).join('');
  var short=el.hasAttribute('data-court');
- el.innerHTML='<div class="fx-card"><div class="fx-h"><span class="fx-k">'+T(DN[m.d])+'</span><h3>'+T(m.t)+'</h3>'+(short?'':'<p>'+T(m.intro)+'</p>')+'</div>'+
+ el.innerHTML='<div class="fx-card'+(m.gen?' fx-gen':'')+'"><div class="fx-h"><span class="fx-k">'+T(DN[m.d])+'</span><h3>'+T(m.t)+'</h3>'+(short||!m.intro?'':'<p>'+T(m.intro)+'</p>')+'</div>'+
   '<div class="fx-b"><div class="fx-cv"><canvas role="img" aria-label="'+T(m.t)+'"></canvas><button type="button" class="fx-pl" aria-label="Pause">❚❚</button></div><div class="fx-s"><div class="fx-eq">'+m.eq+'</div><div class="fx-ctl">'+ctl+'</div><div class="fx-out" aria-live="polite"></div></div></div>'+
   '<p class="fx-n"><b>'+(EN?'Remember: ':'À retenir : ')+'</b>'+T(m.note)+'</p></div>';
  var cv=el.querySelector('canvas'),c=cv.getContext('2d'),out=el.querySelector('.fx-out'),st={},vis=false,run=!RM,raf=0;
@@ -376,12 +417,12 @@ function build(el){var id=el.getAttribute('data-f'),m=F[id];if(!m||el._fx)return
 function init(){document.querySelectorAll('.fx[data-f]').forEach(build);
  document.querySelectorAll('.fx-all').forEach(function(box){if(box._fx)return;box._fx=1;
   var nav='<nav class="fx-dom"><button type="button" class="on" data-d="">'+(EN?'All':'Toutes')+' ('+ORDER.length+')</button>'+DOM.map(function(d){var n=ORDER.filter(function(k){return F[k].d===d[0]}).length;return n?'<button type="button" data-d="'+d[0]+'">'+T(d[1])+' ('+n+')</button>':''}).join('')+'</nav>';
-  box.innerHTML=nav+DOM.map(function(d){var ks=ORDER.filter(function(k){return F[k].d===d[0]});return ks.length?'<section class="fx-sec" id="d-'+d[0]+'" data-d="'+d[0]+'"><h2 class="fx-sh">'+T(d[1])+'</h2>'+ks.map(function(k){return '<div class="fx" id="'+k+'" data-f="'+k+'"></div>'}).join('')+'</section>':''}).join('');
-  box.querySelectorAll('.fx').forEach(build);
+  box.innerHTML=nav+DOM.map(function(d){var ks=ORDER.filter(function(k){return F[k].d===d[0]});function cell(k){return '<div class="fx" id="'+k+'" data-f="'+k+'"></div>'}var a=ks.filter(function(k){return !F[k].gen}),b=ks.filter(function(k){return F[k].gen}),gs=UD[d[0]]||[];return ks.length?'<section class="fx-sec" id="d-'+d[0]+'" data-d="'+d[0]+'"><h2 class="fx-sh">'+T(d[1])+' <small>'+ks.length+' '+(EN?'formulas':'formules')+'</small></h2>'+a.map(cell).join('')+(b.length?'<div class="fx-grid">'+b.map(cell).join('')+'</div>':'')+(gs.length?convHTML(gs):'')+'</section>':''}).join('');
+  box.querySelectorAll('.fx').forEach(build);box.querySelectorAll('.fx-conv').forEach(convInit);
   box.querySelectorAll('.fx-dom button').forEach(function(b){b.addEventListener('click',function(){var d=b.getAttribute('data-d');box.querySelectorAll('.fx-dom button').forEach(function(x){x.classList.toggle('on',x===b)});
    box.querySelectorAll('.fx-sec').forEach(function(sec){sec.hidden=!!d&&sec.getAttribute('data-d')!==d});window.dispatchEvent(new Event('resize'))})});
   function fromHash(){var h=location.hash.slice(1);if(h.indexOf('d-')===0){var b=box.querySelector('.fx-dom button[data-d="'+h.slice(2)+'"]');if(b){b.click();setTimeout(function(){box.scrollIntoView({block:'start'})},30)}}}
   fromHash();window.addEventListener('hashchange',fromHash)})}
-window.CNFormules={liste:ORDER,data:F,domaines:DOM};
+window.CNFormules={liste:ORDER,data:F,domaines:DOM,unites:UN};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
