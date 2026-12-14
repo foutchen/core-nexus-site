@@ -6,8 +6,8 @@ var en=path==='/en/'||path.indexOf('/en/')===0;
 try{var want=localStorage.getItem('cn-lang');var alt=en?(path.slice(3)||'/'):('/en'+path);
  if(want&&want!==(en?'en':'fr')&&(en||D.en.indexOf(alt)>=0)&&!/[?&]lang=/.test(location.search)){location.replace(alt+location.hash);return}}catch(_){}
 var L=en?'en':'fr', P=en?'/en':'';
-var T={fr:{home:'Accueil',poles:'Pôles',allp:'Tous les pôles',cpt:'Concepts clés',fx:'Formules',allc:'Tous les concepts clés',actu:"L'actu",une:'À la une',week:"L'actu de la semaine",past:'Déjà parus',defi:'Le défi',r2:'Série R+2',atelier:"L'atelier",join:'Rejoindre le groupe',menu:'Menu',close:'Fermer',pole:'Pôle',sw:'English',swl:'Read this page in English'},
-       en:{home:'Home',poles:'Divisions',allp:'All divisions',cpt:'Key concepts',fx:'Formulas',allc:'All key concepts',actu:'News',une:'Featured',week:"This week's news",past:'Past news',defi:'The challenge',r2:'R+2 series',atelier:'Workshop',join:'Join the group',menu:'Menu',close:'Close',pole:'Division',sw:'Français',swl:'Lire cette page en français'}}[L];
+var T={fr:{home:'Accueil',poles:'Pôles',allp:'Tous les pôles',cpt:'Concepts clés',fx:'Formules',allc:'Tous les concepts clés',actu:"L'actu",une:'À la une',week:"L'actu de la semaine",past:'Déjà parus',defi:'Le défi',r2:'Série R+2',atelier:"L'atelier",join:'Rejoindre le groupe',ch:'Suivre la chaîne WhatsApp',chs:'Chaîne',cht:'Nouveau : la chaîne WhatsApp',chp:'Chaque publication Core & Nexus, directement dans WhatsApp. Sans discussion, sans bruit.',chb:'Suivre la chaîne',later:'Plus tard',menu:'Menu',close:'Fermer',pole:'Pôle',sw:'English',swl:'Read this page in English'},
+       en:{home:'Home',poles:'Divisions',allp:'All divisions',cpt:'Key concepts',fx:'Formulas',allc:'All key concepts',actu:'News',une:'Featured',week:"This week's news",past:'Past news',defi:'The challenge',r2:'R+2 series',atelier:'Workshop',join:'Join the group',ch:'Follow the WhatsApp channel',chs:'Channel',cht:'New: the WhatsApp channel',chp:'Every Core & Nexus post, straight into WhatsApp. No chatter, no noise.',chb:'Follow the channel',later:'Later',menu:'Menu',close:'Close',pole:'Division',sw:'Français',swl:'Lire cette page en français'}}[L];
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 function has(u){return !en||D.en.indexOf(u)>=0}
 function href(u){ /* u : adresse française, ex. /concepts/flambement/ ; en anglais, on reste en anglais seulement si la page existe */
@@ -35,12 +35,19 @@ var sw=swOk?'<a class="cnm-lang" href="'+esc(other)+location.hash+'" hreflang="'
 var nav='<ul class="cnm-ul">'+items.map(function(it,i){
   if(it.u)return '<li>'+link(it.u,it.t,'cnm-top')+'</li>';
   return '<li class="cnm-dd'+(it.wide?' wide':'')+'"><button type="button" class="cnm-top" aria-expanded="false" aria-controls="cnm-p'+i+'">'+esc(it.t)+'<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg></button><div class="cnm-panel" id="cnm-p'+i+'">'+it.html+'</div></li>'}).join('')+'</ul>';
+var CH='https://whatsapp.com/channel/0029VbESdPp6hENwFUFRR147';
 var bar=document.createElement('div');bar.id='cnm';bar.setAttribute('role','banner');
 bar.innerHTML='<div class="cnm-in"><a class="cnm-brand" href="'+(en?'/en/':'/')+'"><img src="/logo.png" alt="" width="36" height="36"><span><b>Core &amp; Nexus</b><small>ENGINEERING COMMUNITY</small></span></a>'
- +'<nav class="cnm-nav" id="cnm-nav" aria-label="'+(en?'Main menu':'Menu principal')+'">'+nav+'</nav>'
- +sw+'<a class="cnm-join" href="'+(en&&D.en.indexOf('/en/')>=0?'/en/':'/')+'#rejoindre">'+esc(T.join)+'</a>'
+ +'<nav class="cnm-nav" id="cnm-nav" aria-label="'+(en?'Main menu':'Menu principal')+'">'+nav+'<div class="cnm-mob"><a class="cnm-mch" href="'+CH+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h3l5 4V6L6 10H3z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg>'+esc(T.ch)+'</a><a class="cnm-mjoin" href="'+(en&&D.en.indexOf('/en/')>=0?'/en/':'/')+'#rejoindre">'+esc(T.join)+'</a></div></nav>'
+ +sw+'<a class="cnm-ch" href="'+CH+'" target="_blank" rel="noopener" title="'+esc(T.ch)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h3l5 4V6L6 10H3z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg><span>'+esc(T.chs)+'</span></a><a class="cnm-join" href="'+(en&&D.en.indexOf('/en/')>=0?'/en/':'/')+'#rejoindre">'+esc(T.join)+'</a>'
  +'<button type="button" class="cnm-burger" aria-expanded="false" aria-controls="cnm-nav" aria-label="'+esc(T.menu)+'"><span></span><span></span><span></span></button></div>';
 document.body.insertBefore(bar,document.body.firstChild);
+/* annonce de la chaîne WhatsApp : petite carte animée, une fois tous les 7 jours au plus */
+try{if(!/#rejoindre/.test(location.hash)&&!(Date.now()-(+localStorage.getItem('cn-ch')||0)<6048e5)){setTimeout(function(){var t=document.createElement('aside');t.className='cnm-toast';t.setAttribute('aria-label',T.cht);
+ t.innerHTML='<div class="cnm-tw"><span class="cnm-wave"></span><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 10v4h3l5 4V6L6 10H3z\"/><path d=\"M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12\"/></svg></div><div><p class="cnm-tt">'+esc(T.cht)+'</p><p class="cnm-tp">'+esc(T.chp)+'</p><p class="cnm-ta"><a href="'+CH+'" target="_blank" rel="noopener">'+esc(T.chb)+' →</a><button type="button">'+esc(T.later)+'</button></p></div>';
+ document.body.appendChild(t);requestAnimationFrame(function(){t.classList.add('in')});
+ function bye(){localStorage.setItem('cn-ch',Date.now());t.classList.remove('in');setTimeout(function(){t.remove()},400)}
+ t.querySelector('button').addEventListener('click',bye);t.querySelector('a').addEventListener('click',bye)},3500)}}catch(e){}
 var burger=bar.querySelector('.cnm-burger'),navEl=bar.querySelector('.cnm-nav');
 var dds=[].slice.call(bar.querySelectorAll('.cnm-dd'));
 var desk=window.matchMedia('(min-width: 980px)');

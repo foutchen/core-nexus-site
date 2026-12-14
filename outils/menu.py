@@ -63,8 +63,8 @@ var en=path==='/en/'||path.indexOf('/en/')===0;
 try{var want=localStorage.getItem('cn-lang');var alt=en?(path.slice(3)||'/'):('/en'+path);
  if(want&&want!==(en?'en':'fr')&&(en||D.en.indexOf(alt)>=0)&&!/[?&]lang=/.test(location.search)){location.replace(alt+location.hash);return}}catch(_){}
 var L=en?'en':'fr', P=en?'/en':'';
-var T={fr:{home:'Accueil',poles:'Pôles',allp:'Tous les pôles',cpt:'Concepts clés',fx:'Formules',allc:'Tous les concepts clés',actu:"L'actu",une:'À la une',week:"L'actu de la semaine",past:'Déjà parus',defi:'Le défi',r2:'Série R+2',atelier:"L'atelier",join:'Rejoindre le groupe',menu:'Menu',close:'Fermer',pole:'Pôle',sw:'English',swl:'Read this page in English'},
-       en:{home:'Home',poles:'Divisions',allp:'All divisions',cpt:'Key concepts',fx:'Formulas',allc:'All key concepts',actu:'News',une:'Featured',week:"This week's news",past:'Past news',defi:'The challenge',r2:'R+2 series',atelier:'Workshop',join:'Join the group',menu:'Menu',close:'Close',pole:'Division',sw:'Français',swl:'Lire cette page en français'}}[L];
+var T={fr:{home:'Accueil',poles:'Pôles',allp:'Tous les pôles',cpt:'Concepts clés',fx:'Formules',allc:'Tous les concepts clés',actu:"L'actu",une:'À la une',week:"L'actu de la semaine",past:'Déjà parus',defi:'Le défi',r2:'Série R+2',atelier:"L'atelier",join:'Rejoindre le groupe',ch:'Suivre la chaîne WhatsApp',chs:'Chaîne',cht:'Nouveau : la chaîne WhatsApp',chp:'Chaque publication Core & Nexus, directement dans WhatsApp. Sans discussion, sans bruit.',chb:'Suivre la chaîne',later:'Plus tard',menu:'Menu',close:'Fermer',pole:'Pôle',sw:'English',swl:'Read this page in English'},
+       en:{home:'Home',poles:'Divisions',allp:'All divisions',cpt:'Key concepts',fx:'Formulas',allc:'All key concepts',actu:'News',une:'Featured',week:"This week's news",past:'Past news',defi:'The challenge',r2:'R+2 series',atelier:'Workshop',join:'Join the group',ch:'Follow the WhatsApp channel',chs:'Channel',cht:'New: the WhatsApp channel',chp:'Every Core & Nexus post, straight into WhatsApp. No chatter, no noise.',chb:'Follow the channel',later:'Later',menu:'Menu',close:'Close',pole:'Division',sw:'Français',swl:'Lire cette page en français'}}[L];
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 function has(u){return !en||D.en.indexOf(u)>=0}
 function href(u){ /* u : adresse française, ex. /concepts/flambement/ ; en anglais, on reste en anglais seulement si la page existe */
@@ -92,12 +92,19 @@ var sw=swOk?'<a class="cnm-lang" href="'+esc(other)+location.hash+'" hreflang="'
 var nav='<ul class="cnm-ul">'+items.map(function(it,i){
   if(it.u)return '<li>'+link(it.u,it.t,'cnm-top')+'</li>';
   return '<li class="cnm-dd'+(it.wide?' wide':'')+'"><button type="button" class="cnm-top" aria-expanded="false" aria-controls="cnm-p'+i+'">'+esc(it.t)+'<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg></button><div class="cnm-panel" id="cnm-p'+i+'">'+it.html+'</div></li>'}).join('')+'</ul>';
+var CH='https://whatsapp.com/channel/0029VbESdPp6hENwFUFRR147';
 var bar=document.createElement('div');bar.id='cnm';bar.setAttribute('role','banner');
 bar.innerHTML='<div class="cnm-in"><a class="cnm-brand" href="'+(en?'/en/':'/')+'"><img src="/logo.png" alt="" width="36" height="36"><span><b>Core &amp; Nexus</b><small>ENGINEERING COMMUNITY</small></span></a>'
- +'<nav class="cnm-nav" id="cnm-nav" aria-label="'+(en?'Main menu':'Menu principal')+'">'+nav+'</nav>'
- +sw+'<a class="cnm-join" href="'+(en&&D.en.indexOf('/en/')>=0?'/en/':'/')+'#rejoindre">'+esc(T.join)+'</a>'
+ +'<nav class="cnm-nav" id="cnm-nav" aria-label="'+(en?'Main menu':'Menu principal')+'">'+nav+'<div class="cnm-mob"><a class="cnm-mch" href="'+CH+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h3l5 4V6L6 10H3z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg>'+esc(T.ch)+'</a><a class="cnm-mjoin" href="'+(en&&D.en.indexOf('/en/')>=0?'/en/':'/')+'#rejoindre">'+esc(T.join)+'</a></div></nav>'
+ +sw+'<a class="cnm-ch" href="'+CH+'" target="_blank" rel="noopener" title="'+esc(T.ch)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h3l5 4V6L6 10H3z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg><span>'+esc(T.chs)+'</span></a><a class="cnm-join" href="'+(en&&D.en.indexOf('/en/')>=0?'/en/':'/')+'#rejoindre">'+esc(T.join)+'</a>'
  +'<button type="button" class="cnm-burger" aria-expanded="false" aria-controls="cnm-nav" aria-label="'+esc(T.menu)+'"><span></span><span></span><span></span></button></div>';
 document.body.insertBefore(bar,document.body.firstChild);
+/* annonce de la chaîne WhatsApp : petite carte animée, une fois tous les 7 jours au plus */
+try{if(!/#rejoindre/.test(location.hash)&&!(Date.now()-(+localStorage.getItem('cn-ch')||0)<6048e5)){setTimeout(function(){var t=document.createElement('aside');t.className='cnm-toast';t.setAttribute('aria-label',T.cht);
+ t.innerHTML='<div class="cnm-tw"><span class="cnm-wave"></span><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 10v4h3l5 4V6L6 10H3z\"/><path d=\"M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12\"/></svg></div><div><p class="cnm-tt">'+esc(T.cht)+'</p><p class="cnm-tp">'+esc(T.chp)+'</p><p class="cnm-ta"><a href="'+CH+'" target="_blank" rel="noopener">'+esc(T.chb)+' →</a><button type="button">'+esc(T.later)+'</button></p></div>';
+ document.body.appendChild(t);requestAnimationFrame(function(){t.classList.add('in')});
+ function bye(){localStorage.setItem('cn-ch',Date.now());t.classList.remove('in');setTimeout(function(){t.remove()},400)}
+ t.querySelector('button').addEventListener('click',bye);t.querySelector('a').addEventListener('click',bye)},3500)}}catch(e){}
 var burger=bar.querySelector('.cnm-burger'),navEl=bar.querySelector('.cnm-nav');
 var dds=[].slice.call(bar.querySelectorAll('.cnm-dd'));
 var desk=window.matchMedia('(min-width: 980px)');
@@ -158,6 +165,23 @@ html.cnm nav.scroll{top:68px!important;z-index:50}
 #cnm .cnm-lang{display:inline-flex;border:2px solid #111418;border-radius:999px;overflow:hidden;font-weight:600;font-size:13px;flex:none}
 #cnm .cnm-lang span{padding:5px 9px}#cnm .cnm-lang span.on{background:#111418;color:#fff}
 #cnm .cnm-join{background:#111418;color:#fff;font-weight:600;font-size:15px;padding:10px 16px;border-radius:999px;flex:none}
+#cnm .cnm-ch{display:inline-flex;align-items:center;gap:6px;border:2px solid #8A6200;color:#8A6200;background:#fff;font-weight:600;font-size:14.5px;padding:7px 12px;border-radius:999px;flex:none}
+#cnm .cnm-ch svg,.cnm-mob svg,.cnm-tw svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#cnm .cnm-ch svg path:first-child,.cnm-mob svg path:first-child,.cnm-tw svg path:first-child{fill:currentColor}
+#cnm .cnm-ch:hover{background:#F4EAD0}
+#cnm .cnm-mob{display:none}
+.cnm-toast{position:fixed;left:16px;bottom:16px;z-index:1200;display:flex;gap:14px;align-items:flex-start;max-width:360px;background:#fff;border:2px solid #111418;border-radius:18px;box-shadow:6px 6px 0 #C99A2E;padding:14px 16px;font-family:Fredoka,system-ui,sans-serif;color:#111418;transform:translateY(140%) rotate(-2deg);opacity:0;transition:transform .5s cubic-bezier(.2,1.4,.4,1),opacity .3s}
+.cnm-toast.in{transform:none;opacity:1}
+.cnm-tw{position:relative;flex:none;width:44px;height:44px;border-radius:50%;background:#111418;color:#fff;display:flex;align-items:center;justify-content:center}
+.cnm-tw svg{width:22px;height:22px}
+.cnm-wave{position:absolute;inset:-2px;border-radius:50%;border:2px solid #C99A2E;animation:cnmw 1.8s ease-out infinite}
+@keyframes cnmw{from{transform:scale(1);opacity:1}to{transform:scale(1.7);opacity:0}}
+.cnm-tt{margin:0;font-weight:600;font-size:17px}.cnm-tp{margin:3px 0 8px;font-size:14.5px;color:#45505B;line-height:1.35}
+.cnm-ta{margin:0;display:flex;gap:12px;align-items:center}.cnm-ta a{background:#111418;color:#fff;font-weight:600;font-size:14.5px;padding:7px 14px;border-radius:999px;text-decoration:none}
+.cnm-ta button{border:0;background:none;color:#45505B;font:500 14px Fredoka,sans-serif;cursor:pointer;text-decoration:underline}
+@media(min-width:980px) and (max-width:1119px){#cnm .cnm-ch{display:none}}
+.cnm-lock .cnm-toast{display:none}
+@media (prefers-reduced-motion:reduce){.cnm-toast{transition:none}.cnm-wave{animation:none}}
 #cnm .cnm-burger{display:none;width:44px;height:44px;border:2px solid #111418;border-radius:12px;background:#fff;cursor:pointer;padding:0;flex:none;flex-direction:column;align-items:center;justify-content:center;gap:5px}
 #cnm .cnm-burger span{display:block;width:20px;height:2.5px;border-radius:2px;background:#111418;transition:transform .2s,opacity .2s}
 #cnm.mob-open .cnm-burger span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
@@ -174,6 +198,12 @@ html.cnm nav.scroll{top:68px!important;z-index:50}
 @media(max-width:979px){
  #cnm .cnm-burger{display:inline-flex}
  #cnm .cnm-join{display:none}
+ #cnm .cnm-ch{display:none}
+ #cnm .cnm-mob{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+ #cnm .cnm-mob a{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:17px;padding:13px;border-radius:999px;border:2px solid #111418}
+ #cnm .cnm-mch{background:#F4EAD0;color:#111418}
+ #cnm .cnm-mjoin{background:#111418;color:#fff}
+ .cnm-toast{left:10px;right:10px;bottom:10px;max-width:none}
  #cnm .cnm-nav{display:none;position:absolute;left:0;right:0;top:100%;height:calc(100vh - 68px);height:calc(100dvh - 68px);overflow-y:auto;-webkit-overflow-scrolling:touch;background:#fff;padding:12px max(14px,3vw) 40px;border-bottom:2px solid #111418;z-index:1001}
  #cnm.mob-open .cnm-nav{display:block}
  #cnm .cnm-ul{flex-direction:column;align-items:stretch;gap:4px}
@@ -184,7 +214,7 @@ html.cnm nav.scroll{top:68px!important;z-index:50}
  #cnm.mob-open .cnm-ul::after{content:"";display:block;height:8px}
  #cnm .cnm-nav::after{content:"";display:block}
 }
-@media(min-width:980px){#cnm .cnm-top{white-space:nowrap}}@media(min-width:980px) and (max-width:1379px){#cnm .cnm-in{gap:8px}#cnm .cnm-top{padding:10px 7px;font-size:14.5px}#cnm .cnm-join{padding:9px 12px;font-size:14px}#cnm .cnm-brand small{display:none}}
+@media(min-width:980px){#cnm .cnm-top{white-space:nowrap}}@media(min-width:980px) and (max-width:1379px){#cnm .cnm-ch span{display:none}#cnm .cnm-ch{padding:7px 9px}#cnm .cnm-in{gap:8px}#cnm .cnm-top{padding:10px 7px;font-size:14.5px}#cnm .cnm-join{padding:9px 12px;font-size:14px}#cnm .cnm-brand small{display:none}}
 @media(max-width:420px){#cnm .cnm-brand small{display:none}#cnm .cnm-brand b{font-size:15.5px}}
 html.cnm-lock{overflow:hidden}
 @media print{#cnm{display:none}}

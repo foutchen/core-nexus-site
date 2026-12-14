@@ -347,6 +347,14 @@ section.blk{padding:clamp(64px,9vw,120px) 0}
 .join p{color:#B7C0C9;max-width:34em;margin:18px auto 30px;font-size:19px}
 .join .btn-ink{background:var(--gold);border-color:var(--gold);color:var(--ink);box-shadow:0 6px 0 -2px #EEF1F3}
 .join .btn-ink:hover{box-shadow:0 10px 0 -2px #EEF1F3}
+.join .btns{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.join .btn-ch{display:inline-flex;align-items:center;gap:10px;background:transparent;color:#fff;border:2px solid var(--gold);border-radius:999px;padding:14px 24px;font-weight:600;font-size:18px;text-decoration:none;transition:transform .2s,background .2s}
+.join .btn-ch:hover{transform:translateY(-3px);background:rgba(201,154,46,.15)}
+.join .btn-ch svg{width:22px;height:22px;animation:chp 1.6s ease-in-out infinite}
+@keyframes chp{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+.join .chdiff{font-size:16px;margin:22px auto 0;color:#B7C0C9}
+.join .chdiff b{color:#fff}
+@media (prefers-reduced-motion:reduce){.join .btn-ch svg{animation:none}}
 .join .tiny{font-size:14px;color:#8C97A2;margin:18px 0 0}
 .join .orbit{position:absolute;width:420px;height:420px;border:2px dashed rgba(201,154,46,.35);border-radius:50%;animation:spin 60s linear infinite}
 .join .o1{left:-160px;top:-180px}.join .o2{right:-180px;bottom:-200px;animation-direction:reverse}
@@ -387,7 +395,7 @@ footer{border-top:6px solid transparent;border-image:linear-gradient(90deg,#2F5D
 #une .une-more{margin-top:22px;font-weight:600}#une .une-more a{color:var(--ink)}
 
 </style>
-<!--MENU--><link rel="stylesheet" href="/menu.css?v=89a9a8bb"><script>document.documentElement.classList.add('cnm')</script><script src="/menu.js?v=89a9a8bb" defer></script><!--/MENU--><!--HREFLANG--><link rel="alternate" hreflang="fr" href="https://core-nexus-tkzi.onrender.com/"><link rel="alternate" hreflang="en" href="https://core-nexus-tkzi.onrender.com/en/"><link rel="alternate" hreflang="x-default" href="https://core-nexus-tkzi.onrender.com/"><!--/HREFLANG--><!--VIVANT--><link rel="preconnect" href="https://thumb.wikimedia.org" crossorigin><link rel="stylesheet" href="/vivant.css?v=fa99aacb"><script src="/vivant.js?v=fa99aacb" defer></script><!--/VIVANT--></head>
+<!--MENU--><link rel="stylesheet" href="/menu.css?v=05f7947d"><script>document.documentElement.classList.add('cnm')</script><script src="/menu.js?v=05f7947d" defer></script><!--/MENU--><!--HREFLANG--><link rel="alternate" hreflang="fr" href="https://core-nexus-tkzi.onrender.com/"><link rel="alternate" hreflang="en" href="https://core-nexus-tkzi.onrender.com/en/"><link rel="alternate" hreflang="x-default" href="https://core-nexus-tkzi.onrender.com/"><!--/HREFLANG--><!--VIVANT--><link rel="preconnect" href="https://thumb.wikimedia.org" crossorigin><link rel="stylesheet" href="/vivant.css?v=fa99aacb"><script src="/vivant.js?v=fa99aacb" defer></script><!--/VIVANT--></head>
 <body>
 
 <header class="top" id="top">
@@ -917,7 +925,7 @@ footer{border-top:6px solid transparent;border-image:linear-gradient(90deg,#2F5D
    <p class="kick" style="justify-content:center">Join</p>
    <h2>Come and learn from other disciplines.</h2>
    <p>The Core &amp; Nexus WhatsApp group brings together industry professionals who share, explain and ask each other the right questions (discussions are in French).</p>
-   <a class="btn btn-ink" id="joinbtn" href="https://chat.whatsapp.com/H6y0mu3HgSd5MqufIbWA4s" target="_blank" rel="noopener">Join the WhatsApp group <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+   <div class="btns"><a class="btn btn-ink" id="joinbtn" href="https://chat.whatsapp.com/H6y0mu3HgSd5MqufIbWA4s" target="_blank" rel="noopener">Join the WhatsApp group <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn-ch" href="https://whatsapp.com/channel/0029VbESdPp6hENwFUFRR147" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4h3l5 4V6L6 10H3z" fill="currentColor"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg>Follow the WhatsApp channel</a></div><p class="chdiff"><b>The group</b> to talk and ask questions. <b>The channel</b> to get every post, without the chatter.</p>
    
   </div>
  </div>
