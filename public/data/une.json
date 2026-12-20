@@ -1,118 +1,433 @@
 {
-  "regle": "Fichier unique de la rubrique « À la une ». Chaque semaine : déplacer les cartes de « semaine » vers le début de « deja_parus » (sans le contenu détaillé), écrire 6 nouvelles cartes (une par pôle), puis lancer : python3 outils/une.py. Aucune date n'est affichée sur le site.",
-  "semaine": [
+ "regle": "Fichier unique de la rubrique « À la une ». Chaque semaine : déplacer les cartes de « semaine » vers le début de « deja_parus » (sans le contenu détaillé), écrire 7 nouvelles cartes (une par pôle), puis lancer : python3 outils/une.py. Aucune date n'est affichée sur le site.",
+ "semaine": [
+  {
+   "slug": "tilenga-conduite-lac-albert",
+   "pole": 1,
+   "etiquette": "Tuyauterie et corrosion",
+   "titre": "Ouganda : une conduite en acier chemisée de polyéthylène tirée sous le lac Albert",
+   "chapo": "Pour le champ pétrolier Tilenga, Sinopec a posé dans le lac Albert une conduite composite : de l'acier carbone à l'extérieur, du polyéthylène haute densité à l'intérieur, contre la corrosion.",
+   "chiffre": "200 000",
+   "chiffre_legende": "barils de brut par jour : la capacité de conception de l'usine de traitement de Tilenga",
+   "etapes": [
     {
-      "slug": "pont-galafoot-beton", "pole": 1, "etiquette": "Ouvrages d'art",
-      "titre": "Pont de Galafoot : trois fois plus de béton à réparer que prévu",
-      "chapo": "En Écosse, en retirant l'enrobé d'un pont routier, les équipes ont découvert une dalle de béton bien plus abîmée qu'attendu. Les travaux sont prolongés.",
-      "chiffre": "×3", "chiffre_legende": "de béton à réparer par rapport à l'estimation de départ",
-      "etapes": [
-        {"titre": "Le chantier", "texte": "Le pont Galafoot (route A6091) franchit la rivière Tweed à Galashiels, en Écosse. Il n'est ouvert que dans un sens pendant les travaux de l'entreprise Bear Scotland pour Transport Scotland : retrait du revêtement et de l'étanchéité, réparation du béton, nouvelle étanchéité, garde-corps améliorés."},
-        {"titre": "La surprise", "texte": "Sous l'enrobé, la dalle du tablier est dans un état bien pire que prévu : il y a plus de trois fois plus de béton à réparer que ce qui avait été estimé."},
-        {"titre": "La suite", "texte": "Le sens concerné reste fermé jusqu'à fin janvier 2027. Une inconnue demeure : l'état du béton sous l'autre voie, et l'effet de la météo sur le chantier."}
-      ],
-      "pourquoi": [
-        "On ne voit l'état réel d'un béton qu'après l'avoir découvert. Un planning de réhabilitation doit donc garder une marge pour ce que l'inspection n'a pas pu montrer.",
-        "Le responsable du chantier l'explique ainsi : il est essentiel de faire ces réparations à fond pour préserver l'intégrité de la structure du pont."
-      ],
-      "limite": "Les chiffres viennent de New Civil Engineer, qui cite le gestionnaire de la route. L'article ne détaille pas la cause de la dégradation du béton.",
-      "question": "Sur vos chantiers de réhabilitation (béton, charpente, tuyauterie), comment chiffrez-vous les réparations avant d'avoir tout découvert ?",
-      "video": {"id": "Z9GIvi_uPZw", "titre": "The Problem with Concrete", "chaine": "The Efficient Engineer", "langue": "en anglais", "note": "Cette vidéo ne parle pas du pont Galafoot : elle explique les faiblesses du béton armé à partir de l'effondrement du pont Morandi, à Gênes. Même sujet, autre ouvrage."},
-      "source": {"media": "New Civil Engineer (presse professionnelle, Royaume-Uni)", "titre": "Scottish Borders' Galafoot Bridge requires repair after concrete deck slab 'in much worse condition' than anticipated", "auteur": "Thomas Johnson, 17 novembre 2026", "url": "https://www.newcivilengineer.com/latest/scottish-borders-galafoot-bridge-requires-repair-after-concrete-deck-slab-in-much-worse-condition-then-anticipated-17-11-2026/"},
-      "a_lire": {"texte": "Le thème Mécanique : le coefficient de sécurité", "url": "mecanique/#p10"}
+     "titre": "Le chantier",
+     "texte": "Sinopec construit l'usine centrale de traitement (CPF) du champ pétrolier Tilenga, exploité par TotalEnergies en Ouganda. Un samedi de décembre, une cérémonie au bord du lac Albert a marqué la fin du tirage d'une conduite immergée, qui alimente la prise d'eau dans le lac."
     },
     {
-      "slug": "flng-standardisees-wison", "pole": 2, "etiquette": "GNL flottant",
-      "titre": "Usines de GNL flottantes : le constructeur de l'unité du Congo propose des modèles standard",
-      "chapo": "Wison, qui a livré l'unité Nguya installée au large de Pointe-Noire, lance une gamme de conceptions prêtes à adapter, de 0,6 à 6 millions de tonnes de GNL par an.",
-      "chiffre": "0,6 → 6", "chiffre_legende": "millions de tonnes de GNL par an, en six tailles",
-      "etapes": [
-        {"titre": "L'annonce", "texte": "Wison New Energies (Chine) présente des conceptions standard d'usines flottantes de liquéfaction de gaz (FLNG), en six tailles de 0,6 à 6 millions de tonnes par an, avec des options d'ingénierie préparées d'avance et adaptables à chaque gisement."},
-        {"titre": "Le procédé", "texte": "Les deux plus grandes tailles (3,6 et 6 millions de tonnes par an) existent avec deux procédés de liquéfaction au choix : à réfrigérant mixte simple ou double. Options : contrôle avancé du procédé, maintenance assistée par l'IA, électricité en cycle combiné, entraînements électriques, captage et stockage du CO₂."},
-        {"titre": "Le lien avec le Congo", "texte": "Wison a construit dans son chantier de Nantong l'unité Nguya FLNG (2,4 millions de tonnes par an) du projet Congo LNG d'Eni, au large de Pointe-Noire, qui a chargé sa première cargaison de GNL en février 2026."}
-      ],
-      "pourquoi": [
-        "Standardiser, c'est partir d'une conception déjà étudiée au lieu de tout redessiner : les premières études vont plus vite et les risques baissent. C'est la même logique qui a permis de livrer rapidement l'unité installée au Congo.",
-        "Le revers : une conception standard est moins optimisée pour un gisement précis. Tout l'art est de savoir quoi figer et quoi adapter."
-      ],
-      "limite": "Cette page résume l'annonce du constructeur, telle que rapportée par Splash247. Les gains de délai ou de coût ne sont pas chiffrés dans l'article.",
-      "question": "Faut-il standardiser les installations de procédé (unités flottantes, skids, modules), au risque de perdre l'optimisation propre à chaque gisement ?",
-      "video": {"id": "050wn7w4oHE", "titre": "From Construction to First LNG Cargo: The Nguya FLNG Journey", "chaine": "Wison New Energies", "langue": "en anglais", "note": "Vidéo de la chaîne du constructeur (présentation d'entreprise) sur l'unité Nguya du Congo, de sa construction à sa première cargaison. Elle ne présente pas la nouvelle gamme standard."},
-      "source": {"media": "Splash247 (presse maritime et offshore)", "titre": "Wison rolls out standardised FLNG designs for projects up to 6 mtpa", "auteur": "Bojan Lepic, 11 décembre 2026", "url": "https://splash247.com/wison-rolls-out-standardised-flng-designs-for-projects-up-to-6-mtpa/"},
-      "a_lire": {"texte": "Le thème Procédés : la cavitation dans les pompes", "url": "procedes/#p00"}
+     "titre": "Le choix de la conduite",
+     "texte": "Après plus d'un an d'études techniques et d'évaluations, selon Sinopec, l'équipe a retenu une conduite composite : un tube extérieur en acier carbone et un chemisage intérieur en polyéthylène haute densité, pour résister à la corrosion et respecter les exigences environnementales."
     },
     {
-      "slug": "black-out-repsol-plainte", "pole": 3, "etiquette": "Réseau électrique",
-      "titre": "Black-out ibérique : Repsol réclame 120 millions d'euros aux électriciens",
-      "chapo": "La coupure géante d'avril 2025 avait arrêté toutes les usines du groupe pétrolier en Espagne. Il se tourne aujourd'hui vers la justice.",
-      "chiffre": "120 M€", "chiffre_legende": "réclamés par Repsol pour l'arrêt de ses usines",
-      "etapes": [
-        {"titre": "La coupure", "texte": "Le 28 avril 2025, l'Espagne et le Portugal perdent tout le courant. Selon Repsol, la coupure a arrêté complètement l'activité de toutes ses usines."},
-        {"titre": "La plainte", "texte": "Repsol poursuit le gestionnaire du réseau Red Eléctrica et les distributeurs Iberdrola, Endesa et Naturgy : une demande par site, auprès du distributeur local (A Coruña, Bilbao, Carthagène, Tarragone, Puertollano). La plainte a été déposée en octobre 2026, après l'échec d'un règlement à l'amiable."},
-        {"titre": "Les montants", "texte": "Repsol estimait d'abord ses pertes jusqu'à 175 millions d'euros, puis a limité sa demande à environ 120 millions. Le ministère de l'Économie chiffre l'impact net du black-out à environ 415 millions d'euros pour l'Espagne ; le patronat avance environ 1,6 milliard de coût direct pour les entreprises."}
-      ],
-      "pourquoi": [
-        "Une raffinerie dépend entièrement de son alimentation électrique. Quand le réseau tombe, tout s'arrête, et le redémarrage d'unités de procédé prend du temps.",
-        "La fiabilité du réseau, la sélectivité des protections et les moyens de secours sont donc à la fois des sujets de sécurité et des sujets d'argent."
-      ],
-      "limite": "L'article de RTVE est juridique et économique : il ne revient pas sur les causes techniques du black-out. Les montants sont ceux réclamés par Repsol.",
-      "question": "Si le réseau tombait d'un coup, combien de temps votre installation tiendrait-elle sur ses moyens de secours ?",
-      "video": {"id": "vLmQRdWye2U", "titre": "Repsol lleva a los tribunales a Endesa, Iberdrola, Naturgy y Red Eléctrica por el apagón", "chaine": "Europa Press (agence de presse espagnole)", "langue": "en espagnol, 1 minute", "note": "Vidéo d'agence sur la même plainte."},
-      "source": {"media": "RTVE Noticias (télévision publique espagnole)", "titre": "Repsol demanda a las eléctricas por el apagón de abril de 2025 y les pide 120 millones de euros", "auteur": "RTVE Noticias, 16 novembre 2026", "url": "https://www.rtve.es/noticias/20261116/repsol-demanda-red-electrica-iberdrola-endesa-naturgy-apagon-abril-2025-pide-120-millones/17315579.shtml"},
-      "a_lire": {"texte": "Le thème Électricité : le grand black-out de 2003", "url": "electricite/#p01"}
-    },
-    {
-      "slug": "agents-ia-petrole", "pole": 4, "etiquette": "Intelligence artificielle", "page_existante": true, "image": "actu/agents-ia-petrole/illustration.png",
-      "titre": "Des milliers d'agents IA arrivent dans les compagnies pétrolières",
-      "chapo": "À la grande conférence annuelle de la SPE, beaucoup d'intervenants ont décrit des agents IA qui travaillent aux côtés des opérateurs, et prennent parfois des décisions à leur place.",
-      "chiffre": "IA", "chiffre_legende": "des agents qui agissent, pas seulement des outils qui analysent"
-    },
-    {
-      "slug": "explosion-poussieres-fremont", "pole": 5, "etiquette": "Enquête accident",
-      "titre": "Explosion de poussières de bois : le rapport final de l'enquêteur américain",
-      "chapo": "Le CSB publie ses conclusions sur l'explosion d'une usine de granulés de bois du Nebraska, qui a fait trois morts en 2025.",
-      "chiffre": "NFPA 660", "chiffre_legende": "la norme sur laquelle le CSB veut fonder une règle nationale",
-      "etapes": [
-        {"titre": "L'accident", "texte": "Le 29 juillet 2025, une explosion de poussière de bois frappe l'usine de granulés Horizon Biofuels à Fremont (Nebraska). Un employé et ses deux filles, de 8 et 12 ans, sont tués."},
-        {"titre": "La cause probable", "texte": "Selon le CSB, un événement a remis en suspension la poussière accumulée : elle a atteint une concentration explosive et rencontré une source d'inflammation. L'origine exacte n'est pas identifiée ; un élévateur à godets ou un équipement du sous-sol sont évoqués."},
-        {"titre": "Ce qui a été relevé", "texte": "Des équipements en mauvais état tournaient jusqu'à la panne, et des roulements surchauffés faisaient couver la poussière. Le nettoyage se faisait au souffleur et à l'air comprimé. La salle de pause, accolée à la tour de production, n'était pas conçue pour résister à une explosion."}
-      ],
-      "pourquoi": [
-        "Une poussière fine, de bois, de farine, de sucre ou de métal, peut exploser. L'entretien des machines, la façon de nettoyer et l'emplacement des locaux où se tiennent les gens sont des barrières de sécurité à part entière.",
-        "Le CSB demande de nouveau à l'OSHA, l'agence fédérale américaine de sécurité au travail, une norme sur les poussières combustibles fondée sur la norme NFPA 660. Le site ne comptait que trois salariés à temps plein, et aucune étude d'implantation des locaux n'avait été faite."
-      ],
-      "limite": "Cette page résume le communiqué officiel du CSB qui présente le rapport final, pas le rapport complet.",
-      "question": "Sur vos sites (ciment, farine, bois, soufre, charbon…), qui évalue le risque d'explosion de poussières, et la salle de pause est-elle hors de portée ?",
-      "video": {"id": "pAVvSK_NXRo", "titre": "New report on deadly Fremont plant explosion cites dust hazards, poor maintenance", "chaine": "KETV NewsWatch 7 (télévision locale du Nebraska)", "langue": "en anglais, 2 minutes", "note": "Reportage sur le même rapport. Pour comprendre le phénomène, le CSB a aussi publié une vidéo pédagogique sur une autre explosion de poussières, à la raffinerie de sucre Imperial Sugar.", "complement": {"id": "Jg7mLSG-Yws", "titre": "Inferno: Dust Explosion at Imperial Sugar (chaîne officielle du CSB)"}},
-      "source": {"media": "U.S. Chemical Safety Board (CSB), communiqué officiel", "titre": "Final Report on Fatal 2025 Combustible Dust Explosion and Fires at Horizon Biofuels Facility in Fremont, Nebraska", "auteur": "CSB, 9 décembre 2026", "url": "https://www.csb.gov/-final-report-on-fatal-2025-combustible-dust-explosion-and-fires-at-horizon-biofuels-facility-in-fremont-nebraska/"},
-      "a_lire": {"texte": "Le thème Procédés : la raffinerie de Texas City", "url": "procedes/#p11"},
-      "concept": {"slug": "atmosphere-explosive-atex", "titre": "L'atmosphère explosive (ATEX)"}
-    },
-    {
-      "slug": "fid-argentina-lng", "pole": 6, "etiquette": "Grands projets",
-      "titre": "Argentina LNG : le feu vert d'un projet de plus de 50 milliards de dollars",
-      "chapo": "Eni, YPF et XRG ont pris la décision finale d'investissement : le projet de gaz liquéfié passe des études à la construction.",
-      "chiffre": "12 Mt/an", "chiffre_legende": "de GNL, en deux usines flottantes de 6 Mt/an",
-      "etapes": [
-        {"titre": "La décision", "texte": "Les trois partenaires annoncent la décision finale d'investissement (en anglais FID, le feu vert qui lance la construction). Le premier gaz est visé pour 2030."},
-        {"titre": "Le projet", "texte": "12 millions de tonnes de GNL par an, produites par deux usines flottantes de 6 millions de tonnes chacune ; une extension à 18 millions est à l'étude. Le gaz viendra du bassin de Vaca Muerta par plus de 520 km de pipelines jusqu'aux installations de la côte."},
-        {"titre": "Les partenaires", "texte": "YPF détient 36 %, Eni 32 % et XRG 32 %. L'investissement dépasse 50 milliards de dollars sur la durée du projet. XRG souligne la vitesse : en un an, on est passé d'un accord-cadre à la décision finale."}
-      ],
-      "pourquoi": [
-        "La décision finale d'investissement marque la fin des études d'avant-projet et le début de l'ingénierie détaillée, des achats et du chantier. Ce qui n'est pas figé à ce moment coûte beaucoup plus cher à changer ensuite.",
-        "Le lien avec Pointe-Noire : c'est le même opérateur, Eni, et la même technologie d'usines flottantes que le projet Congo LNG."
-      ],
-      "limite": "Les chiffres viennent du communiqué des entreprises elles-mêmes.",
-      "question": "Quels livrables d'ingénierie doivent être figés avant une décision finale d'investissement pour éviter les dérives de coûts et de délais ?",
-      "video": {"id": "RoGltjws7PA", "titre": "YPF, Eni y XRG firman la Decisión Final de Inversión del proyecto Argentina LNG", "chaine": "YPF (chaîne officielle)", "langue": "en espagnol, environ 1 h 30", "note": "Retransmission complète de la cérémonie de signature, sur la chaîne de YPF, l'un des partenaires."},
-      "source": {"media": "Eni, communiqué de presse officiel", "titre": "Eni, YPF and XRG announce the Final Investment Decision for Argentina LNG", "auteur": "Eni, 30 novembre 2026", "url": "https://www.eni.com/en-IT/media/press-release/2026/11/pr-eni-ypf-xrg-announce-investment-argentina-lng.html"},
-      "a_lire": {"texte": "Le pôle Management, stratégie et veille", "url": "poles/management-strategie-et-veille/"}
+     "titre": "À quoi sert cette eau",
+     "texte": "L'usine a besoin de beaucoup d'eau. Selon le chef de projet adjoint de Sinopec, une grande partie sera injectée dans le sous-sol pour pousser le pétrole vers les puits de production. Sinopec construit aussi les conduites qui relient 29 plateformes de puits à l'usine."
     }
-  ],
-  "deja_parus": [
-    {"slug": "presentateur-ia", "image": "actu/presentateur-ia/illustration.png", "pole": 4, "etiquette": "Image et confiance", "titre": "Un présentateur télé généré par l'IA, chez China Petroleum News", "chapo": "Les avis étaient partagés : il avait été généré par l'IA.", "url": "actu/presentateur-ia/"},
-    {"slug": "huawei-infrastructure-ia", "image": "actu/huawei-infrastructure-ia/illustration.png", "pole": 4, "etiquette": "Infrastructure", "titre": "Huawei présente une infrastructure pour l'IA « agentique », pétrole et gaz compris", "chapo": "Une base, trois couches de sécurité, cinq types de coopération.", "url": "actu/huawei-infrastructure-ia/"},
-    {"slug": "comet", "pole": 1, "etiquette": "Étude de cas", "titre": "Le Comet, ou la leçon des coins de découpe", "chapo": "Le premier avion de ligne à réaction s'est disloqué en vol. La fissure est partie du coin d'une petite découpe du fuselage.", "url": "mecanique/#p01"},
-    {"slug": "veille-fin-2026", "pole": 6, "etiquette": "Veille industrielle", "titre": "Cinq innovations qui changent l'industrie", "chapo": "Puits pilotés à l'électricité, robots en usine, petits réacteurs, énergie des vagues, impression 3D : l'essentiel, expliqué simplement.", "url": "veille-fin-2026/"}
-  ]
+   ],
+   "pourquoi": [
+    "Le chemisage partage le travail : l'acier carbone tient la pression et les efforts du tirage, le polyéthylène isole l'acier de l'eau qui le rongerait de l'intérieur. C'est une solution courante pour les réseaux d'eau d'injection, souvent très corrosifs.",
+    "Le tracé des conduites traverse des zones fragiles, dont le parc national de Murchison Falls et le Nil. Sinopec dit avoir prévu des plans de protection des zones humides, des zones d'évitement de la faune et des déviations de tracé."
+   ],
+   "limite": "L'article vient de l'agence de presse officielle chinoise Xinhua et décrit le travail d'une entreprise chinoise : la description technique est celle de Sinopec, sans vérification extérieure. Il ne donne ni la longueur, ni le diamètre, ni la profondeur de la conduite, ni la méthode de tirage.",
+   "question": "Dans vos réseaux d'eau d'injection ou d'eau de production, quelle protection contre la corrosion interne avez-vous vue marcher le mieux : chemisage, revêtement, inhibiteur ou surépaisseur ?",
+   "video": {
+    "id": "TGdT0_0rQHo",
+    "titre": "Tilenga Project Central Processing Facility (CPF)",
+    "chaine": "TotalEnergies Uganda",
+    "langue": "en anglais",
+    "note": "Cette vidéo de l'exploitant présente l'usine centrale de traitement de Tilenga. Elle a été publiée avant le tirage de la conduite et n'en parle pas : même projet, pas le même événement."
+   },
+   "source": {
+    "media": "Global Times (quotidien d'État chinois), dépêche de l'agence Xinhua",
+    "titre": "Sinopec completes underwater pipeline pull-in operation for Uganda's oil project",
+    "auteur": "Xinhua, 14 décembre 2026",
+    "url": "https://www.globaltimes.cn/page/202612/1376193.shtml"
+   },
+   "a_lire": {
+    "texte": "Le thème Matériaux et corrosion",
+    "url": "materiaux/"
+   },
+   "concept": {
+    "slug": "corrosion-et-revetements",
+    "titre": "La corrosion et les revêtements"
+   }
+  },
+  {
+   "slug": "yanga-sendji-perenco",
+   "pole": 2,
+   "etiquette": "Champs matures",
+   "titre": "Congo : TotalEnergies cède les champs matures Yanga et Sendji à Perenco",
+   "chapo": "Après plus de quarante ans de production, les deux champs en mer peu profonde du Congo changent d'opérateur. TotalEnergies vend sa participation de 65 % à Perenco Congo.",
+   "chiffre": "6 000",
+   "chiffre_legende": "barils par jour : la production attendue des deux champs en 2026 (base 100 %, estimation de TotalEnergies)",
+   "etapes": [
+    {
+     "titre": "L'accord",
+     "texte": "TotalEnergies EP Congo a signé un accord pour céder sa participation de 65 % dans les champs Yanga et Sendji à Perenco Congo. Le prix n'est pas communiqué ; l'opération attend les approbations habituelles, dont celle des autorités."
+    },
+    {
+     "titre": "Les champs",
+     "texte": "Ce sont deux champs pétroliers en mer peu profonde, au large de la République du Congo. Yanga produit depuis 1981 et Sendji depuis 1983. Leur production commune attendue en 2026 est d'environ 6 000 barils par jour, selon TotalEnergies."
+    },
+    {
+     "titre": "La raison donnée",
+     "texte": "Pour Mike Sangster, responsable de l'exploration-production de TotalEnergies en Afrique, l'accord suit la stratégie de gestion active du portefeuille du groupe, qui privilégie des positions importantes dans des actifs à bas coût et à faibles émissions. TotalEnergies reste au Congo, où il opère le champ Moho-Bilondo."
+    }
+   ],
+   "pourquoi": [
+    "Un champ mature produit de moins en moins : la pression du gisement baisse et la part d'eau augmente. Pour un grand groupe, il pèse peu ; pour un opérateur spécialisé dans les vieux champs, il peut encore valoir des investissements ciblés.",
+    "Pour les équipes de terrain, un changement d'opérateur veut dire de nouvelles procédures, de nouvelles normes internes et souvent un programme de travaux pour prolonger la vie des installations."
+   ],
+   "limite": "Tous les chiffres viennent du communiqué de TotalEnergies, repris par Offshore Engineer et par l'AFP. Les articles ne donnent ni le prix, ni le calendrier de finalisation, ni les projets de Perenco sur ces champs.",
+   "question": "Sur un champ de plus de quarante ans, quel est selon vous le premier poste à revoir pour prolonger sa vie : les puits, les installations de surface ou l'eau produite ?",
+   "video": {
+    "id": "senQ33T0QeM",
+    "titre": "Presentation: SNH & Perenco on the Cameroon Rio del Rey Redevelopment & Exploration | AEW 2025",
+    "chaine": "African Energy Week",
+    "langue": "en anglais",
+    "note": "Cette présentation ne parle pas de Yanga et Sendji : Perenco et la SNH y présentent le redéveloppement de champs matures au Cameroun (Rio del Rey). Même sujet, autre pays. Aucune vidéo sérieuse sur la cession elle-même n'a été trouvée."
+   },
+   "source": {
+    "media": "Offshore Engineer (presse professionnelle de l'offshore)",
+    "titre": "TotalEnergies Calls Time on Congo Mature Fields with Perenco Sale Deal",
+    "auteur": "14 décembre 2026",
+    "url": "https://www.oedigital.com/news/545033-totalenergies-calls-time-on-congo-mature-fields-with-perenco-sale-deal"
+   },
+   "a_lire": {
+    "texte": "Le thème Procédés",
+    "url": "procedes/"
+   },
+   "concept": {
+    "slug": "champ-mature-et-declin",
+    "titre": "Le champ mature et la courbe de déclin"
+   }
+  },
+  {
+   "slug": "nigeria-reseau-effondrement",
+   "pole": 3,
+   "etiquette": "Réseaux électriques",
+   "titre": "Nigeria : le réseau électrique national s'effondre deux fois en 24 heures",
+   "chapo": "Quatre lignes de transport déclenchent en même temps, près de 838 MW disparaissent d'un coup, et tout le pays se retrouve dans le noir. Le lendemain, le réseau retombe.",
+   "chiffre": "837,9 MW",
+   "chiffre_legende": "de production perdus en quelques instants le 16 décembre, selon l'opérateur du réseau",
+   "etapes": [
+    {
+     "titre": "Le premier effondrement",
+     "texte": "Le mercredi 16 décembre à 13 h 05, selon l'opérateur du réseau NISO cité par Premium Times, les lignes 330 kV Ughelli–Benin et Ughelli–Sapele déclenchent en même temps (408,9 MW perdus), ainsi que les deux lignes Okpai–Onitsha (429 MW perdus)."
+    },
+    {
+     "titre": "Le second",
+     "texte": "Le lendemain, jeudi, le réseau s'effondre à nouveau. NISO enquête sur la cause et dit que le sabotage ne peut pas être totalement exclu. Le rétablissement est piloté depuis le centre national de conduite d'Osogbo."
+    },
+    {
+     "titre": "Le contexte",
+     "texte": "Selon Reuters, cité par Al Jazeera, le Nigeria a environ 13 000 MW de capacité installée mais n'en livre qu'environ 5 000, surtout à cause du transport et de la distribution. C'est la quatrième panne générale du réseau de l'année, selon Al Jazeera."
+    }
+   ],
+   "pourquoi": [
+    "Sur un réseau, la production doit égaler la consommation à chaque instant. Quand une grosse production disparaît d'un coup, la fréquence chute ; si les protections et le délestage n'arrêtent pas la chute, les centrales se déconnectent les unes après les autres.",
+    "L'ingénieur-conseil Idowu Oyebanjo, cité par Al Jazeera, le résume ainsi : un réseau correctement protégé ne connaîtrait jamais une panne aussi étendue pour un incident de ce genre."
+   ],
+   "limite": "Les chiffres techniques viennent du communiqué de NISO, l'opérateur concerné, repris par la presse. La cause exacte n'est pas établie : l'enquête était en cours au moment des articles. Les médias ne comptent pas tous le même nombre d'effondrements en 2026.",
+   "question": "Dans vos installations, que se passe-t-il quand le réseau tombe : groupe de secours, délestage, îlotage ? Le basculement a-t-il déjà été testé en vrai ?",
+   "video": {
+    "id": "y2vi-T4lVbE",
+    "titre": "Power Crisis Analysis: NISO Probes Possible Sabotage In Latest Grid Collapse",
+    "chaine": "TrustTV News",
+    "langue": "en anglais",
+    "note": "Analyse d'une télévision nigériane sur la piste du sabotage dans le « dernier » effondrement du réseau. Nous n'avons pas pu vérifier sa date de mise en ligne : elle peut porter sur un effondrement précédent du même réseau."
+   },
+   "source": {
+    "media": "Al Jazeera English (chaîne d'information internationale)",
+    "titre": "Nigeria suffers nationwide blackout after grid collapses twice in 24 hours",
+    "auteur": "Mariem Bah, 17 décembre 2026",
+    "url": "https://www.aljazeera.com/news/2026/12/17/nigeria-suffers-nationwide-blackout-after-grid-collapses-twice-in-24-hours"
+   },
+   "a_lire": {
+    "texte": "Le thème Électricité : le grand black-out de 2003",
+    "url": "electricite/#p01"
+   },
+   "concept": {
+    "slug": "frequence-du-reseau",
+    "titre": "La fréquence du réseau et le délestage"
+   }
+  },
+  {
+   "slug": "turntag-automates",
+   "pole": 4,
+   "etiquette": "Cybersécurité industrielle",
+   "titre": "TurnTag : un logiciel malveillant a réécrit les réglages de centaines d'automates",
+   "chapo": "Sans exploiter la moindre faille ni voler de mot de passe, des scripts ont modifié les valeurs d'automates Rockwell exposés sur Internet, dans des services d'eau et des sites industriels.",
+   "chiffre": "97 %",
+   "chiffre_legende": "des automates visés lors de la seconde vague ont eu au moins une valeur réécrite, selon Dragos",
+   "etapes": [
+    {
+     "titre": "La découverte",
+     "texte": "L'entreprise de cybersécurité industrielle Dragos a découvert TurnTag, le dixième logiciel malveillant connu visant les systèmes de contrôle industriels, après Stuxnet, Triton ou Industroyer. Elle l'attribue à un groupe qu'elle nomme Struvite."
+    },
+    {
+     "titre": "Les deux vagues",
+     "texte": "Fin juillet 2026, la campagne a visé plus de 2 000 automates Rockwell joignables depuis Internet, dans plus de vingt pays. Première vague : des automates MicroLogix dans plus de 100 services d'eau américains. Seconde vague : environ 300 automates CompactLogix."
+    },
+    {
+     "titre": "La méthode",
+     "texte": "TurnTag n'est qu'un petit ensemble de scripts Python. Il n'exploite aucune faille et n'a besoin d'aucun identifiant : il écrit dans les automates comme le ferait un logiciel légitime. Il a allongé des temporisations d'alarme, forcé des contournements et des arrêts, mis des équipements en marche et fait taire ou détourné des alarmes."
+    }
+   ],
+   "pourquoi": [
+    "Un automate fait exactement ce que disent ses valeurs internes. Si quelqu'un peut les réécrire depuis Internet, il pilote l'installation. Selon Dragos, sur un site pétrolier ou gazier, l'effet le plus probable aurait été un arrêt.",
+    "La défense de base est simple : sortir les automates d'Internet et limiter les postes autorisés à écrire dedans. Les automates où la fonction CIP Security était active ont résisté ; la famille la plus touchée ne peut pas l'utiliser."
+   ],
+   "limite": "Tous les chiffres viennent de Dragos, éditeur commercial de solutions de cybersécurité industrielle, repris par SecurityWeek. Aucune victime n'est nommée dans le pétrole et le gaz, et l'effet sur ces sites est une estimation de Dragos, pas un fait constaté.",
+   "question": "Dans vos installations, qui peut modifier un seuil d'alarme ou une temporisation dans un automate, et le saurait-on si cela changeait ?",
+   "video": {
+    "id": "q1LOf-oB8-Y",
+    "titre": "TURNTAG targets PLCs, Texas and Maryland cyberattacks, Emperador's SystemKiller kills",
+    "chaine": "CISO Series",
+    "langue": "en anglais",
+    "note": "Bulletin d'actualité de la cybersécurité qui traite de TurnTag parmi d'autres sujets. Sa date de mise en ligne n'a pas pu être vérifiée."
+   },
+   "source": {
+    "media": "SecurityWeek (presse spécialisée en cybersécurité)",
+    "titre": "10th Known ICS Malware 'Turntag' Hit Hundreds of PLCs",
+    "auteur": "Eduard Kovacs, 10 décembre 2026",
+    "url": "https://securityweek.com/10th-known-ics-malware-turntag-hit-hundreds-of-plcs"
+   },
+   "a_lire": {
+    "texte": "Le thème Cybersécurité industrielle",
+    "url": "cybersecurite/"
+   },
+   "concept": {
+    "slug": "automate-programmable",
+    "titre": "L'automate programmable"
+   }
+  },
+  {
+   "slug": "tata-steel-gaz-haut-fourneau",
+   "pole": 5,
+   "etiquette": "Gestion des modifications",
+   "titre": "Port Talbot : Tata Steel condamnée après une fuite de gaz de haut fourneau",
+   "chapo": "Une procédure d'urgence libérait du gaz chargé de monoxyde de carbone là où des gens travaillaient. Personne n'avait analysé le risque quand elle avait été modifiée. Amende : 750 000 livres.",
+   "chiffre": "1 800 ppm",
+   "chiffre_legende": "de monoxyde de carbone : l'exposition des deux personnes les plus touchées, selon le régulateur britannique",
+   "etapes": [
+    {
+     "titre": "L'incident",
+     "texte": "Le 14 février 2022, à l'aciérie de Port Talbot (pays de Galles), une maintenance programmée et une mise à niveau du système de contrôle-commande laissent les soufflantes du haut fourneau instables. L'une d'elles tombe en panne."
+    },
+    {
+     "titre": "La procédure d'urgence",
+     "texte": "La procédure demande d'ouvrir une vanne de décharge (la « snort valve »). Du gaz de haut fourneau, qui contient 20 à 25 % de monoxyde de carbone, sort alors dans une zone où des salariés et des sous-traitants refont le revêtement réfractaire des cowpers. Quinze personnes sont exposées ; deux sont malades, et se sont rétablies depuis."
+    },
+    {
+     "titre": "Le jugement",
+     "texte": "Selon le HSE, aucune analyse de risques de gestion des modifications n'avait été faite quand cette vanne avait été ajoutée à la procédure d'urgence, vers 2008. Reconnue coupable en octobre 2026, l'entreprise a été condamnée le 8 décembre à 750 000 £ d'amende et 120 000 £ de frais."
+    }
+   ],
+   "pourquoi": [
+    "Une procédure d'urgence est une modification comme une autre : changer la façon de décharger un gaz change l'endroit où il va. Selon le HSE, une analyse correcte aurait très probablement montré que le gaz pouvait sortir là où des gens travaillaient, et permis de l'envoyer vers un endroit sûr.",
+    "Depuis, le gaz est évacué par un évent existant, éloigné des personnes. L'inspecteur du HSE rappelle que les niveaux d'exposition auraient pu être mortels, et que les activités non routinières et la maintenance demandent aussi une analyse de risques."
+   ],
+   "limite": "C'est le communiqué du régulateur qui a mené les poursuites : la défense de l'entreprise n'y figure pas. Il ne décrit pas l'installation, ni la cause de l'instabilité des soufflantes, ni la durée exacte de l'exposition.",
+   "question": "Dans vos sites, une procédure d'urgence modifiée passe-t-elle par la même analyse de risques qu'une modification d'équipement ?",
+   "video": {
+    "id": "Z1KaykPaF8M",
+    "titre": "Blocked In",
+    "chaine": "USCSB",
+    "langue": "en anglais",
+    "note": "Cette vidéo du Chemical Safety Board américain ne parle pas de Tata Steel : elle raconte l'explosion de l'usine Williams Olefins de Geismar (2013), où les revues de gestion des modifications n'avaient pas repéré le danger. Même leçon, autre accident."
+   },
+   "source": {
+    "media": "Health and Safety Executive (régulateur britannique de la santé et de la sécurité au travail), communiqué officiel",
+    "titre": "Tata Steel UK Limited fined £750,000 after workers exposed to toxic blast furnace gas at Port Talbot",
+    "auteur": "HSE, 8 décembre 2026",
+    "url": "https://press.hse.gov.uk/2026/12/08/tata-steel-uk-limited-fined-750000-after-workers-exposed-to-toxic-blast-furnace-gas-at-port-talbot/"
+   },
+   "a_lire": {
+    "texte": "Le thème HSE et sécurité des procédés",
+    "url": "hse/"
+   },
+   "concept": {
+    "slug": "barrieres-de-securite",
+    "titre": "Les barrières de sécurité"
+   }
+  },
+  {
+   "slug": "gabon-gaz-mounda",
+   "pole": 6,
+   "etiquette": "Gaz pour l'électricité",
+   "titre": "Gabon : le bloc gazier Mounda confié à une filiale du Nigérian OilServ pour alimenter six centrales",
+   "chapo": "Libreville signe un contrat de partage de production pour faire du gaz local le carburant de ses centrales électriques. Première production visée fin 2028, sous conditions.",
+   "chiffre": "795 MW",
+   "chiffre_legende": "de capacité cumulée pour les six centrales que le gaz de Mounda doit alimenter",
+   "etapes": [
+    {
+     "titre": "Le contrat",
+     "texte": "Le 7 décembre 2026 à Libreville, l'État gabonais, représenté par le ministre du Pétrole et du Gaz, a signé un contrat d'exploration et de partage de production avec Frazoil Gabon S.A., filiale du groupe nigérian OilServ, pour le bloc Mounda (G4-274, anciennement DEF-3)."
+    },
+    {
+     "titre": "Le projet",
+     "texte": "Objectif : 80 millions de pieds cubes de gaz humide par jour, dont 75 millions disponibles après traitement, acheminés par un gazoduc d'environ 20 km. L'engagement minimal est de 15 millions de dollars, sur un programme d'exploration de huit ans en trois phases."
+    },
+    {
+     "titre": "L'enjeu",
+     "texte": "Le gaz doit alimenter six centrales électriques d'une capacité cumulée de 795 MW, soit environ la moitié des besoins en gaz de la SEEG fin 2028 dans l'hypothèse haute. Le but : réduire la dépendance aux combustibles liquides et le déficit électrique du Grand Libreville."
+    }
+   ],
+   "pourquoi": [
+    "Le projet montre une chaîne de décisions classique : contrat signé, puis exploration, puis approbations réglementaires et environnementales, puis décision finale d'investissement, puis construction du gazoduc. La date de première production dépend de chaque maillon.",
+    "C'est le deuxième projet de gaz pour le marché intérieur gabonais, après celui mené avec Perenco en 2024, et un exemple d'entreprise africaine qui prend la main sur un projet gazier en Afrique."
+   ],
+   "limite": "La date de fin 2028 est donnée pour un scénario accéléré, sous réserve des procédures et de la décision finale d'investissement. Les chiffres viennent du ministère, relayé par Gabonreview, et de l'African Energy Chamber, relayée par World Oil. L'article ne cite aucune déclaration directe du ministre ni de l'entreprise. Aucune vidéo sérieuse sur ce contrat n'a été trouvée.",
+   "question": "Sur un projet gazier comme celui-ci, quelle étape fait le plus souvent glisser la première production : les études, les autorisations, le financement ou la construction ?",
+   "source": {
+    "media": "Gabonreview (quotidien d'information en ligne, Gabon)",
+    "titre": "Relance du bloc gazier Mounda : le Gabon signe un contrat de 15 millions de dollars d'investissement avec Frazoil",
+    "auteur": "Tokyo Yabangoye, 10 décembre 2026",
+    "url": "https://www.gabonreview.com/relance-du-bloc-gazier-mounda-le-gabon-signe-un-contrat-de-15-millions-de-dollars-dinvestissement-avec-oilserv/"
+   },
+   "a_lire": {
+    "texte": "Le pôle Management, stratégie et veille",
+    "url": "poles/management-strategie-et-veille/"
+   },
+   "concept": {
+    "slug": "chemin-critique",
+    "titre": "Le chemin critique"
+   }
+  },
+  {
+   "slug": "campus-baobab-dakar",
+   "pole": 7,
+   "etiquette": "Architecture bioclimatique",
+   "titre": "Dakar : le campus « Baobab », neuf niveaux sans climatisation centrale",
+   "chapo": "Pour l'ISM, Bechu & Associés a dessiné un « village vertical » enveloppé d'une façade en terre cuite perforée, qui filtre le soleil et laisse passer les vents dominants.",
+   "chiffre": "≈ 60 %",
+   "chiffre_legende": "de baisse des apports solaires directs annuels grâce aux écrans en terre cuite et aux terrasses profondes, selon l'équipe de conception",
+   "etapes": [
+    {
+     "titre": "Le projet",
+     "texte": "Le campus « Baobab » de l'Institut supérieur de management (ISM), à Dakar, regroupe sur une parcelle urbaine serrée les écoles de management, de droit, d'ingénierie et de sciences politiques, pour plus de 3 000 étudiants. Il a été achevé en 2025 ; designboom l'a présenté le 11 décembre 2026."
+    },
+    {
+     "titre": "Le village vertical",
+     "texte": "Le bâtiment de neuf niveaux est pensé comme un village vertical : des coursives et des espaces communs ouverts, suspendus au-dessus de la ville. Son nom vient du baobab, l'arbre à palabres, et son plan reprend les rues et les places des villages sénégalais."
+    },
+    {
+     "titre": "La peau en terre cuite",
+     "texte": "Une façade profonde, faite de petits éléments en terre cuite suspendus dans une ossature métallique, filtre le soleil tout en laissant l'air circuler. La stratégie bioclimatique, conçue avec Atelier Franck Boutté, utilise les vents dominants de Dakar. Le campus fonctionne sans système central de climatisation."
+    }
+   ],
+   "pourquoi": [
+    "En climat chaud, la meilleure climatisation est celle qu'on n'a pas besoin d'installer : protéger les façades du soleil direct et laisser passer le vent réduit la chaleur à évacuer.",
+    "Le projet associe des principes anciens (claustras, coursives ombragées, ventilation traversante) et des outils de conception paramétrique, selon l'article."
+   ],
+   "limite": "Le chiffre de 60 % vient de l'équipe de conception, sans mesure indépendante publiée. L'article ne donne ni la hauteur, ni la surface, ni le coût, ni des températures mesurées ; il parle de l'absence de climatisation « centrale », sans préciser s'il existe des appareils locaux.",
+   "question": "Pour un bâtiment à Pointe-Noire ou à Dakar, jusqu'où peut-on aller sans climatisation : bureaux, salles de cours, locaux techniques ?",
+   "video": {
+    "id": "SY5_ZF40QeA",
+    "titre": "ISM Campus BAOBAB - L'HISTORIQUE",
+    "chaine": "Groupe ISM",
+    "langue": "en français",
+    "note": "Vidéo du maître d'ouvrage sur l'histoire du campus Baobab : c'est bien le bâtiment de l'article, mais elle a été publiée avant l'article de designboom."
+   },
+   "source": {
+    "media": "designboom (magazine international d'architecture et de design)",
+    "titre": "perforated terracotta wraps bechu & associés' vertical university campus in senegal",
+    "auteur": "Kat Barandy, 11 décembre 2026",
+    "url": "https://www.designboom.com/architecture/perforated-terracotta-bechu-associes-university-campus-senegal-dakar-baobab/"
+   },
+   "a_lire": {
+    "texte": "Architecture bioclimatique et confort tropical",
+    "url": "architecture-bioclimatique/"
+   },
+   "concept": {
+    "slug": "ventilation-naturelle",
+    "titre": "La ventilation naturelle"
+   }
+  }
+ ],
+ "deja_parus": [
+  {
+   "slug": "pont-galafoot-beton",
+   "pole": 1,
+   "etiquette": "Ouvrages d'art",
+   "titre": "Pont de Galafoot : trois fois plus de béton à réparer que prévu",
+   "chapo": "En Écosse, en retirant l'enrobé d'un pont routier, les équipes ont découvert une dalle de béton bien plus abîmée qu'attendu. Les travaux sont prolongés.",
+   "url": "actu/pont-galafoot-beton/"
+  },
+  {
+   "slug": "flng-standardisees-wison",
+   "pole": 2,
+   "etiquette": "GNL flottant",
+   "titre": "Usines de GNL flottantes : le constructeur de l'unité du Congo propose des modèles standard",
+   "chapo": "Wison, qui a livré l'unité Nguya installée au large de Pointe-Noire, lance une gamme de conceptions prêtes à adapter, de 0,6 à 6 millions de tonnes de GNL par an.",
+   "url": "actu/flng-standardisees-wison/"
+  },
+  {
+   "slug": "black-out-repsol-plainte",
+   "pole": 3,
+   "etiquette": "Réseau électrique",
+   "titre": "Black-out ibérique : Repsol réclame 120 millions d'euros aux électriciens",
+   "chapo": "La coupure géante d'avril 2025 avait arrêté toutes les usines du groupe pétrolier en Espagne. Il se tourne aujourd'hui vers la justice.",
+   "url": "actu/black-out-repsol-plainte/"
+  },
+  {
+   "slug": "agents-ia-petrole",
+   "pole": 4,
+   "etiquette": "Intelligence artificielle",
+   "titre": "Des milliers d'agents IA arrivent dans les compagnies pétrolières",
+   "chapo": "À la grande conférence annuelle de la SPE, beaucoup d'intervenants ont décrit des agents IA qui travaillent aux côtés des opérateurs, et prennent parfois des décisions à leur place.",
+   "image": "actu/agents-ia-petrole/illustration.png",
+   "url": "actu/agents-ia-petrole/"
+  },
+  {
+   "slug": "explosion-poussieres-fremont",
+   "pole": 5,
+   "etiquette": "Enquête accident",
+   "titre": "Explosion de poussières de bois : le rapport final de l'enquêteur américain",
+   "chapo": "Le CSB publie ses conclusions sur l'explosion d'une usine de granulés de bois du Nebraska, qui a fait trois morts en 2025.",
+   "url": "actu/explosion-poussieres-fremont/"
+  },
+  {
+   "slug": "fid-argentina-lng",
+   "pole": 6,
+   "etiquette": "Grands projets",
+   "titre": "Argentina LNG : le feu vert d'un projet de plus de 50 milliards de dollars",
+   "chapo": "Eni, YPF et XRG ont pris la décision finale d'investissement : le projet de gaz liquéfié passe des études à la construction.",
+   "url": "actu/fid-argentina-lng/"
+  },
+  {
+   "slug": "presentateur-ia",
+   "image": "actu/presentateur-ia/illustration.png",
+   "pole": 4,
+   "etiquette": "Image et confiance",
+   "titre": "Un présentateur télé généré par l'IA, chez China Petroleum News",
+   "chapo": "Les avis étaient partagés : il avait été généré par l'IA.",
+   "url": "actu/presentateur-ia/"
+  },
+  {
+   "slug": "huawei-infrastructure-ia",
+   "image": "actu/huawei-infrastructure-ia/illustration.png",
+   "pole": 4,
+   "etiquette": "Infrastructure",
+   "titre": "Huawei présente une infrastructure pour l'IA « agentique », pétrole et gaz compris",
+   "chapo": "Une base, trois couches de sécurité, cinq types de coopération.",
+   "url": "actu/huawei-infrastructure-ia/"
+  },
+  {
+   "slug": "comet",
+   "pole": 1,
+   "etiquette": "Étude de cas",
+   "titre": "Le Comet, ou la leçon des coins de découpe",
+   "chapo": "Le premier avion de ligne à réaction s'est disloqué en vol. La fissure est partie du coin d'une petite découpe du fuselage.",
+   "url": "mecanique/#p01"
+  },
+  {
+   "slug": "veille-fin-2026",
+   "pole": 6,
+   "etiquette": "Veille industrielle",
+   "titre": "Cinq innovations qui changent l'industrie",
+   "chapo": "Puits pilotés à l'électricité, robots en usine, petits réacteurs, énergie des vagues, impression 3D : l'essentiel, expliqué simplement.",
+   "url": "veille-fin-2026/"
+  }
+ ]
 }

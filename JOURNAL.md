@@ -6,6 +6,15 @@
 
 Site : https://core-nexus-tkzi.onrender.com · Dépôt : foutchen/core-nexus-site · Hébergement : Render (site statique).
 
+## 20/12/2026, 17 h 10 · Mise à jour hebdomadaire : À la une (7 actus), Concepts clés, citations
+- Rattrapage du passage du samedi 19/12 (la tâche planifiée n'avait pas pu enregistrer dans le dépôt), fait le dimanche 20/12 à la demande de Thierry.
+- **À la une, 7 nouveaux articles (FR et EN), un par pôle :** 01 conduite chemisée de Tilenga sous le lac Albert (Ouganda) ; 02 TotalEnergies cède Yanga et Sendji à Perenco (Congo) ; 03 effondrement du réseau nigérian deux fois en 24 h ; 04 TurnTag, logiciel malveillant qui réécrit des automates ; 05 Tata Steel condamnée à Port Talbot (gestion des modifications) ; 06 bloc gazier Mounda au Gabon pour six centrales ; 07 campus Baobab à Dakar sans climatisation centrale. Six ont une vidéo (pas de vidéo sérieuse trouvée pour le Gabon, c'est dit sur la page). Les 6 cartes de la semaine précédente passent dans « Déjà parus » (rien supprimé).
+- **Concepts clés :** 3 nouvelles fiches (FR et EN) : « La corrosion et les revêtements » (pôle 01), « Le champ mature et la courbe de déclin » (02), « La fréquence du réseau et le délestage » (03). 4 fiches enrichies (exemple tiré de l'actu, source, lien vers l'article) : automate programmable (et repère 2026), barrières de sécurité, chemin critique, ventilation naturelle. Chaque article a son bouton « Comprendre le concept ».
+- **Citations du jour :** 8 citations vérifiées ajoutées (FR et EN) : Galilée, Clausius, Volta, Hoare, Leveson, Fayol, Kéré, Fathy (51 au total).
+- **Série R+2 :** aucun épisode à publier (épisode 2 prévu le 26/12).
+- **Outils :** public/data/une_en.json et outils/une_en.py (version anglaise de « À la une », générée) ; outils/donnees_concepts_hebdo.py (fiches de la mise à jour hebdomadaire, FR et EN) et outils/concepts_en_hebdo.py (pages anglaises de ces fiches et des fiches enrichies) ; outils/concepts.py charge les nouvelles fiches. Puis poles.py, formules.py, en.py, menu.py, vivant.py.
+- Commit : voir l'entrée suivante du journal git (message « Mise à jour hebdomadaire du 20/12/2026 »).
+
 ## 14/12/2026, 6 h 28 · Chaîne WhatsApp « Engineering Core & Nexus »
 - Lien de la chaîne ajouté : bouton « Suivre la chaîne WhatsApp » à côté de « Rejoindre le groupe » sur l'accueil (FR, EN, home_tpl.html), avec une phrase qui explique la différence groupe/chaîne.
 - Menu (outils/menu.py) : bouton « Chaîne » sur ordinateur (masqué entre 980 et 1119 px faute de place), deux gros boutons chaîne et groupe en bas du menu mobile, et une petite carte animée « Nouveau : la chaîne WhatsApp » en bas de page, qui revient au plus une fois par semaine si on la ferme.

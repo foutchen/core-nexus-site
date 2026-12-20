@@ -295,7 +295,8 @@ dict(
  exemples=[
   ("Le démarrage d'une pompe", "L'automate vérifie le niveau du ballon et la position des vannes avant d'autoriser le démarrage, puis surveille la pression de refoulement."),
   ("Le skid de comptage", "Sur un skid de comptage, l'automate gère les vannes de chaque ligne et les séquences d'étalonnage."),
-  ("L'arrêt d'urgence", "Un automate de sécurité, certifié pour un niveau SIL, met l'installation en position sûre si une mesure dépasse son seuil.")],
+  ("L'arrêt d'urgence", "Un automate de sécurité, certifié pour un niveau SIL, met l'installation en position sûre si une mesure dépasse son seuil."),
+  ('TurnTag, des automates réécrits à distance', "Fin juillet 2026, des scripts baptisés TurnTag ont réécrit les valeurs internes de centaines d'automates Rockwell joignables depuis Internet, sans exploiter de faille ni d'identifiant : temporisations d'alarme allongées, contournements et arrêts forcés, alarmes réduites au silence. Selon Dragos, les automates où la fonction CIP Security était active ont résisté (actu de décembre 2026).")],
  terrain=[
   "Les grandes unités sont pilotées par un système de contrôle distribué (SNCC, ou DCS en anglais) ; les automates commandent les équipements autonomes : compresseurs, skids, stations de pompage.",
   "Les programmes sont écrits dans les langages de la norme IEC 61131-3 : schéma à contacts (ladder), blocs fonctionnels, texte structuré.",
@@ -320,12 +321,14 @@ dict(
   ("1969", "Bedford Associates, où travaille Dick Morley, considéré comme le père de l'automate, construit le Modicon 084 : le premier automate programmable. Son nom vient de ce qu'il était le 84e projet de la société."),
   ("Années 1970", "L'automate se répand dans toute l'industrie. Le langage à contacts reprend le dessin des schémas de relais, pour que les électriciens s'y retrouvent."),
   ("1993", "Première édition de la norme IEC 61131-3, qui unifie les langages de programmation des automates."),
-  ("2010", "L'attaque informatique Stuxnet, qui visait des automates, est révélée : la cybersécurité industrielle devient une priorité.")],
+  ("2010", "L'attaque informatique Stuxnet, qui visait des automates, est révélée : la cybersécurité industrielle devient une priorité."),
+  ('2026', "L'entreprise Dragos décrit TurnTag, le dixième logiciel malveillant connu visant les systèmes de contrôle industriels : il écrit dans les automates comme un logiciel légitime. La première défense reste de ne pas exposer les automates sur Internet.")],
  sources=[
   ("Article « Programmable logic controller », Wikipédia en anglais, partie History (consulté en décembre 2026).", "https://en.wikipedia.org/wiki/Programmable_logic_controller"),
   ("IEC 61131-3:1993, <i>Automates programmables – Partie 3 : langages de programmation</i> (1re édition).", None),
-  ("IEC 62443, sécurité des systèmes d'automatisation et de commande industriels.", None)],
- liens=[("L'automate, le cerveau des usines", "/informatique/#p00"), ("Instrumentation et automatisme", "/instrumentation/"), ("Le capteur intelligent", "/concepts/capteur-intelligent/")],
+  ("IEC 62443, sécurité des systèmes d'automatisation et de commande industriels.", None),
+  ("E. Kovacs, « 10th Known ICS Malware 'Turntag' Hit Hundreds of PLCs », SecurityWeek, 10 décembre 2026.", 'https://securityweek.com/10th-known-ics-malware-turntag-hit-hundreds-of-plcs')],
+ liens=[("L'automate, le cerveau des usines", "/informatique/#p00"), ("Instrumentation et automatisme", "/instrumentation/"), ("Le capteur intelligent", "/concepts/capteur-intelligent/"), ('TurnTag : des automates réécrits à distance', '/actu/turntag-automates/')],
  svg=S("Un automate dans son châssis reçoit les signaux des capteurs, calcule et commande un moteur et une vanne, en cycle",
   '<rect x="150" y="70" width="180" height="160" rx="8" class="bx"/>'
   '<rect x="162" y="84" width="26" height="132" rx="3" class="fi"/><rect x="194" y="84" width="26" height="132" rx="3" class="ln wbg"/><rect x="226" y="84" width="26" height="132" rx="3" class="ln wbg"/><rect x="258" y="84" width="26" height="132" rx="3" class="ln wbg"/><rect x="290" y="84" width="26" height="132" rx="3" class="ln wbg"/>'
@@ -520,7 +523,8 @@ dict(
  exemples=[
   ("La montée en pression", "Régulation de pression, puis alarme haute, puis arrêt automatique par l'automate de sécurité, puis soupape : quatre barrières pour un même danger."),
   ("Le permis de travail", "Le permis et la consignation sont des barrières d'organisation : ils empêchent de redémarrer un équipement en cours d'intervention."),
-  ("La fuite de gaz", "Détecteurs de gaz, fermeture automatique des vannes, coupure des sources d'inflammation, ventilation : on limite les conséquences.")],
+  ("La fuite de gaz", "Détecteurs de gaz, fermeture automatique des vannes, coupure des sources d'inflammation, ventilation : on limite les conséquences."),
+  ("La procédure d'urgence de Port Talbot", "En 2022, à l'aciérie Tata Steel de Port Talbot, une procédure d'urgence ajoutée vers 2008 sans analyse de gestion des modifications a libéré du gaz de haut fourneau là où des gens travaillaient : quinze personnes exposées. Une procédure d'urgence est aussi une barrière : modifiée sans analyse, elle peut déplacer le danger (actu de décembre 2026).")],
  terrain=[
   "Les études de danger (HAZOP, nœud papillon) recensent les barrières en place pour chaque scénario d'accident.",
   "Chaque barrière critique est testée périodiquement : un automate de sécurité ou une soupape jamais testés ne sont des barrières que sur le papier.",
@@ -551,8 +555,9 @@ dict(
   ("J. Reason, <i>Human Error</i>, Cambridge University Press, 1990 ; <i>Managing the Risks of Organizational Accidents</i>, Ashgate, 1997.", None),
   ("CCPS, <i>Layer of Protection Analysis: Simplified Process Risk Assessment</i>, AIChE, 2001.", None),
   ("IEC 61511-1, sécurité fonctionnelle, systèmes instrumentés de sécurité pour les industries de transformation (1re édition, 2003).", None),
-  ("U.S. Chemical Safety Board, <i>Investigation Report: Refinery Explosion and Fire, BP Texas City</i>, 2007.", None)],
- liens=[("Piper Alpha", "/procedes/#p01"), ("La raffinerie de Texas City", "/procedes/#p11"), ("La redondance", "/informatique/#p10"), ("La soupape de sécurité", "/concepts/soupape-de-securite/")],
+  ("U.S. Chemical Safety Board, <i>Investigation Report: Refinery Explosion and Fire, BP Texas City</i>, 2007.", None),
+  ('HSE, « Tata Steel UK Limited fined £750,000 after workers exposed to toxic blast furnace gas at Port Talbot », communiqué du 8 décembre 2026.', 'https://press.hse.gov.uk/2026/12/08/tata-steel-uk-limited-fined-750000-after-workers-exposed-to-toxic-blast-furnace-gas-at-port-talbot/')],
+ liens=[("Piper Alpha", "/procedes/#p01"), ("La raffinerie de Texas City", "/procedes/#p11"), ("La redondance", "/informatique/#p10"), ("La soupape de sécurité", "/concepts/soupape-de-securite/"), ("Port Talbot : la procédure d'urgence jamais analysée", '/actu/tata-steel-gaz-haut-fourneau/')],
  svg=S("Le modèle du fromage suisse : quatre barrières percées de trous ; quand les trous s'alignent, le danger traverse et devient un accident",
   '<path d="M110 74l40-30v214l-40 30z" class="bx"/><path d="M190 74l40-30v214l-40 30z" class="bx"/><path d="M270 74l40-30v214l-40 30z" class="bx"/><path d="M350 74l40-30v214l-40 30z" class="bx"/>'
   '<ellipse cx="130" cy="164" rx="8" ry="14" class="hole"/><ellipse cx="210" cy="164" rx="8" ry="14" class="hole"/><ellipse cx="290" cy="164" rx="8" ry="14" class="hole"/><ellipse cx="370" cy="164" rx="8" ry="14" class="hole"/>'
@@ -574,7 +579,8 @@ dict(
  exemples=[
   ("L'arrêt de maintenance d'une raffinerie", "Ouvrir, nettoyer, inspecter et refermer une colonne est souvent sur le chemin critique : on y met les meilleures équipes et on prépare les pièces à l'avance."),
   ("Les équipements à long délai", "Compresseurs, gros échangeurs ou transformateurs demandent des mois de fabrication : leur commande pilote souvent tout le projet."),
-  ("Le bureau d'études", "Les plans de tuyauterie attendent les plans des équipements du fournisseur : ce lien met parfois les études sur le chemin critique.")],
+  ("Le bureau d'études", "Les plans de tuyauterie attendent les plans des équipements du fournisseur : ce lien met parfois les études sur le chemin critique."),
+  ('Le gaz de Mounda, au Gabon', "La première production du bloc gazier Mounda est visée fin 2028 dans un scénario accéléré, sous réserve des procédures réglementaires et environnementales et de la décision finale d'investissement, avant la pose d'un gazoduc d'environ 20 km : chaque maillon de cette chaîne est sur le chemin critique de la première production (actu de décembre 2026).")],
  terrain=[
   "Le planning est construit dans un logiciel (Primavera P6, MS Project…) qui calcule automatiquement le chemin critique.",
   "Chaque semaine, on met à jour l'avancement et on regarde si le chemin critique a changé.",
@@ -606,8 +612,9 @@ dict(
   ("J. E. Kelley et M. R. Walker, « Critical-Path Planning and Scheduling », <i>Proceedings of the Eastern Joint Computer Conference</i>, 1959.", None),
   ("D. G. Malcolm, J. H. Roseboom, C. E. Clark, W. Fazar, « Application of a Technique for Research and Development Program Evaluation », <i>Operations Research</i>, 1959.", None),
   ("W. Clark, <i>The Gantt Chart: A Working Tool of Management</i>, 1922.", None),
-  ("Project Management Institute, <i>Practice Standard for Scheduling</i>.", None)],
- liens=[("Management de projet et d'équipe", "/management/"), ("Le défi : le retard qui ne coûte rien sur un planning", "/#defi"), ("La loi de Pareto", "/concepts/loi-de-pareto/")],
+  ("Project Management Institute, <i>Practice Standard for Scheduling</i>.", None),
+  ("T. Yabangoye, « Relance du bloc gazier Mounda : le Gabon signe un contrat de 15 millions de dollars d'investissement avec Frazoil », Gabonreview, 10 décembre 2026.", 'https://www.gabonreview.com/relance-du-bloc-gazier-mounda-le-gabon-signe-un-contrat-de-15-millions-de-dollars-dinvestissement-avec-oilserv/')],
+ liens=[("Management de projet et d'équipe", "/management/"), ("Le défi : le retard qui ne coûte rien sur un planning", "/#defi"), ("La loi de Pareto", "/concepts/loi-de-pareto/"), ('Gabon : le gaz de Mounda pour six centrales', '/actu/gabon-gaz-mounda/')],
  svg=S("Un réseau de quatre tâches : le chemin A, B, D est critique (12 jours), la tâche C a 3 jours de marge",
   '<rect x="20" y="150" width="80" height="50" rx="10" class="fi"/><text x="34" y="182" class="lb s w">A · 3 j</text>'
   '<rect x="180" y="60" width="80" height="50" rx="10" class="fi"/><text x="194" y="92" class="lb s w">B · 5 j</text>'
@@ -687,7 +694,8 @@ dict(
  exemples=[
   ("La base vie d'un chantier", "Des bungalows orientés face au vent dominant, avec des ouvertures sur deux façades opposées et une toiture ventilée, restent vivables avec moins de climatisation."),
   ("Le local technique ou l'atelier", "Des grilles basses et des aérateurs en toiture évacuent la chaleur des machines et des armoires électriques."),
-  ("L'architecture traditionnelle", "Toits hauts et débordants, murs ajourés, maisons sur pilotis : les constructions traditionnelles des pays chauds utilisent ces principes depuis longtemps.")],
+  ("L'architecture traditionnelle", "Toits hauts et débordants, murs ajourés, maisons sur pilotis : les constructions traditionnelles des pays chauds utilisent ces principes depuis longtemps."),
+  ('Le campus Baobab, à Dakar', "Neuf niveaux enveloppés d'écrans en terre cuite perforée, des coursives ouvertes et une stratégie qui utilise les vents dominants de Dakar : le campus de l'ISM, achevé en 2025, fonctionne sans système central de climatisation. Selon l'équipe de conception, les écrans et les terrasses profondes réduisent d'environ 60 % les apports solaires directs annuels (actu de décembre 2026).")],
  terrain=[
   "On oriente les façades principales face au vent dominant et on perce des ouvertures sur deux façades opposées : c'est la ventilation traversante.",
   "On prévoit des ouvertures hautes (lanterneau, faîtage ventilé) pour l'effet cheminée, et on protège les ouvertures du soleil et de la pluie (débords de toiture, brise-soleil).",
@@ -721,8 +729,9 @@ dict(
   ("Article « Eastgate Centre, Harare », Wikipédia en anglais (consulté en décembre 2026).", "https://en.wikipedia.org/wiki/Eastgate_Centre,_Harare"),
   ("R. de Dear et G. Brager, « Thermal comfort in naturally ventilated buildings: revisions to ASHRAE Standard 55 », <i>Energy and Buildings</i>, 2002 ; ANSI/ASHRAE Standard 55-2004.", None),
   ("CIBSE, <i>AM10: Natural ventilation in non-domestic buildings</i> (guide de conception, formules du tirage thermique et de la ventilation par le vent).", None),
-  ("Code du travail (France), article R4222-6 : débits minimaux d'air neuf par occupant.", None)],
- liens=[("Architecture bioclimatique et confort tropical", "/architecture-bioclimatique/"), ("L'atmosphère explosive (ATEX)", "/concepts/atmosphere-explosive-atex/"), ("Le BIM, ou maquette numérique du bâtiment", "/concepts/bim/")],
+  ("Code du travail (France), article R4222-6 : débits minimaux d'air neuf par occupant.", None),
+  ("K. Barandy, « perforated terracotta wraps bechu & associés' vertical university campus in senegal », designboom, 11 décembre 2026.", 'https://www.designboom.com/architecture/perforated-terracotta-bechu-associes-university-campus-senegal-dakar-baobab/')],
+ liens=[("Architecture bioclimatique et confort tropical", "/architecture-bioclimatique/"), ("L'atmosphère explosive (ATEX)", "/concepts/atmosphere-explosive-atex/"), ("Le BIM, ou maquette numérique du bâtiment", "/concepts/bim/"), ('Dakar : le campus Baobab sans climatisation centrale', '/actu/campus-baobab-dakar/')],
  svg=S("Coupe d'un bâtiment : le vent entre par une ouverture basse, traverse la pièce, et l'air chaud monte et sort par une ouverture haute",
   '<circle cx="62" cy="54" r="20" class="fy"/><path class="ln" d="M62 20v-8M62 96v-8M28 54h-8M104 54h-8M38 30l-6-6M86 78l6 6M38 78l-6 6M86 30l6-6"/>'
   '<path d="M150 300V150L270 80L390 150V300Z" class="bx"/><path class="ln" d="M120 300H440"/>'

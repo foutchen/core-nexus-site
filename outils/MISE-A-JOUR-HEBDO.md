@@ -17,7 +17,11 @@ Rythme : une fois par semaine. Règle : au moins une carte par pôle (7), chaque
 ```
 python3 outils/une.py      # pages des nouveaux articles, bloc « À la une » de l'accueil, /actu/, /actu/deja-parus/
 python3 outils/atelier.py  # rubrique « L'atelier » (seulement si outils/donnees_atelier.py a changé)
+python3 outils/une_en.py   # version anglaise : textes des 7 cartes dans public/data/une_en.json (mêmes slugs) ; pages /en/actu/, accueil EN, pôles EN
+python3 outils/concepts.py # fiches Concepts clés (nouvelles fiches : outils/donnees_concepts_hebdo.py, FR et EN ; enrichir les autres dans donnees_concepts.py)
+python3 outils/concepts_en_hebdo.py  # pages anglaises des nouvelles fiches et des ajouts (liste ENRICHIS du script)
 python3 outils/poles.py    # pages des pôles (l'article à la une de chaque pôle)
+python3 outils/formules.py # remet l'encart « Manipulez la formule » dans les fiches régénérées
 # Version anglaise : traduire chaque nouvelle page (et les pages changées) en public/en/<même chemin>/index.html,
 # selon outils/TRADUCTION-EN.md ; vérifier avec python3 outils/verif_en.py public/<page>/index.html ; traduire aussi
 # les nouvelles citations dans public/en/citations.js (même ordre, texte anglais d'origine quand il existe).

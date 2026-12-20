@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>TurnTag : un logiciel malveillant a réécrit les réglages de centaines d&#x27;automates · Core &amp; Nexus</title>
+<meta name="description" content="Sans exploiter la moindre faille ni voler de mot de passe, des scripts ont modifié les valeurs d&#x27;automates Rockwell exposés sur Internet, dans des services d&#x27;eau et des sites industriels.">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Core &amp; Nexus"><meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="TurnTag : un logiciel malveillant a réécrit les réglages de centaines d&#x27;automates · Core &amp; Nexus">
+<meta property="og:description" content="Sans exploiter la moindre faille ni voler de mot de passe, des scripts ont modifié les valeurs d&#x27;automates Rockwell exposés sur Internet, dans des services d&#x27;eau et des sites industriels.">
+<meta property="og:url" content="https://core-nexus-tkzi.onrender.com/actu/turntag-automates/">
+<meta property="og:image" content="https://core-nexus-tkzi.onrender.com/poles/numerique-et-ia/apercu.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../../logo.png">
+<style>
+@font-face{font-family:Fredoka;src:url(../../fonts/Fredoka-400.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:Fredoka;src:url(../../fonts/Fredoka-500.ttf) format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:Fredoka;src:url(../../fonts/Fredoka-600.ttf) format("truetype");font-weight:600 700;font-display:swap}
+@font-face{font-family:Kalam;src:url(../../fonts/Kalam-400.ttf) format("truetype");font-weight:400;font-display:swap}
+:root{--c:#2A7262;--ct:#DDEFEA;--paper:#EEF1F3;--ink:#111418;--sec:#45505B;--mus:#8A6200;--gold:#C99A2E;--g1:#E2E7EB;--g2:#D3DAE0;--line:#C3CBD2;color-scheme:light}
+:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.6 Fredoka,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+svg{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-weight:600;line-height:1.06;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(28px,3.8vw,40px);margin-bottom:18px}
+p{margin:0 0 12px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(18px,4vw)}
+.grid{background-color:var(--paper);background-image:linear-gradient(var(--g2) 1.2px,transparent 1.2px),linear-gradient(90deg,var(--g2) 1.2px,transparent 1.2px),linear-gradient(var(--g1) 1px,transparent 1px),linear-gradient(90deg,var(--g1) 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px}
+.kick{font-weight:600;font-size:15px;color:var(--c);margin:0 0 12px;display:flex;align-items:center;gap:10px}
+.kick::before{content:"";width:28px;height:3px;border-radius:3px;background:currentColor}
+:focus-visible{outline:3px solid var(--mus);outline-offset:3px}
+.top{position:sticky;top:0;z-index:20;background:rgba(238,241,243,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto;font-weight:600;font-size:18px}
+.brand img{width:38px;height:38px;border-radius:50%}
+.crumb{color:var(--sec);font-weight:500;font-size:15px;text-decoration:none}
+.crumb:hover{color:var(--ink)}
+.join{background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:10px 16px;border-radius:999px}
+@media(max-width:620px){.crumb{display:none}}
+.hero{padding:clamp(36px,6vw,80px) 0 clamp(40px,6vw,72px);border-bottom:2px solid var(--ink)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(38px,5.4vw,64px);line-height:1.02}
+.lede{font-size:clamp(18px,1.9vw,21px);color:var(--sec);margin:22px 0 0;max-width:30em}
+.sheet{position:relative;background:#fff;border-radius:22px;border:2px solid var(--ink);box-shadow:12px 12px 0 -2px var(--ink);padding:14px 14px 38px}
+.sheet .tag{position:absolute;left:18px;bottom:10px;font:600 13px Fredoka,sans-serif;color:var(--c)}
+.sk{font-family:Kalam,cursive;font-size:19px;fill:var(--sec)}
+.sk.c{fill:var(--c)}.lb{font:600 17px Fredoka,sans-serif;fill:var(--ink)}.lb.w{fill:#fff}.lb.s{font-size:14px;font-weight:500}
+.ln{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.lc{fill:none;stroke:var(--c);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.dash{stroke-dasharray:6 7}
+.blk{padding:clamp(48px,7vw,90px) 0;border-bottom:2px solid var(--ink)}
+.blk.p{background:var(--paper)}
+.col{max-width:780px}
+.col p{color:var(--sec)}.col strong{color:var(--ink);font-weight:600}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps li{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:20px}
+.steps b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--c);color:#fff;font-size:16px;margin-bottom:12px}
+.steps h3{font-size:21px;margin-bottom:8px}.steps p{color:var(--sec);margin:0}
+.ask{background:var(--ink);color:#fff;border-radius:22px;padding:clamp(22px,3vw,34px);margin-top:28px}
+.ask span{display:block;font-weight:600;color:#9FD6C7;font-size:15px;margin-bottom:8px}
+.ask p{color:#fff;font-size:clamp(21px,2.4vw,27px);font-weight:600;line-height:1.25;margin:0 0 18px}
+.ask a{display:inline-flex;background:#fff;color:var(--ink);text-decoration:none;font-weight:600;padding:12px 20px;border-radius:999px}
+.note{background:#fff;border:2px solid var(--ink);border-left:8px solid var(--gold);border-radius:14px;padding:16px 18px;margin-top:22px}
+.note strong{display:block;margin-bottom:4px}
+.note p{margin:0;color:var(--sec)}
+.src{display:block;background:#fff;border:2px solid var(--ink);border-radius:18px;padding:20px 22px;text-decoration:none;margin-top:6px}
+.src:hover{border-color:var(--c)}
+.src span{display:block;color:var(--sec);font-size:15px}.src b{display:block;font-size:20px;margin:4px 0;line-height:1.3}
+.src em{font-style:normal;color:var(--c);font-weight:600;font-size:15px;overflow-wrap:anywhere}
+.more{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.card{display:flex;flex-direction:column;gap:6px;background:#fff;border:2px solid var(--ink);border-radius:18px;padding:20px;text-decoration:none;transition:transform .2s}
+.card:hover{transform:translateY(-3px);border-color:var(--c)}
+.card .t{display:inline-block;align-self:flex-start;background:var(--ct);color:var(--c);font-weight:600;font-size:14px;padding:4px 12px;border-radius:999px}
+.card b{font-size:21px;line-height:1.25}.card span{color:var(--sec);font-size:15px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.b{display:inline-flex;padding:13px 22px;border-radius:999px;border:2px solid var(--ink);text-decoration:none;font-weight:600}
+.b.i{background:var(--ink);color:#fff}.b:hover{border-color:var(--c)}
+.vid{position:relative;width:100%;aspect-ratio:16/9;border:2px solid var(--ink);border-radius:18px;overflow:hidden;background:var(--ink)}
+.vid.v{aspect-ratio:9/16;max-width:340px}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vcap{margin-top:14px}.vcap b{display:block;font-size:19px;line-height:1.3}.vcap span{display:block;color:var(--sec);font-size:15px}
+footer{padding:34px 0 44px;color:var(--sec);font-size:15px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
+
+.fig{background:var(--ct);border:2px solid var(--ink);border-radius:22px;box-shadow:12px 12px 0 -2px var(--c);padding:clamp(24px,4vw,40px);text-align:center}
+.fig b{display:block;font-size:clamp(48px,8vw,88px);line-height:1;color:var(--c);font-weight:600}
+.fig span{display:block;margin-top:12px;color:var(--ink);font-size:18px}
+.hero.tint{background-color:var(--ct)}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px}
+.pills a,.pills span{font-weight:600;font-size:14px;padding:5px 12px;border-radius:999px;background:#fff;color:var(--c);text-decoration:none;border:2px solid var(--c)}
+.unecards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.uc{display:flex;flex-direction:column;gap:8px;background:var(--pt);border:2px solid var(--ink);border-top:10px solid var(--pc);border-radius:18px;padding:18px 20px;text-decoration:none;color:var(--ink);transition:transform .2s}
+.uc:hover{transform:translateY(-3px)}
+.uc .th{width:112px;height:112px;border:2px solid var(--ink);border-radius:12px;object-fit:cover;background:#fff}
+.uc .p{font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--pc)}
+.uc b{font-size:20px;line-height:1.25}.uc span.c{color:#2c333b;font-size:15.5px}
+.uc .v{align-self:flex-start;margin-top:auto;font-weight:600;font-size:13px;background:#fff;color:var(--pc);padding:3px 10px;border-radius:999px}
+</style><!--HREFLANG--><link rel="alternate" hreflang="fr" href="https://core-nexus-tkzi.onrender.com/actu/turntag-automates/"><link rel="alternate" hreflang="en" href="https://core-nexus-tkzi.onrender.com/en/actu/turntag-automates/"><link rel="alternate" hreflang="x-default" href="https://core-nexus-tkzi.onrender.com/actu/turntag-automates/"><!--/HREFLANG--><!--MENU--><link rel="stylesheet" href="/menu.css?v=4cab44f7"><script>document.documentElement.classList.add('cnm')</script><script src="/menu.js?v=4cab44f7" defer></script><!--/MENU--><!--VIVANT--><link rel="preconnect" href="https://thumb.wikimedia.org" crossorigin><link rel="stylesheet" href="/vivant.css?v=fa99aacb"><script src="/vivant.js?v=fa99aacb" defer></script><!--/VIVANT--></head><body>
+<div class="top"><div class="wrap"><a class="brand" href="../../"><img src="../../logo.png" alt="">Core &amp; Nexus</a><a class="crumb" href="../../actu/">L'actu · À la une</a><a class="join" href="../../#rejoindre">Rejoindre le groupe</a></div></div>
+<header class="hero grid tint"><div class="wrap"><div><div class="pills"><a href="../../poles/numerique-et-ia/">Pôle 04 · Numérique et IA</a><span>À la une · Cybersécurité industrielle</span></div><h1>TurnTag : un logiciel malveillant a réécrit les réglages de centaines d&#x27;automates</h1><p class="lede">Sans exploiter la moindre faille ni voler de mot de passe, des scripts ont modifié les valeurs d&#x27;automates Rockwell exposés sur Internet, dans des services d&#x27;eau et des sites industriels.</p></div>
+<div class="fig"><b>97 %</b><span>des automates visés lors de la seconde vague ont eu au moins une valeur réécrite, selon Dragos</span></div></div></header>
+<main>
+<section class="blk"><div class="wrap"><h2>Ce qui s'est passé</h2><ol class="steps"><li><b>1</b><h3>La découverte</h3><p>L&#x27;entreprise de cybersécurité industrielle Dragos a découvert TurnTag, le dixième logiciel malveillant connu visant les systèmes de contrôle industriels, après Stuxnet, Triton ou Industroyer. Elle l&#x27;attribue à un groupe qu&#x27;elle nomme Struvite.</p></li><li><b>2</b><h3>Les deux vagues</h3><p>Fin juillet 2026, la campagne a visé plus de 2 000 automates Rockwell joignables depuis Internet, dans plus de vingt pays. Première vague : des automates MicroLogix dans plus de 100 services d&#x27;eau américains. Seconde vague : environ 300 automates CompactLogix.</p></li><li><b>3</b><h3>La méthode</h3><p>TurnTag n&#x27;est qu&#x27;un petit ensemble de scripts Python. Il n&#x27;exploite aucune faille et n&#x27;a besoin d&#x27;aucun identifiant : il écrit dans les automates comme le ferait un logiciel légitime. Il a allongé des temporisations d&#x27;alarme, forcé des contournements et des arrêts, mis des équipements en marche et fait taire ou détourné des alarmes.</p></li></ol></div></section>
+<section class="blk p"><div class="wrap"><div class="col"><h2>Pourquoi ça compte pour un ingénieur</h2><p>Un automate fait exactement ce que disent ses valeurs internes. Si quelqu&#x27;un peut les réécrire depuis Internet, il pilote l&#x27;installation. Selon Dragos, sur un site pétrolier ou gazier, l&#x27;effet le plus probable aurait été un arrêt.</p><p>La défense de base est simple : sortir les automates d&#x27;Internet et limiter les postes autorisés à écrire dedans. Les automates où la fonction CIP Security était active ont résisté ; la famille la plus touchée ne peut pas l&#x27;utiliser.</p><div class="note"><strong>Ce que dit la source, et ce qu'elle ne dit pas</strong><p>Tous les chiffres viennent de Dragos, éditeur commercial de solutions de cybersécurité industrielle, repris par SecurityWeek. Aucune victime n&#x27;est nommée dans le pétrole et le gaz, et l&#x27;effet sur ces sites est une estimation de Dragos, pas un fait constaté.</p></div><a class="cpt" href="/concepts/automate-programmable/" style="display:inline-flex;align-items:center;gap:8px;margin:18px 0 0;padding:12px 20px;border-radius:999px;background:var(--c);color:#fff;text-decoration:none;font-weight:600">Comprendre le concept : L&#x27;automate programmable</a>
+<div class="ask"><span>La question au groupe</span><p>Dans vos installations, qui peut modifier un seuil d&#x27;alarme ou une temporisation dans un automate, et le saurait-on si cela changeait ?</p><a href="../../#rejoindre">Répondre dans le groupe WhatsApp</a></div></div></div></section>
+<section class="blk"><div class="wrap"><div class="col"><h2>La vidéo</h2><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/q1LOf-oB8-Y" title="TURNTAG targets PLCs, Texas and Maryland cyberattacks, Emperador&#x27;s SystemKiller kills" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><div class="vcap"><b>TURNTAG targets PLCs, Texas and Maryland cyberattacks, Emperador&#x27;s SystemKiller kills</b><span>Chaîne CISO Series, en anglais · <a href="https://www.youtube.com/watch?v=q1LOf-oB8-Y" rel="noopener">voir sur YouTube</a></span></div><div class="note"><strong>À propos de cette vidéo</strong><p>Bulletin d&#x27;actualité de la cybersécurité qui traite de TurnTag parmi d&#x27;autres sujets. Sa date de mise en ligne n&#x27;a pas pu être vérifiée.</p></div></div></div></section>
+<section class="blk p"><div class="wrap"><div class="col"><h2>Source</h2>
+<a class="src" href="https://securityweek.com/10th-known-ics-malware-turntag-hit-hundreds-of-plcs" rel="noopener"><span>SecurityWeek (presse spécialisée en cybersécurité)</span><b>10th Known ICS Malware &#x27;Turntag&#x27; Hit Hundreds of PLCs</b><span>Eduard Kovacs, 10 décembre 2026</span><em>Lire l'article original</em></a>
+<p style="margin-top:18px">À lire aussi sur le site : <a href="../../cybersecurite/">Le thème Cybersécurité industrielle</a></p>
+</div></div></section>
+<section class="blk"><div class="wrap"><h2>Les autres articles à la une</h2><div class="unecards"><a class="uc" style="--pc:#2F5D8A;--pt:#E3ECF5" href="../../actu/tilenga-conduite-lac-albert/"><span class="p">01 · Mécanique et structures</span><b>Ouganda : une conduite en acier chemisée de polyéthylène tirée sous le lac Albert</b><span class="c">Pour le champ pétrolier Tilenga, Sinopec a posé dans le lac Albert une conduite composite : de l&#x27;acier carbone à l&#x27;extérieur, du polyéthylène haute densité à l&#x27;intérieur, contre la corrosion.</span><span class="v">▶ Vidéo</span></a><a class="uc" style="--pc:#A2492F;--pt:#F6E2DB" href="../../actu/yanga-sendji-perenco/"><span class="p">02 · Énergie et procédés</span><b>Congo : TotalEnergies cède les champs matures Yanga et Sendji à Perenco</b><span class="c">Après plus de quarante ans de production, les deux champs en mer peu profonde du Congo changent d&#x27;opérateur. TotalEnergies vend sa participation de 65 % à Perenco Congo.</span><span class="v">▶ Vidéo</span></a><a class="uc" style="--pc:#8A6200;--pt:#F4EAD0" href="../../actu/nigeria-reseau-effondrement/"><span class="p">03 · Électricité et automatisme</span><b>Nigeria : le réseau électrique national s&#x27;effondre deux fois en 24 heures</b><span class="c">Quatre lignes de transport déclenchent en même temps, près de 838 MW disparaissent d&#x27;un coup, et tout le pays se retrouve dans le noir. Le lendemain, le réseau retombe.</span><span class="v">▶ Vidéo</span></a><a class="uc" style="--pc:#6E6A1F;--pt:#EEEDD8" href="../../actu/tata-steel-gaz-haut-fourneau/"><span class="p">05 · Sécurité et HSE</span><b>Port Talbot : Tata Steel condamnée après une fuite de gaz de haut fourneau</b><span class="c">Une procédure d&#x27;urgence libérait du gaz chargé de monoxyde de carbone là où des gens travaillaient. Personne n&#x27;avait analysé le risque quand elle avait été modifiée. Amende : 750 000 livres.</span><span class="v">▶ Vidéo</span></a><a class="uc" style="--pc:#6B4C8A;--pt:#ECE5F2" href="../../actu/gabon-gaz-mounda/"><span class="p">06 · Management, stratégie et veille</span><b>Gabon : le bloc gazier Mounda confié à une filiale du Nigérian OilServ pour alimenter six centrales</b><span class="c">Libreville signe un contrat de partage de production pour faire du gaz local le carburant de ses centrales électriques. Première production visée fin 2028, sous conditions.</span></a><a class="uc" style="--pc:#8B3A4E;--pt:#F3E6E9" href="../../actu/campus-baobab-dakar/"><span class="p">07 · Architecture</span><b>Dakar : le campus « Baobab », neuf niveaux sans climatisation centrale</b><span class="c">Pour l&#x27;ISM, Bechu &amp; Associés a dessiné un « village vertical » enveloppé d&#x27;une façade en terre cuite perforée, qui filtre le soleil et laisse passer les vents dominants.</span><span class="v">▶ Vidéo</span></a></div><div class="btns"><a class="b i" href="../">Toute l'actu</a><a class="b" href="../deja-parus/">Déjà parus</a><a class="b" href="../../poles/numerique-et-ia/">Le pôle Numérique et IA</a></div></div></section>
+</main>
+<footer><div class="wrap">Core &amp; Nexus · Engineering Community · Une communauté dédiée à la collaboration, au partage de connaissances et à l'innovation.</div></footer>
+</body></html>

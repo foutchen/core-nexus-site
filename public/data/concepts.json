@@ -14,6 +14,13 @@
   "mode": "dim"
  },
  {
+  "slug": "corrosion-et-revetements",
+  "pole": 1,
+  "titre": "La corrosion et les revêtements",
+  "sous": "Pourquoi l'acier rouille, et comment le protéger ?",
+  "mode": "dim"
+ },
+ {
   "slug": "cavitation-et-npsh",
   "pole": 2,
   "titre": "La cavitation et le NPSH",
@@ -49,6 +56,13 @@
   "mode": "dim"
  },
  {
+  "slug": "champ-mature-et-declin",
+  "pole": 2,
+  "titre": "Le champ mature et la courbe de déclin",
+  "sous": "Pourquoi un champ pétrolier produit-il de moins en moins ?",
+  "mode": "dim"
+ },
+ {
   "slug": "capteur-intelligent",
   "pole": 3,
   "titre": "Le capteur intelligent",
@@ -60,6 +74,13 @@
   "pole": 3,
   "titre": "L'automate programmable",
   "sous": "Qui prend les décisions automatiques dans une usine ?",
+  "mode": "dim"
+ },
+ {
+  "slug": "frequence-du-reseau",
+  "pole": 3,
+  "titre": "La fréquence du réseau et le délestage",
+  "sous": "Pourquoi un réseau électrique peut-il s'effondrer en quelques secondes ?",
   "mode": "dim"
  },
  {

@@ -1,0 +1,233 @@
+{
+ "tilenga-conduite-lac-albert": {
+  "etiquette": "Piping and corrosion",
+  "titre": "Uganda: a polyethylene-lined steel pipeline pulled into Lake Albert",
+  "chapo": "For the Tilenga oilfield, Sinopec has laid a composite pipeline in Lake Albert: carbon steel on the outside, high-density polyethylene on the inside, against corrosion.",
+  "chiffre": "200,000",
+  "chiffre_legende": "barrels of crude per day: the design capacity of the Tilenga processing facility",
+  "etapes": [
+   {
+    "titre": "The project",
+    "texte": "Sinopec is building the central processing facility (CPF) of the Tilenga oilfield, operated by TotalEnergies in Uganda. On a Saturday in December, a ceremony on the shore of Lake Albert marked the completion of the pull-in of an underwater pipeline that feeds the lake water abstraction facility."
+   },
+   {
+    "titre": "The choice of pipe",
+    "texte": "After more than a year of technical studies and assessments, according to Sinopec, the team selected a composite pipe: an outer carbon steel pipe and an inner high-density polyethylene lining, to resist corrosion and meet environmental requirements."
+   },
+   {
+    "titre": "What the water is for",
+    "texte": "The facility needs a large volume of water. According to Sinopec's deputy project manager, much of it will be injected underground to drive the oil towards the production wells. Sinopec is also building the pipelines that link 29 well pads to the facility."
+   }
+  ],
+  "pourquoi": [
+   "The lining splits the work: the carbon steel carries the pressure and the pull-in loads, while the polyethylene keeps the water away from the steel, which it would otherwise corrode from the inside. It is a common solution for injection water networks, which are often very corrosive.",
+   "The pipeline routes cross sensitive areas, including Murchison Falls National Park and the River Nile. Sinopec says it has put in place wetland protection plans, wildlife avoidance zones and route deviations."
+  ],
+  "limite": "The article comes from Xinhua, China's official news agency, and describes the work of a Chinese company: the technical description is Sinopec's own, with no outside verification. It gives neither the length, the diameter or the depth of the pipe, nor the pull-in method.",
+  "question": "In your injection water or produced water networks, which protection against internal corrosion have you seen work best: lining, coating, inhibitor or corrosion allowance?",
+  "video_note": "This video from the operator presents the Tilenga central processing facility. It was published before the pipeline pull-in and does not cover it: same project, not the same event.",
+  "video_langue": "in English",
+  "source_media": "Global Times (Chinese state-run daily), Xinhua news agency dispatch",
+  "source_auteur": "Xinhua, 14 December 2026",
+  "a_lire": "The Materials and corrosion theme",
+  "concept": "Corrosion and linings"
+ },
+ "yanga-sendji-perenco": {
+  "etiquette": "Mature fields",
+  "titre": "Congo: TotalEnergies sells the mature Yanga and Sendji fields to Perenco",
+  "chapo": "After more than forty years of production, the two shallow-water fields off Congo are changing operator. TotalEnergies is selling its 65% interest to Perenco Congo.",
+  "chiffre": "6,000",
+  "chiffre_legende": "barrels per day: the expected output of the two fields in 2026 (gross, TotalEnergies estimate)",
+  "etapes": [
+   {
+    "titre": "The deal",
+    "texte": "TotalEnergies EP Congo has signed an agreement to sell its 65% interest in the Yanga and Sendji fields to Perenco Congo. The price was not disclosed; the deal is subject to customary conditions, including regulatory approvals."
+   },
+   {
+    "titre": "The fields",
+    "texte": "They are two shallow-water oil fields off the Republic of the Congo. Yanga has been producing since 1981 and Sendji since 1983. Their combined output expected in 2026 is about 6,000 barrels per day, according to TotalEnergies."
+   },
+   {
+    "titre": "The stated reason",
+    "texte": "For Mike Sangster, TotalEnergies' Senior Vice President Africa, Exploration & Production, the agreement follows the group's strategy of actively managing its portfolio, prioritising material positions in low-cost, low-emission assets. TotalEnergies stays in Congo, where it operates the Moho-Bilondo field."
+   }
+  ],
+  "pourquoi": [
+   "A mature field produces less and less: reservoir pressure drops and the water cut rises. For a major it weighs little; for an operator that specialises in old fields, it can still justify targeted investment.",
+   "For field teams, a change of operator means new procedures, new company standards and often a work programme to extend the life of the facilities."
+  ],
+  "limite": "All the figures come from the TotalEnergies press release, reported by Offshore Engineer and AFP. The articles give neither the price, nor the completion timetable, nor Perenco's plans for these fields.",
+  "question": "On a field more than forty years old, what would you review first to extend its life: the wells, the surface facilities or the produced water?",
+  "video_note": "This presentation is not about Yanga and Sendji: Perenco and SNH present the redevelopment of mature fields in Cameroon (Rio del Rey). Same subject, different country. No serious video about the sale itself was found.",
+  "video_langue": "in English",
+  "source_media": "Offshore Engineer (offshore trade press)",
+  "source_auteur": "14 December 2026",
+  "a_lire": "The Processes theme",
+  "concept": "Mature fields and the decline curve"
+ },
+ "nigeria-reseau-effondrement": {
+  "etiquette": "Power grids",
+  "titre": "Nigeria: the national grid collapses twice in 24 hours",
+  "chapo": "Four transmission lines trip at the same time, nearly 838 MW vanish at once, and the whole country goes dark. The next day, the grid collapses again.",
+  "chiffre": "837.9 MW",
+  "chiffre_legende": "of generation lost within moments on 16 December, according to the grid operator",
+  "etapes": [
+   {
+    "titre": "The first collapse",
+    "texte": "On Wednesday 16 December at 13:05, according to the grid operator NISO quoted by Premium Times, the Ughelli–Benin and Ughelli–Sapele 330 kV lines tripped simultaneously (408.9 MW lost), together with the two Okpai–Onitsha lines (429 MW lost)."
+   },
+   {
+    "titre": "The second",
+    "texte": "The next day, Thursday, the grid collapsed again. NISO is investigating the cause and says sabotage cannot be entirely ruled out. Restoration is being coordinated from the National Control Centre in Osogbo."
+   },
+   {
+    "titre": "The context",
+    "texte": "According to Reuters, quoted by Al Jazeera, Nigeria has about 13,000 MW of installed capacity but delivers only about 5,000 MW, mostly because of transmission and distribution problems. It is the grid's fourth nationwide failure this year, according to Al Jazeera."
+   }
+  ],
+  "pourquoi": [
+   "On a grid, generation must match demand at every instant. When a large block of generation disappears at once, the frequency falls; if protection and load shedding do not stop the fall, power stations disconnect one after another.",
+   "Power engineering consultant Idowu Oyebanjo, quoted by Al Jazeera, sums it up: a properly protected power system would never suffer such a widespread failure from an incident of this kind."
+  ],
+  "limite": "The technical figures come from the statement of NISO, the operator concerned, reported by the press. The exact cause has not been established: the investigation was ongoing when the articles were written. Media outlets do not all count the same number of collapses in 2026.",
+  "question": "On your sites, what happens when the grid goes down: standby generator, load shedding, islanding? Has the changeover ever been tested for real?",
+  "video_note": "Analysis by a Nigerian TV channel of the sabotage hypothesis in the 'latest' grid collapse. We could not verify its upload date: it may be about an earlier collapse of the same grid.",
+  "video_langue": "in English",
+  "source_media": "Al Jazeera English (international news channel)",
+  "source_auteur": "Mariem Bah, 17 December 2026",
+  "a_lire": "The Electricity theme: the great blackout of 2003",
+  "concept": "Grid frequency and load shedding"
+ },
+ "turntag-automates": {
+  "etiquette": "Industrial cybersecurity",
+  "titre": "TurnTag: malware rewrote the settings of hundreds of PLCs",
+  "chapo": "Without exploiting a single vulnerability or stealing a password, a set of scripts changed the values of internet-exposed Rockwell PLCs at water utilities and industrial sites.",
+  "chiffre": "97%",
+  "chiffre_legende": "of the PLCs targeted in the second wave had at least one value rewritten, according to Dragos",
+  "etapes": [
+   {
+    "titre": "The discovery",
+    "texte": "Industrial cybersecurity firm Dragos has uncovered TurnTag, the tenth known malware targeting industrial control systems, after Stuxnet, Triton and Industroyer. It attributes it to a group it tracks as Struvite."
+   },
+   {
+    "titre": "Two waves",
+    "texte": "In late July 2026, the campaign targeted more than 2,000 Rockwell PLCs reachable from the internet, in more than twenty countries. First wave: MicroLogix PLCs at more than 100 US water utilities. Second wave: about 300 CompactLogix PLCs."
+   },
+   {
+    "titre": "The method",
+    "texte": "TurnTag is just a small set of Python scripts. It exploits no vulnerability and needs no credentials: it writes to the PLCs just as legitimate software would. It lengthened alarm timers, forced bypass and shutdown settings, switched equipment on, and silenced or rerouted alarms."
+   }
+  ],
+  "pourquoi": [
+   "A PLC does exactly what its internal values tell it to. If someone can rewrite them from the internet, they are running the plant. According to Dragos, on an oil or gas site the most likely effect would have been a shutdown.",
+   "The basic defence is simple: take PLCs off the internet and restrict which hosts can write to them. PLCs with CIP Security enabled resisted; the most affected family cannot use it."
+  ],
+  "limite": "All the figures come from Dragos, a commercial industrial cybersecurity vendor, reported by SecurityWeek. No oil and gas victim is named, and the effect on such sites is a Dragos estimate, not an observed fact.",
+  "question": "On your sites, who can change an alarm setpoint or a timer in a PLC, and would anyone notice if it changed?",
+  "video_note": "Cybersecurity news bulletin that covers TurnTag among other topics. Its upload date could not be verified.",
+  "video_langue": "in English",
+  "source_media": "SecurityWeek (cybersecurity trade press)",
+  "source_auteur": "Eduard Kovacs, 10 December 2026",
+  "a_lire": "The Industrial cybersecurity theme",
+  "concept": "The programmable logic controller"
+ },
+ "tata-steel-gaz-haut-fourneau": {
+  "etiquette": "Management of change",
+  "titre": "Port Talbot: Tata Steel fined after a blast furnace gas release",
+  "chapo": "An emergency procedure released gas laden with carbon monoxide where people were working. Nobody had assessed the risk when it was changed. Fine: 750,000 pounds.",
+  "chiffre": "1,800 ppm",
+  "chiffre_legende": "of carbon monoxide: the exposure of the two most affected people, according to the UK regulator",
+  "etapes": [
+   {
+    "titre": "The incident",
+    "texte": "On 14 February 2022, at the Port Talbot steelworks (Wales), planned maintenance and a control system upgrade left the blast furnace blowers unstable. One of them failed."
+   },
+   {
+    "titre": "The emergency procedure",
+    "texte": "The procedure required a relief valve (the 'snort valve') to be opened. Blast furnace gas, which contains 20 to 25% carbon monoxide, was then released into an area where employees and contractors were re-lining the blast furnace stoves. Fifteen people were exposed; two became ill and have since recovered."
+   },
+   {
+    "titre": "The ruling",
+    "texte": "According to HSE, no management of change risk assessment had been carried out when this valve was added to the emergency procedure, around 2008. Found guilty in October 2026, the company was fined £750,000 on 8 December, with £120,000 in costs."
+   }
+  ],
+  "pourquoi": [
+   "An emergency procedure is a change like any other: changing the way a gas is vented changes where it goes. According to HSE, a proper assessment would very likely have shown that the gas could be released where people were working, and allowed it to be vented to a safe place.",
+   "The gas is now vented through an existing vent, away from people. The HSE inspector points out that the exposure levels could have been fatal, and that non-routine activities and maintenance also need a risk assessment."
+  ],
+  "limite": "This is the press release of the regulator that brought the prosecution: the company's defence is not included. It describes neither the installation, nor the cause of the blower instability, nor the exact duration of the exposure.",
+  "question": "On your sites, does a modified emergency procedure go through the same risk assessment as an equipment modification?",
+  "video_note": "This US Chemical Safety Board video is not about Tata Steel: it covers the explosion at the Williams Olefins plant in Geismar (2013), where management of change reviews had missed the hazard. Same lesson, different accident.",
+  "video_langue": "in English",
+  "source_media": "Health and Safety Executive (UK workplace health and safety regulator), official press release",
+  "source_auteur": "HSE, 8 December 2026",
+  "a_lire": "The HSE and process safety theme",
+  "concept": "Safety barriers"
+ },
+ "gabon-gaz-mounda": {
+  "etiquette": "Gas to power",
+  "titre": "Gabon: the Mounda gas block awarded to a subsidiary of Nigeria's OilServ to supply six power plants",
+  "chapo": "Libreville has signed a production sharing contract to make local gas the fuel of its power plants. First production is targeted for late 2028, subject to conditions.",
+  "chiffre": "795 MW",
+  "chiffre_legende": "of combined capacity for the six power plants that Mounda gas is meant to supply",
+  "etapes": [
+   {
+    "titre": "The contract",
+    "texte": "On 7 December 2026 in Libreville, the Gabonese State, represented by the Minister of Petroleum and Gas, signed an exploration and production sharing contract with Frazoil Gabon S.A., a subsidiary of the Nigerian group OilServ, for the Mounda block (G4-274, formerly DEF-3)."
+   },
+   {
+    "titre": "The project",
+    "texte": "Target: 80 million standard cubic feet of wet gas per day, of which 75 million available after treatment, carried by a pipeline of about 20 km. The minimum commitment is 15 million dollars, over an eight-year exploration programme in three phases."
+   },
+   {
+    "titre": "What is at stake",
+    "texte": "The gas is to supply six power plants with a combined capacity of 795 MW, about half of SEEG's gas needs at the end of 2028 in the high case. The aim: reduce dependence on liquid fuels and the power shortfall in Greater Libreville."
+   }
+  ],
+  "pourquoi": [
+   "The project shows a classic chain of decisions: contract signed, then exploration, then regulatory and environmental approvals, then final investment decision, then pipeline construction. The first production date depends on every link.",
+   "It is the second gas project for Gabon's domestic market, after the one carried out with Perenco in 2024, and an example of an African company taking the lead on a gas project in Africa."
+  ],
+  "limite": "The late-2028 date is given for an accelerated scenario, subject to procedures and the final investment decision. The figures come from the ministry, reported by Gabonreview, and from the African Energy Chamber, reported by World Oil. The article quotes no direct statement from the minister or the company. No serious video about this contract was found.",
+  "question": "On a gas project like this one, which step most often delays first production: studies, permits, financing or construction?",
+  "video_note": "",
+  "video_langue": "",
+  "source_media": "Gabonreview (online news daily, Gabon)",
+  "source_auteur": "Tokyo Yabangoye, 10 December 2026",
+  "a_lire": "The Management, strategy and watch division",
+  "concept": "The critical path"
+ },
+ "campus-baobab-dakar": {
+  "etiquette": "Bioclimatic architecture",
+  "titre": "Dakar: the 'Baobab' campus, nine levels without central air conditioning",
+  "chapo": "For ISM, Bechu & Associés designed a 'vertical village' wrapped in a perforated terracotta facade that filters the sun and lets the prevailing winds through.",
+  "chiffre": "≈ 60%",
+  "chiffre_legende": "reduction in annual direct solar gains thanks to the terracotta screens and deep terraces, according to the design team",
+  "etapes": [
+   {
+    "titre": "The project",
+    "texte": "The 'Baobab' campus of the Institut Supérieur de Management (ISM) in Dakar brings together, on a tight urban plot, the schools of management, law, engineering and political science, for more than 3,000 students. It was completed in 2025; designboom featured it on 11 December 2026."
+   },
+   {
+    "titre": "The vertical village",
+    "texte": "The nine-level building is conceived as a vertical village: open walkways and shared spaces suspended above the city. Its name comes from the baobab, the palaver tree, and its layout echoes the streets and squares of Senegalese villages."
+   },
+   {
+    "titre": "The terracotta skin",
+    "texte": "A deep facade, made of small terracotta elements suspended in a steel frame, filters the sun while letting air circulate. The bioclimatic strategy, developed with Atelier Franck Boutté, makes use of Dakar's prevailing winds. The campus operates without a centralised air conditioning system."
+   }
+  ],
+  "pourquoi": [
+   "In a hot climate, the best air conditioning is the one you don't need to install: shading facades from direct sun and letting the wind through reduce the heat to be removed.",
+   "The project combines old principles (screen walls, shaded walkways, cross ventilation) with parametric design tools, according to the article."
+  ],
+  "limite": "The 60% figure comes from the design team, with no independent measurement published. The article gives neither the height, the floor area, the cost nor measured temperatures; it refers to the absence of 'centralised' air conditioning, without saying whether local units exist.",
+  "question": "For a building in Pointe-Noire or Dakar, how far can you go without air conditioning: offices, classrooms, technical rooms?",
+  "video_note": "Video from the client on the history of the Baobab campus: it is the building in the article, but it was published before the designboom article.",
+  "video_langue": "in French",
+  "source_media": "designboom (international architecture and design magazine)",
+  "source_auteur": "Kat Barandy, 11 December 2026",
+  "a_lire": "Bioclimatic architecture and tropical comfort",
+  "concept": "Natural ventilation"
+ }
+}

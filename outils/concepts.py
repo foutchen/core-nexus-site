@@ -18,6 +18,11 @@ ALL.insert([c['slug'] for c in ALL].index('agent-ia') + 1, MODELE_IA)
 from donnees_concepts_echangeurs import CONCEPTS as ECHANGEURS
 _i = [c['slug'] for c in ALL].index('soupape-de-securite') + 1
 ALL[_i:_i] = ECHANGEURS
+# fiches créées par la mise à jour hebdomadaire (outils/donnees_concepts_hebdo.py), rangées à la fin de leur pôle
+from donnees_concepts_hebdo import CONCEPTS as HEBDO
+for _c in HEBDO:
+    _last = max(i for i, c in enumerate(ALL) if c['pole'] == _c['pole'])
+    ALL.insert(_last + 1, _c)
 
 BASE = "https://core-nexus-tkzi.onrender.com"
 E = lambda s: html.escape(s, quote=True)
