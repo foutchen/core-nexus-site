@@ -13,7 +13,7 @@ Site : https://core-nexus-tkzi.onrender.com · Dépôt : foutchen/core-nexus-sit
 - **Citations du jour :** 8 citations vérifiées ajoutées (FR et EN) : Galilée, Clausius, Volta, Hoare, Leveson, Fayol, Kéré, Fathy (51 au total).
 - **Série R+2 :** aucun épisode à publier (épisode 2 prévu le 26/12).
 - **Outils :** public/data/une_en.json et outils/une_en.py (version anglaise de « À la une », générée) ; outils/donnees_concepts_hebdo.py (fiches de la mise à jour hebdomadaire, FR et EN) et outils/concepts_en_hebdo.py (pages anglaises de ces fiches et des fiches enrichies) ; outils/concepts.py charge les nouvelles fiches. Puis poles.py, formules.py, en.py, menu.py, vivant.py.
-- Commit : voir l'entrée suivante du journal git (message « Mise à jour hebdomadaire du 20/12/2026 »).
+- Commit : 951014a (et celui de cette ligne du journal).
 
 ## 14/12/2026, 6 h 28 · Chaîne WhatsApp « Engineering Core & Nexus »
 - Lien de la chaîne ajouté : bouton « Suivre la chaîne WhatsApp » à côté de « Rejoindre le groupe » sur l'accueil (FR, EN, home_tpl.html), avec une phrase qui explique la différence groupe/chaîne.
