@@ -28,6 +28,27 @@
   "mode": "dim"
  },
  {
+  "slug": "bras-de-levier-et-moment",
+  "pole": 1,
+  "titre": "Le bras de levier et le moment",
+  "sous": "Pourquoi la distance compte autant que la force ?",
+  "mode": "dim"
+ },
+ {
+  "slug": "porte-a-faux",
+  "pole": 1,
+  "titre": "Le porte-à-faux",
+  "sous": "Comment tenir dans le vide avec un seul côté d'appui ?",
+  "mode": "dim"
+ },
+ {
+  "slug": "tirants-et-micropieux",
+  "pole": 1,
+  "titre": "Les tirants et les micropieux",
+  "sous": "Comment accrocher un ouvrage au sol ?",
+  "mode": "dim"
+ },
+ {
   "slug": "cavitation-et-npsh",
   "pole": 2,
   "titre": "La cavitation et le NPSH",

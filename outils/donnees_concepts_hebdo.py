@@ -920,3 +920,299 @@ dict(_BY["course-du-soleil"],
  liens=[("Three-storey series, episode 2: sun, wind and orientation", "/serie-r-plus-2/02-soleil-vent-et-orientation/"), ("Taiwan: a building shaped by the path of the sun", "/actu/sun-rock-taiwan/"), ("Natural ventilation", "/concepts/ventilation-naturelle/"), ("Bioclimatic architecture and tropical comfort", "/architecture-bioclimatique/")],
  svg=svg_soleil(TXT_EN['soleil'])),
 ]
+
+# ------------------------------------------------------------------ fiches liées à la page « 27 mètres dans le vide » (galerie Richard Rogers), pôle 01
+def svg_levier(t):
+    return S(t['label'],
+  '<path class="ln thick" d="M50 200H430"/><path class="ln" d="M150 204l-28 60h56Z"/><circle cx="150" cy="200" r="6" class="fy"/>'
+  '<path class="lc thick" d="M410 110V190" marker-end="url(#ah)"/><text x="392" y="98" class="lb s">F</text>'
+  '<path class="lc thick" d="M62 110V190" marker-end="url(#ah)"/><text x="40" y="98" class="lb s">R</text>'
+  '<path class="ln dash" d="M62 210V310M150 268V310M410 210V310"/><path class="ln" d="M62 300H150M150 300H410"/>'
+  '<text x="100" y="328" class="sk c">a</text><text x="270" y="328" class="sk c">d</text>'
+  '<text x="150" y="50" class="sk">' + t['eq'] + '</text>')
+
+def svg_porte(t):
+    return S(t['label'],
+  '<path class="ln thick" d="M80 60V260"/><path class="ln" d="M50 80l30-20M50 110l30-20M50 140l30-20M50 170l30-20M50 200l30-20M50 230l30-20M50 260l30-20"/>'
+  '<path class="ln dash" d="M80 140H430"/><path class="lc thick" d="M80 140C200 142 320 160 430 192"/>'
+  + ''.join(f'<path class="ln" d="M{x} 88V122" marker-end="url(#ah)"/>' for x in (120, 190, 260, 330, 400)) +
+  '<text x="150" y="72" class="sk">' + t['charge'] + '</text><path class="ln" d="M446 142V188"/><text x="384" y="222" class="sk c">' + t['fleche'] + '</text>'
+  '<path class="fy" d="M80 262L80 330C170 326 300 274 430 262Z"/><text x="190" y="332" class="sk c">' + t['moment'] + '</text>')
+
+def svg_tirant(t):
+    return S(t['label'],
+  '<path class="ln thick" d="M30 130H450"/><rect x="80" y="96" width="80" height="34" class="bx"/><rect x="310" y="96" width="80" height="34" class="bx"/>'
+  '<path class="lc thick" d="M120 96V26" marker-end="url(#ah)"/><path class="lc thick" d="M350 26V90" marker-end="url(#ah)"/>'
+  '<text x="136" y="50" class="sk c">' + t['tire'] + '</text><text x="366" y="50" class="sk c">' + t['pousse'] + '</text>'
+  '<path class="ln thick" d="M120 130V320M350 130V320"/><path class="ln dash" d="M30 200H450"/>'
+  '<path class="lc" d="M108 210V320H132V210ZM338 210V320H362V210Z"/>'
+  + ''.join(f'<path class="ln" d="M{x} {a}V{b}" marker-end="url(#ah)"/>' for x, a, b in ((96, 236, 286), (144, 236, 286), (326, 286, 236), (374, 286, 236))) +
+  '<text x="176" y="176" class="sk">' + t['mou'] + '</text><text x="176" y="258" class="sk">' + t['rocher'] + '</text>')
+
+_GAL = "/genie-civil/galerie-richard-rogers/"
+_AR = "https://www.architecturalrecord.com/articles/15014-richard-rogers-final-project"
+_GA = "https://galileoandeinstein.phys.virginia.edu/tns_draft/tns_109to152.html"
+
+CONCEPTS += [
+dict(
+ slug="bras-de-levier-et-moment", pole=1,
+ titre="Le bras de levier et le moment",
+ sous="Pourquoi la distance compte autant que la force ?",
+ chapo="Une petite force placée loin peut faire autant d'effet qu'une grande force placée près. Le moment mesure cet effet : c'est la force multipliée par sa distance au point d'appui.",
+ definition=[
+  "Le <b>bras de levier</b> est la distance entre un point d'appui (ou un axe) et la ligne d'action d'une force, mesurée à angle droit de cette force. Le <b>moment</b> est le produit des deux : <b>M = F × d</b>. Il se mesure en newtons-mètres (N·m) ou, dans le bâtiment, en kilonewtons-mètres (kN·m).",
+  "Un objet reste immobile quand les moments qui veulent le faire tourner dans un sens sont égaux à ceux qui veulent le faire tourner dans l'autre. Cette règle d'équilibre sert partout : une balance, une grue, une clé, une poutre."],
+ image="Essayez de fermer une porte en poussant tout près des gonds, puis au bord. La porte est la même, mais au bord il faut beaucoup moins de force : le bras de levier travaille pour vous.",
+ exemples=[
+  ("La galerie Richard Rogers, en Provence", "Cette galerie avance de 27 m au-dessus d'une pente. Un kilo posé au bout sollicite l'appui autant que 27 kg posés à 1 m du pivot. À l'arrière, des tirants empêchent l'ensemble de basculer."),
+  ("La clé et le boulon", "Pour serrer un boulon à 300 N·m, il faut 1 000 N au bout d'une clé de 30 cm, mais 300 N au bout d'une clé d'un mètre."),
+  ("La grue mobile", "Une grue lève beaucoup de charge près d'elle, et très peu au bout de sa flèche. Son tableau de charges donne le poids permis pour chaque distance.")],
+ terrain=[
+  "Au levage, on vérifie toujours le couple « poids et portée » : une charge correcte à 5 m peut faire basculer l'engin à 12 m.",
+  "En charpente et en tuyauterie, on cherche où le moment est le plus grand : c'est là qu'on met la section la plus forte ou le meilleur assemblage.",
+  "Au serrage, on contrôle le couple avec une clé dynamométrique, au lieu de rallonger la clé avec un tube."],
+ choix=dict(mode="dim", titre="Dimensionnement et choix",
+  intro="Vérifier un basculement, c'est comparer deux moments autour du même axe : celui qui renverse et celui qui retient.",
+  criteres=[
+   "<b>L'axe de basculement :</b> le bord d'appui autour duquel l'objet tournerait (pivot, patin, roue).",
+   "<b>Les forces qui renversent :</b> charge levée, vent, élan, chacune avec sa distance à l'axe.",
+   "<b>Les forces qui retiennent :</b> poids propre, contrepoids, ancrage, chacun avec sa distance.",
+   "<b>La marge :</b> le moment qui retient doit dépasser nettement celui qui renverse ; la norme ou le constructeur fixe l'écart."],
+  calcul=dict(titre="Exemple : une grue va-t-elle basculer ?", etapes=[
+   "Données (valeurs d'illustration) : engin et contrepoids de 12 t, centre de gravité à 2,5 m en arrière de l'axe de basculement ; charge de 2 t, crochet et élingues compris, à 10 m en avant.",
+   "Moment qui retient : 12 × 2,5 = 30 t·m, soit environ 294 kN·m.",
+   "Moment qui renverse : 2 × 10 = 20 t·m, soit environ 196 kN·m. Le rapport vaut 30 / 20 = 1,5.",
+   "Avec la même charge à 15 m : 2 × 15 = 30 t·m. Le rapport tombe à 1 : la grue est au point de basculer.",
+   "Lecture : la charge n'a pas changé, seule la distance a changé. Sur chantier, on suit le tableau de charges du constructeur, qui compte aussi le vent, le mouvement et la résistance de la flèche."]),
+  normes="ISO 4305 (stabilité des grues mobiles) ; NF EN 13000 (grues mobiles) ; NF EN 1990 (Eurocode : équilibre statique d'une structure)."),
+ histoire=[
+  ("IIIe siècle av. J.-C.", "Archimède démontre la loi du levier dans <i>De l'équilibre des figures planes</i> : deux poids s'équilibrent à des distances inversement proportionnelles à leur valeur."),
+  ("1638", "Galilée applique le levier à la résistance d'une poutre fixée dans un mur, dans ses <i>Discours concernant deux sciences nouvelles</i>."),
+  ("1687", "Pierre Varignon publie le théorème qui porte son nom : le moment de la résultante de plusieurs forces concourantes est égal à la somme de leurs moments.")],
+ sources=[
+  ("Article « On the Equilibrium of Planes », Wikipédia en anglais" + _WK, "https://en.wikipedia.org/wiki/On_the_Equilibrium_of_Planes"),
+  ("Galilée, <i>Dialogues Concerning Two New Sciences</i>, 1638, deuxième journée, traduction de H. Crew et A. de Salvio.", _GA),
+  ("Article « Varignon's theorem (mechanics) », Wikipédia en anglais" + _WK, "https://en.wikipedia.org/wiki/Varignon%27s_theorem_(mechanics)"),
+  ("T. Abrahams, « Richard Rogers' Final Project », Architectural Record, 24 février 2021 (image de la balançoire).", _AR)],
+ liens=[("27 mètres dans le vide : la galerie Richard Rogers", _GAL), ("Le porte-à-faux", "/concepts/porte-a-faux/"), ("La contrainte et la limite d'élasticité", "/concepts/contrainte-et-limite-elastique/")],
+ svg=svg_levier(dict(label="Un levier sur un pivot : une force F à la distance d d'un côté, une force R à la distance a de l'autre", eq="F × d = R × a"))),
+
+dict(
+ slug="porte-a-faux", pole=1,
+ titre="Le porte-à-faux",
+ sous="Comment tenir dans le vide avec un seul côté d'appui ?",
+ chapo="Un balcon, une aile d'avion, un plongeoir : un côté tenu, l'autre dans le vide. Le porte-à-faux dégage l'espace en dessous, mais chaque mètre de plus coûte beaucoup plus cher que le précédent.",
+ definition=[
+  "Une structure est en <b>porte-à-faux</b> (ou en <b>console</b>) quand elle dépasse son dernier appui et finit dans le vide. Tout son poids est repris du même côté : l'appui doit la porter et aussi l'empêcher de tourner.",
+  "L'effort est le plus grand à l'appui et nul au bout. Pour une poutre uniforme sous une charge répartie q, le moment à l'appui vaut <b>M = q × L² / 2</b> et la flèche au bout <b>f = q × L⁴ / (8 × E × I)</b>. Doubler la longueur multiplie donc le moment par 4 et la flèche par 16."],
+ image="Tenez un livre bras tendu. Près du corps, il ne pèse presque rien ; à bout de bras, c'est l'épaule qui souffre, pas la main. L'épaule, c'est l'appui du porte-à-faux.",
+ exemples=[
+  ("La galerie Richard Rogers, en Provence", "Un porte-à-faux de 27 m en treillis d'acier, posé sur quatre points : deux pivots à l'avant, deux groupes de tirants à l'arrière."),
+  ("Le balcon d'un immeuble", "La dalle dépasse de la façade. Les aciers principaux sont en haut, car c'est le dessus qui est tendu : les poser en bas est une faute grave."),
+  ("Le pont du Forth, en Écosse", "Achevé en 1890, ce pont ferroviaire en acier a des travées de 521 m portées par de grands bras en porte-à-faux.")],
+ terrain=[
+  "On prévoit l'ancrage en même temps que la poutre : un porte-à-faux tient par ce qui se passe derrière l'appui.",
+  "Au montage, on garde les étais ou on suit un ordre précis de levage : une console à moitié montée n'a pas encore son équilibre final.",
+  "Sur un ouvrage occupé, on contrôle la flèche au bout et les vibrations sous les pas, pas seulement la résistance."],
+ choix=dict(mode="dim", titre="Dimensionnement et choix",
+  intro="On vérifie trois choses : la résistance à l'appui, la flèche au bout et l'ancrage à l'arrière. Pour une console longue, la flèche ou les vibrations décident souvent avant la résistance.",
+  criteres=[
+   "<b>La longueur L :</b> elle compte au carré pour le moment et à la puissance 4 pour la flèche.",
+   "<b>La hauteur de la section :</b> c'est le moyen le plus efficace de gagner en raideur ; on peut la réduire vers le bout, où l'effort est faible.",
+   "<b>Le type de structure :</b> poutre pleine pour quelques mètres, treillis pour les grandes portées, plus léger à raideur égale.",
+   "<b>L'arrière :</b> un contrepoids, une travée arrière ou des tirants doivent reprendre le soulèvement."],
+  calcul=dict(titre="Exemple : une console en IPE 200, à 3 m puis à 6 m", etapes=[
+   "Données (valeurs d'illustration) : charge répartie q = 5 kN/m, poids propre compris ; IPE 200 en acier S235 : W = 194 cm³, I = 1 943 cm⁴, E = 210 000 MPa.",
+   "À L = 3 m, moment à l'appui : M = 5 × 3² / 2 = 22,5 kN·m. Contrainte : σ = M / W = 22 500 000 / 194 000 ≈ 116 MPa, sous la limite de 235 MPa.",
+   "Flèche au bout : f = 5 × 3 000⁴ / (8 × 210 000 × 19 430 000) ≈ 12 mm, soit L / 240 environ.",
+   "À L = 6 m : M = 5 × 6² / 2 = 90 kN·m, donc σ ≈ 464 MPa : le profil ne passe plus. La flèche théorique monte à environ 198 mm, 16 fois plus.",
+   "Lecture : deux fois plus long ne demande pas deux fois plus d'acier, mais une autre structure. Un calcul réel ajoute les coefficients de sécurité, le déversement et l'attache."]),
+  normes="NF EN 1990 et NF EN 1991-1-1 (bases de calcul et charges) ; NF EN 1993-1-1 (acier) ; NF EN 1992-1-1 (béton armé) ; ISO 10137 (vibrations des bâtiments et passerelles)."),
+ histoire=[
+  ("1638", "Galilée étudie une poutre fixée dans un mur et montre que le moment dû à son propre poids croît comme le carré de sa longueur."),
+  ("1866-1867", "L'ingénieur allemand Heinrich Gerber brevette une poutre à articulations, puis construit le pont de Hassfurt, sur le Main : l'un des premiers ponts modernes en porte-à-faux."),
+  ("1890", "Le pont du Forth, en Écosse, est achevé, avec des travées de 521 m. Ses ingénieurs l'avaient expliqué par une photo célèbre : deux hommes assis, bras tendus, en portent un troisième."),
+  ("2021", "Ouverture de la galerie de dessins Richard Rogers, au Château La Coste : 27 m dans le vide.")],
+ sources=[
+  ("Galilée, <i>Dialogues Concerning Two New Sciences</i>, 1638, deuxième journée, traduction de H. Crew et A. de Salvio.", _GA),
+  ("Article « Cantilever bridge », Wikipédia en anglais" + _WK, "https://en.wikipedia.org/wiki/Cantilever_bridge"),
+  ("T. Abrahams, « Richard Rogers' Final Project », Architectural Record, 24 février 2021.", _AR),
+  ("Formules de la console : résistance des matériaux classique ; calcul Core & Nexus.", None)],
+ liens=[("27 mètres dans le vide : la galerie Richard Rogers", _GAL), ("Le bras de levier et le moment", "/concepts/bras-de-levier-et-moment/"), ("Les tirants et les micropieux", "/concepts/tirants-et-micropieux/"), ("Plans cotés : coffrage et ferraillage", "/genie-civil/plans-cotes/")],
+ svg=svg_porte(dict(label="Une poutre fixée dans un mur, chargée sur toute sa longueur : elle descend au bout, et le moment est le plus grand contre le mur", charge="charge répartie q", fleche="flèche", moment="moment, le plus grand à l'appui"))),
+
+dict(
+ slug="tirants-et-micropieux", pole=1,
+ titre="Les tirants et les micropieux",
+ sous="Comment accrocher un ouvrage au sol ?",
+ chapo="Une fondation ne sert pas seulement à porter : parfois, elle doit retenir. Le tirant travaille en traction, le micropieu descend chercher le bon terrain par un trou de petit diamètre. Ensemble, ils accrochent un ouvrage au sol.",
+ definition=[
+  "Un <b>tirant</b> est une barre ou un câble d'acier qui travaille en <b>traction</b> : il tire, il ne pousse pas. Un tirant d'ancrage est scellé dans le terrain par un coulis de ciment ; on peut le tendre à l'avance pour limiter les mouvements.",
+  "Un <b>micropieu</b> est un pieu de petit diamètre (moins de 300 mm quand il est foré), fait d'une armature d'acier scellée au coulis. Il tient surtout par le <b>frottement</b> le long de son fût, si bien qu'il peut porter en compression ou retenir en traction. Une petite foreuse suffit, ce qui le rend utile dans les endroits difficiles d'accès."],
+ image="Une cheville dans un mur : la vis ne tient pas par son bout, mais par le frottement sur toute la longueur de la cheville. Un micropieu, c'est une cheville de plusieurs mètres.",
+ exemples=[
+  ("La galerie Richard Rogers, en Provence", "À l'arrière, deux groupes de quatre tirants d'acier empêchent la galerie de basculer. Les efforts descendent dans des micropieux qui atteignent 65 pieds, soit 20 m environ."),
+  ("La reprise d'un bâtiment ancien", "Quand le sol cède sous un vieux mur, on fore des micropieux à travers la fondation existante, sans démolir."),
+  ("Le mur de soutènement", "Au bord d'une fouille profonde, des tirants ancrés dans le terrain, derrière la paroi, évitent les étais au milieu du chantier.")],
+ terrain=[
+  "On commence par une étude de sol : le frottement disponible change beaucoup entre une argile molle et un rocher.",
+  "On fait des essais de traction ou de chargement sur place, avant ou pendant les travaux, pour vérifier la capacité réelle.",
+  "On protège l'acier contre la corrosion : enrobage de coulis, gaine ou épaisseur en plus. C'est ce qui fixe la durée de vie d'un ancrage."],
+ choix=dict(mode="dim", titre="Dimensionnement et choix",
+  intro="Un ancrage peut céder de trois façons : l'acier casse, le scellement glisse, ou le bloc de terrain se soulève en entier. On vérifie les trois.",
+  criteres=[
+   "<b>L'effort :</b> traction, compression ou les deux selon les cas de charge (vent, foule, séisme).",
+   "<b>Le terrain :</b> frottement entre coulis et sol, profondeur du bon terrain, présence d'eau.",
+   "<b>L'acier :</b> section de la barre ou du tube, et métal perdu par corrosion pendant la vie de l'ouvrage.",
+   "<b>Le groupe :</b> des micropieux trop rapprochés soulèvent le même bloc de terrain et s'aident moins."],
+  calcul=dict(titre="Exemple : un micropieu qui retient 300 kN", etapes=[
+   "Données (valeurs d'illustration) : traction de service F = 300 kN, forage D = 200 mm, frottement coulis et rocher altéré qs = 200 kPa, coefficient de sécurité global de 2 sur le scellement.",
+   "Résistance à atteindre : 2 × 300 = 600 kN.",
+   "Longueur scellée : L = 600 / (π × 0,20 × 200) ≈ 4,8 m, donc 5 m dans le bon terrain. La couche molle au-dessus ne compte pas.",
+   "Acier : avec une limite d'élasticité de 500 MPa utilisée à 60 %, il faut 300 000 / 300 = 1 000 mm², soit une barre de 40 mm (1 257 mm²). Ce qui dépasse sert de réserve contre la corrosion.",
+   "Lecture : il reste à vérifier le poids du bloc de terrain accroché et l'allongement de la barre. Sur un vrai projet, l'étude de sol et les essais fixent qs."]),
+  normes="NF EN 14199 (exécution des micropieux) ; NF EN 1537 (exécution des tirants d'ancrage) ; NF EN 1997-1 (Eurocode 7) ; NF P 94-262 (fondations profondes, France) ; FHWA NHI-05-039 (micropieux, États-Unis)."),
+ histoire=[
+  ("1934-1935", "Au barrage des Cheurfas, en Algérie, André Coyne ancre l'ouvrage dans le calcaire avec 37 câbles tendus à 1 100 tonnes : l'une des premières grandes applications des ancrages précontraints."),
+  ("Années 1950", "En Italie, l'ingénieur Fernando Lizzi et l'entreprise Fondedile mettent au point les « pali radice » (pieux racines), ancêtres des micropieux, pour reprendre des bâtiments anciens à Naples."),
+  ("1952", "Première application des pieux racines hors d'Italie, en Allemagne."),
+  ("2021", "Ouverture de la galerie Richard Rogers, au Château La Coste, tenue par des tirants et des micropieux jusqu'à 20 m environ.")],
+ sources=[
+  ("« Prestressed Concrete Dams, 1934-1964 », PCI Journal, février 1965.", "https://www.pci.org/PCI_Docs/Publications/PCI%20Journal/1965/February-1965/Prestressed%20Concrete%20Dams%201934-1964.pdf"),
+  ("Article « Fernando Lizzi », Wikipédia en anglais" + _WK, "https://en.wikipedia.org/wiki/Fernando_Lizzi"),
+  ("T. Abrahams, « Richard Rogers' Final Project », Architectural Record, 24 février 2021 (micropieux jusqu'à 65 pieds).", _AR),
+  ("NF EN 14199, <i>Exécution des travaux géotechniques spéciaux : micropieux</i>.", None)],
+ liens=[("27 mètres dans le vide : la galerie Richard Rogers", _GAL), ("Le porte-à-faux", "/concepts/porte-a-faux/"), ("Les fondations d'un pont et l'affouillement", "/concepts/affouillement-et-fondations/"), ("La corrosion et les revêtements", "/concepts/corrosion-et-revetements/")],
+ svg=svg_tirant(dict(label="Deux massifs sur micropieux : à gauche l'ouvrage tire vers le haut et le terrain retient, à droite il appuie et le terrain porte", tire="ça tire", pousse="ça appuie", mou="terrain mou", rocher="bon terrain"))),
+]
+
+_BY = {c['slug']: c for c in CONCEPTS}
+CONCEPTS_EN += [
+dict(_BY["bras-de-levier-et-moment"],
+ titre="Lever arm and moment",
+ sous="Why does distance matter as much as force?",
+ chapo="A small force placed far away can do as much as a large force placed close. The moment measures that effect: it is the force multiplied by its distance from the support.",
+ definition=[
+  "The <b>lever arm</b> is the distance between a support (or an axis) and the line of action of a force, measured at right angles to that force. The <b>moment</b> is the product of the two: <b>M = F × d</b>. It is measured in newton-metres (N·m) or, in construction, in kilonewton-metres (kN·m).",
+  "An object stays still when the moments trying to turn it one way equal those trying to turn it the other way. This balance rule is used everywhere: scales, cranes, spanners, beams."],
+ image="Try closing a door by pushing right next to the hinges, then at the edge. It is the same door, but at the edge you need far less force: the lever arm is working for you.",
+ exemples=[
+  ("The Richard Rogers Drawing Gallery, in Provence", "This gallery reaches 27 m out over a slope. One kilo placed at the tip loads the support as much as 27 kg placed 1 m from the pivot. At the back, tie rods stop the whole thing from tipping."),
+  ("The spanner and the bolt", "To tighten a bolt to 300 N·m, you need 1,000 N at the end of a 30 cm spanner, but 300 N at the end of a one-metre spanner."),
+  ("The mobile crane", "A crane lifts a lot close to its base and very little at the end of its boom. Its load chart gives the weight allowed at each distance.")],
+ terrain=[
+  "In lifting, always check weight and reach together: a load that is fine at 5 m can tip the machine at 12 m.",
+  "In steelwork and piping, look for where the moment is largest: that is where the strongest section or the best connection goes.",
+  "When tightening, check the torque with a torque wrench instead of lengthening the spanner with a tube."],
+ choix=dict(mode="dim", titre="Sizing and selection",
+  intro="Checking for overturning means comparing two moments about the same axis: the one that tips and the one that holds.",
+  criteres=[
+   "<b>The tipping axis:</b> the edge of support the object would turn about (pivot, outrigger, wheel).",
+   "<b>The forces that tip:</b> lifted load, wind, momentum, each with its distance from the axis.",
+   "<b>The forces that hold:</b> self-weight, counterweight, anchorage, each with its distance.",
+   "<b>The margin:</b> the holding moment must clearly exceed the tipping moment; the standard or the manufacturer sets by how much."],
+  calcul=dict(titre="Example: will the crane tip over?", etapes=[
+   "Data (illustrative values): machine and counterweight of 12 t, centre of gravity 2.5 m behind the tipping axis; load of 2 t, hook and slings included, 10 m in front.",
+   "Holding moment: 12 × 2.5 = 30 t·m, or about 294 kN·m.",
+   "Tipping moment: 2 × 10 = 20 t·m, or about 196 kN·m. The ratio is 30 / 20 = 1.5.",
+   "With the same load at 15 m: 2 × 15 = 30 t·m. The ratio falls to 1: the crane is on the point of tipping.",
+   "Reading: the load has not changed, only the distance has. On site, follow the manufacturer's load chart, which also allows for wind, movement and boom strength."]),
+  normes="ISO 4305 (stability of mobile cranes); EN 13000 (mobile cranes); EN 1990 (Eurocode: static equilibrium of a structure)."),
+ histoire=[
+  ("3rd century BC", "Archimedes proves the law of the lever in <i>On the Equilibrium of Planes</i>: two weights balance at distances inversely proportional to their size."),
+  ("1638", "Galileo applies the lever to the strength of a beam fixed in a wall, in his <i>Two New Sciences</i>."),
+  ("1687", "Pierre Varignon publishes the theorem named after him: the moment of the resultant of several concurrent forces equals the sum of their moments.")],
+ sources=[
+  ("\"On the Equilibrium of Planes\", Wikipedia" + _WE, "https://en.wikipedia.org/wiki/On_the_Equilibrium_of_Planes"),
+  ("Galileo, <i>Dialogues Concerning Two New Sciences</i>, 1638, second day, translated by H. Crew and A. de Salvio.", _GA),
+  ("\"Varignon's theorem (mechanics)\", Wikipedia" + _WE, "https://en.wikipedia.org/wiki/Varignon%27s_theorem_(mechanics)"),
+  ("T. Abrahams, \"Richard Rogers' Final Project\", Architectural Record, 24 February 2021 (the see-saw image).", _AR)],
+ liens=[("27 metres into thin air: the Richard Rogers Drawing Gallery", _GAL), ("The cantilever", "/concepts/porte-a-faux/"), ("Stress and yield strength", "/concepts/contrainte-et-limite-elastique/")],
+ svg=svg_levier(dict(label="A lever on a pivot: a force F at distance d on one side, a force R at distance a on the other", eq="F × d = R × a"))),
+
+dict(_BY["porte-a-faux"],
+ titre="The cantilever",
+ sous="How do you reach into thin air with support on one side only?",
+ chapo="A balcony, an aircraft wing, a diving board: one side held, the other in thin air. A cantilever frees the space below, but every extra metre costs far more than the one before.",
+ definition=[
+  "A structure is a <b>cantilever</b> when it reaches past its last support and ends in thin air. All its weight is taken on the same side: the support has to carry it and also stop it from turning.",
+  "The effort is largest at the support and zero at the tip. For a uniform beam under a distributed load q, the moment at the support is <b>M = q × L² / 2</b> and the deflection at the tip <b>f = q × L⁴ / (8 × E × I)</b>. Doubling the length therefore multiplies the moment by 4 and the deflection by 16."],
+ image="Hold a book at arm's length. Close to your body it weighs almost nothing; at full stretch it is the shoulder that suffers, not the hand. The shoulder is the support of the cantilever.",
+ exemples=[
+  ("The Richard Rogers Drawing Gallery, in Provence", "A 27 m steel truss cantilever resting on four points: two pivots at the front, two sets of tie rods at the back."),
+  ("The balcony of a building", "The slab projects from the façade. The main bars are at the top, because the top is in tension: placing them at the bottom is a serious mistake."),
+  ("The Forth Bridge, in Scotland", "Completed in 1890, this steel railway bridge has 521 m spans carried by huge cantilever arms.")],
+ terrain=[
+  "Plan the anchorage together with the beam: a cantilever stands because of what happens behind the support.",
+  "During erection, keep the props or follow a precise lifting order: a half-built cantilever does not yet have its final balance.",
+  "On an occupied structure, check deflection at the tip and vibration under footsteps, not only strength."],
+ choix=dict(mode="dim", titre="Sizing and selection",
+  intro="Three checks: strength at the support, deflection at the tip and anchorage at the back. For a long cantilever, deflection or vibration often governs before strength.",
+  criteres=[
+   "<b>The length L:</b> it counts squared for the moment and to the power of 4 for the deflection.",
+   "<b>The depth of the section:</b> the most effective way to gain stiffness; it can be reduced towards the tip, where the effort is small.",
+   "<b>The type of structure:</b> a solid beam for a few metres, a truss for long reaches, lighter for the same stiffness.",
+   "<b>The back:</b> a counterweight, a back span or tie rods must resist the uplift."],
+  calcul=dict(titre="Example: an IPE 200 cantilever, at 3 m then at 6 m", etapes=[
+   "Data (illustrative values): distributed load q = 5 kN/m, self-weight included; IPE 200 in S235 steel: W = 194 cm³, I = 1,943 cm⁴, E = 210,000 MPa.",
+   "At L = 3 m, moment at the support: M = 5 × 3² / 2 = 22.5 kN·m. Stress: σ = M / W = 22,500,000 / 194,000 ≈ 116 MPa, below the 235 MPa limit.",
+   "Deflection at the tip: f = 5 × 3,000⁴ / (8 × 210,000 × 19,430,000) ≈ 12 mm, or about L / 240.",
+   "At L = 6 m: M = 5 × 6² / 2 = 90 kN·m, so σ ≈ 464 MPa: the section no longer works. The theoretical deflection rises to about 198 mm, 16 times more.",
+   "Reading: twice as long does not call for twice the steel, but for a different structure. A real calculation adds safety factors, lateral torsional buckling and the connection."]),
+  normes="EN 1990 and EN 1991-1-1 (basis of design and loads); EN 1993-1-1 (steel); EN 1992-1-1 (reinforced concrete); ISO 10137 (vibration of buildings and walkways)."),
+ histoire=[
+  ("1638", "Galileo studies a beam fixed in a wall and shows that the moment of its own weight grows with the square of its length."),
+  ("1866-1867", "German engineer Heinrich Gerber patents a hinged girder, then builds the Hassfurt bridge over the Main: one of the first modern cantilever bridges."),
+  ("1890", "The Forth Bridge, in Scotland, is completed, with 521 m spans. Its engineers had explained it with a famous photograph: two seated men, arms stretched out, carry a third."),
+  ("2021", "The Richard Rogers Drawing Gallery opens at Château La Coste: 27 m into thin air.")],
+ sources=[
+  ("Galileo, <i>Dialogues Concerning Two New Sciences</i>, 1638, second day, translated by H. Crew and A. de Salvio.", _GA),
+  ("\"Cantilever bridge\", Wikipedia" + _WE, "https://en.wikipedia.org/wiki/Cantilever_bridge"),
+  ("T. Abrahams, \"Richard Rogers' Final Project\", Architectural Record, 24 February 2021.", _AR),
+  ("Cantilever formulas: standard strength of materials; Core & Nexus calculation.", None)],
+ liens=[("27 metres into thin air: the Richard Rogers Drawing Gallery", _GAL), ("Lever arm and moment", "/concepts/bras-de-levier-et-moment/"), ("Tie rods and micropiles", "/concepts/tirants-et-micropieux/"), ("Dimensioned drawings: formwork and reinforcement", "/genie-civil/plans-cotes/")],
+ svg=svg_porte(dict(label="A beam fixed in a wall and loaded along its whole length: it drops at the tip, and the moment is largest against the wall", charge="distributed load q", fleche="deflection", moment="moment, largest at the support"))),
+
+dict(_BY["tirants-et-micropieux"],
+ titre="Tie rods and micropiles",
+ sous="How do you tie a structure to the ground?",
+ chapo="A foundation does not only carry: sometimes it has to hold back. A tie rod works in tension; a micropile reaches good ground through a small-diameter hole. Together they tie a structure to the ground.",
+ definition=[
+  "A <b>tie rod</b> is a steel bar or cable that works in <b>tension</b>: it pulls, it does not push. A ground anchor is bonded into the ground with cement grout; it can be tensioned in advance to limit movement.",
+  "A <b>micropile</b> is a small-diameter pile (less than 300 mm when drilled), made of a steel reinforcement bonded with grout. It holds mainly by <b>friction</b> along its shaft, so it can carry in compression or hold in tension. A small drilling rig is enough, which makes it useful where access is difficult."],
+ image="A wall plug: the screw does not hold by its tip but by friction along the whole length of the plug. A micropile is a wall plug several metres long.",
+ exemples=[
+  ("The Richard Rogers Drawing Gallery, in Provence", "At the back, two sets of four steel rods stop the gallery from tipping. The forces go down into micropiles reaching 65 ft, about 20 m."),
+  ("Underpinning an old building", "When the ground gives way under an old wall, micropiles are drilled through the existing foundation, without demolition."),
+  ("The retaining wall", "At the edge of a deep excavation, anchors fixed in the ground behind the wall avoid props in the middle of the site.")],
+ terrain=[
+  "Start with a ground investigation: the friction available varies widely between soft clay and rock.",
+  "Pull-out or load tests are carried out on site, before or during the works, to check the real capacity.",
+  "The steel is protected against corrosion: grout cover, sheath or extra thickness. That is what sets the life of an anchor."],
+ choix=dict(mode="dim", titre="Sizing and selection",
+  intro="An anchor can fail in three ways: the steel breaks, the bond slips, or the block of ground lifts as a whole. All three are checked.",
+  criteres=[
+   "<b>The force:</b> tension, compression or both depending on the load case (wind, crowd, earthquake).",
+   "<b>The ground:</b> friction between grout and soil, depth of good ground, presence of water.",
+   "<b>The steel:</b> section of the bar or tube, and metal lost to corrosion over the life of the structure.",
+   "<b>The group:</b> micropiles set too close together lift the same block of ground and help each other less."],
+  calcul=dict(titre="Example: a micropile holding back 300 kN", etapes=[
+   "Data (illustrative values): service tension F = 300 kN, drilled diameter D = 200 mm, friction between grout and weathered rock qs = 200 kPa, overall safety factor of 2 on the bond.",
+   "Resistance to reach: 2 × 300 = 600 kN.",
+   "Bonded length: L = 600 / (π × 0.20 × 200) ≈ 4.8 m, so 5 m in good ground. The soft layer above does not count.",
+   "Steel: with a 500 MPa yield strength used at 60%, 300,000 / 300 = 1,000 mm² is needed, i.e. a 40 mm bar (1,257 mm²). The surplus is a reserve against corrosion.",
+   "Reading: the weight of the block of ground engaged and the stretch of the bar remain to be checked. On a real project, the ground investigation and the tests set qs."]),
+  normes="EN 14199 (execution of micropiles); EN 1537 (execution of ground anchors); EN 1997-1 (Eurocode 7); NF P 94-262 (deep foundations, France); FHWA NHI-05-039 (micropiles, United States)."),
+ histoire=[
+  ("1934-1935", "At the Cheurfas dam, in Algeria, André Coyne anchors the structure into limestone with 37 cables tensioned to 1,100 tons: one of the first major uses of prestressed anchors."),
+  ("1950s", "In Italy, engineer Fernando Lizzi and the company Fondedile develop the \"pali radice\" (root piles), ancestors of micropiles, to underpin old buildings in Naples."),
+  ("1952", "First use of root piles outside Italy, in Germany."),
+  ("2021", "The Richard Rogers Drawing Gallery opens at Château La Coste, held by tie rods and micropiles down to about 20 m.")],
+ sources=[
+  ("\"Prestressed Concrete Dams, 1934-1964\", PCI Journal, February 1965.", "https://www.pci.org/PCI_Docs/Publications/PCI%20Journal/1965/February-1965/Prestressed%20Concrete%20Dams%201934-1964.pdf"),
+  ("\"Fernando Lizzi\", Wikipedia" + _WE, "https://en.wikipedia.org/wiki/Fernando_Lizzi"),
+  ("T. Abrahams, \"Richard Rogers' Final Project\", Architectural Record, 24 February 2021 (micropiles up to 65 ft).", _AR),
+  ("EN 14199, <i>Execution of special geotechnical works: micropiles</i>.", None)],
+ liens=[("27 metres into thin air: the Richard Rogers Drawing Gallery", _GAL), ("The cantilever", "/concepts/porte-a-faux/"), ("Bridge foundations and scour", "/concepts/affouillement-et-fondations/"), ("Corrosion and coatings", "/concepts/corrosion-et-revetements/")],
+ svg=svg_tirant(dict(label="Two blocks on micropiles: on the left the structure pulls up and the ground holds, on the right it presses down and the ground carries", tire="pulls up", pousse="presses", mou="soft ground", rocher="good ground"))),
+]
