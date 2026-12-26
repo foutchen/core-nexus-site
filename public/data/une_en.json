@@ -229,5 +229,236 @@
   "source_auteur": "Kat Barandy, 11 December 2026",
   "a_lire": "Bioclimatic architecture and tropical comfort",
   "concept": "Natural ventilation"
+ },
+ "viaduc-spey-fondations": {
+  "etiquette": "Bridges and foundations",
+  "titre": "Scotland: the Spey Viaduct collapsed, and the investigation is looking under water",
+  "chapo": "Part of this 19th-century former railway bridge fell into the River Spey. The ironwork is not the prime suspect: engineers point to a pier support, its foundation or its columns.",
+  "chiffre": "12 weeks",
+  "chiffre_legende": "of work planned to lift the fallen spans out of the river and dismantle the collapsed sections",
+  "etapes": [
+   {
+    "titre": "The collapse",
+    "texte": "In December 2025, sections of the Spey Viaduct in northern Scotland fell into the river. The former railway bridge was used by walkers and cyclists between Garmouth and Spey Bay; the crossing has been closed ever since."
+   },
+   {
+    "titre": "The first idea, then doubt",
+    "texte": "The first inspection blamed scour: fast-moving water digs out the river bed around the piers. The later investigation found insufficient evidence of scour, metal fatigue or corrosion. It points instead to a failure in the pier support, foundation or column support system, rather than the iron structure itself."
+   },
+   {
+    "titre": "What comes next",
+    "texte": "TMS Ltd is due to remove the collapsed parts from January, at an estimated cost of £800,000. Once the sections are out of the water, engineers will be able to run further tests on the structure and reach the failed area."
+   }
+  ],
+  "pourquoi": [
+   "A bridge is also judged by what you cannot see. Here, the lattice spans rest on piers made of cast-iron caissons filled with concrete and sunk below the river bed. If a single support gives way, the spans it carries fall, even if their metal is sound.",
+   "The method matters as much as the result: the local council did not keep the first explanation just because it was plausible. It had it checked, said what was not proven, and is waiting to examine the failed part before concluding."
+  ],
+  "limite": "The cause is not established: the investigation gives the most likely explanation and asks for further examination once the spans are removed. The article does not name the firm that carried it out. The details of the piers (cast-iron caissons filled with concrete) come from Project Scotland, a construction magazine.",
+  "question": "On your structures, who inspects the underwater or buried foundations, and how often?",
+  "video_note": "Report by Scottish television at the time of the collapse. It predates the investigations: the cause is not analysed yet.",
+  "video_langue": "in English",
+  "source_media": "STV News (Scottish television)",
+  "source_auteur": "Ross Hempseed, 22 December 2026",
+  "a_lire": "The Civil and structural engineering theme",
+  "concept": "Bridge foundations and scour"
+ },
+ "methanol-nnpc-indorama": {
+  "etiquette": "Gas processing",
+  "titre": "Nigeria: an agreement to turn gas into methanol at Eleme",
+  "chapo": "National company NNPC and Indorama have signed a framework agreement for a 1.75 million tonne per year methanol plant. The project is still to be decided, but it shows how gas gains value.",
+  "chiffre": "170 MMscf/d",
+  "chiffre_legende": "of natural gas (170 million cubic feet per day, about 4.8 million m³) to run the plant for 20 years",
+  "etapes": [
+   {
+    "titre": "The signing",
+    "texte": "NNPC Limited and Indorama Universal signed Heads of Terms and a Framework Agreement in Abuja for the Meliora Methanol Project, valued at $1.65 billion. The plant would be built in Indorama's industrial complex at Eleme, Rivers State."
+   },
+   {
+    "titre": "Who does what",
+    "texte": "NNPC is expected to coordinate the gas supply with the Gas Aggregation Company Nigeria (GACN). Indorama, which already runs a petrochemical site at Eleme, brings its project and operating experience."
+   },
+   {
+    "titre": "What is left to do",
+    "texte": "Nothing is decided yet. The definitive agreements, including the gas supply, must be concluded, the financing found and the approvals obtained before the final investment decision."
+   }
+  ],
+  "pourquoi": [
+   "Methanol is a liquid at room temperature: it travels in an ordinary tanker, without the extreme cold of liquefied natural gas. It is a building block for glues, resins, solvents and fuels.",
+   "A simple calculation lets you judge the announced figure. If the gas were pure methane, 170 million cubic feet per day would carry enough carbon for about 2.4 million tonnes of methanol per year. The plant promises 1.75: about three quarters of the carbon would end up in the product, and the rest would mostly be burned as fuel. The order of magnitude is consistent (Core & Nexus calculation)."
+  ],
+  "limite": "The source is a press release from NNPC, a party to the project: the benefits announced are its own. It gives neither the process chosen, nor the schedule, nor the date of the final decision.",
+  "question": "To make the most of a field's gas, what would you choose first: electricity, LNG, fertiliser or methanol, and why?",
+  "video_note": "This lecture from a leading Indian engineering institute explains how methanol is made. It is not about the Nigerian project, for which no serious video was found.",
+  "video_langue": "in English",
+  "source_media": "NNPC Limited (Nigeria's national oil company), official press release",
+  "source_auteur": "Andy Odeh, NNPC Ltd, 24 December 2026",
+  "a_lire": "The Processes theme",
+  "concept": "From natural gas to methanol"
+ },
+ "kinguele-aval-gabon": {
+  "etiquette": "Hydropower",
+  "titre": "Gabon: the Kinguélé Aval hydropower plant opens, two years late",
+  "chapo": "This run-of-river plant of about 35 MW, on the Mbei River, is meant to relieve the Libreville grid. When it opened, only one of its three units was reported connected.",
+  "chiffre": "35 MW",
+  "chiffre_legende": "of planned capacity with all three units, about 90 km east of Libreville",
+  "etapes": [
+   {
+    "titre": "The plant",
+    "texte": "Kinguélé Aval is a run-of-river plant: it uses the flow of the Mbei River, downstream of the Tchimbélé and Kinguélé dams, with no large reservoir. It is owned by Asonha Énergie (Meridiam 60%, Gabon Power Company 40%) and was built by Sinohydro."
+   },
+   {
+    "titre": "Start-up",
+    "texte": "According to Sinohydro, the first unit started in early November and was connected to the grid on 22 November. The builder aimed to bring the other two into service before the end of the year. Gabon's president opened the plant on 23 December."
+   },
+   {
+    "titre": "The delay and the need",
+    "texte": "The plant was expected at the end of 2024. In 2025, Greater Libreville had 148 MW operational out of 300 MW installed, according to the national energy compact. The presidency expects less thermal generation and less load shedding."
+   }
+  ],
+  "pourquoi": [
+   "Installed capacity is not delivered energy. In 2021 the owner forecast up to 205 GWh per year: that is 67% of the theoretical maximum (Core & Nexus calculation), a good figure, but a forecast and not a measurement. The river flow will decide.",
+   "Connecting a unit takes as much care as building it: it must be synchronised with the grid, its protection settings adjusted, and sometimes part of the city switched off during the work. Outages had been announced in Libreville in November for this connection."
+  ],
+  "limite": "The article relies on public documents and press reports: it does not confirm that the last two units are in service, and no full official explanation of the delay is given. It does not state the head or the type of turbines.",
+  "question": "For a city that sheds load, what should be built first in your view: another power plant, lines, or the means to repair what exists?",
+  "video_note": "Report by the Africa 24 channel on the opening.",
+  "video_langue": "in French",
+  "source_media": "energynews.pro (energy trade press)",
+  "source_auteur": "The newsroom, 25 December 2026",
+  "a_lire": "The Electricity theme",
+  "concept": "The power of falling water"
+ },
+ "ia-genie-mecanique-atlas": {
+  "etiquette": "AI and the design office",
+  "titre": "AI faces 50 mechanical engineering jobs: useful to start with, not ready to sign off",
+  "chapo": "A benchmark gave 16 AI models real design, simulation and manufacturing work. In a human review, 6 results out of 50 were fit to send without changes.",
+  "chiffre": "6 out of 50",
+  "chiffre_legende": "results from one of the models tested judged usable without correction by the engineers who wrote the tasks",
+  "etapes": [
+   {
+    "titre": "The test",
+    "texte": "The ATLAS-Mechanical Engineering benchmark, created by the company Handshake AI, contains 50 jobs: turning a drawing into a 3D model, redesigning a motor mount, running a finite element analysis, simulating a flow, designing a mould. The authors estimate a median of 15 hours per job for an engineer."
+   },
+   {
+    "titre": "The scores",
+    "texte": "The three best models score between 57 and 60% of the points. Design goes better (up to 75%) than simulation and analysis, where the best does not exceed 52%."
+   },
+   {
+    "titre": "The mistakes",
+    "texte": "More than half of the mistakes identified come down to engineering judgment: a load applied wrongly, a poorly chosen boundary condition. The report looks convincing, but it does not describe the real problem."
+   }
+  ],
+  "pourquoi": [
+   "This is the trap to know: a simulation that runs and a fine-looking report prove nothing if the starting assumption is wrong. Checking supports, loads and units is still the job of the engineer who signs.",
+   "The study is not a rejection either: in 30 cases out of 50, the engineers would rather start from the AI's work than from a blank page. The real gain depends on the time spent reviewing and correcting."
+  ],
+  "limite": "The benchmark comes from a company in the AI business, and the scores are given by an automated checker. The human review covers only one of the 16 models. The scores measure neither a share of production-ready parts nor a proven time saving.",
+  "question": "Which job in your design office would you give to an AI tomorrow, and which one never?",
+  "video_note": "This teaching video is not about the benchmark: it explains the finite element method, the exercise the AI models found hardest. No serious video about the study itself was found.",
+  "video_langue": "in English",
+  "source_media": "Robotics & Automation News (trade press)",
+  "source_auteur": "David Edwards, 21 December 2026",
+  "a_lire": "The Digital tools for engineers theme",
+  "concept": "The AI agent"
+ },
+ "caillebotis-united-utilities": {
+  "etiquette": "Maintenance and falls from height",
+  "titre": "A floor grating reported faulty for months gives way under a contractor",
+  "chapo": "In the United Kingdom, a 62-year-old man fell about four metres into an empty tank. The grating's missing clips had been reported three times. The company was fined £600,000.",
+  "chiffre": "9 months",
+  "chiffre_legende": "between the repair order of December 2023 and the fall on 20 September 2024",
+  "etapes": [
+   {
+    "titre": "The accident",
+    "texte": "Wayne Tideswell, a contractor, was cleaning tanks at a wastewater treatment works in Widnes run by United Utilities. A walkway grating gave way: he fell about 13 feet (4 m) onto the concrete floor of an empty tank. Injured, he climbed on pieces of the fallen grating to raise the alarm with his smart watch."
+   },
+   {
+    "titre": "What was already known",
+    "texte": "A work order to replace clips had been raised in December 2023. Checks in January and March 2024 again found missing clips. There is no evidence that the repair was done, or that the following quarterly checks took place."
+   },
+   {
+    "titre": "The judgment",
+    "texte": "The damaged area was not cordoned off, although the company's own procedure required it. United Utilities Water pleaded guilty and must pay a £600,000 fine, plus costs."
+   }
+  ],
+  "pourquoi": [
+   "The inspection worked: the defect was seen, several times. What was missing is what comes after. A reported defect that is neither repaired nor isolated protects nobody: the barrier exists on paper only.",
+   "The reflex to keep is simple: when a floor, a guardrail or a grating is doubtful, close off access at once, then repair. And review the list of overdue work orders starting with those that affect safety."
+  ],
+  "limite": "This is the press release of the regulator that brought the prosecution: the company's defence is not included. The regulator's headline summary speaks of ten months, while the text dates the first work order to December 2023, about nine months before the fall.",
+  "question": "On your site, what happens between the moment a grating is reported and the moment it is repaired?",
+  "video_note": "This prevention video is not about this accident: it re-enacts a fall through a board laid over an opening. Same hazard, different story.",
+  "video_langue": "in English",
+  "source_media": "Health and Safety Executive (UK workplace health and safety regulator), official press release",
+  "source_auteur": "HSE, 23 December 2026",
+  "a_lire": "The HSE and process safety theme",
+  "concept": "Safety barriers"
+ },
+ "utm-flng-decision-finale": {
+  "etiquette": "Investment decision",
+  "titre": "Nigeria: go-ahead for the country's first floating LNG plant",
+  "chapo": "UTM Offshore, national company NNPC and Delta State have taken the final investment decision. The $2.5 billion project is due to produce from 2031.",
+  "chiffre": "1.5 Mt/yr",
+  "chiffre_legende": "of liquefied natural gas planned, plus 300,000 tonnes per year of natural gas liquids",
+  "etapes": [
+   {
+    "titre": "The decision",
+    "texte": "The three partners have taken the final investment decision (FID) on a floating liquefied natural gas plant about 60 km off Akwa Ibom State. It will process 200 million cubic feet of gas per day from the Yoho field, operated by Seplat."
+   },
+   {
+    "titre": "What made the yes possible",
+    "texte": "Before deciding, they needed the gas, the customer and the money. The 15-year gas contract was signed in July. PetroChina will buy 80% of the LNG and is providing $500 million; NNPC Trading takes the rest. Afreximbank leads a group of 11 banks."
+   },
+   {
+    "titre": "What comes next",
+    "texte": "Production is targeted for the second quarter of 2031. The African Energy Chamber presents the project as Nigeria's first floating LNG development led by a Nigerian company."
+   }
+  ],
+  "pourquoi": [
+   "The final investment decision is the moment a project stops being a study: money is committed, long-lead equipment is ordered, contracts are signed with the builders. Before it, everything can still stop.",
+   "The order of the steps is the real project management lesson: resource secured, customer committed, financing raised, then the decision. More than four years remain until production, and the critical path of the construction work will tell whether 2031 holds."
+  ],
+  "limite": "The figures come from the partners and from the African Energy Chamber, which supports the project. The 2031 date is a target. The articles do not detail how the work is split between contractors.",
+  "question": "On your projects, what most often holds up the final decision: financing, the customer, permits or engineering?",
+  "video_note": "Report by Nigeria's public television on the signing.",
+  "video_langue": "in English",
+  "source_media": "Oil & Gas Journal (oil and gas trade press)",
+  "source_auteur": "Oil & Gas Journal, December 2026",
+  "a_lire": "The Management, strategy and watch division",
+  "concept": "The critical path"
+ },
+ "sun-rock-taiwan": {
+  "etiquette": "Solar architecture",
+  "titre": "Taiwan: a building shaped by the path of the sun",
+  "chapo": "For public utility Taipower, the architects MVRDV gave a maintenance facility the shape that best captures the sun. Its 2,270 panels produce about twice what it uses, according to the architects.",
+  "chiffre": "2,270",
+  "chiffre_legende": "solar panels laid like scales over almost the whole envelope of the building",
+  "etapes": [
+   {
+    "titre": "The building",
+    "texte": "Sun Rock stands in the Changhua Coastal Industrial Park, on Taiwan's west coast. It houses offices, workshops and storage spaces large enough for wind turbine units: it is a maintenance base for renewable energy."
+   },
+   {
+    "titre": "The shape",
+    "texte": "To the south, the building slopes gently down to the ground, to offer a broad surface to the midday sun. To the north, it swells into a dome, to capture the morning and evening sun."
+   },
+   {
+    "titre": "The announced result",
+    "texte": "According to MVRDV, the envelope generates nearly one million kilowatt-hours per year. Almost half is surplus and goes to the grid."
+   }
+  ],
+  "pourquoi": [
+   "Usually, the building is drawn first and then a place is found for the panels. Here, the path of the sun decided the shape from the very first sketch. The same study works the other way round in our climates: knowing where the sun comes from also lets you keep it out.",
+   "Mind the latitude: this shape is made for Taiwan, where the midday sun stays on the south side all year. In Pointe-Noire, near the equator, it passes to the north for part of the year and to the south for the other part. There, the roof becomes the best surface."
+  ],
+  "limite": "The production figures come from the architects: the article gives no independent measurement, nor the cost, nor the temperature or comfort inside.",
+  "question": "If you had to cover your workshop with solar panels, which side would you choose, and why?",
+  "video_note": "Report by a Taiwanese news outlet about the building.",
+  "video_langue": "in English",
+  "source_media": "designboom (international architecture and design magazine)",
+  "source_auteur": "Kat Barandy, 17 December 2026",
+  "a_lire": "Three-storey series, episode 2: sun, wind and orientation",
+  "concept": "The path of the sun"
  }
 }

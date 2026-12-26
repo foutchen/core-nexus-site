@@ -323,3 +323,600 @@ dict(CONCEPTS[2],
  liens=[("Nigeria: the grid collapses twice in 24 hours", "/actu/nigeria-reseau-effondrement/"), ("The great blackout of 2003", "/electricite/#p01"), ("The Electricity theme", "/electricite/"), ("The programmable logic controller", "/concepts/automate-programmable/")],
  svg=svg_frequence(TXT_EN['frequence'])),
 ]
+
+# ================================================================== ajout du 26/12/2026
+# affouillement (01), gaz de synthèse et méthanol (02), puissance hydraulique (03), haute tension (03),
+# dépassement de capacité (04), course du soleil (07). Une fonction par croquis, textes FR et EN.
+def svg_affouillement(t):
+    return S(t['label'],
+  '<path class="ln thick" d="M30 70H450M30 86H450"/><path class="ln" d="M60 70V86M120 70V86M180 70V86M300 70V86M360 70V86M420 70V86"/>'
+  '<path class="ln thick" d="M215 86V262H265V86"/><rect x="195" y="262" width="90" height="26" class="bx"/>'
+  '<path class="lc" d="M30 140C60 134 90 146 120 140S180 146 215 140M265 140C300 134 330 146 360 140S420 146 450 140"/>'
+  '<path class="lc thick" d="M50 175H150" marker-end="url(#ah)"/><text x="50" y="166" class="sk c">' + t['courant'] + '</text>'
+  '<path class="ln dash" d="M30 225H450"/><path class="ln thick" d="M30 225H130C165 226 180 276 200 276M280 276C300 276 330 228 370 225H450"/>'
+  '<text x="330" y="216" class="sk">' + t['lit'] + '</text><path class="lc" d="M160 228V270" marker-start="url(#ah)" marker-end="url(#ah)"/>'
+  '<text x="60" y="262" class="sk c">' + t['fosse'] + '</text><text x="196" y="314" class="sk">' + t['semelle'] + '</text>'
+  '<text x="275" y="112" class="sk">' + t['pile'] + '</text>')
+
+def svg_methanol(t):
+    def b(x, y, w, a, c=''): return f'<rect x="{x}" y="{y}" width="{w}" height="58" rx="6" class="bx"/><text x="{x+10}" y="{y+26}" class="lb s">{a}</text><text x="{x+10}" y="{y+46}" class="sk">{c}</text>'
+    return S(t['label'],
+  b(20, 50, 130, 'CH₄ + H₂O', t['gaz']) + b(250, 50, 200, t['ref'], t['refc']) + b(250, 170, 200, 'CO + 3 H₂', t['syn']) + b(20, 170, 190, t['rea'], t['reac']) + b(20, 280, 190, 'CH₃OH', t['meth']) +
+  '<path class="lc thick" d="M152 79H246" marker-end="url(#ah)"/><path class="lc thick" d="M350 110V166" marker-end="url(#ah)"/>'
+  '<path class="lc thick" d="M248 199H214" marker-end="url(#ah)"/><path class="lc thick" d="M105 230V276" marker-end="url(#ah)"/>'
+  '<text x="232" y="300" class="sk">' + t['note1'] + '</text><text x="232" y="322" class="sk">' + t['note2'] + '</text>')
+
+def svg_hydro(t):
+    return S(t['label'],
+  '<path class="ln thick" d="M30 90H190V300"/><path class="lc" d="M30 104C50 98 70 110 90 104S130 110 190 104"/>'
+  '<path class="ln thick" d="M190 130L340 262M190 156L326 276"/><circle cx="352" cy="278" r="26" class="fy"/><path class="ln" d="M352 252V304M326 278H378M334 260L370 296M370 260L334 296"/>'
+  '<path class="lc" d="M378 296C400 290 420 302 450 296"/><path class="ln thick" d="M190 320H450"/>'
+  '<path class="ln dash" d="M200 104H430M380 296H430"/><path class="lc thick" d="M420 108V290" marker-start="url(#ah)" marker-end="url(#ah)"/><text x="428" y="200" class="lb s">H</text>'
+  '<path class="lc thick" d="M212 160L290 230" marker-end="url(#ah)"/><text x="262" y="176" class="lb s">Q</text>'
+  '<text x="40" y="78" class="sk">' + t['amont'] + '</text><text x="270" y="344" class="sk">' + t['turbine'] + '</text>'
+  '<text x="30" y="344" class="sk c">P = η · ρ · g · Q · H</text>')
+
+def svg_ht(t):
+    return S(t['label'],
+  '<path class="ln thick" d="M150 300L175 90L200 300M158 230H192M154 265H196M130 110H220M140 140H210"/><path class="ln thick" d="M330 300L355 90L380 300M338 230H372M334 265H376M310 110H400M320 140H390"/>'
+  '<path class="lc thick" d="M40 120C80 128 110 122 130 112C190 150 260 150 310 112C360 142 420 132 450 124"/>'
+  '<rect x="20" y="230" width="70" height="50" rx="6" class="bx"/><text x="28" y="260" class="lb s">' + t['centrale'] + '</text>'
+  '<path class="ln" d="M55 230V130"/><path class="ln thick" d="M20 300H460"/>'
+  '<text x="40" y="40" class="sk c">P = √3 · U · I · cos φ</text><text x="40" y="64" class="sk c">' + t['pertes'] + '</text>'
+  '<text x="215" y="190" class="sk">' + t['l1'] + '</text><text x="215" y="212" class="sk">' + t['l2'] + '</text>')
+
+def svg_depassement(t):
+    cells = ''.join(f'<rect x="{30+26*i}" y="70" width="26" height="36" class="bx"/><text x="{38+26*i}" y="95" class="lb s">{c}</text>' for i, c in enumerate('0111111111111111'))
+    cells2 = ''.join(f'<rect x="{30+26*i}" y="200" width="26" height="36" class="bx"/><text x="{38+26*i}" y="225" class="lb s">{c}</text>' for i, c in enumerate('1000000000000000'))
+    return S(t['label'], cells + cells2 +
+  '<text x="30" y="58" class="sk">' + t['haut'] + '</text><text x="30" y="130" class="lb s">32 767</text>'
+  '<path class="lc thick" d="M424 116V190" marker-end="url(#ah)"/><text x="384" y="160" class="sk c">+ 1</text>'
+  '<text x="30" y="188" class="sk">' + t['bas'] + '</text><text x="30" y="262" class="lb s">− 32 768 ?!</text>'
+  '<text x="30" y="306" class="sk c">' + t['n1'] + '</text><text x="30" y="328" class="sk c">' + t['n2'] + '</text>')
+
+def svg_soleil(t):
+    return S(t['label'],
+  '<path class="ln thick" d="M30 290H450"/><rect x="200" y="220" width="80" height="70" class="bx"/><path class="ln thick" d="M186 220H294"/>'
+  '<path class="lc thick" d="M60 290C70 130 150 70 205 62"/><path class="lc thick dash" d="M420 290C410 130 330 70 275 62"/>'
+  '<circle cx="150" cy="92" r="13" class="fy"/><circle cx="240" cy="50" r="13" class="fy"/><circle cx="330" cy="92" r="13" class="fy"/>'
+  '<path class="ln dash" d="M158 104L214 216M240 66V214M322 104L268 216"/>'
+  '<text x="24" y="76" class="sk c">' + t['juin'] + '</text><text x="196" y="26" class="sk c">' + t['equi'] + '</text><text x="348" y="76" class="sk c">' + t['dec'] + '</text>'
+  '<text x="40" y="316" class="lb s">N</text><text x="430" y="316" class="lb s">S</text><text x="100" y="344" class="sk">' + t['bas'] + '</text>')
+
+TXT_FR.update(
+ affouillement=dict(label="Coupe d'une pile de pont dans une rivière : le courant creuse une fosse autour de la semelle et la prive de son appui", courant="courant", lit="lit d'origine", fosse="fosse", semelle="semelle", pile="pile"),
+ methanol=dict(label="Schéma en blocs : gaz naturel et vapeur, reformage, gaz de synthèse, réacteur, méthanol", gaz="gaz + vapeur", ref="Reformage", refc="800 à 900 °C, nickel", syn="gaz de synthèse", rea="Réacteur", reac="250 °C, 50 à 100 bar", meth="méthanol liquide", note1="le four brûle une partie", note2="du gaz pour chauffer"),
+ hydro=dict(label="Coupe d'une centrale hydroélectrique : l'eau descend d'une hauteur H avec un débit Q et fait tourner la turbine", amont="eau en amont", turbine="turbine et alternateur"),
+ ht=dict(label="Deux pylônes et une ligne partant d'une centrale : à puissance égale, plus la tension est haute, plus le courant et les pertes sont faibles", centrale="usine", pertes="pertes = 3 · R · I²", l1="tension × 2 :", l2="pertes ÷ 4"),
+ depassement=dict(label="Seize cases binaires pleines représentant 32 767 ; en ajoutant 1, le signe bascule et la valeur lue devient moins 32 768", haut="16 bits, le plus grand nombre signé", bas="on ajoute 1 : le bit de signe bascule", n1="le compteur est plein,", n2="et le programme lit un nombre faux"),
+ soleil=dict(label="Une maison près de l'équateur au sud : en juin le soleil de midi passe au nord, aux équinoxes presque à la verticale, en décembre au sud", juin="juin : 62°", equi="équinoxes : 85°", dec="décembre : 71°", bas="hauteur du soleil à midi, Pointe-Noire"))
+TXT_EN.update(
+ affouillement=dict(label="Section through a bridge pier in a river: the current digs a hole around the footing and removes its support", courant="current", lit="original bed", fosse="scour hole", semelle="footing", pile="pier"),
+ methanol=dict(label="Block diagram: natural gas and steam, reforming, synthesis gas, reactor, methanol", gaz="gas + steam", ref="Reforming", refc="800 to 900 °C, nickel", syn="synthesis gas", rea="Reactor", reac="250 °C, 50 to 100 bar", meth="liquid methanol", note1="the furnace burns part", note2="of the gas for heat"),
+ hydro=dict(label="Section through a hydropower plant: water drops through a head H with a flow Q and turns the turbine", amont="upstream water", turbine="turbine and generator"),
+ ht=dict(label="Two pylons and a line leaving a power station: at equal power, the higher the voltage, the lower the current and the losses", centrale="plant", pertes="losses = 3 · R · I²", l1="voltage × 2:", l2="losses ÷ 4"),
+ depassement=dict(label="Sixteen full binary cells holding 32,767; adding 1 flips the sign and the value read becomes minus 32,768", haut="16 bits, the largest signed number", bas="add 1: the sign bit flips", n1="the counter is full,", n2="and the program reads a wrong number"),
+ soleil=dict(label="A house just south of the equator: in June the noon sun passes to the north, at the equinoxes almost overhead, in December to the south", juin="June: 62°", equi="equinoxes: 85°", dec="December: 71°", bas="noon sun altitude, Pointe-Noire"))
+
+_WK = " (consulté en décembre 2026)."
+CONCEPTS += [
+dict(
+ slug="affouillement-et-fondations", pole=1,
+ titre="Les fondations d'un pont et l'affouillement",
+ sous="Pourquoi un pont sain peut-il tomber par le bas ?",
+ chapo="Un pont tient d'abord par ce qu'on ne voit pas : ses fondations. Quand l'eau rapide emporte le sol autour d'une pile, l'appui disparaît, et l'ouvrage peut tomber sans qu'aucune poutre n'ait cassé.",
+ definition=[
+  "La <b>fondation</b> transmet au sol le poids du pont et des véhicules. Elle peut être <b>superficielle</b> (une semelle large posée sur un bon sol) ou <b>profonde</b> (pieux, caissons) quand le bon sol est plus bas. Dans une rivière, elle doit descendre plus bas que le lit que l'eau peut creuser.",
+  "L'<b>affouillement</b> est l'enlèvement du sable et du gravier autour des piles et des culées par le courant. On distingue l'abaissement général du lit sur de longues périodes, le creusement dû au <b>rétrécissement</b> du passage sous le pont, et l'affouillement <b>local</b>, une fosse creusée par les tourbillons au pied de chaque pile. Les trois s'additionnent."],
+ image="Au bord de la mer, les pieds dans le sable, une vague se retire : le sable file sous les talons et on s'enfonce. La pile d'un pont vit la même chose pendant une crue.",
+ exemples=[
+  ("Le viaduc de la Spey, en Écosse", "Des travées de cet ancien pont ferroviaire sont tombées dans la rivière en décembre 2025. L'affouillement a été soupçonné d'abord ; l'étude suivante juge les preuves insuffisantes et désigne plutôt une défaillance de l'appui de pile, de la fondation ou des colonnes. La cause reste à confirmer."),
+  ("Le pont de Schoharie Creek, aux États-Unis", "Le 5 avril 1987, pendant une crue, une fosse creusée sous une pile à semelle superficielle fait tomber le pont de l'autoroute : dix morts. Les enrochements qui devaient protéger la semelle étaient trop légers."),
+  ("La conduite sous-marine", "Au fond de la mer, le courant peut aussi creuser sous une conduite et la laisser suspendue entre deux appuis : on surveille ces portées libres pour éviter la vibration et la fatigue.")],
+ terrain=[
+  "Avant de dessiner, on fait une étude de sol et une étude hydraulique : débit de crue, vitesse, hauteur d'eau, nature du lit.",
+  "En service, on compare le profil du lit d'une année à l'autre, au pied de chaque pile, surtout après une crue. Un contrôle de la partie visible ne suffit pas.",
+  "On protège avec des enrochements assez lourds, des tapis ou des palplanches, et on ferme le pont quand l'eau dépasse un niveau fixé à l'avance."],
+ choix=dict(mode="dim", titre="Dimensionnement et choix",
+  intro="La question de départ : jusqu'où l'eau peut-elle creuser au pied de la pile ? La fondation doit être assez basse pour tenir encore quand la fosse est au plus profond.",
+  criteres=[
+   "<b>La pile :</b> sa largeur face au courant et sa forme (ronde, carrée, à nez pointu). Plus elle est large, plus la fosse est profonde.",
+   "<b>L'écoulement de crue :</b> hauteur d'eau, vitesse, angle du courant par rapport à la pile.",
+   "<b>Le lit :</b> sable, gravier, argile ou rocher ; les matériaux fins partent en premier.",
+   "<b>Le total :</b> abaissement général + rétrécissement + affouillement local, puis une marge."],
+  calcul=dict(titre="Exemple : la fosse au pied d'une pile ronde", etapes=[
+   "Données (valeurs d'illustration) : pile ronde de largeur a = 1,5 m, hauteur d'eau y = 4 m, vitesse V = 2,5 m/s, courant dans l'axe de la pile.",
+   "Nombre de Froude : Fr = V / √(g × y) = 2,5 / √(9,81 × 4) ≈ 0,40.",
+   "Formule de la circulaire américaine HEC-18 : ys = 2 × K1 × K2 × K3 × a × (y / a)^0,35 × Fr^0,43. Ici K1 = 1 (pile ronde), K2 = 1 (courant aligné), K3 = 1,1 (lit plan ou petites dunes).",
+   "Calcul : ys = 2 × 1,1 × 1,5 × 1,41 × 0,674 ≈ 3,1 m. Avec une crue plus rapide (V = 3,5 m/s), on trouve environ 3,6 m.",
+   "Lecture : une semelle posée à 2 m sous le lit serait suspendue dans le vide. Il faut descendre plus bas que la fosse, ou passer à des pieux ; des pieux de 12 m perdraient déjà environ un quart de leur longueur utile."]),
+  normes="FHWA HEC-18 <i>Evaluating Scour at Bridges</i> (affouillement) et HEC-23 (protections) ; NF EN 1997-1 (Eurocode 7 : calcul géotechnique) ; AASHTO LRFD (ponts, États-Unis)."),
+ histoire=[
+  ("1886", "Mise en service du viaduc de la Spey, en Écosse, pour le chemin de fer : une grande travée en treillis de fer de 350 pieds (environ 107 m) et six travées plus courtes."),
+  ("1961-1976", "Aux États-Unis, 46 des 86 grandes ruptures de ponts routiers de cette période viennent de l'affouillement près des piles."),
+  ("5 avril 1987", "Effondrement du pont de Schoharie Creek, dans l'État de New York : dix morts. L'accident pousse à revoir la conception et l'inspection des fondations de ponts."),
+  ("1995 et 2001", "Troisième puis quatrième édition de la circulaire américaine sur l'évaluation de l'affouillement des ponts (HEC-18).")],
+ sources=[
+  ("Article « Bridge scour », Wikipédia en anglais" + _WK, "https://en.wikipedia.org/wiki/Bridge_scour"),
+  ("Article « Schoharie Creek Bridge collapse », Wikipédia en anglais" + _WK, "https://en.wikipedia.org/wiki/Schoharie_Creek_Bridge_collapse"),
+  ("C. Quirie, « Investigation identifies likely cause of 19th century Spey Viaduct's collapse », Project Scotland, 30 octobre 2026.", "https://projectscot.com/2026/10/investigation-identifies-likely-cause-of-19th-century-spey-viaducts-collapse/"),
+  ("STV News, « Historic Moray viaduct to be removed in new year following collapse », 22 décembre 2026.", "https://news.stv.tv/north/historic-moray-viaduct-to-be-removal-in-new-year-following-collapse"),
+  ("E. V. Richardson et S. R. Davis, <i>Evaluating Scour at Bridges</i>, Federal Highway Administration, HEC-18, 4e édition, 2001 (formule de l'affouillement local).", None)],
+ liens=[("Écosse : le viaduc de la Spey s'est effondré", "/actu/viaduc-spey-fondations/"), ("Génie civil et structures", "/genie-civil/"), ("Le flambement", "/concepts/flambement/")],
+ svg=svg_affouillement(TXT_FR['affouillement'])),
+
+dict(
+ slug="gaz-de-synthese-et-methanol", pole=2,
+ titre="Du gaz naturel au méthanol",
+ sous="Comment transformer un gaz en liquide utile ?",
+ chapo="On casse d'abord le gaz naturel avec de la vapeur pour obtenir un mélange d'hydrogène et de monoxyde de carbone, le gaz de synthèse. Puis un catalyseur le recombine en méthanol, un liquide facile à stocker et à vendre.",
+ definition=[
+  "Le <b>gaz de synthèse</b> est un mélange d'hydrogène (H₂) et de monoxyde de carbone (CO). On l'obtient surtout par <b>reformage à la vapeur</b> : CH₄ + H₂O → CO + 3 H₂. Cette réaction absorbe beaucoup de chaleur (206 kJ par mole) et se fait vers 800 à 900 °C, dans des tubes remplis de catalyseur au nickel.",
+  "Le <b>méthanol</b> (CH₃OH) se forme ensuite dans un réacteur, vers 250 °C et 50 à 100 bar, sur un catalyseur au cuivre et à l'oxyde de zinc : CO + 2 H₂ → CH₃OH. Le même gaz de synthèse sert aussi à produire de l'hydrogène, de l'ammoniac (pour les engrais) et des carburants liquides."],
+ image="On démonte un jouet en briques pour récupérer les pièces, puis on construit autre chose avec. Le reformage démonte le méthane ; le réacteur assemble les pièces en méthanol.",
+ exemples=[
+  ("Le projet Meliora, au Nigeria", "NNPC et Indorama ont signé un accord-cadre pour une usine de 1,75 million de tonnes par an à Eleme, alimentée par environ 170 millions de pieds cubes de gaz par jour. La décision finale d'investissement reste à prendre."),
+  ("Le formaldéhyde", "Une grande partie du méthanol devient du formaldéhyde, base de colles et de résines pour le bois et l'industrie."),
+  ("L'injection contre les hydrates", "Sur les champs de gaz, on injecte du méthanol dans les conduites pour empêcher la formation d'hydrates, ces bouchons de glace et de gaz.")],
+ terrain=[
+  "Le gaz doit être débarrassé du soufre avant le reformeur : le soufre empoisonne le catalyseur au nickel.",
+  "On surveille la température de peau des tubes du four : trop chaud, le métal flue et les tubes éclatent ; pas assez de vapeur, du carbone se dépose sur le catalyseur.",
+  "Le méthanol est toxique et inflammable, et sa flamme est presque invisible en plein jour : détection, mousse résistant à l'alcool et consignes propres au produit."],
+ choix=dict(mode="dim", titre="Dimensionnement et choix",
+  intro="Le premier contrôle d'un projet gaz est un bilan de matière : le carbone qui entre avec le gaz doit suffire pour le produit annoncé.",
+  criteres=[
+   "<b>Le gaz disponible :</b> débit, composition, durée du contrat.",
+   "<b>Le procédé de reformage :</b> à la vapeur (four extérieur) ou autotherme (oxygène dans le réacteur), selon la taille et le prix de l'oxygène.",
+   "<b>L'équilibre du mélange :</b> le reformage donne 3 H₂ pour 1 CO, le méthanol en demande 2 : l'hydrogène en trop sert de combustible, ou on ajoute du CO₂.",
+   "<b>Le débouché :</b> port, stockage, clients ; le méthanol voyage en navire-citerne ordinaire."],
+  calcul=dict(titre="Exemple : 170 millions de pieds cubes par jour suffisent-ils pour 1,75 Mt/an ?", etapes=[
+   "Hypothèse : gaz assimilé à du méthane pur, usine en marche 365 jours par an. Un pied cube standard contient environ 1,195 mole.",
+   "Carbone entrant : 170 × 10⁶ × 1,195 ≈ 203 millions de moles par jour, soit environ 74 milliards de moles par an.",
+   "Une mole de méthane donne au mieux une mole de méthanol (32 g) : maximum théorique ≈ 74 × 10⁹ × 32 g ≈ 2,4 millions de tonnes par an.",
+   "Rendement en carbone annoncé : 1,75 / 2,4 ≈ 73 à 74 %.",
+   "Lecture : environ les trois quarts du carbone finissent dans le produit ; le reste est surtout brûlé pour chauffer le four et faire de la vapeur. Le chiffre du projet est plausible. Un vrai bilan part de la composition exacte du gaz et du procédé retenu."]),
+  normes="API 560 (fours) ; API 530 (épaisseur des tubes de four) ; API 941 (aciers et hydrogène à chaud, courbes de Nelson) ; IMPCA (spécification commerciale du méthanol) ; NFPA 30 (liquides inflammables)."),
+ histoire=[
+  ("1661", "Robert Boyle isole le méthanol pur en distillant du bois de buis : on l'appellera longtemps « esprit de bois »."),
+  ("1834", "Jean-Baptiste Dumas et Eugène Péligot déterminent la composition du produit."),
+  ("1923", "BASF fabrique du méthanol à partir de gaz de synthèse à Leuna, en Allemagne, à 300 à 400 °C et 250 à 350 atmosphères."),
+  ("1966", "ICI utilise un catalyseur au cuivre et à l'oxyde de zinc : le procédé fonctionne à bien plus basse pression, et c'est la base des usines actuelles.")],
+ sources=[
+  ("Article « Methanol », Wikipédia en anglais" + _WK, "https://en.wikipedia.org/wiki/Methanol"),
+  ("Article « Steam reforming », Wikipédia en anglais" + _WK, "https://en.wikipedia.org/wiki/Steam_reforming"),
+  ("NNPC Limited, « NNPC, Indorama Sign Agreements for US$1.65bn, 1.75MTPA Methanol Plant », communiqué, 24 décembre 2026.", "https://nnpcgroup.com/insights/press-release-nnpc-indorama-sign-agreements-for-us-1-65bn-1-75-mtpa-methanol-plant"),
+  ("Bilan de matière : calcul Core & Nexus.", None)],
+ liens=[("Nigeria : du gaz au méthanol à Eleme", "/actu/methanol-nnpc-indorama/"), ("Le thème Procédés", "/procedes/"), ("L'échangeur de chaleur", "/concepts/echangeur-de-chaleur/"), ("La soupape de sécurité", "/concepts/soupape-de-securite/")],
+ svg=svg_methanol(TXT_FR['methanol'])),
+
+dict(
+ slug="puissance-hydraulique", pole=3,
+ titre="La puissance d'une chute d'eau",
+ sous="Combien d'électricité peut-on tirer d'une rivière ?",
+ chapo="Deux choses comptent : la hauteur de chute et le débit. Leur produit donne la puissance. Mais une rivière ne coule pas au maximum toute l'année : l'énergie livrée dépend des saisons.",
+ definition=[
+  "L'eau qui descend d'une <b>hauteur de chute</b> H (en mètres) avec un <b>débit</b> Q (en m³ par seconde) peut fournir une puissance P = η × ρ × g × Q × H, où ρ est la masse volumique de l'eau (1 000 kg/m³), g la pesanteur (9,81 m/s²) et η le rendement de la turbine et de l'alternateur.",
+  "Une centrale <b>au fil de l'eau</b> a peu ou pas de réserve : elle utilise l'eau qui arrive à cet instant, et l'eau en trop passe sans être turbinée. Une centrale <b>à réservoir</b> garde l'eau pour les heures de pointe. Le <b>facteur de charge</b> compare l'énergie produite en un an à ce que donnerait la puissance maximale en continu."],
+ image="Verser une cruche d'eau de la table ou du troisième étage : même eau, mais le choc n'est pas le même. La hauteur compte autant que la quantité.",
+ exemples=[
+  ("Kinguélé Aval, au Gabon", "Centrale au fil de l'eau d'environ 35 MW sur la rivière Mbei, inaugurée en décembre 2026 pour alimenter Libreville. Prévision du propriétaire en 2021 : jusqu'à 205 GWh par an."),
+  ("Itaipu, entre le Brésil et le Paraguay", "Mis en service en 1984 avec 14 000 MW, ce barrage a été le plus puissant du monde jusqu'à celui des Trois-Gorges, en Chine, en 2008."),
+  ("La pompe qui tourne à l'envers", "Dans les stations de pompage-turbinage, on remonte l'eau quand l'électricité est abondante et on la turbine quand elle manque : c'est une grande batterie.")],
+ terrain=[
+  "On choisit la turbine selon la chute et le débit : Pelton pour les hautes chutes, Francis pour les chutes moyennes, Kaplan pour les faibles chutes et les gros débits.",
+  "Avant de raccorder un groupe, on le synchronise : même fréquence, même tension et même phase que le réseau. Une erreur ici peut casser l'arbre de la machine.",
+  "En saison sèche, le débit baisse et la centrale au fil de l'eau aussi : le réseau garde d'autres moyens de production."],
+ choix=dict(mode="dim", titre="Dimensionnement et choix",
+  intro="On part de la rivière : son débit au fil des mois et la chute disponible. La puissance installée se choisit ensuite, ni trop petite (eau perdue), ni trop grande (machines arrêtées).",
+  criteres=[
+   "<b>La chute nette :</b> la différence de niveau moins les pertes dans les conduites.",
+   "<b>La courbe des débits classés :</b> combien de jours par an la rivière dépasse chaque débit.",
+   "<b>Le débit réservé :</b> l'eau qu'il faut laisser dans la rivière pour la vie et les riverains.",
+   "<b>Le réseau :</b> ce qu'il peut recevoir, et à quelles heures il en a besoin."],
+  calcul=dict(titre="Exemple : le débit nécessaire pour 35 MW, puis l'énergie d'une année", etapes=[
+   "Données (la chute est une valeur d'illustration : l'article ne donne pas celle de Kinguélé Aval) : P = 35 MW, H = 40 m, rendement global η = 0,90.",
+   "Débit : Q = P / (η × ρ × g × H) = 35 000 000 / (0,90 × 1 000 × 9,81 × 40) ≈ 99 m³/s.",
+   "En saison sèche, si le débit tombe à 60 m³/s, la puissance n'est plus que 0,90 × 1 000 × 9,81 × 60 × 40 ≈ 21 MW.",
+   "Maximum théorique sur un an : 35 MW × 8 760 h ≈ 307 GWh.",
+   "Avec les 205 GWh prévus en 2021, le facteur de charge serait 205 / 307 ≈ 67 %. C'est élevé : la moyenne mondiale de l'hydroélectricité est d'environ 38 %. Seule la production mesurée dira s'il est atteint."]),
+  normes="IEC 60041 (essais de réception des turbines) ; IEC 60193 (essais sur modèle) ; IEC 62270 (automatisation des centrales hydroélectriques) ; codes de réseau du gestionnaire national (raccordement)."),
+ histoire=[
+  ("1848", "James B. Francis améliore les turbines jusqu'à un rendement de 90 % : la turbine Francis porte son nom."),
+  ("1878", "À Cragside, en Angleterre, la première installation hydroélectrique alimente une seule lampe à arc."),
+  ("30 septembre 1882", "À Appleton, dans le Wisconsin, la centrale de Vulcan Street commence à fonctionner, avec environ 12,5 kW."),
+  ("1984 et 2008", "Itaipu (14 000 MW), puis les Trois-Gorges (22 500 MW) deviennent les plus grandes centrales du monde.")],
+ sources=[
+  ("Article « Hydropower », Wikipédia en anglais" + _WK, "https://en.wikipedia.org/wiki/Hydropower"),
+  ("Article « Hydroelectricity », Wikipédia en anglais" + _WK, "https://en.wikipedia.org/wiki/Hydroelectricity"),
+  ("energynews.pro, « Gabon Opens Delayed Kinguele Aval Hydropower Plant of About 35 MW », 25 décembre 2026.", "https://energynews.pro/gabon-opens-delayed-kinguele-aval-hydropower-plant-of-about-35-mw")],
+ liens=[("Gabon : le barrage de Kinguélé Aval", "/actu/kinguele-aval-gabon/"), ("La fréquence du réseau et le délestage", "/concepts/frequence-du-reseau/"), ("Le thème Électricité", "/electricite/"), ("La cavitation et le NPSH", "/concepts/cavitation-et-npsh/")],
+ svg=svg_hydro(TXT_FR['hydro'])),
+
+dict(
+ slug="haute-tension-et-pertes", pole=3,
+ titre="La haute tension et les pertes en ligne",
+ sous="Pourquoi transporter l'électricité à des centaines de milliers de volts ?",
+ chapo="Un câble chauffe, et cette chaleur est de l'électricité perdue. Elle dépend du carré du courant. En montant la tension, on fait passer la même puissance avec moins de courant : les pertes s'effondrent.",
+ definition=[
+  "Pour une même puissance, <b>tension</b> et <b>courant</b> se compensent. En triphasé : P = √3 × U × I × cos φ. Si la tension double, le courant est divisé par deux.",
+  "Le courant qui traverse un câble de résistance R le chauffe : c'est l'<b>effet Joule</b>. Sur une ligne triphasée, les pertes valent 3 × R × I². Courant divisé par deux, pertes divisées par quatre. Le <b>transformateur</b> permet de monter la tension à la sortie de la centrale, puis de la redescendre par étapes près des clients."],
+ image="Pour livrer 1 000 litres d'eau, on peut envoyer un gros débit à faible pression ou un petit débit à forte pression. La tension est la pression, le courant est le débit : le petit débit frotte moins dans le tuyau.",
+ exemples=[
+  ("Le réseau de transport", "Les lignes de transport travaillent en général à 110 kV et plus ; les réseaux de distribution sont en dessous de 33 kV, et la prise de la maison est à 220 ou 230 V."),
+  ("Lauffen-Francfort, 1891", "Cette ligne triphasée d'environ 175 km, à 15 kV, prouve qu'on peut transporter du courant alternatif sur une longue distance."),
+  ("L'usine et son poste électrique", "Un site industriel reçoit souvent 20 ou 30 kV et transforme sur place. Alimenter un gros moteur en 5,5 ou 6,6 kV plutôt qu'en 400 V réduit la section des câbles.")],
+ terrain=[
+  "La haute tension impose des distances : on n'approche ni un engin, ni une grue, ni un échafaudage d'une ligne sans étude et sans accord de l'exploitant.",
+  "Les poteaux portent des isolateurs, et la végétation est coupée sous les lignes : un arbre trop proche provoque un arc et peut faire déclencher tout un couloir.",
+  "Un transformateur chaud ou bruyant se surveille : température, analyse des gaz dissous dans l'huile, mesure des vibrations."],
+ choix=dict(mode="dim", titre="Dimensionnement et choix",
+  intro="Choisir la tension d'une ligne, c'est comparer le prix des pertes à celui du matériel : plus la tension monte, plus les isolateurs, les pylônes et les postes coûtent cher.",
+  criteres=[
+   "<b>La puissance à transporter</b> et son évolution prévue.",
+   "<b>La distance :</b> plus elle est longue, plus la résistance et la chute de tension augmentent.",
+   "<b>La section et le métal du câble :</b> ils fixent la résistance R et l'échauffement admissible.",
+   "<b>Les tensions déjà utilisées dans le pays :</b> elles évitent des transformateurs en plus."],
+  calcul=dict(titre="Exemple : 100 MW sur 150 km, à trois tensions", etapes=[
+   "Données (valeurs d'illustration) : P = 100 MW, cos φ = 0,95, câble en aluminium d'environ 425 mm² par phase, soit R ≈ 0,0283 × 150 000 / 425 ≈ 10 Ω.",
+   "À 225 kV : I = 100 × 10⁶ / (√3 × 225 000 × 0,95) ≈ 270 A ; pertes = 3 × 10 × 270² ≈ 2,2 MW, soit 2,2 %.",
+   "À 110 kV : I ≈ 552 A ; pertes ≈ 9,2 MW, soit plus de 9 %.",
+   "À 20 kV : I ≈ 3 040 A ; le calcul donne 277 MW de pertes, plus que la puissance envoyée : c'est impossible, la ligne ne peut pas fonctionner.",
+   "Lecture : la tension choisit presque tout. Un vrai projet ajoute la réactance de la ligne, la chute de tension et l'effet couronne."]),
+  normes="IEC 60038 (tensions normalisées) ; IEC 60076 (transformateurs) ; IEC 60826 (lignes aériennes) ; NF C 18-510 (sécurité des opérations électriques, France)."),
+ histoire=[
+  ("1884", "Première longue ligne en courant alternatif, 34 km, à l'exposition de Turin, en Italie."),
+  ("1886", "William Stanley montre à Great Barrington, dans le Massachusetts, un réseau qui abaisse la tension par transformateurs pour alimenter 23 commerces."),
+  ("1891", "Ligne triphasée de Lauffen à Francfort, environ 175 km à 15 kV."),
+  ("1914", "55 réseaux dans le monde fonctionnent déjà à plus de 70 kV ; la tension la plus haute atteint 150 kV.")],
+ sources=[
+  ("Article « Electric power transmission », Wikipédia en anglais" + _WK, "https://en.wikipedia.org/wiki/Electric_power_transmission"),
+  ("Exemple chiffré : calcul Core & Nexus.", None)],
+ liens=[("Le thème Électricité", "/electricite/"), ("La fréquence du réseau et le délestage", "/concepts/frequence-du-reseau/"), ("La puissance d'une chute d'eau", "/concepts/puissance-hydraulique/")],
+ svg=svg_ht(TXT_FR['ht'])),
+
+dict(
+ slug="depassement-de-capacite", pole=4,
+ titre="Le dépassement de capacité",
+ sous="Que se passe-t-il quand un nombre est trop grand pour sa case ?",
+ chapo="Dans un ordinateur ou un automate, chaque nombre a une case de taille fixe. S'il devient trop grand, la case déborde et le programme lit une valeur fausse. C'est ce qui a détruit la première Ariane 5.",
+ definition=[
+  "Un nombre entier est rangé dans un nombre fixe de <b>bits</b>. Sur 16 bits avec signe, on va de −32 768 à 32 767. Sur 32 bits, jusqu'à 2 147 483 647. Au-delà, il n'y a plus de place : c'est le <b>dépassement de capacité</b> (<i>overflow</i>).",
+  "Selon le langage et le matériel, le résultat <b>repart de l'autre côté</b> (32 767 + 1 donne −32 768), <b>reste bloqué</b> au maximum, ou <b>déclenche une erreur</b> qui peut arrêter le programme. Dans les trois cas, le reste du système reçoit une information fausse ou plus d'information du tout."],
+ image="Le compteur kilométrique d'une vieille voiture : après 99 999 km, il affiche 00 000. La voiture n'est pas neuve, c'est le compteur qui n'a plus de chiffres.",
+ exemples=[
+  ("Ariane 5, vol 501", "Un nombre sur 64 bits est converti vers une case de 16 bits. Le logiciel, repris d'Ariane 4, n'avait pas prévu la vitesse plus grande d'Ariane 5. Les deux calculateurs, identiques, s'arrêtent pour la même raison, et la fusée est détruite moins d'une minute après le décollage."),
+  ("Le Boeing 787", "En 2015, l'autorité américaine de l'aviation demande de redémarrer régulièrement le système électrique : un compteur en centièmes de seconde sur 32 bits déborde après environ 249 jours."),
+  ("Le totalisateur d'un débitmètre", "Un compteur de litres sur 16 bits dans un automate déborde en quelques heures : la production du jour devient négative à l'écran.")],
+ terrain=[
+  "Dans un automate, on vérifie le type de chaque variable (INT sur 16 bits, DINT sur 32 bits, REAL) au moment où l'on reprend un programme d'un autre site.",
+  "Aux essais, on teste avec les valeurs extrêmes : capteur en butée, compteur presque plein, marche continue pendant des semaines.",
+  "Deux calculateurs identiques avec le même logiciel tombent ensemble : la redondance protège d'une panne de matériel, pas d'une erreur de programme."],
+ choix=dict(mode="dim", titre="Choisir la bonne case",
+  intro="Pour chaque variable, on se demande quelle est la plus grande valeur possible, puis combien de temps elle mettra à l'atteindre.",
+  criteres=[
+   "<b>La plage réelle :</b> minimum et maximum physiques, y compris en situation anormale.",
+   "<b>Le temps avant débordement :</b> pour les compteurs et les horloges, en marche continue.",
+   "<b>La conversion :</b> toute conversion vers une case plus petite est vérifiée avant, jamais supposée.",
+   "<b>La réaction :</b> que fait le système si la valeur sort de la plage : alarme, valeur bloquée, position de repli ?"],
+  calcul=dict(titre="Exemple : le totalisateur de litres", etapes=[
+   "Un débitmètre envoie une impulsion par litre, avec un débit de 120 litres par minute.",
+   "Compteur sur 16 bits signé : maximum 32 767 litres. Durée : 32 767 / 120 ≈ 273 minutes, soit environ 4 h 33. Il déborde avant la fin du poste.",
+   "Compteur sur 32 bits signé : maximum 2 147 483 647 litres. Durée : environ 34 ans de marche continue.",
+   "Horloge en millisecondes sur 32 bits sans signe : 4 294 967 296 ms ≈ 49,7 jours. Un automate qui tourne depuis deux mois peut donc se tromper, alors que tout allait bien aux essais.",
+   "Règle pratique : choisir 32 ou 64 bits, noter la durée avant débordement dans l'analyse fonctionnelle, et tester le passage."]),
+  normes="IEC 61131-3 (langages et types de données des automates) ; IEC 61508-3 (logiciels de sécurité) ; MISRA C (règles de programmation pour systèmes embarqués)."),
+ histoire=[
+  ("1985-1987", "L'appareil de radiothérapie Therac-25 donne des surdoses mortelles ; un dépassement de capacité fait partie des causes, avec l'absence de sécurités matérielles."),
+  ("4 juin 1996", "Premier vol d'Ariane 5 : la conversion d'un nombre de 64 bits en 16 bits échoue, 37 secondes après le décollage. Perte : plus de 370 millions de dollars."),
+  ("19 juillet 1996", "Le rapport de la commission d'enquête présidée par Jacques-Louis Lions est publié : les essais n'avaient pas utilisé la trajectoire d'Ariane 5."),
+  ("2038", "Les horloges qui comptent les secondes depuis 1970 sur 32 bits signés déborderont ; les systèmes sont progressivement corrigés.")],
+ sources=[
+  ("Article « Ariane flight V88 », Wikipédia en anglais" + _WK, "https://en.wikipedia.org/wiki/Ariane_flight_V88"),
+  ("Article « Integer overflow », Wikipédia en anglais" + _WK, "https://en.wikipedia.org/wiki/Integer_overflow"),
+  ("J.-L. Lions et al., <i>Ariane 5 Flight 501 Failure</i>, rapport de la commission d'enquête, ESA et CNES, 19 juillet 1996 (cité par la première source).", None)],
+ liens=[("Ariane 5, vol 501", "/informatique/#p01"), ("L'automate programmable", "/concepts/automate-programmable/"), ("Les barrières de sécurité", "/concepts/barrieres-de-securite/")],
+ svg=svg_depassement(TXT_FR['depassement'])),
+
+dict(
+ slug="course-du-soleil", pole=7,
+ titre="La course du soleil",
+ sous="D'où vient le soleil, et comment s'en servir ou s'en protéger ?",
+ chapo="Le soleil ne passe pas au même endroit toute l'année. Une formule simple donne sa hauteur à midi pour n'importe quelle ville. Elle décide de l'orientation d'un bâtiment, de la taille d'un débord et de la pente d'un panneau solaire.",
+ definition=[
+  "Vu du sol, le soleil décrit chaque jour un arc d'est en ouest. Sa position se repère par sa <b>hauteur</b> au-dessus de l'horizon et son <b>azimut</b> (la direction). L'axe de la Terre est incliné d'environ 23,4° : c'est pour cela que l'arc monte et descend avec les saisons.",
+  "À midi solaire, la hauteur vaut h = 90° − |φ − δ|, où φ est la <b>latitude</b> du lieu et δ la <b>déclinaison</b> du soleil : +23,44° le 21 juin, 0° aux équinoxes, −23,44° le 21 décembre. Entre les deux tropiques, le soleil de midi passe tantôt au nord, tantôt au sud."],
+ image="Une lampe qu'on promène au-dessus d'une boîte : juste au-dessus, elle chauffe le couvercle ; sur le côté, elle chauffe une paroi. Le bâtiment est la boîte.",
+ exemples=[
+  ("L'immeuble R+2 de la série", "À Pointe-Noire, le soleil de midi est à 62° au nord le 21 juin et à 71° au sud le 21 décembre : les grandes façades regardent le nord et le sud, et des débords les protègent (épisode 2)."),
+  ("Sun Rock, à Taïwan", "L'agence MVRDV a dessiné ce bâtiment pour capter le soleil : pente douce au sud pour midi, dôme au nord pour le matin et le soir, avec 2 270 panneaux."),
+  ("Le panneau solaire", "Près de l'équateur, un panneau presque à plat reçoit le plus d'énergie sur l'année ; on garde quand même une petite pente pour que la pluie le lave.")],
+ terrain=[
+  "L'architecte trace le diagramme solaire du terrain avant le premier plan, puis vérifie les ombres des bâtiments voisins et des arbres.",
+  "Une boussole ne suffit pas : elle donne le nord magnétique, différent du nord géographique. On corrige, ou on utilise un plan calé.",
+  "Sur un chantier, la même étude sert à placer l'ombre des postes de travail et à éviter l'éblouissement des grutiers."],
+ choix=dict(mode="dim", titre="Dimensionnement et choix",
+  intro="On cherche la profondeur du débord (balcon, casquette) qui met une fenêtre à l'ombre à midi, au moment où le soleil fait face à la façade.",
+  criteres=[
+   "<b>La latitude</b> du lieu et <b>la date</b> la plus gênante pour chaque façade.",
+   "<b>L'orientation :</b> au nord et au sud, un débord horizontal suffit ; à l'est et à l'ouest, le soleil est bas, il faut un écran vertical.",
+   "<b>La fenêtre :</b> sa hauteur et la distance entre son haut et le débord.",
+   "<b>Le but :</b> se protéger toute l'année (climat chaud) ou laisser entrer le soleil d'hiver (climat froid)."],
+  calcul=dict(titre="Exemple : ombrer une fenêtre au nord, à Pointe-Noire", etapes=[
+   "Données : latitude φ = −4,78° ; date la plus gênante pour le nord : 21 juin, δ = +23,44°.",
+   "Hauteur du soleil à midi : h = 90 − |−4,78 − 23,44| = 61,8°.",
+   "La fenêtre mesure 1,20 m de haut et son sommet est à 0,30 m sous le débord : il faut une ombre de 1,50 m.",
+   "L'ombre descend de d = p × tan h. Donc p = 1,50 / tan 61,8° = 1,50 / 1,87 ≈ 0,80 m.",
+   "Lecture : un débord de 0,80 m met toute la fenêtre à l'ombre à midi, toute l'année. Avec 0,50 m, l'ombre s'arrête à 0,93 m : un peu plus de la moitié haute du vitrage est protégée."]),
+  normes="ISO 52010-1 (rayonnement solaire sur une surface, pour les calculs d'énergie des bâtiments) ; ISO 15927 (données climatiques) ; réglementation thermique du pays, quand elle existe."),
+ histoire=[
+  ("Ier siècle avant J.-C.", "Dans <i>De architectura</i> (livre VI, chapitre 1), Vitruve demande d'adapter la maison au climat : fermée et abritée dans le Nord, plus ouverte et tournée vers le nord ou le nord-est dans les pays chauds du Sud."),
+  ("1957", "Les frères Aladar et Victor Olgyay publient <i>Solar Control and Shading Devices</i> : comment calculer les protections solaires d'un bâtiment."),
+  ("1963", "Victor Olgyay publie <i>Design with Climate</i>, un des livres fondateurs de l'architecture bioclimatique.")],
+ sources=[
+  ("Vitruve, <i>The Ten Books on Architecture</i>, livre VI, chapitre 1, traduction anglaise de M. H. Morgan.", "https://lexundria.com/vitr/6.1/mg"),
+  ("Article « Victor Olgyay », Wikipédia en anglais" + _WK, "https://en.wikipedia.org/wiki/Victor_Olgyay"),
+  ("Article « Sun path », Wikipédia en anglais" + _WK, "https://en.wikipedia.org/wiki/Sun_path"),
+  ("K. Barandy, « MVRDV completes solar-covered 'sun rock' shaped by the path of the sun in taiwan », designboom, 17 décembre 2026.", "https://www.designboom.com/architecture/mvrdv-completes-solar-covered-sun-rock-changhua-taiwan/"),
+  ("Hauteurs du soleil : calcul Core & Nexus.", None)],
+ liens=[("Série R+2, épisode 2 : soleil, vent et orientation", "/serie-r-plus-2/02-soleil-vent-et-orientation/"), ("Taïwan : un bâtiment dessiné par la course du soleil", "/actu/sun-rock-taiwan/"), ("La ventilation naturelle", "/concepts/ventilation-naturelle/"), ("Architecture bioclimatique et confort tropical", "/architecture-bioclimatique/")],
+ svg=svg_soleil(TXT_FR['soleil'])),
+]
+
+_BY = {c['slug']: c for c in CONCEPTS}
+_WE = " (accessed December 2026)."
+CONCEPTS_EN += [
+dict(_BY["affouillement-et-fondations"],
+ titre="Bridge foundations and scour",
+ sous="Why can a sound bridge fall from below?",
+ chapo="A bridge stands first of all on what you cannot see: its foundations. When fast water carries away the soil around a pier, the support disappears, and the structure can fall without a single beam having broken.",
+ definition=[
+  "The <b>foundation</b> transfers the weight of the bridge and its traffic to the ground. It can be <b>shallow</b> (a wide footing resting on good soil) or <b>deep</b> (piles, caissons) when the good soil lies lower. In a river, it must go deeper than the bed the water can dig out.",
+  "<b>Scour</b> is the removal of sand and gravel around piers and abutments by the current. There is the general lowering of the bed over long periods, <b>contraction</b> scour where the bridge narrows the channel, and <b>local</b> scour, a hole dug by vortices at the foot of each pier. The three add up."],
+ image="At the seaside, feet in the sand, a wave draws back: the sand runs away under your heels and you sink. A bridge pier goes through the same thing during a flood.",
+ exemples=[
+  ("The Spey Viaduct, in Scotland", "Spans of this former railway bridge fell into the river in December 2025. Scour was suspected first; the later investigation found insufficient evidence and points instead to a failure in the pier support, foundation or columns. The cause remains to be confirmed."),
+  ("The Schoharie Creek bridge, in the United States", "On 5 April 1987, during a flood, a hole scoured under a pier on a shallow footing brought down the motorway bridge: ten people died. The riprap meant to protect the footing was too light."),
+  ("The subsea pipeline", "On the seabed, the current can also dig under a pipeline and leave it hanging between two supports: these free spans are monitored to avoid vibration and fatigue.")],
+ terrain=[
+  "Before drawing anything, a soil investigation and a hydraulic study are carried out: flood flow, velocity, water depth, nature of the bed.",
+  "In service, the bed profile is compared from year to year at the foot of each pier, especially after a flood. Checking the visible part is not enough.",
+  "Protection means riprap that is heavy enough, mats or sheet piles, and closing the bridge when the water exceeds a level set in advance."],
+ choix=dict(mode="dim", titre="Sizing and choice",
+  intro="The starting question: how deep can the water dig at the foot of the pier? The foundation must be low enough to hold even when the hole is at its deepest.",
+  criteres=[
+   "<b>The pier:</b> its width facing the current and its shape (round, square, sharp-nosed). The wider it is, the deeper the hole.",
+   "<b>The flood flow:</b> water depth, velocity, angle of the current to the pier.",
+   "<b>The bed:</b> sand, gravel, clay or rock; fine materials go first.",
+   "<b>The total:</b> general lowering + contraction + local scour, then a margin."],
+  calcul=dict(titre="Example: the hole at the foot of a round pier", etapes=[
+   "Data (illustrative values): round pier of width a = 1.5 m, water depth y = 4 m, velocity V = 2.5 m/s, current aligned with the pier.",
+   "Froude number: Fr = V / √(g × y) = 2.5 / √(9.81 × 4) ≈ 0.40.",
+   "Formula from the US circular HEC-18: ys = 2 × K1 × K2 × K3 × a × (y / a)^0.35 × Fr^0.43. Here K1 = 1 (round pier), K2 = 1 (aligned current), K3 = 1.1 (plane bed or small dunes).",
+   "Calculation: ys = 2 × 1.1 × 1.5 × 1.41 × 0.674 ≈ 3.1 m. With a faster flood (V = 3.5 m/s), the result is about 3.6 m.",
+   "Reading: a footing placed 2 m below the bed would hang in mid-water. You must go deeper than the hole, or use piles; 12 m piles would already lose about a quarter of their useful length."]),
+  normes="FHWA HEC-18 <i>Evaluating Scour at Bridges</i> and HEC-23 (countermeasures); EN 1997-1 (Eurocode 7: geotechnical design); AASHTO LRFD (bridges, United States)."),
+ histoire=[
+  ("1886", "The Spey Viaduct opens in Scotland for the railway: one large 350-foot (about 107 m) iron lattice span and six shorter spans."),
+  ("1961-1976", "In the United States, 46 of the 86 major highway bridge failures of this period result from scour near piers."),
+  ("5 April 1987", "The Schoharie Creek bridge in New York State collapses: ten people die. The accident leads to a review of how bridge foundations are designed and inspected."),
+  ("1995 and 2001", "Third and then fourth edition of the US circular on evaluating scour at bridges (HEC-18).")],
+ sources=[
+  ("\"Bridge scour\", Wikipedia" + _WE, "https://en.wikipedia.org/wiki/Bridge_scour"),
+  ("\"Schoharie Creek Bridge collapse\", Wikipedia" + _WE, "https://en.wikipedia.org/wiki/Schoharie_Creek_Bridge_collapse"),
+  ("C. Quirie, \"Investigation identifies likely cause of 19th century Spey Viaduct's collapse\", Project Scotland, 30 October 2026.", "https://projectscot.com/2026/10/investigation-identifies-likely-cause-of-19th-century-spey-viaducts-collapse/"),
+  ("STV News, \"Historic Moray viaduct to be removed in new year following collapse\", 22 December 2026.", "https://news.stv.tv/north/historic-moray-viaduct-to-be-removal-in-new-year-following-collapse"),
+  ("E. V. Richardson and S. R. Davis, <i>Evaluating Scour at Bridges</i>, Federal Highway Administration, HEC-18, 4th edition, 2001 (local scour formula).", None)],
+ liens=[("Scotland: the Spey Viaduct collapsed", "/actu/viaduc-spey-fondations/"), ("Civil and structural engineering", "/genie-civil/"), ("Buckling", "/concepts/flambement/")],
+ svg=svg_affouillement(TXT_EN['affouillement'])),
+
+dict(_BY["gaz-de-synthese-et-methanol"],
+ titre="From natural gas to methanol",
+ sous="How do you turn a gas into a useful liquid?",
+ chapo="First, natural gas is broken up with steam to give a mixture of hydrogen and carbon monoxide: synthesis gas. Then a catalyst recombines it into methanol, a liquid that is easy to store and sell.",
+ definition=[
+  "<b>Synthesis gas</b> is a mixture of hydrogen (H₂) and carbon monoxide (CO). It is mostly made by <b>steam reforming</b>: CH₄ + H₂O → CO + 3 H₂. This reaction absorbs a lot of heat (206 kJ per mole) and takes place at about 800 to 900 °C, in tubes filled with nickel catalyst.",
+  "<b>Methanol</b> (CH₃OH) then forms in a reactor, at about 250 °C and 50 to 100 bar, over a copper and zinc oxide catalyst: CO + 2 H₂ → CH₃OH. The same synthesis gas is also used to make hydrogen, ammonia (for fertiliser) and liquid fuels."],
+ image="You take a brick toy apart to get the pieces, then build something else with them. Reforming takes methane apart; the reactor assembles the pieces into methanol.",
+ exemples=[
+  ("The Meliora project, in Nigeria", "NNPC and Indorama have signed a framework agreement for a 1.75 million tonne per year plant at Eleme, fed by about 170 million cubic feet of gas per day. The final investment decision is still to come."),
+  ("Formaldehyde", "A large share of methanol becomes formaldehyde, the basis of glues and resins for wood and industry."),
+  ("Injection against hydrates", "On gas fields, methanol is injected into flowlines to prevent hydrates, plugs made of ice and gas.")],
+ terrain=[
+  "Sulphur must be removed from the gas before the reformer: it poisons the nickel catalyst.",
+  "The skin temperature of the furnace tubes is monitored: too hot, and the metal creeps and the tubes burst; too little steam, and carbon builds up on the catalyst.",
+  "Methanol is toxic and flammable, and its flame is almost invisible in daylight: detection, alcohol-resistant foam and product-specific instructions are needed."],
+ choix=dict(mode="dim", titre="Sizing and choice",
+  intro="The first check on a gas project is a material balance: the carbon that comes in with the gas must be enough for the product announced.",
+  criteres=[
+   "<b>The available gas:</b> flow, composition, length of the contract.",
+   "<b>The reforming process:</b> steam (external furnace) or autothermal (oxygen inside the reactor), depending on size and the price of oxygen.",
+   "<b>The balance of the mixture:</b> reforming gives 3 H₂ for 1 CO, methanol needs 2: the excess hydrogen is used as fuel, or CO₂ is added.",
+   "<b>The outlet:</b> port, storage, customers; methanol travels in an ordinary tanker."],
+  calcul=dict(titre="Example: are 170 million cubic feet per day enough for 1.75 Mt/yr?", etapes=[
+   "Assumption: gas treated as pure methane, plant running 365 days a year. One standard cubic foot contains about 1.195 moles.",
+   "Carbon in: 170 × 10⁶ × 1.195 ≈ 203 million moles per day, about 74 billion moles per year.",
+   "One mole of methane gives at best one mole of methanol (32 g): theoretical maximum ≈ 74 × 10⁹ × 32 g ≈ 2.4 million tonnes per year.",
+   "Announced carbon yield: 1.75 / 2.4 ≈ 73 to 74%.",
+   "Reading: about three quarters of the carbon ends up in the product; the rest is mostly burned to heat the furnace and raise steam. The project's figure is plausible. A real balance starts from the exact gas composition and the chosen process."]),
+  normes="API 560 (fired heaters); API 530 (heater tube thickness); API 941 (steels in hot hydrogen service, Nelson curves); IMPCA (commercial methanol specification); NFPA 30 (flammable liquids)."),
+ histoire=[
+  ("1661", "Robert Boyle isolates pure methanol by distilling boxwood: it will long be called \"wood spirit\"."),
+  ("1834", "Jean-Baptiste Dumas and Eugène Péligot determine its composition."),
+  ("1923", "BASF makes methanol from synthesis gas at Leuna, Germany, at 300 to 400 °C and 250 to 350 atmospheres."),
+  ("1966", "ICI uses a copper and zinc oxide catalyst: the process works at much lower pressure and is the basis of today's plants.")],
+ sources=[
+  ("\"Methanol\", Wikipedia" + _WE, "https://en.wikipedia.org/wiki/Methanol"),
+  ("\"Steam reforming\", Wikipedia" + _WE, "https://en.wikipedia.org/wiki/Steam_reforming"),
+  ("NNPC Limited, \"NNPC, Indorama Sign Agreements for US$1.65bn, 1.75MTPA Methanol Plant\", press release, 24 December 2026.", "https://nnpcgroup.com/insights/press-release-nnpc-indorama-sign-agreements-for-us-1-65bn-1-75-mtpa-methanol-plant"),
+  ("Material balance: Core & Nexus calculation.", None)],
+ liens=[("Nigeria: from gas to methanol at Eleme", "/actu/methanol-nnpc-indorama/"), ("The Processes theme", "/procedes/"), ("The heat exchanger", "/concepts/echangeur-de-chaleur/"), ("The pressure safety valve", "/concepts/soupape-de-securite/")],
+ svg=svg_methanol(TXT_EN['methanol'])),
+
+dict(_BY["puissance-hydraulique"],
+ titre="The power of falling water",
+ sous="How much electricity can you get from a river?",
+ chapo="Two things matter: the head and the flow. Their product gives the power. But a river does not run at its peak all year: the energy delivered depends on the seasons.",
+ definition=[
+  "Water falling through a <b>head</b> H (in metres) with a <b>flow</b> Q (in m³ per second) can supply a power P = η × ρ × g × Q × H, where ρ is the density of water (1,000 kg/m³), g gravity (9.81 m/s²) and η the efficiency of the turbine and generator.",
+  "A <b>run-of-river</b> plant has little or no storage: it uses the water arriving at that moment, and any excess passes unused. A <b>reservoir</b> plant keeps water for peak hours. The <b>capacity factor</b> compares the energy produced in a year with what continuous full power would give."],
+ image="Pour a jug of water from the table or from the third floor: same water, but not the same impact. Height matters as much as quantity.",
+ exemples=[
+  ("Kinguélé Aval, in Gabon", "A run-of-river plant of about 35 MW on the Mbei River, opened in December 2026 to supply Libreville. The owner's 2021 forecast: up to 205 GWh per year."),
+  ("Itaipu, between Brazil and Paraguay", "Opened in 1984 with 14,000 MW, this dam was the most powerful in the world until China's Three Gorges in 2008."),
+  ("The pump that runs backwards", "In pumped storage plants, water is pumped up when electricity is plentiful and turbined when it is scarce: it is a large battery.")],
+ terrain=[
+  "The turbine is chosen from the head and the flow: Pelton for high heads, Francis for medium heads, Kaplan for low heads and large flows.",
+  "Before a unit is connected, it is synchronised: same frequency, same voltage and same phase as the grid. A mistake here can break the machine's shaft.",
+  "In the dry season the flow drops, and so does a run-of-river plant: the grid keeps other means of generation."],
+ choix=dict(mode="dim", titre="Sizing and choice",
+  intro="Start from the river: its flow month by month and the available head. The installed capacity is then chosen, neither too small (wasted water) nor too large (idle machines).",
+  criteres=[
+   "<b>The net head:</b> the difference in level minus the losses in the waterways.",
+   "<b>The flow duration curve:</b> how many days a year the river exceeds each flow.",
+   "<b>The environmental flow:</b> the water that must be left in the river for wildlife and residents.",
+   "<b>The grid:</b> what it can take, and at what times it needs it."],
+  calcul=dict(titre="Example: the flow needed for 35 MW, then a year's energy", etapes=[
+   "Data (the head is an illustrative value: the article does not give Kinguélé Aval's): P = 35 MW, H = 40 m, overall efficiency η = 0.90.",
+   "Flow: Q = P / (η × ρ × g × H) = 35,000,000 / (0.90 × 1,000 × 9.81 × 40) ≈ 99 m³/s.",
+   "In the dry season, if the flow drops to 60 m³/s, the power is only 0.90 × 1,000 × 9.81 × 60 × 40 ≈ 21 MW.",
+   "Theoretical maximum over a year: 35 MW × 8,760 h ≈ 307 GWh.",
+   "With the 205 GWh forecast in 2021, the capacity factor would be 205 / 307 ≈ 67%. That is high: the world average for hydropower is about 38%. Only measured output will tell whether it is reached."]),
+  normes="IEC 60041 (turbine acceptance tests); IEC 60193 (model tests); IEC 62270 (hydropower plant automation); national grid codes (connection)."),
+ histoire=[
+  ("1848", "James B. Francis improves turbines to 90% efficiency: the Francis turbine bears his name."),
+  ("1878", "At Cragside, in England, the first hydroelectric installation powers a single arc lamp."),
+  ("30 September 1882", "In Appleton, Wisconsin, the Vulcan Street Plant starts operating, with about 12.5 kW."),
+  ("1984 and 2008", "Itaipu (14,000 MW), then Three Gorges (22,500 MW) become the largest power stations in the world.")],
+ sources=[
+  ("\"Hydropower\", Wikipedia" + _WE, "https://en.wikipedia.org/wiki/Hydropower"),
+  ("\"Hydroelectricity\", Wikipedia" + _WE, "https://en.wikipedia.org/wiki/Hydroelectricity"),
+  ("energynews.pro, \"Gabon Opens Delayed Kinguele Aval Hydropower Plant of About 35 MW\", 25 December 2026.", "https://energynews.pro/gabon-opens-delayed-kinguele-aval-hydropower-plant-of-about-35-mw")],
+ liens=[("Gabon: the Kinguélé Aval plant", "/actu/kinguele-aval-gabon/"), ("Grid frequency and load shedding", "/concepts/frequence-du-reseau/"), ("The Electricity theme", "/electricite/"), ("Cavitation and NPSH", "/concepts/cavitation-et-npsh/")],
+ svg=svg_hydro(TXT_EN['hydro'])),
+
+dict(_BY["haute-tension-et-pertes"],
+ titre="High voltage and line losses",
+ sous="Why carry electricity at hundreds of thousands of volts?",
+ chapo="A cable heats up, and that heat is lost electricity. It depends on the square of the current. Raising the voltage carries the same power with less current: losses collapse.",
+ definition=[
+  "For the same power, <b>voltage</b> and <b>current</b> trade off. In three-phase: P = √3 × U × I × cos φ. If the voltage doubles, the current is halved.",
+  "Current flowing through a cable of resistance R heats it: this is <b>Joule heating</b>. On a three-phase line the losses are 3 × R × I². Halve the current and the losses are divided by four. The <b>transformer</b> raises the voltage at the power station, then lowers it step by step near the customers."],
+ image="To deliver 1,000 litres of water, you can send a large flow at low pressure or a small flow at high pressure. Voltage is the pressure, current is the flow: the small flow rubs less against the pipe.",
+ exemples=[
+  ("The transmission grid", "Transmission lines generally run at 110 kV and above; distribution networks are below 33 kV, and the home socket is at 220 or 230 V."),
+  ("Lauffen-Frankfurt, 1891", "This three-phase line of about 175 km, at 15 kV, proved that alternating current can be carried over a long distance."),
+  ("The plant and its substation", "An industrial site often receives 20 or 30 kV and transforms it on site. Feeding a large motor at 5.5 or 6.6 kV rather than 400 V reduces cable size.")],
+ terrain=[
+  "High voltage imposes distances: no machine, crane or scaffolding goes near a line without a study and the operator's agreement.",
+  "Pylons carry insulators, and vegetation is cut under the lines: a tree that is too close causes an arc and can trip a whole corridor.",
+  "A hot or noisy transformer is watched: temperature, dissolved gas analysis of the oil, vibration measurement."],
+ choix=dict(mode="dim", titre="Sizing and choice",
+  intro="Choosing a line's voltage means comparing the cost of losses with the cost of equipment: the higher the voltage, the more insulators, pylons and substations cost.",
+  criteres=[
+   "<b>The power to carry</b> and how it is expected to grow.",
+   "<b>The distance:</b> the longer it is, the higher the resistance and voltage drop.",
+   "<b>The size and metal of the conductor:</b> they set the resistance R and the allowable heating.",
+   "<b>The voltages already used in the country:</b> they avoid extra transformers."],
+  calcul=dict(titre="Example: 100 MW over 150 km, at three voltages", etapes=[
+   "Data (illustrative values): P = 100 MW, cos φ = 0.95, aluminium conductor of about 425 mm² per phase, so R ≈ 0.0283 × 150,000 / 425 ≈ 10 Ω.",
+   "At 225 kV: I = 100 × 10⁶ / (√3 × 225,000 × 0.95) ≈ 270 A; losses = 3 × 10 × 270² ≈ 2.2 MW, or 2.2%.",
+   "At 110 kV: I ≈ 552 A; losses ≈ 9.2 MW, more than 9%.",
+   "At 20 kV: I ≈ 3,040 A; the calculation gives 277 MW of losses, more than the power sent: impossible, the line cannot work.",
+   "Reading: voltage decides almost everything. A real project adds the line's reactance, the voltage drop and the corona effect."]),
+  normes="IEC 60038 (standard voltages); IEC 60076 (transformers); IEC 60826 (overhead lines); NF C 18-510 (safety of electrical work, France)."),
+ histoire=[
+  ("1884", "First long alternating current line, 34 km, at the Turin exhibition in Italy."),
+  ("1886", "In Great Barrington, Massachusetts, William Stanley demonstrates a network that steps the voltage down with transformers to supply 23 businesses."),
+  ("1891", "Three-phase line from Lauffen to Frankfurt, about 175 km at 15 kV."),
+  ("1914", "55 systems around the world already operate above 70 kV; the highest voltage reaches 150 kV.")],
+ sources=[
+  ("\"Electric power transmission\", Wikipedia" + _WE, "https://en.wikipedia.org/wiki/Electric_power_transmission"),
+  ("Worked example: Core & Nexus calculation.", None)],
+ liens=[("The Electricity theme", "/electricite/"), ("Grid frequency and load shedding", "/concepts/frequence-du-reseau/"), ("The power of falling water", "/concepts/puissance-hydraulique/")],
+ svg=svg_ht(TXT_EN['ht'])),
+
+dict(_BY["depassement-de-capacite"],
+ titre="Integer overflow",
+ sous="What happens when a number is too big for its box?",
+ chapo="In a computer or a PLC, every number has a box of fixed size. If it becomes too big, the box overflows and the program reads a wrong value. That is what destroyed the first Ariane 5.",
+ definition=[
+  "An integer is stored in a fixed number of <b>bits</b>. On 16 signed bits, it runs from −32,768 to 32,767. On 32 bits, up to 2,147,483,647. Beyond that there is no room left: this is <b>overflow</b>.",
+  "Depending on the language and the hardware, the result <b>wraps around</b> (32,767 + 1 gives −32,768), <b>stays stuck</b> at the maximum, or <b>raises an error</b> that can stop the program. In all three cases, the rest of the system receives wrong information, or none at all."],
+ image="The odometer of an old car: after 99,999 km it shows 00,000. The car is not new, the counter has simply run out of digits.",
+ exemples=[
+  ("Ariane 5, flight 501", "A 64-bit number is converted to a 16-bit box. The software, reused from Ariane 4, had not allowed for Ariane 5's higher speed. The two identical computers stop for the same reason, and the rocket is destroyed less than a minute after lift-off."),
+  ("The Boeing 787", "In 2015, the US aviation authority asks for the electrical system to be restarted regularly: a 32-bit counter in hundredths of a second overflows after about 249 days."),
+  ("A flowmeter totaliser", "A 16-bit litre counter in a PLC overflows within a few hours: the day's production turns negative on the screen.")],
+ terrain=[
+  "In a PLC, check the type of every variable (INT on 16 bits, DINT on 32 bits, REAL) whenever a program is reused from another site.",
+  "During testing, use extreme values: sensor at its limit, counter almost full, weeks of continuous running.",
+  "Two identical computers with the same software fail together: redundancy protects against a hardware failure, not against a programming error."],
+ choix=dict(mode="dim", titre="Choosing the right box",
+  intro="For each variable, ask what the largest possible value is, then how long it will take to reach it.",
+  criteres=[
+   "<b>The real range:</b> physical minimum and maximum, including in abnormal situations.",
+   "<b>The time to overflow:</b> for counters and clocks, in continuous operation.",
+   "<b>The conversion:</b> any conversion to a smaller box is checked first, never assumed.",
+   "<b>The reaction:</b> what does the system do if the value leaves its range: alarm, clamped value, fallback position?"],
+  calcul=dict(titre="Example: the litre totaliser", etapes=[
+   "A flowmeter sends one pulse per litre, at a flow of 120 litres per minute.",
+   "16-bit signed counter: maximum 32,767 litres. Time: 32,767 / 120 ≈ 273 minutes, about 4 h 33. It overflows before the end of the shift.",
+   "32-bit signed counter: maximum 2,147,483,647 litres. Time: about 34 years of continuous running.",
+   "32-bit unsigned millisecond clock: 4,294,967,296 ms ≈ 49.7 days. A PLC that has been running for two months can therefore go wrong, although everything was fine during testing.",
+   "Rule of thumb: choose 32 or 64 bits, write the time to overflow in the functional specification, and test the rollover."]),
+  normes="IEC 61131-3 (PLC languages and data types); IEC 61508-3 (safety software); MISRA C (programming rules for embedded systems)."),
+ histoire=[
+  ("1985-1987", "The Therac-25 radiotherapy machine gives fatal overdoses; an overflow is one of the causes, along with the lack of hardware safety controls."),
+  ("4 June 1996", "First flight of Ariane 5: converting a 64-bit number to 16 bits fails 37 seconds after launch. Loss: more than 370 million dollars."),
+  ("19 July 1996", "The report of the inquiry board chaired by Jacques-Louis Lions is published: the tests had not used Ariane 5's trajectory."),
+  ("2038", "Clocks that count the seconds since 1970 on 32 signed bits will overflow; systems are gradually being corrected.")],
+ sources=[
+  ("\"Ariane flight V88\", Wikipedia" + _WE, "https://en.wikipedia.org/wiki/Ariane_flight_V88"),
+  ("\"Integer overflow\", Wikipedia" + _WE, "https://en.wikipedia.org/wiki/Integer_overflow"),
+  ("J.-L. Lions et al., <i>Ariane 5 Flight 501 Failure</i>, inquiry board report, ESA and CNES, 19 July 1996 (cited by the first source).", None)],
+ liens=[("Ariane 5, flight 501", "/informatique/#p01"), ("The programmable logic controller", "/concepts/automate-programmable/"), ("Safety barriers", "/concepts/barrieres-de-securite/")],
+ svg=svg_depassement(TXT_EN['depassement'])),
+
+dict(_BY["course-du-soleil"],
+ titre="The path of the sun",
+ sous="Where does the sun come from, and how do you use it or keep it out?",
+ chapo="The sun does not pass in the same place all year. A simple formula gives its altitude at noon for any city. It decides a building's orientation, the size of an overhang and the tilt of a solar panel.",
+ definition=[
+  "Seen from the ground, the sun follows an arc from east to west every day. Its position is given by its <b>altitude</b> above the horizon and its <b>azimuth</b> (direction). The Earth's axis is tilted by about 23.4°: that is why the arc rises and falls with the seasons.",
+  "At solar noon, the altitude is h = 90° − |φ − δ|, where φ is the <b>latitude</b> of the place and δ the <b>declination</b> of the sun: +23.44° on 21 June, 0° at the equinoxes, −23.44° on 21 December. Between the two tropics, the noon sun passes sometimes to the north, sometimes to the south."],
+ image="A lamp moved around above a box: directly overhead, it heats the lid; from the side, it heats a wall. The building is the box.",
+ exemples=[
+  ("The three-storey building of the series", "In Pointe-Noire, the noon sun is at 62° to the north on 21 June and 71° to the south on 21 December: the long facades face north and south, and overhangs protect them (episode 2)."),
+  ("Sun Rock, in Taiwan", "The architects MVRDV designed this building to capture the sun: a gentle slope to the south for midday, a dome to the north for morning and evening, with 2,270 panels."),
+  ("The solar panel", "Near the equator, an almost flat panel receives the most energy over the year; a slight tilt is kept so that rain washes it.")],
+ terrain=[
+  "The architect draws the plot's sun path diagram before the first plan, then checks the shadows of nearby buildings and trees.",
+  "A compass is not enough: it shows magnetic north, which differs from true north. Correct it, or use a georeferenced plan.",
+  "On a construction site, the same study is used to place shade for workstations and to avoid dazzling crane operators."],
+ choix=dict(mode="dim", titre="Sizing and choice",
+  intro="We look for the depth of the overhang (balcony, canopy) that puts a window in the shade at noon, when the sun faces the facade.",
+  criteres=[
+   "<b>The latitude</b> of the place and the most troublesome <b>date</b> for each facade.",
+   "<b>The orientation:</b> to the north and south, a horizontal overhang is enough; to the east and west the sun is low and a vertical screen is needed.",
+   "<b>The window:</b> its height and the distance between its top and the overhang.",
+   "<b>The aim:</b> protection all year round (hot climate) or letting in the winter sun (cold climate)."],
+  calcul=dict(titre="Example: shading a north-facing window in Pointe-Noire", etapes=[
+   "Data: latitude φ = −4.78°; most troublesome date for the north: 21 June, δ = +23.44°.",
+   "Altitude of the sun at noon: h = 90 − |−4.78 − 23.44| = 61.8°.",
+   "The window is 1.20 m high and its top is 0.30 m below the overhang: 1.50 m of shade is needed.",
+   "The shade reaches down d = p × tan h. So p = 1.50 / tan 61.8° = 1.50 / 1.87 ≈ 0.80 m.",
+   "Reading: a 0.80 m overhang puts the whole window in the shade at noon, all year round. With 0.50 m, the shade stops at 0.93 m: just over the upper half of the glazing is protected."]),
+  normes="ISO 52010-1 (solar radiation on a surface, for building energy calculations); ISO 15927 (climatic data); the country's thermal regulations, where they exist."),
+ histoire=[
+  ("1st century BC", "In <i>De architectura</i> (Book VI, chapter 1), Vitruvius asks for the house to suit the climate: roofed over and sheltered in the north, more open and facing north or north-east in the hot countries of the south."),
+  ("1957", "The brothers Aladar and Victor Olgyay publish <i>Solar Control and Shading Devices</i>: how to calculate a building's sun protection."),
+  ("1963", "Victor Olgyay publishes <i>Design with Climate</i>, one of the founding books of bioclimatic architecture.")],
+ sources=[
+  ("Vitruvius, <i>The Ten Books on Architecture</i>, Book VI, chapter 1, translated by M. H. Morgan.", "https://lexundria.com/vitr/6.1/mg"),
+  ("\"Victor Olgyay\", Wikipedia" + _WE, "https://en.wikipedia.org/wiki/Victor_Olgyay"),
+  ("\"Sun path\", Wikipedia" + _WE, "https://en.wikipedia.org/wiki/Sun_path"),
+  ("K. Barandy, \"MVRDV completes solar-covered 'sun rock' shaped by the path of the sun in taiwan\", designboom, 17 December 2026.", "https://www.designboom.com/architecture/mvrdv-completes-solar-covered-sun-rock-changhua-taiwan/"),
+  ("Sun altitudes: Core & Nexus calculation.", None)],
+ liens=[("Three-storey series, episode 2: sun, wind and orientation", "/serie-r-plus-2/02-soleil-vent-et-orientation/"), ("Taiwan: a building shaped by the path of the sun", "/actu/sun-rock-taiwan/"), ("Natural ventilation", "/concepts/ventilation-naturelle/"), ("Bioclimatic architecture and tropical comfort", "/architecture-bioclimatique/")],
+ svg=svg_soleil(TXT_EN['soleil'])),
+]

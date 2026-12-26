@@ -413,7 +413,8 @@ dict(
  exemples=[
   ("La surveillance d'un puits", "Un agent suit les mesures d'un puits, repère une dérive, rassemble les données utiles et propose une action à l'opérateur."),
   ("La préparation d'un ordre de travail", "À partir d'une alarme, un agent retrouve l'équipement, son historique de maintenance et les pièces en stock, puis prépare l'ordre de travail à valider."),
-  ("Le contrôle de documents", "Un agent compare une liste de matériel et les plans, signale les écarts et rédige le rapport de contrôle.")],
+  ("Le contrôle de documents", "Un agent compare une liste de matériel et les plans, signale les écarts et rédige le rapport de contrôle."),
+  ("Le banc d'essai de 50 travaux de mécanicien", "La société Handshake AI a confié à 16 modèles d'IA 50 travaux de conception, de simulation et de fabrication. Dans une relecture humaine d'un de ces modèles, 6 résultats sur 50 étaient bons à envoyer sans retouche. Plus de la moitié des fautes tenaient au jugement d'ingénieur : charge mal appliquée, appuis mal choisis. L'IA prépare, l'ingénieur vérifie et signe.")],
  terrain=[
   "Les compagnies pétrolières déploient des agents aux côtés des opérateurs, pour la surveillance, la maintenance et la sécurité des sites.",
   "Pour chaque agent, on écrit ce qu'il a le droit de faire seul, et ce qui exige une validation humaine.",
@@ -443,8 +444,9 @@ dict(
   ("S. Russell et P. Norvig, <i>Artificial Intelligence: A Modern Approach</i>, Prentice Hall, 1995.", None),
   ("S. Yao et al., « ReAct: Synergizing Reasoning and Acting in Language Models », 2022 (publié à ICLR 2023).", None),
   ("T. Jacobs, « As Thousands of AI Agents Enter the Ranks, Oil and Gas Producers Must Grapple With Trust, Autonomy, and 'Psychological Safety' », <i>Journal of Petroleum Technology</i>, décembre 2026.", "https://jpt.spe.org/as-thousands-of-ai-agents-enter-the-ranks-oil-and-gas-producers-must-grapple-with-trust-autonomy-and-psychological-safety-restricted"),
-  ("Règlement (UE) 2024/1689 sur l'intelligence artificielle, 2024.", None)],
- liens=[("Des milliers d'agents IA arrivent dans les compagnies pétrolières", "/actu/agents-ia-petrole/"), ("Agents IA : la méthode de mise en œuvre en 6 étapes", "/actu/agents-ia-petrole/#mise-en-oeuvre"), ("Huawei et l'IA « agentique »", "/actu/huawei-infrastructure-ia/"), ("L'intelligence artificielle, c'est quoi ?", "/concepts/intelligence-artificielle/"), ("Comment choisir un modèle d'IA", "/concepts/choisir-un-modele-d-ia/")],
+  ("Règlement (UE) 2024/1689 sur l'intelligence artificielle, 2024.", None),
+  ('D. Edwards, « AI models still fall short of professional mechanical engineering standards, study finds », <i>Robotics & Automation News</i>, 21 décembre 2026.', 'https://roboticsandautomationnews.com/2026/12/21/ai-models-still-fall-short-of-professional-mechanical-engineering-standards-study-finds/109191/')],
+ liens=[("Des milliers d'agents IA arrivent dans les compagnies pétrolières", "/actu/agents-ia-petrole/"), ("Agents IA : la méthode de mise en œuvre en 6 étapes", "/actu/agents-ia-petrole/#mise-en-oeuvre"), ("Huawei et l'IA « agentique »", "/actu/huawei-infrastructure-ia/"), ("L'intelligence artificielle, c'est quoi ?", "/concepts/intelligence-artificielle/"), ("Comment choisir un modèle d'IA", "/concepts/choisir-un-modele-d-ia/"), ("L'IA face à 50 travaux de mécanicien", '/actu/ia-genie-mecanique-atlas/')],
  svg=S("La boucle d'un agent IA : observer, planifier, agir, vérifier, autour d'un objectif, avec une validation humaine avant les actions sensibles",
   '<circle cx="210" cy="180" r="112" class="lc dash"/>'
   '<path class="lc thick" d="M286 98l10 12-15 2M302 252l-12 10-2-15M134 262l-10-12 15-2M118 108l12-10 2 15"/>'
@@ -524,7 +526,8 @@ dict(
   ("La montée en pression", "Régulation de pression, puis alarme haute, puis arrêt automatique par l'automate de sécurité, puis soupape : quatre barrières pour un même danger."),
   ("Le permis de travail", "Le permis et la consignation sont des barrières d'organisation : ils empêchent de redémarrer un équipement en cours d'intervention."),
   ("La fuite de gaz", "Détecteurs de gaz, fermeture automatique des vannes, coupure des sources d'inflammation, ventilation : on limite les conséquences."),
-  ("La procédure d'urgence de Port Talbot", "En 2022, à l'aciérie Tata Steel de Port Talbot, une procédure d'urgence ajoutée vers 2008 sans analyse de gestion des modifications a libéré du gaz de haut fourneau là où des gens travaillaient : quinze personnes exposées. Une procédure d'urgence est aussi une barrière : modifiée sans analyse, elle peut déplacer le danger (actu de décembre 2026).")],
+  ("La procédure d'urgence de Port Talbot", "En 2022, à l'aciérie Tata Steel de Port Talbot, une procédure d'urgence ajoutée vers 2008 sans analyse de gestion des modifications a libéré du gaz de haut fourneau là où des gens travaillaient : quinze personnes exposées. Une procédure d'urgence est aussi une barrière : modifiée sans analyse, elle peut déplacer le danger (actu de décembre 2026)."),
+  ('Le caillebotis signalé, jamais réparé', "Au Royaume-Uni, dans une station d'épuration de Widnes, des attaches manquantes sur une passerelle avaient été signalées trois fois en quelques mois. La zone n'a pas été barrée et la grille a cédé en septembre 2024 : un sous-traitant est tombé d'environ quatre mètres. Une barrière dégradée que personne ne répare ni n'isole n'existe plus que sur le papier.")],
  terrain=[
   "Les études de danger (HAZOP, nœud papillon) recensent les barrières en place pour chaque scénario d'accident.",
   "Chaque barrière critique est testée périodiquement : un automate de sécurité ou une soupape jamais testés ne sont des barrières que sur le papier.",
@@ -556,8 +559,9 @@ dict(
   ("CCPS, <i>Layer of Protection Analysis: Simplified Process Risk Assessment</i>, AIChE, 2001.", None),
   ("IEC 61511-1, sécurité fonctionnelle, systèmes instrumentés de sécurité pour les industries de transformation (1re édition, 2003).", None),
   ("U.S. Chemical Safety Board, <i>Investigation Report: Refinery Explosion and Fire, BP Texas City</i>, 2007.", None),
-  ('HSE, « Tata Steel UK Limited fined £750,000 after workers exposed to toxic blast furnace gas at Port Talbot », communiqué du 8 décembre 2026.', 'https://press.hse.gov.uk/2026/12/08/tata-steel-uk-limited-fined-750000-after-workers-exposed-to-toxic-blast-furnace-gas-at-port-talbot/')],
- liens=[("Piper Alpha", "/procedes/#p01"), ("La raffinerie de Texas City", "/procedes/#p11"), ("La redondance", "/informatique/#p10"), ("La soupape de sécurité", "/concepts/soupape-de-securite/"), ("Port Talbot : la procédure d'urgence jamais analysée", '/actu/tata-steel-gaz-haut-fourneau/')],
+  ('HSE, « Tata Steel UK Limited fined £750,000 after workers exposed to toxic blast furnace gas at Port Talbot », communiqué du 8 décembre 2026.', 'https://press.hse.gov.uk/2026/12/08/tata-steel-uk-limited-fined-750000-after-workers-exposed-to-toxic-blast-furnace-gas-at-port-talbot/'),
+  ('HSE, « United Utilities fined £600,000 after man fell into storage tank and raised alarm with smart watch », communiqué du 23 décembre 2026.', 'https://press.hse.gov.uk/2026/12/23/united-utilities-fined-600000-after-man-fell-into-storage-tank-and-raised-alarm-with-smart-watch/')],
+ liens=[("Piper Alpha", "/procedes/#p01"), ("La raffinerie de Texas City", "/procedes/#p11"), ("La redondance", "/informatique/#p10"), ("La soupape de sécurité", "/concepts/soupape-de-securite/"), ("Port Talbot : la procédure d'urgence jamais analysée", '/actu/tata-steel-gaz-haut-fourneau/'), ('Widnes : le caillebotis signalé, jamais réparé', '/actu/caillebotis-united-utilities/')],
  svg=S("Le modèle du fromage suisse : quatre barrières percées de trous ; quand les trous s'alignent, le danger traverse et devient un accident",
   '<path d="M110 74l40-30v214l-40 30z" class="bx"/><path d="M190 74l40-30v214l-40 30z" class="bx"/><path d="M270 74l40-30v214l-40 30z" class="bx"/><path d="M350 74l40-30v214l-40 30z" class="bx"/>'
   '<ellipse cx="130" cy="164" rx="8" ry="14" class="hole"/><ellipse cx="210" cy="164" rx="8" ry="14" class="hole"/><ellipse cx="290" cy="164" rx="8" ry="14" class="hole"/><ellipse cx="370" cy="164" rx="8" ry="14" class="hole"/>'
@@ -580,7 +584,8 @@ dict(
   ("L'arrêt de maintenance d'une raffinerie", "Ouvrir, nettoyer, inspecter et refermer une colonne est souvent sur le chemin critique : on y met les meilleures équipes et on prépare les pièces à l'avance."),
   ("Les équipements à long délai", "Compresseurs, gros échangeurs ou transformateurs demandent des mois de fabrication : leur commande pilote souvent tout le projet."),
   ("Le bureau d'études", "Les plans de tuyauterie attendent les plans des équipements du fournisseur : ce lien met parfois les études sur le chemin critique."),
-  ('Le gaz de Mounda, au Gabon', "La première production du bloc gazier Mounda est visée fin 2028 dans un scénario accéléré, sous réserve des procédures réglementaires et environnementales et de la décision finale d'investissement, avant la pose d'un gazoduc d'environ 20 km : chaque maillon de cette chaîne est sur le chemin critique de la première production (actu de décembre 2026).")],
+  ('Le gaz de Mounda, au Gabon', "La première production du bloc gazier Mounda est visée fin 2028 dans un scénario accéléré, sous réserve des procédures réglementaires et environnementales et de la décision finale d'investissement, avant la pose d'un gazoduc d'environ 20 km : chaque maillon de cette chaîne est sur le chemin critique de la première production (actu de décembre 2026)."),
+  ("L'usine flottante UTM, au Nigeria", "La décision finale d'investissement n'a été prise qu'une fois trois conditions réunies : un contrat de gaz sur 15 ans, un acheteur pour 80 % du gaz liquéfié et un financement mené par 11 banques. Une condition en retard aurait repoussé la décision, donc le chantier. La production est visée pour 2031.")],
  terrain=[
   "Le planning est construit dans un logiciel (Primavera P6, MS Project…) qui calcule automatiquement le chemin critique.",
   "Chaque semaine, on met à jour l'avancement et on regarde si le chemin critique a changé.",
@@ -613,8 +618,9 @@ dict(
   ("D. G. Malcolm, J. H. Roseboom, C. E. Clark, W. Fazar, « Application of a Technique for Research and Development Program Evaluation », <i>Operations Research</i>, 1959.", None),
   ("W. Clark, <i>The Gantt Chart: A Working Tool of Management</i>, 1922.", None),
   ("Project Management Institute, <i>Practice Standard for Scheduling</i>.", None),
-  ("T. Yabangoye, « Relance du bloc gazier Mounda : le Gabon signe un contrat de 15 millions de dollars d'investissement avec Frazoil », Gabonreview, 10 décembre 2026.", 'https://www.gabonreview.com/relance-du-bloc-gazier-mounda-le-gabon-signe-un-contrat-de-15-millions-de-dollars-dinvestissement-avec-oilserv/')],
- liens=[("Management de projet et d'équipe", "/management/"), ("Le défi : le retard qui ne coûte rien sur un planning", "/#defi"), ("La loi de Pareto", "/concepts/loi-de-pareto/"), ('Gabon : le gaz de Mounda pour six centrales', '/actu/gabon-gaz-mounda/')],
+  ("T. Yabangoye, « Relance du bloc gazier Mounda : le Gabon signe un contrat de 15 millions de dollars d'investissement avec Frazoil », Gabonreview, 10 décembre 2026.", 'https://www.gabonreview.com/relance-du-bloc-gazier-mounda-le-gabon-signe-un-contrat-de-15-millions-de-dollars-dinvestissement-avec-oilserv/'),
+  ('Oil & Gas Journal, « Partners take FID on 1.5-million tpy UTM FLNG offshore Nigeria », décembre 2026.', 'https://www.ogj.com/pipelines-transportation/lng/news/55427038/partners-take-fid-on-15-million-tpy-utm-flng-offshore-nigeria')],
+ liens=[("Management de projet et d'équipe", "/management/"), ("Le défi : le retard qui ne coûte rien sur un planning", "/#defi"), ("La loi de Pareto", "/concepts/loi-de-pareto/"), ('Gabon : le gaz de Mounda pour six centrales', '/actu/gabon-gaz-mounda/'), ('Nigeria : la décision finale pour UTM FLNG', '/actu/utm-flng-decision-finale/')],
  svg=S("Un réseau de quatre tâches : le chemin A, B, D est critique (12 jours), la tâche C a 3 jours de marge",
   '<rect x="20" y="150" width="80" height="50" rx="10" class="fi"/><text x="34" y="182" class="lb s w">A · 3 j</text>'
   '<rect x="180" y="60" width="80" height="50" rx="10" class="fi"/><text x="194" y="92" class="lb s w">B · 5 j</text>'

@@ -18,7 +18,7 @@ Le post WhatsApp de chaque épisode sort le **samedi** (troisième rendez-vous d
 **Règle pour la routine du samedi :** publier sur le site chaque épisode de `calendrier.json` dont la date de post tombe au plus tard le lendemain du passage de la routine (samedi ou dimanche) et qui n'est pas encore dans `publies.json`. Ainsi la page est en ligne avant que Thierry poste.
 
 ## Concepts clés à créer ou enrichir avec chaque épisode
-- 2 : « Ensoleillement et course du soleil » (nouvelle fiche, pôle 07).
+- 2 : « La course du soleil » (nouvelle fiche, pôle 07) : faite.
 - 5 : enrichir « BIM » (IFC, BCF, étude solaire).
 - 6 : « Descente de charges » (nouvelle fiche, pôle 01).
 - 7 : « Béton armé » (nouvelle fiche, pôle 01 : pourquoi l'acier en bas, BAEL et Eurocode 2).
@@ -48,5 +48,6 @@ Chaque fiche reprend les valeurs vérifiées de l'épisode ; ajouter le lien « 
    python3 outils/en.py
    python3 outils/menu.py       # EN DERNIER
    ```
+   Puis, à la main : carte « Concevoir un R+2 » de l'accueil (public/index.html, home_tpl.html, public/en/index.html : numéro et lien du dernier épisode) et liste « Articles in this division » de la page anglaise du pôle (public/en/poles/<pôle>/index.html), que les scripts ne mettent pas à jour.
 4. Ajouter une entrée en haut de JOURNAL.md, `git pull --rebase`, push sur main, déclencher le déploiement Render (srv-dcf2ud0m7kps73d1g23g) et attendre « live ».
 5. Le post WhatsApp prêt est dans `EP['post']` (citation d'ouverture vérifiée, texte, lien) et dans le calendrier Notion. Thierry le publie lui-même.

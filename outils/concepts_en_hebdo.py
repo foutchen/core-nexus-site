@@ -113,7 +113,26 @@ ENRICHIS = {
   src=("K. Barandy, 'perforated terracotta wraps bechu & associés' vertical university campus in senegal', designboom, 11 December 2026.", "https://www.designboom.com/architecture/perforated-terracotta-bechu-associes-university-campus-senegal-dakar-baobab/"),
   lien=("Dakar: the Baobab campus without central air conditioning", "/actu/campus-baobab-dakar/")),
 }
-for slug, e in ENRICHIS.items():
+# une fiche peut être enrichie plusieurs fois : ajouter ici (slug, ajout), à la suite, sans toucher aux précédents
+ENRICHIS_SUITE = [
+ ('agent-ia', dict(
+  ex=("The benchmark of 50 mechanical engineering jobs", "The company Handshake AI gave 16 AI models 50 design, simulation and manufacturing jobs. In a human review of one of these models, 6 results out of 50 were fit to send without changes. More than half of the mistakes came down to engineering judgment: a load applied wrongly, poorly chosen supports. AI prepares, the engineer checks and signs."),
+  hist=None,
+  src=("D. Edwards, 'AI models still fall short of professional mechanical engineering standards, study finds', <i>Robotics & Automation News</i>, 21 December 2026.", "https://roboticsandautomationnews.com/2026/12/21/ai-models-still-fall-short-of-professional-mechanical-engineering-standards-study-finds/109191/"),
+  lien=("AI faces 50 mechanical engineering jobs", "/actu/ia-genie-mecanique-atlas/"))),
+ ('barrieres-de-securite', dict(
+  ex=("The grating that was reported but never repaired", "In the United Kingdom, at a wastewater treatment works in Widnes, missing clips on a walkway had been reported three times within a few months. The area was not cordoned off and the grating gave way in September 2024: a contractor fell about four metres. A degraded barrier that nobody repairs or isolates exists on paper only."),
+  hist=None,
+  src=("HSE, 'United Utilities fined £600,000 after man fell into storage tank and raised alarm with smart watch', press release, 23 December 2026.", "https://press.hse.gov.uk/2026/12/23/united-utilities-fined-600000-after-man-fell-into-storage-tank-and-raised-alarm-with-smart-watch/"),
+  lien=("Widnes: the grating reported but never repaired", "/actu/caillebotis-united-utilities/"))),
+ ('chemin-critique', dict(
+  ex=("The UTM floating plant, in Nigeria", "The final investment decision was taken only once three conditions were met: a 15-year gas contract, a buyer for 80% of the liquefied gas and financing led by 11 banks. One late condition would have pushed back the decision, and so the construction work. Production is targeted for 2031."),
+  hist=None,
+  src=("Oil & Gas Journal, 'Partners take FID on 1.5-million tpy UTM FLNG offshore Nigeria', December 2026.", "https://www.ogj.com/pipelines-transportation/lng/news/55427038/partners-take-fid-on-15-million-tpy-utm-flng-offshore-nigeria"),
+  lien=("Nigeria: the final decision for UTM FLNG", "/actu/utm-flng-decision-finale/"))),
+]
+AJOUTS = list(ENRICHIS.items()) + ENRICHIS_SUITE
+for slug, e in AJOUTS:
     f = f'public/en/concepts/{slug}/index.html'; s = open(f, encoding='utf-8').read()
     if e['lien'][1] in s or ('/en' + e['lien'][1]) in s: continue          # déjà fait
     m = re.search(r'(<section class="blk[^"]*" id="exemples">.*?<ol class="steps">)(.*?)(</ol>)', s, re.S)
@@ -127,4 +146,4 @@ for slug, e in ENRICHIS.items():
     m = re.search(r'(id="site">.*?<div class="more">)(.*?)(</div></div></section>)', s, re.S)
     s = s[:m.end(2)] + f'<a class="card" href="{e["lien"][1]}"><span class="t">News</span><b>{E(e["lien"][0])}</b></a>' + s[m.end(2):]
     open(f, 'w', encoding='utf-8').write(s)
-print('fiches anglaises (hebdo) ok :', len(EN), 'créées,', len(ENRICHIS), 'enrichies')
+print('fiches anglaises (hebdo) ok :', len(EN), 'créées,', len({a for a, _ in AJOUTS}), 'enrichies')

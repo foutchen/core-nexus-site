@@ -21,6 +21,13 @@
   "mode": "dim"
  },
  {
+  "slug": "affouillement-et-fondations",
+  "pole": 1,
+  "titre": "Les fondations d'un pont et l'affouillement",
+  "sous": "Pourquoi un pont sain peut-il tomber par le bas ?",
+  "mode": "dim"
+ },
+ {
   "slug": "cavitation-et-npsh",
   "pole": 2,
   "titre": "La cavitation et le NPSH",
@@ -63,6 +70,13 @@
   "mode": "dim"
  },
  {
+  "slug": "gaz-de-synthese-et-methanol",
+  "pole": 2,
+  "titre": "Du gaz naturel au méthanol",
+  "sous": "Comment transformer un gaz en liquide utile ?",
+  "mode": "dim"
+ },
+ {
   "slug": "capteur-intelligent",
   "pole": 3,
   "titre": "Le capteur intelligent",
@@ -81,6 +95,20 @@
   "pole": 3,
   "titre": "La fréquence du réseau et le délestage",
   "sous": "Pourquoi un réseau électrique peut-il s'effondrer en quelques secondes ?",
+  "mode": "dim"
+ },
+ {
+  "slug": "puissance-hydraulique",
+  "pole": 3,
+  "titre": "La puissance d'une chute d'eau",
+  "sous": "Combien d'électricité peut-on tirer d'une rivière ?",
+  "mode": "dim"
+ },
+ {
+  "slug": "haute-tension-et-pertes",
+  "pole": 3,
+  "titre": "La haute tension et les pertes en ligne",
+  "sous": "Pourquoi transporter l'électricité à des centaines de milliers de volts ?",
   "mode": "dim"
  },
  {
@@ -103,6 +131,13 @@
   "titre": "Comment choisir un modèle d'IA",
   "sous": "Ouvrir la « boîte noire » : partir du problème et des données",
   "mode": "methode"
+ },
+ {
+  "slug": "depassement-de-capacite",
+  "pole": 4,
+  "titre": "Le dépassement de capacité",
+  "sous": "Que se passe-t-il quand un nombre est trop grand pour sa case ?",
+  "mode": "dim"
  },
  {
   "slug": "atmosphere-explosive-atex",
@@ -145,5 +180,12 @@
   "titre": "Le BIM, ou maquette numérique du bâtiment",
   "sous": "Pourquoi tout le monde travaille-t-il sur la même maquette 3D ?",
   "mode": "methode"
+ },
+ {
+  "slug": "course-du-soleil",
+  "pole": 7,
+  "titre": "La course du soleil",
+  "sous": "D'où vient le soleil, et comment s'en servir ou s'en protéger ?",
+  "mode": "dim"
  }
 ]

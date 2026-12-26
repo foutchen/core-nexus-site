@@ -19,7 +19,7 @@ python3 outils/une.py      # pages des nouveaux articles, bloc « À la une » d
 python3 outils/atelier.py  # rubrique « L'atelier » (seulement si outils/donnees_atelier.py a changé)
 python3 outils/une_en.py   # version anglaise : textes des 7 cartes dans public/data/une_en.json (mêmes slugs) ; pages /en/actu/, accueil EN, pôles EN
 python3 outils/concepts.py # fiches Concepts clés (nouvelles fiches : outils/donnees_concepts_hebdo.py, FR et EN ; enrichir les autres dans donnees_concepts.py)
-python3 outils/concepts_en_hebdo.py  # pages anglaises des nouvelles fiches et des ajouts (liste ENRICHIS du script)
+python3 outils/concepts_en_hebdo.py  # pages anglaises des nouvelles fiches et des ajouts (ajouter à la liste ENRICHIS_SUITE du script : une fiche peut être enrichie plusieurs fois)
 python3 outils/poles.py    # pages des pôles (l'article à la une de chaque pôle)
 python3 outils/formules.py # remet l'encart « Manipulez la formule » dans les fiches régénérées
 # Version anglaise : traduire chaque nouvelle page (et les pages changées) en public/en/<même chemin>/index.html,
