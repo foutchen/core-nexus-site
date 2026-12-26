@@ -1,0 +1,11 @@
+💬 _« L'architecture est le jeu savant, correct et magnifique des volumes assemblés sous la lumière. »_ — Le Corbusier, architecte (Vers une architecture, Paris, Crès, 1923, chapitre « Trois rappels à MM. les architectes : le volume »)
+
+☀️ *Série · Concevoir un R+2 à Pointe-Noire* (épisode 2 sur 13)
+
+À 4,8° de l'équateur, le soleil passe au nord une partie de l'année et au sud l'autre partie. Comment garder un immeuble frais sans climatiser partout ?
+
+✅ grandes façades au nord et au sud, pignons courts à l'est et à l'ouest
+✅ un balcon de 1,20 m qui fait de l'ombre : d = p × tan h
+✅ l'air qui traverse, du sud vers le nord
+
+👉 https://core-nexus-tkzi.onrender.com/serie-r-plus-2/02-soleil-vent-et-orientation/

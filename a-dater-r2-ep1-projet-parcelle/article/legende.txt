@@ -1,0 +1,13 @@
+💬 _« Le plan est le générateur. Sans plan, il y a désordre, arbitraire. »_ — Le Corbusier, architecte (Vers une architecture, Paris, Crès, 1923, chapitre « Trois rappels à MM. les architectes : le plan »)
+
+🏗️ *Nouvelle série · Concevoir un R+2 à Pointe-Noire* (épisode 1 sur 13)
+
+Un propriétaire veut 3 appartements sur une parcelle de 20 × 25 m. Avant de dessiner une pièce, que doit regarder l'architecte ?
+
+✅ le programme
+✅ les règles de la ville (reculs de 4 m et 2 m, loi n° 6-2019)
+✅ le soleil, le vent, le sol et les réseaux
+
+Chaque semaine, un épisode : architecture, structure béton armé (BAEL et Eurocode 2), plomberie, clim, électricité.
+
+👉 https://core-nexus-tkzi.onrender.com/serie-r-plus-2/01-le-projet-et-la-parcelle/

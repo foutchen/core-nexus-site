@@ -1,0 +1,15 @@
+💬 _« L'avenir de l'électronique intégrée, c'est l'avenir de l'électronique elle-même. »_ — Gordon Moore, cofondateur de Fairchild Semiconductor et d'Intel (revue Electronics, 1965, traduit de l'anglais)
+
+📰 _L'actu du jour_ · *Huawei présente une infrastructure pour l'IA « agentique », pétrole et gaz compris*
+
+Au salon GITEX GLOBAL 2026, à Dubaï du 7 au 11 décembre, Huawei a présenté « AI Infra », une infrastructure informatique pour les entreprises qui passent des assistants IA aux agents autonomes. Elle vise notamment la finance, les transports, les services publics et le pétrole et gaz. Son principe « 1+3+5 » : une base open source, trois niveaux de sécurité (puce, système, application) et cinq types de coopération entre calcul, stockage, réseau, cloud et alimentation électrique. Huawei annonce aussi, pour les centres de données, un cadre qui vise zéro perte de données et zéro coupure réseau.
+
+Pourquoi ça compte : quand les agents IA passent du projet pilote à toute l'entreprise, les centres de données actuels peinent à suivre, avec des charges imprévisibles, des transferts de données saturés et une facture d'énergie qui monte. L'IA n'est donc pas qu'un logiciel : c'est aussi du matériel, du réseau et de l'électricité.
+
+❓ Sur vos sites, les outils numériques tournent-ils sur place ou dans le cloud ?
+
+👉 L'actu expliquée sur le site : https://core-nexus-tkzi.onrender.com/actu/huawei-infrastructure-ia/
+
+🎥 Vidéo (TechPlugged, en anglais) : https://www.youtube.com/shorts/nJphe8DdBPE
+
+🔗 Source : FF News, Effie Foxtrot, 10 décembre 2026 : https://ffnews.com/news/advancing-the-agentic-world-huawei-showcases-latest-innovations-at-gitex-global--b5602196
