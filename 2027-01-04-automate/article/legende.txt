@@ -1,0 +1,15 @@
+💬 _« Il y a deux façons de concevoir un logiciel : l'une consiste à le rendre si simple qu'il n'a de toute évidence aucun défaut, l'autre à le rendre si compliqué qu'il n'a aucun défaut évident. »_ — Tony Hoare, chercheur en informatique (conférence du prix Turing, 1980, traduit de l'anglais)
+
+*L'automate, le cerveau discret des usines*
+
+Qui décide de démarrer une pompe ou de fermer une vanne ? Le plus souvent, un boîtier rangé dans une armoire électrique : l'automate programmable.
+
+Son travail tient en trois gestes : lire les capteurs, décider avec son programme, agir sur les moteurs et les vannes. Puis il recommence, des dizaines de fois par seconde.
+
+Il est né à la fin des années 1960, dans l'industrie automobile américaine, pour remplacer des armoires entières de relais.
+
+Faites défiler les images 👆
+
+❓ Combien d'automates tournent sur votre site, et qui sait encore les reprogrammer ?
+
+👉 L'article et la fiche du concept : https://core-nexus-tkzi.onrender.com/concepts/automate-programmable/

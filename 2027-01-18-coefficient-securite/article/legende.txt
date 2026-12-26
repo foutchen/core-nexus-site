@@ -1,0 +1,15 @@
+💬 _« À la roulette russe, le fait que le premier coup soit parti sans dommage n'est guère rassurant pour le suivant. »_ — Richard Feynman, physicien (annexe F du rapport sur l'accident de Challenger, 1986, traduit de l'anglais)
+
+*Le coefficient de sécurité : la marge que l'on ne voit pas*
+
+Un pont prévu pour 40 tonnes ne casse pas à 41. Les ingénieurs laissent une marge entre la charge autorisée et la charge qui casse.
+
+Le coefficient de sécurité, c'est ce que la pièce supporte, divisé par ce qu'on lui demande. Il couvre les défauts du matériau, les charges imprévues, l'usure et les erreurs de montage.
+
+Le piège : croire que cette marge est un bonus. Chaque modification non recalculée la consomme en silence.
+
+Faites défiler les images 👆
+
+❓ Dans votre métier, quel équipement a une marge énorme, et pourquoi ?
+
+👉 L'article et la fiche du concept : https://core-nexus-tkzi.onrender.com/concepts/contrainte-et-limite-elastique/

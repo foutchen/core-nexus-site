@@ -1,0 +1,15 @@
+💬 _« La connaissance de ce pouvoir des pointes ne pourrait-elle pas servir aux hommes, pour préserver maisons, églises, navires, de la foudre, en nous conduisant à fixer […] des tiges de fer verticales […] et, du pied de ces tiges, un fil […] jusque dans le sol ? »_ — Benjamin Franklin, savant et inventeur (Experiments and Observations on Electricity, 1751, traduit de l'anglais)
+
+*La mise à la terre et le différentiel : deux alliés*
+
+Dans un circuit, tout le courant qui part doit revenir. S'il en manque, c'est qu'il passe ailleurs, parfois à travers une personne.
+
+Le différentiel compare l'aller et le retour, et coupe dès qu'il manque 30 milliampères. La terre, elle, offre un chemin au courant de fuite. Les deux vont ensemble.
+
+Un geste simple : appuyer sur le bouton « T » une fois par mois. S'il ne coupe pas, appelez un électricien.
+
+Faites défiler les images 👆
+
+❓ Avez-vous déjà vu un différentiel « qui saute tout le temps » ? Qu'est-ce qui se cachait derrière ?
+
+👉 L'article et la fiche du concept : https://core-nexus-tkzi.onrender.com/electricite/

@@ -1,0 +1,15 @@
+💬 _« La simplicité est une condition préalable de la fiabilité. »_ — Edsger W. Dijkstra, chercheur en informatique (note EWD498, 1975, traduit de l'anglais)
+
+*Ariane 5, vol 501 : une fusée perdue pour un nombre trop grand*
+
+Le 4 juin 1996, la toute première Ariane 5 se brise environ 37 secondes après le décollage. Personne n'est blessé, mais quatre satellites scientifiques sont perdus.
+
+Un logiciel repris d'Ariane 4 a reçu une valeur trop grande pour la place prévue. Le calculateur s'est arrêté. Celui de secours, identique, était déjà tombé en panne.
+
+La leçon : un logiciel réutilisé doit être retesté dans les conditions du nouveau système.
+
+Faites défiler les images 👆
+
+❓ Quel calcul ou quel fichier réutilisez-vous « parce qu'il a toujours marché » ? Qui vérifie qu'il marche encore ?
+
+👉 L'article et la fiche du concept : https://core-nexus-tkzi.onrender.com/concepts/depassement-de-capacite/

@@ -1,0 +1,15 @@
+💬 _« La principale difficulté pour appliquer la turbine à la propulsion marine vint de l'eau qui se détachait, c'est-à-dire de cavités vides qui se creusaient, dès qu'on tentait de faire tourner l'hélice au-delà de certaines limites. »_ — Charles Parsons, ingénieur, pionnier de la turbine à vapeur (The Steam Turbine, 1911, traduit de l'anglais)
+
+*La cavitation : quand une pompe fait un bruit de gravier*
+
+Quand la pression baisse, un liquide bout plus facilement, même froid. C'est ce qui peut arriver à l'entrée de la roue d'une pompe.
+
+Des bulles de vapeur apparaissent, puis implosent contre le métal un peu plus loin. À la longue, la roue est rongée comme une éponge.
+
+Pour l'éviter : une pompe assez basse par rapport au bac, une aspiration courte et large, un filtre propre, et un NPSH disponible toujours au-dessus du NPSH requis.
+
+Faites défiler les images 👆
+
+❓ Avez-vous déjà entendu une pompe « faire du gravier » ? Quelle était la cause ?
+
+👉 L'article et la fiche du concept : https://core-nexus-tkzi.onrender.com/concepts/cavitation-et-npsh/
