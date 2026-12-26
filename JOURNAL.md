@@ -13,7 +13,7 @@ Site : https://core-nexus-tkzi.onrender.com · Dépôt : foutchen/core-nexus-sit
 - **Citations du jour :** 9 citations vérifiées ajoutées (FR et EN) : Fairbairn, Kurokawa, Franklin, von Neumann, Lord Cullen, Weiler, Viollet-le-Duc, Engelbart, Parsons (60 au total).
 - **Outils :** outils/concepts_en_hebdo.py accepte plusieurs ajouts par fiche (ENRICHIS_SUITE) ; procédures complétées.
 - Pourquoi : mise à jour du samedi demandée par Thierry (« Oui, chaque samedi »).
-- Commit : COMMITID (et celui de cette ligne du journal).
+- Commit : 78ebb31 (et celui de cette ligne du journal).
 
 ## 20/12/2026, 17 h 10 · Mise à jour hebdomadaire : À la une (7 actus), Concepts clés, citations
 - Rattrapage du passage du samedi 19/12 (la tâche planifiée n'avait pas pu enregistrer dans le dépôt), fait le dimanche 20/12 à la demande de Thierry.
