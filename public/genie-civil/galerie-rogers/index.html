@@ -1,0 +1,82 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Galerie Rogers : 27 mètres dans le vide · Core &amp; Nexus</title>
+<meta name="description" content="Comment une galerie d'art tient-elle 27 mètres au-dessus du vide ? Levier, treillis et tirants expliqués avec trois schémas à manipuler, d'après la galerie de Richard Rogers au Château La Coste.">
+<link rel="icon" href="/logo.png">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Core &amp; Nexus"><meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Galerie Rogers : 27 mètres dans le vide · Core &amp; Nexus">
+<meta property="og:description" content="Un bâtiment posé sur le bord d'une colline, et rien dessous. Coupez les tirants, déplacez les visiteurs, faites tourner la structure.">
+<meta property="og:url" content="https://core-nexus-tkzi.onrender.com/genie-civil/galerie-rogers/">
+<meta property="og:image" content="https://core-nexus-tkzi.onrender.com/genie-civil/galerie-rogers/apercu.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#111418">
+<link rel="stylesheet" href="/concepts/concepts.css">
+<link rel="stylesheet" href="galerie.css">
+<script src="galerie.js" defer></script><!--MENU--><link rel="stylesheet" href="/menu.css?v=8333e5de"><script>document.documentElement.classList.add('cnm')</script><script src="/menu.js?v=8333e5de" defer></script><!--/MENU--><!--VIVANT--><link rel="preconnect" href="https://thumb.wikimedia.org" crossorigin><link rel="stylesheet" href="/vivant.css?v=fa99aacb"><script src="/vivant.js?v=fa99aacb" defer></script><!--/VIVANT--></head><body>
+<div class="top"><div class="wrap"><a class="brand" href="/"><img src="/logo.png" alt="">Core &amp; Nexus</a><a class="crumb" href="/genie-civil/">Génie civil et structures</a><a class="join" href="/#rejoindre">Rejoindre le groupe</a></div></div>
+
+<header class="cine"><img src="img/pinede.jpg" srcset="img/pinede-960.jpg 960w, img/pinede.jpg 1920w" sizes="(max-aspect-ratio:16/9) 178vh, 100vw" alt="Rendu 3D de la galerie : une boîte en inox dans une ossature d'acier orangé, en porte-à-faux au-dessus d'une pinède" fetchpriority="high">
+<div class="wrap"><p class="kick">Étude de cas · Génie civil et structures</p><h1>27 mètres <br>dans le vide</h1>
+<p class="q">Une galerie d'art sort de la colline, et rien ne la porte dessous. Qu'est-ce qui l'empêche de tomber ?</p>
+<a class="go" href="#levier">Faire l'expérience</a></div>
+<p class="cred">Rendu 3D d'après la galerie de Richard Rogers (RSHP), Château La Coste</p></header>
+
+<section class="faits"><div class="wrap"><dl>
+<div><dt>Porte-à-faux</dt><dd>27 m</dd></div><div><dt>Galerie</dt><dd>120 m²</dd></div><div><dt>Points de contact avec le sol</dt><dd>4</dd></div><div><dt>Tirants d'ancrage</dt><dd>8</dd></div></dl>
+<p>La galerie de dessins Richard Rogers se trouve en Provence, dans le domaine viticole du Château La Coste. Conçue et construite entre 2017 et 2020, c'est le dernier projet de l'architecte avant sa retraite. Il avait choisi une crête boisée et raide, pour la vue. Le bâtiment devait toucher le sol le moins possible : deux pivots au bord de la pente, deux groupes de tirants derrière, et c'est tout.</p></div></section>
+
+<section class="blk p" id="levier"><div class="wrap"><div class="tete"><h2>Coupez les tirants, pour voir</h2>
+<p>La galerie est un levier. Le pivot est au bord de la pente. D'un côté, 27 mètres de bâtiment qui veulent plonger. De l'autre, quelques mètres seulement, et des tirants qui retiennent tout.</p></div>
+<div class="labo"><div class="ecran"><svg id="lv" viewBox="0 0 900 480" role="img" aria-label="Schéma du levier : pivot au bord de la pente, poids à droite, tirants à gauche"></svg></div>
+<div class="cmd">
+<div class="ctl"><label for="lvL">Porte-à-faux <output id="oL"></output></label><input type="range" id="lvL" min="6" max="27" step="1" value="27"></div>
+<div class="ctl"><label for="lvQ">Poids par mètre <output id="oQ"></output></label><input type="range" id="lvQ" min="8" max="24" step="1" value="15"></div>
+<div class="ctl"><label for="lvD">Recul des tirants <output id="oD"></output></label><input type="range" id="lvD" min="2" max="9" step="0.5" value="4"></div>
+<button type="button" id="cut" class="gros">Couper les tirants</button>
+<div class="res" aria-live="polite"><p><span>Traction dans les tirants</span><b id="rT"></b><i id="rC"></i></p></div></div></div>
+<div class="eq"><div><span>Le poids fait basculer</span><b id="eM"></b></div><div><span>Les tirants retiennent</span><b id="eT"></b></div></div>
+<p class="obs"><strong>À observer :</strong> doublez la longueur, et la traction est multipliée par quatre, parce que le porte-à-faux est au carré. Reculez les tirants, et elle diminue d'autant.</p>
+<p class="hyp">Le poids par mètre et le recul des tirants sont des hypothèses pour comprendre : les valeurs du vrai projet ne sont pas publiées. Calcul sans coefficient de sécurité.</p></div></section>
+
+<section class="blk" id="treillis"><div class="wrap"><div class="tete"><h2>Pourquoi des barres épaisses et des barres fines ?</h2>
+<p>Regardez l'ossature : les poteaux sont gros, les diagonales sont minces. Ce n'est pas une affaire de style. Chaque barre est soit étirée, soit écrasée, et cela décide de sa taille.</p></div>
+<div class="labo"><div class="ecran"><svg id="tr" viewBox="0 0 900 450" role="group" aria-label="Treillis en porte-à-faux : barres tendues et barres comprimées"></svg>
+<p class="leg"><span class="t">étirée (traction)</span><span class="c">écrasée (compression)</span><span class="g">plus le trait est épais, plus l'effort est grand</span></p></div>
+<div class="cmd">
+<div class="ctl"><label for="trN">Visiteurs <output id="oN"></output></label><input type="range" id="trN" min="0" max="60" step="5" value="20"></div>
+<div class="ctl"><label for="trX">Leur position <output id="oX"></output></label><input type="range" id="trX" min="0" max="27" step="0.5" value="27"></div>
+<button type="button" id="amp" class="gros" aria-pressed="true">Déformation amplifiée</button>
+<div class="res" aria-live="polite"><p><span id="bN">Touchez une barre</span><b id="bF"></b><i id="bT"></i></p></div></div></div>
+<div class="duo"><div class="t"><h3>Étirée : elle peut être fine</h3><p>Une corde tendue ne plie pas. Les diagonales, la membrure haute et les tirants travaillent ainsi. Il leur faut assez d'acier, pas plus.</p></div>
+<div class="c"><h3>Écrasée : elle doit être large</h3><p>Une règle en plastique qu'on presse par les bouts se courbe d'un coup : c'est le flambement. Les poteaux et la membrure basse sont donc de gros tubes.</p><a href="/concepts/flambement/">Comprendre le flambement</a></div></div>
+<p class="hyp">Un des deux côtés de l'ossature, 4 travées de 6 m, calculé en direct (15 kN par mètre pour tout le bâtiment, 75 kg par visiteur). La déformée est très exagérée.</p></div></section>
+
+<section class="blk nuit" id="maquette"><div class="wrap"><div class="tete"><h2>Prenez-la en main</h2><p>Faites tourner la structure avec le doigt ou la souris, puis écartez les pièces pour voir comment elles s'emboîtent.</p></div>
+<div class="trois"><canvas id="m3" tabindex="0" role="img" aria-label="Maquette 3D de la galerie. Flèches gauche et droite pour tourner."></canvas></div>
+<div class="barre"><div class="ctl"><label for="ex">Écarter les pièces</label><input type="range" id="ex" min="0" max="100" value="0"></div>
+<div class="pcs" id="pcs" role="group" aria-label="Pièces"></div></div>
+<p class="desc" id="pd" aria-live="polite"></p>
+<p class="hyp">Maquette simplifiée, dimensions arrondies.</p></div></section>
+
+<section class="blk p" id="appui"><div class="wrap"><div class="tete"><h2>Tout passe par cet appui</h2><p>Le poids du bâtiment et la traction des tirants s'additionnent ici. Touchez les repères.</p></div>
+<div class="photo"><img src="img/appui.jpg" srcset="img/appui-960.jpg 960w, img/appui.jpg 1920w" sizes="(max-width:1180px) 100vw, 1180px" alt="Rendu 3D de l'appui : axe de pivot, platine boulonnée et tubes d'acier" loading="lazy" width="1920" height="1080"><div id="hs"></div></div>
+<div class="carte" id="hc" aria-live="polite"></div></div></section>
+
+<section class="blk" id="tracteur"><div class="wrap deux"><div><h2>Un kit livré au tracteur</h2>
+<p>Au départ, l'équipe pensait poser la galerie en un seul morceau, à la grue. Impossible : le chemin ne laissait pas passer l'engin, ni les longues poutres.</p>
+<p>L'acier est donc arrivé en tronçons de 6 à 8 mètres, tirés sur une remorque par un tracteur. L'architecte ne voulait pas de soudure sur place, dont la qualité est difficile à garantir. Tout est boulonné, et serré à la main.</p>
+<p>Les petites fenêtres dans les tubes servent à cela : les boulons sont cachés à l'intérieur, et la main passe par l'ouverture.</p></div>
+<ol class="lecon"><li><b>L'accès au chantier dessine le bâtiment.</b> La longueur des pièces vient du chemin, pas du calcul.</li><li><b>La maquette numérique a remplacé les visites.</b> Pendant la pandémie, les architectes ne pouvaient presque plus venir. Un modèle 3D détaillé a réglé les problèmes avant la fabrication.</li><li><b>Le détail compte.</b> Une maquette en vraie grandeur a été vérifiée en usine, au Portugal, avant le chantier.</li></ol></div></section>
+
+<section class="soir"><img src="img/crepuscule.jpg" srcset="img/crepuscule-960.jpg 960w, img/crepuscule.jpg 1920w" sizes="(max-aspect-ratio:16/9) 178vh, 100vw" alt="Rendu 3D de la galerie au crépuscule, éclairée de l'intérieur" loading="lazy">
+<div class="wrap"><blockquote><p>« J'ai toujours cru qu'une architecture humaine et progressiste est celle qui crée de la beauté à partir de la fonction. »</p><footer>Richard Rogers, discours du prix Pritzker, 2007 (traduit de l'anglais)</footer></blockquote></div></section>
+
+<section class="blk p"><div class="wrap deux"><div><h2>Où l'avez-vous déjà vu ?</h2><p>Le même levier travaille tous les jours autour de vous. À chaque fois, posez les deux mêmes questions : où est le pivot, et qu'est-ce qui retient l'arrière ?</p></div>
+<ul class="vu"><li><b>La grue à tour</b><span>La flèche porte la charge, le contrepoids retient l'arrière.</span></li><li><b>Le balcon</b><span>Les aciers du haut sont tendus et ancrés dans le plancher.</span></li><li><b>Le rack à tuyaux en console</b><span>Les boulons du haut sont arrachés, ceux du bas presque au repos.</span></li></ul></div></section>
+
+<section class="blk"><div class="wrap"><div class="ask"><h2>À vous</h2><p>Dans votre métier, quel équipement tient en porte-à-faux, et qu'est-ce qui l'empêche de basculer ?</p><div class="btns"><a class="b i" href="/#rejoindre">Répondre dans le groupe</a><a class="b" href="/genie-civil/">Génie civil et structures</a><a class="b" href="/formules/">Formules à manipuler</a></div></div>
+<div class="src"><h3>Sources</h3><ul>
+<li><a href="https://rshp.com/projects/culture-and-leisure/the-richard-rogers-drawing-gallery/">RSHP, fiche du projet</a> : surface, dimensions, accès, conception.</li>
+<li><a href="https://www.ribaj.com/buildings/chateau-la-coste-gallery-france-richard-rogers/">RIBA Journal, 6 mai 2021</a> : huit tirants, tronçons boulonnés, transport au tracteur, maquette d'usine.</li>
+<li><a href="https://www.dezeen.com/2021/02/15/richard-rogers-drawing-gallery-cantilevered-art-gallery-chateau-la-coste-france/">Dezeen, 15 février 2021</a> : porte-à-faux de 27 m, quatre points de contact.</li>
+<li><a href="https://www.pritzkerprize.com/sites/default/files/inline-files/2007_Acceptance%20Speech.pdf">Prix Pritzker, discours de Richard Rogers, 2007</a>.</li></ul>
+<p>Architecte : Rogers Stirk Harbour + Partners. Structure : Lang Engineering Consultancy, ATES. Charpente : Bysteel. Les trois images sont des rendus 3D réalisés d'après le bâtiment, pas des photos. Page sans lien avec RSHP ni avec le Château La Coste.</p></div></div></section>
+<footer><div class="wrap">Core &amp; Nexus · Engineering Community · <a href="/">Accueil</a> · <a href="/genie-civil/">Génie civil</a></div></footer>
+</body></html>

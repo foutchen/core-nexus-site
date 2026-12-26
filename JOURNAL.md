@@ -6,6 +6,12 @@
 
 Site : https://core-nexus-tkzi.onrender.com · Dépôt : foutchen/core-nexus-site · Hébergement : Render (site statique).
 
+## 26/12/2026, 23 h 15 · Nouvelle page « Galerie Rogers : 27 mètres dans le vide » (en attente de l'accord de Thierry)
+- **Page /genie-civil/galerie-rogers/ (FR) :** étude de cas de la Richard Rogers Drawing Gallery (Château La Coste, Provence). Trois rendus 3D fournis par Thierry, simulateur de levier (poids, longueur, visiteurs, coupure des tirants), treillis calculé en direct, maquette 3D à faire tourner, points à toucher sur l'appui, exemples du quotidien et sources. Le calcul est un exemple pédagogique avec des hypothèses écrites sur la page, pas la note de calcul du projet.
+- **Liens :** accueil FR et EN (carte pôle 01), home_tpl.html, menu (outils/menu.py), page du pôle 01 (outils/poles.py, CARTE_ROGERS) et page Génie civil (bloc GALERIE-ROGERS). Pas encore de version anglaise de la page.
+- Pourquoi : demande de Thierry (« Une page du site consacrée à ce sujet et aussi une publication WhatsApp »).
+- Commit : voir la branche page-galerie-rogers.
+
 ## 26/12/2026, 17 h 20 · Mise à jour hebdomadaire : À la une (7 actus), épisode 2 du R+2, Concepts clés, citations
 - **À la une, 7 nouveaux articles (FR et EN), un par pôle, tous avec une vidéo :** 01 viaduc de la Spey en Écosse (fondations) ; 02 usine de méthanol NNPC et Indorama au Nigeria ; 03 centrale hydroélectrique de Kinguélé Aval au Gabon ; 04 l'IA face à 50 travaux de mécanicien ; 05 caillebotis défectueux, United Utilities condamnée ; 06 décision finale d'investissement UTM FLNG au Nigeria ; 07 bâtiment Sun Rock à Taïwan. Pour 02, 04 et 05, la vidéo traite d'un sujet voisin et la page le dit. Les 7 cartes précédentes passent dans « Déjà parus » (rien supprimé).
 - **Série R+2 : épisode 2 en ligne** (Soleil, vent et orientation, FR et EN), avec le lien vers la fiche « La course du soleil ». Correction avant mise en ligne : un débord de 0,50 m n'ombre qu'un peu plus de la moitié haute de la fenêtre à midi le 21 juin (0,63 m sur 1,20 m) ; il faut 0,80 m pour l'ombrer en entier. Carte de l'accueil mise à jour (épisodes 1 et 2).
