@@ -13,7 +13,7 @@ Site : https://core-nexus-tkzi.onrender.com · Dépôt : foutchen/core-nexus-sit
 - **Liens :** page Génie civil, pôles 01 et 07, menu (pôles 01 et 07), accueil (pôle 07), en français et en anglais. Rien n'a été supprimé.
 - **Outils :** outils/galerie_rogers.py (génère la page FR et EN), outils/galerie-3d/ (sources de la 3D et mode d'emploi LISEZ-MOI.md), outils/poles.py (CARTE_GAL), outils/menu.py, outils/donnees_concepts_hebdo.py.
 - Pourquoi : demande de Thierry du 26/12 (« Tu peux aussi crée une page sur le site avec des images sur accrocheur et des, illustrations dynamiques avancé »).
-- Commit : voir la ligne suivante du dépôt (« Page La galerie Rogers en 3D »).
+- Commit : d8af961 (et celui de cette ligne du journal).
 
 ## 26/12/2026, 23 h 10 · Nouvelle page « Galerie Rogers : 27 mètres dans le vide »
 - **Page /genie-civil/galerie-rogers/ (FR) :** étude de cas de la Richard Rogers Drawing Gallery (Château La Coste, Provence). Trois rendus 3D fournis par Thierry, simulateur de levier (poids, longueur, visiteurs, coupure des tirants), treillis calculé en direct, maquette 3D à faire tourner, points à toucher sur l'appui, exemples du quotidien et sources. Le calcul est un exemple pédagogique avec des hypothèses écrites sur la page, pas la note de calcul du projet.
