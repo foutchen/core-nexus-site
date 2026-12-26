@@ -6,6 +6,22 @@
 
 Site : https://core-nexus-tkzi.onrender.com · Dépôt : foutchen/core-nexus-site · Hébergement : Render (site statique).
 
+## 26/12/2026, 23 h 27 · Nouvelle page « La galerie Rogers en 3D, pas à pas » (FR et EN) et 3 fiches Concepts clés
+- **Page /genie-civil/galerie-richard-rogers/ (FR et EN) :** la galerie de dessins Richard Rogers (Château La Coste, 27 m de porte-à-faux). Les trois rendus 3D de Thierry en version légère, une maquette 3D complète à faire tourner (6 points de vue, sous-sol compris), une balançoire à manipuler, une coupe en treillis qui calcule les efforts en direct, le montage en 6 étapes au défilement, l'effet de la longueur, la question « 24 m ou 27 m ? », les sources et ce qui n'est pas publié. Calcul présenté comme un modèle pédagogique ; cotes du plan non officiel données comme approximatives. Images de secours si la 3D ne s'affiche pas ; animations coupées si le téléphone le demande.
+- **À savoir :** une autre page plus courte sur le même sujet, /genie-civil/galerie-rogers/, a été mise en ligne le même soir depuis un autre canal, avec l'accord de Thierry. Elle n'est pas modifiée. Les deux pages ont des noms différents dans le menu ; Thierry décidera s'il en garde une seule en avant.
+- **Concepts clés, 3 nouvelles fiches (pôle 01, FR et EN) :** le bras de levier et le moment, le porte-à-faux, les tirants et les micropieux (croquis, calcul pas à pas, histoire, sources).
+- **Liens :** page Génie civil, pôles 01 et 07, menu (pôles 01 et 07), accueil (pôle 07), en français et en anglais. Rien n'a été supprimé.
+- **Outils :** outils/galerie_rogers.py (génère la page FR et EN), outils/galerie-3d/ (sources de la 3D et mode d'emploi LISEZ-MOI.md), outils/poles.py (CARTE_GAL), outils/menu.py, outils/donnees_concepts_hebdo.py.
+- Pourquoi : demande de Thierry du 26/12 (« Tu peux aussi crée une page sur le site avec des images sur accrocheur et des, illustrations dynamiques avancé »).
+- Commit : voir la ligne suivante du dépôt (« Page La galerie Rogers en 3D »).
+
+## 26/12/2026, 23 h 10 · Nouvelle page « Galerie Rogers : 27 mètres dans le vide »
+- **Page /genie-civil/galerie-rogers/ (FR) :** étude de cas de la Richard Rogers Drawing Gallery (Château La Coste, Provence). Trois rendus 3D fournis par Thierry, simulateur de levier (poids, longueur, visiteurs, coupure des tirants), treillis calculé en direct, maquette 3D à faire tourner, points à toucher sur l'appui, exemples du quotidien et sources. Le calcul est un exemple pédagogique avec des hypothèses écrites sur la page, pas la note de calcul du projet.
+- **Liens :** accueil FR et EN (carte pôle 01), home_tpl.html, menu (outils/menu.py), page du pôle 01 (outils/poles.py, CARTE_ROGERS) et page Génie civil (bloc GALERIE-ROGERS). Pas encore de version anglaise de la page.
+- Pourquoi : demande de Thierry (« Une page du site consacrée à ce sujet et aussi une publication WhatsApp »).
+- Mise en ligne avec l'accord de Thierry du 26/12 (« Pour moi c'est bon »).
+- Commit : c206e70 (et celui de cette ligne du journal).
+
 ## 26/12/2026, 17 h 20 · Mise à jour hebdomadaire : À la une (7 actus), épisode 2 du R+2, Concepts clés, citations
 - **À la une, 7 nouveaux articles (FR et EN), un par pôle, tous avec une vidéo :** 01 viaduc de la Spey en Écosse (fondations) ; 02 usine de méthanol NNPC et Indorama au Nigeria ; 03 centrale hydroélectrique de Kinguélé Aval au Gabon ; 04 l'IA face à 50 travaux de mécanicien ; 05 caillebotis défectueux, United Utilities condamnée ; 06 décision finale d'investissement UTM FLNG au Nigeria ; 07 bâtiment Sun Rock à Taïwan. Pour 02, 04 et 05, la vidéo traite d'un sujet voisin et la page le dit. Les 7 cartes précédentes passent dans « Déjà parus » (rien supprimé).
 - **Série R+2 : épisode 2 en ligne** (Soleil, vent et orientation, FR et EN), avec le lien vers la fiche « La course du soleil ». Correction avant mise en ligne : un débord de 0,50 m n'ombre qu'un peu plus de la moitié haute de la fenêtre à midi le 21 juin (0,63 m sur 1,20 m) ; il faut 0,80 m pour l'ombrer en entier. Carte de l'accueil mise à jour (épisodes 1 et 2).

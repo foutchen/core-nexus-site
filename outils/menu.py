@@ -46,8 +46,9 @@ en_pages = [p.replace('/./', '/') for p in en_pages]
 EXTRA = {1: [dict(slug='mecanique', u='/mecanique/#p20', fr="Impression 3D", en="3D printing"),
              dict(slug='mecanique', u='/mecanique/impression-3d-actualites/', fr="Impression 3D : actus et salons", en="3D printing: news and shows"),
              dict(slug='genie-civil', u='/genie-civil/plans-cotes/', fr="Plans cotés de génie civil", en="Civil engineering drawings"),
-             dict(slug='genie-civil', u='/genie-civil/galerie-richard-rogers/', fr="27 mètres dans le vide", en="27 metres into thin air")],
-         7: [dict(slug='genie-civil', u='/genie-civil/galerie-richard-rogers/', fr="27 mètres dans le vide", en="27 metres into thin air")]}
+             dict(slug='genie-civil', u='/genie-civil/galerie-rogers/', fr="Galerie Rogers : 27 m dans le vide", en="Rogers gallery: 27 m cantilever (in French)"),
+             dict(slug='genie-civil', u='/genie-civil/galerie-richard-rogers/', fr="La galerie Rogers en 3D, pas à pas", en="The Rogers gallery in 3D, step by step")],
+         7: [dict(slug='genie-civil', u='/genie-civil/galerie-richard-rogers/', fr="La galerie Rogers en 3D, pas à pas", en="The Rogers gallery in 3D, step by step")]}
 
 poles = []
 for n, slug, nom, c, t, d, ths in POLES:
