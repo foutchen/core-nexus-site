@@ -11,7 +11,7 @@ Site : https://core-nexus-tkzi.onrender.com · Dépôt : foutchen/core-nexus-sit
 - **Liens :** page Génie civil (bloc TEMPLATE-OFF), pôle 01, menu et accueil, en français et en anglais. Rien n'a été supprimé.
 - **Outils :** outils/poles.py (CARTE_TPL), outils/menu.py. Les deux pages sont écrites à la main (index.html et page.js dans chaque langue).
 - Pourquoi : demande de Thierry du 30/12 (« un article au format core et nexus. la video doit biensur etre toujours integré »), mise en ligne avec son accord (« on peut lancer la sauce »).
-- Commit : @@ID@@ (et celui de cette ligne du journal).
+- Commit : 41f6de0 (et celui de cette ligne du journal).
 
 ## 26/12/2026, 23 h 27 · Nouvelle page « La galerie Rogers en 3D, pas à pas » (FR et EN) et 3 fiches Concepts clés
 - **Page /genie-civil/galerie-richard-rogers/ (FR et EN) :** la galerie de dessins Richard Rogers (Château La Coste, 27 m de porte-à-faux). Les trois rendus 3D de Thierry en version légère, une maquette 3D complète à faire tourner (6 points de vue, sous-sol compris), une balançoire à manipuler, une coupe en treillis qui calcule les efforts en direct, le montage en 6 étapes au défilement, l'effet de la longueur, la question « 24 m ou 27 m ? », les sources et ce qui n'est pas publié. Calcul présenté comme un modèle pédagogique ; cotes du plan non officiel données comme approximatives. Images de secours si la 3D ne s'affiche pas ; animations coupées si le téléphone le demande.
