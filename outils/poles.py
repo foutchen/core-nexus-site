@@ -101,6 +101,11 @@ CARTE_GAL = ('<a class="th" href="/genie-civil/galerie-richard-rogers/"><span cl
             '<b>La galerie Rogers en 3D, pas à pas</b><em class="on">En ligne</em><span>Une 3D complète à faire tourner, une coupe qui calcule les efforts en direct et le montage étape par étape.</span>'
             '<small>Étude de cas · Génie civil et architecture</small></a>')
 
+# étude de cas « À 36 mètres sous l'eau » (page écrite à la main, FR et EN) : carte visible dans le pôle 01
+CARTE_TPL = ('<a class="th" href="/genie-civil/template-offshore/"><span class="ti"><svg viewBox="0 0 48 48"><path d="M4 8c4 0 4 3 8 3s4-3 8-3 4 3 8 3 4-3 8-3 4 3 8 3M12 16v26M36 16v26M6 28h36M6 34h36M12 28l12 6 12-6"/></svg></span>'
+            '<b>À 36 mètres sous l\'eau</b><em class="on">En ligne</em><span>Un template offshore : le film de la démarche, une vague à régler et un goujon à serrer.</span>'
+            '<small>Étude de cas · Génie civil et structures</small></a>')
+
 def themecard(t):
     name, desc, st = THEMES[t]
     n = len(SUJETS.get(t, []))
@@ -114,7 +119,7 @@ os.makedirs('public/poles', exist_ok=True)
 for n, slug, name, c, t, d, ths in POLES:
     os.makedirs(f'public/poles/{slug}', exist_ok=True)
     if not os.path.exists(f'public/poles/{slug}/apercu.png'): og_png(f'public/poles/{slug}/apercu.png', f'Pôle {n:02d}', name, c)
-    cards = "".join(themecard(x) + (CARTE_3D if x == 'mecanique' else '') + (CARTE_GC + CARTE_ROGERS + CARTE_GAL if x == 'genie-civil' else '') for x in ths)
+    cards = "".join(themecard(x) + (CARTE_3D if x == 'mecanique' else '') + (CARTE_TPL + CARTE_GC + CARTE_ROGERS + CARTE_GAL if x == 'genie-civil' else '') for x in ths)
     if n == 7: cards = CARTE_GAL + cards
     import json as _jc
     _cs = [x for x in _jc.load(open('public/data/concepts.json', encoding='utf-8')) if x['pole'] == n]

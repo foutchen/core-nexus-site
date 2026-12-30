@@ -47,7 +47,8 @@ EXTRA = {1: [dict(slug='mecanique', u='/mecanique/#p20', fr="Impression 3D", en=
              dict(slug='mecanique', u='/mecanique/impression-3d-actualites/', fr="Impression 3D : actus et salons", en="3D printing: news and shows"),
              dict(slug='genie-civil', u='/genie-civil/plans-cotes/', fr="Plans cotés de génie civil", en="Civil engineering drawings"),
              dict(slug='genie-civil', u='/genie-civil/galerie-rogers/', fr="Galerie Rogers : 27 m dans le vide", en="Rogers gallery: 27 m cantilever (in French)"),
-             dict(slug='genie-civil', u='/genie-civil/galerie-richard-rogers/', fr="La galerie Rogers en 3D, pas à pas", en="The Rogers gallery in 3D, step by step")],
+             dict(slug='genie-civil', u='/genie-civil/galerie-richard-rogers/', fr="La galerie Rogers en 3D, pas à pas", en="The Rogers gallery in 3D, step by step"),
+             dict(slug='genie-civil', u='/genie-civil/template-offshore/', fr="À 36 mètres sous l'eau : un template offshore", en="36 metres under water: an offshore template")],
          7: [dict(slug='genie-civil', u='/genie-civil/galerie-richard-rogers/', fr="La galerie Rogers en 3D, pas à pas", en="The Rogers gallery in 3D, step by step")]}
 
 poles = []
