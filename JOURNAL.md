@@ -11,7 +11,7 @@ Site : https://core-nexus-tkzi.onrender.com · Dépôt : foutchen/core-nexus-sit
 - **Textes ajustés :** « neuf projets » devient « dix projets » (liste /projets/, page Génie civil, pôle 01).
 - **Outils :** outils/donnees_projets.py, outils/projets_etapes.json, public/projets/projets.js (calcul portique), outils/projets.py, outils/poles.py.
 - Pourquoi : accord de Thierry du 31/12 pour diffuser le hangar (« c'est bon »).
-- Commit : ID_COMMIT (et celui de cette ligne du journal).
+- Commit : 01ee623 (et celui de cette ligne du journal).
 
 ## 31/12/2026, 09 h 50 · Neuf études de cas « Projets » (FR et EN)
 - **Page /projets/ (FR et EN) :** la liste des neuf études de cas, plus le lien vers le template offshore.
