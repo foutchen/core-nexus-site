@@ -1,0 +1,1032 @@
+{
+ "forage": {
+  "alt": {
+   "fr": "une plateforme en mer, l'existant en gris et les extensions en jaune",
+   "en": "an offshore platform, existing parts in grey and extensions in yellow"
+  },
+  "chiffres": [
+   {
+    "fr": [
+     "47",
+     "cahiers de plans de structure"
+    ],
+    "en": [
+     "47",
+     "structural drawing books"
+    ]
+   },
+   {
+    "fr": [
+     "328",
+     "pages de plans"
+    ],
+    "en": [
+     "328",
+     "drawing pages"
+    ]
+   },
+   {
+    "fr": [
+     "17,8 t",
+     "l'extension inférieure, la plus lourde"
+    ],
+    "en": [
+     "17.8 t",
+     "the lower extension, the heaviest"
+    ]
+   },
+   {
+    "fr": [
+     "42 m",
+     "sous l'eau, le guide le plus profond"
+    ],
+    "en": [
+     "42 m",
+     "below water, the deepest guide"
+    ]
+   }
+  ],
+  "etapes": [
+   {
+    "img": "m-forage-1.webp",
+    "fr": [
+     "Placer le neuf dans l'existant",
+     "La maquette réunit la plateforme telle qu'elle est et tout ce qui s'y ajoute. Une collision vue à l'écran se corrige avant la fabrication.",
+     "La même, découverte en mer, immobilise un bateau et une équipe.",
+     "Un seul modèle pour tous les plans."
+    ],
+    "en": [
+     "Fit the new into the existing",
+     "The model brings together the platform as it is and everything being added. A clash seen on screen is fixed before fabrication.",
+     "The same clash found at sea ties up a vessel and a crew.",
+     "One model for all the drawings."
+    ]
+   },
+   {
+    "img": "p-forage-2.webp",
+    "fr": [
+     "Découper en modules",
+     "Une extension de cette taille ne part pas en un seul morceau. Elle est coupée en quatre modules, chacun avec sa couleur sur le plan, que la grue peut prendre un par un.",
+     "La coupe suit une règle simple : que les boulons à poser en mer soient faciles à atteindre.",
+     "10,6 t pour l'extension supérieure."
+    ],
+    "en": [
+     "Split into modules",
+     "An extension this size does not travel in one piece. It is cut into four modules, each with its own colour on the drawing, which the crane can take one by one.",
+     "The split follows a simple rule: the bolts to be fitted at sea must be easy to reach.",
+     "10.6 t for the upper extension."
+    ]
+   },
+   {
+    "img": "p-forage-3.webp",
+    "fr": [
+     "Faire rouler l'appareil",
+     "L'appareil de forage glisse sur des rails pour passer d'un puits au suivant. Ces rails sont de gros profilés HEM 400, posés sur des chaises qui ramènent la charge sur les poutres du pont.",
+     "Des extensions sur trois côtés laissent la place de circuler autour.",
+     "17,6 t de rails et 12,9 t de chaises."
+    ],
+    "en": [
+     "Let the rig move",
+     "The drilling rig slides on rails to go from one well to the next. The rails are heavy HEM 400 sections, set on chairs that bring the load back to the deck beams.",
+     "Extensions on three sides leave room to walk around.",
+     "17.6 t of rails and 12.9 t of chairs."
+    ]
+   },
+   {
+    "img": "m-forage-4.webp",
+    "fr": [
+     "Guider les tubes sous l'eau",
+     "Avant de forer, on descend un tube par puits. Seul dans l'eau, il se balancerait avec la houle. Un template, c'est-à-dire un cadre avec six entonnoirs, le tient à chaque niveau.",
+     "Quatre niveaux de guidage : 7 et 4 m au-dessus de l'eau, 18 et 42 m en dessous.",
+     "4,3 t pour le template le plus profond."
+    ],
+    "en": [
+     "Guide the pipes below water",
+     "Before drilling, one pipe is lowered per well. Alone in the water, it would sway with the swell. A template, a frame with six funnels, holds it at each level.",
+     "Four guide levels: 7 and 4 m above the water, 18 and 42 m below.",
+     "4.3 t for the deepest template."
+    ]
+   },
+   {
+    "img": "p-forage-5.webp",
+    "fr": [
+     "Serrer sans souder",
+     "À 42 m, on évite de souder. Les templates sont donc pris sur les tubes de la plateforme par des clamps : deux coquilles serrées par des goujons, avec du néoprène au contact.",
+     "Les goujons sont revêtus et munis d'écrous à ailettes, pour des mains de plongeur.",
+     "12 clamps de 8 pouces, 137 kg chacun."
+    ],
+    "en": [
+     "Clamp without welding",
+     "At 42 m, welding is avoided. The templates are therefore held on the platform tubes by clamps: two shells tightened with studs, with neoprene at the contact.",
+     "The studs are coated and fitted with wing nuts, for a diver's hands.",
+     "12 eight-inch clamps, 137 kg each."
+    ]
+   }
+  ]
+ },
+ "turbine": {
+  "alt": {
+   "fr": "une turbine posée sur son chariot jaune à quatre roues",
+   "en": "a turbine resting on its yellow four-wheeled cradle"
+  },
+  "chiffres": [
+   {
+    "fr": [
+     "3 379 kg",
+     "la turbine à déplacer"
+    ],
+    "en": [
+     "3,379 kg",
+     "the turbine to move"
+    ]
+   },
+   {
+    "fr": [
+     "380 kg",
+     "le skid à vide"
+    ],
+    "en": [
+     "380 kg",
+     "the empty skid"
+    ]
+   },
+   {
+    "fr": [
+     "0,78",
+     "taux de travail le plus élevé"
+    ],
+    "en": [
+     "0.78",
+     "highest utilisation ratio"
+    ]
+   },
+   {
+    "fr": [
+     "8",
+     "planches de fabrication"
+    ],
+    "en": [
+     "8",
+     "fabrication sheets"
+    ]
+   }
+  ],
+  "etapes": [
+   {
+    "img": "m-turbine-1.webp",
+    "fr": [
+     "Épouser la forme",
+     "Une turbine ne se pose pas n'importe où. Le skid la prend en deux points seulement : le moyeu à l'avant, l'arbre à l'arrière. Deux berceaux en V la centrent d'eux-mêmes.",
+     "Une bande de néoprène de 5 mm évite tout contact entre l'acier du skid et la turbine.",
+     "Deux appuis, un seul équilibre possible."
+    ],
+    "en": [
+     "Match the shape",
+     "A turbine cannot rest just anywhere. The skid takes it at two points only: the hub at the front, the shaft at the rear. Two V-shaped cradles centre it by themselves.",
+     "A 5 mm neoprene strip prevents any contact between the skid steel and the turbine.",
+     "Two supports, only one possible balance."
+    ]
+   },
+   {
+    "img": "p-turbine-2.webp",
+    "fr": [
+     "Compter le choc de la pose",
+     "Une grue ne pose jamais une charge en douceur parfaite. Le poids de la turbine est donc multiplié par 2 dans le calcul : 1,5 pour l'impact vertical et 1,35 de marge de sécurité.",
+     "La charge est placée au point le plus défavorable, sur le berceau le plus chargé.",
+     "Contrainte de 115 MPa, pour 199 MPa admis."
+    ],
+    "en": [
+     "Allow for the landing",
+     "A crane never sets a load down perfectly gently. The turbine weight is therefore multiplied by 2 in the analysis: 1.5 for the vertical impact and 1.35 as a safety margin.",
+     "The load is placed at the worst point, on the most heavily loaded cradle.",
+     "115 MPa stress, for 199 MPa allowed."
+    ]
+   },
+   {
+    "img": "m-turbine-3.webp",
+    "fr": [
+     "Descendre jusqu'au sol",
+     "Le poids passe du berceau aux montants, puis aux quatre roues. Les barres en biais empêchent les montants de se coucher quand on pousse le skid.",
+     "Chaque roue porte 2 tonnes, tourne sur elle-même et se verrouille à l'arrêt.",
+     "Quatre roues de 2 t, pour 3 759 kg au total."
+    ],
+    "en": [
+     "Down to the ground",
+     "The weight goes from the cradle to the posts, then to the four wheels. The diagonal members stop the posts leaning over when the skid is pushed.",
+     "Each wheel carries 2 tonnes, swivels freely and locks when parked.",
+     "Four 2 t wheels, for 3,759 kg in all."
+    ]
+   },
+   {
+    "img": "p-turbine-4.webp",
+    "fr": [
+     "Empêcher la turbine de bouger",
+     "Pendant le trajet, deux barres serrent la turbine contre ses berceaux. Elles sont tenues par des tiges filetées de 18 mm.",
+     "Le serrage est vérifié deux fois : la turbine ne doit ni se soulever, ni glisser.",
+     "Couple de serrage de 80 N.m."
+    ],
+    "en": [
+     "Keep the turbine still",
+     "During the move, two bars clamp the turbine onto its cradles. They are held by 18 mm threaded rods.",
+     "The tightening is checked twice: the turbine must neither lift nor slide.",
+     "Tightening torque of 80 N.m."
+    ]
+   },
+   {
+    "img": "p-turbine-5.webp",
+    "fr": [
+     "Lever le skid, mais à vide",
+     "Les oreilles servent à amener le skid sur place, jamais à lever la turbine avec lui. C'est écrit en toutes lettres sur le plan.",
+     "Le centre de gravité n'est pas au milieu. Le crochet doit se trouver juste au-dessus, sinon le skid penche.",
+     "Charge de calcul : 3 fois le poids à vide."
+    ],
+    "en": [
+     "Lift the skid, but empty",
+     "The padeyes are there to bring the skid to site, never to lift the turbine with it. The drawing says so in plain words.",
+     "The centre of gravity is not in the middle. The hook must be right above it, or the skid will tilt.",
+     "Design load: 3 times the empty weight."
+    ]
+   }
+  ]
+ },
+ "transformateur": {
+  "alt": {
+   "fr": "un transformateur dans sa cage d'acier, suspendu à quatre élingues",
+   "en": "a transformer in its steel cage, hanging from four slings"
+  },
+  "chiffres": [
+   {
+    "fr": [
+     "11 t",
+     "le transformateur à transporter"
+    ],
+    "en": [
+     "11 t",
+     "the transformer to carry"
+    ]
+   },
+   {
+    "fr": [
+     "13,3 t",
+     "à lever, châssis compris"
+    ],
+    "en": [
+     "13.3 t",
+     "to lift, frame included"
+    ]
+   },
+   {
+    "fr": [
+     "3",
+     "situations vérifiées"
+    ],
+    "en": [
+     "3",
+     "situations checked"
+    ]
+   },
+   {
+    "fr": [
+     "0,84",
+     "taux de travail le plus élevé"
+    ],
+    "en": [
+     "0.84",
+     "highest utilisation ratio"
+    ]
+   }
+  ],
+  "etapes": [
+   {
+    "img": "p-transformateur-1.webp",
+    "fr": [
+     "Poser le châssis sur les fourches",
+     "Le poids du transformateur descend sur les deux longerons, à raison de 27 kN par mètre. Les appuis sont placés là où les fourches portent.",
+     "C'est la situation la plus douce : le châssis travaille à 39 % de sa capacité.",
+     "68,6 MPa au maximum, pour 200 MPa admis."
+    ],
+    "en": [
+     "Set the frame on the forks",
+     "The transformer's weight goes down into the two main beams, at 27 kN per metre. The supports are placed where the forks bear.",
+     "This is the gentlest situation: the frame works at 39% of its capacity.",
+     "68.6 MPa at most, for 200 MPa allowed."
+    ]
+   },
+   {
+    "img": "p-transformateur-2.webp",
+    "fr": [
+     "Le suspendre à la grue",
+     "Au levage, la charge de calcul monte à 44 kN par mètre. Les élingues partent des quatre angles vers un crochet unique : elles tirent vers le haut, mais aussi vers l'intérieur.",
+     "Une élingue ne sait que tirer. Elle est donc modélisée en câble, et le calcul devient non linéaire.",
+     "Flèche de 3 mm, pour 10 mm admis."
+    ],
+    "en": [
+     "Hang it from the crane",
+     "When lifting, the design load rises to 44 kN per metre. The slings run from the four corners to a single hook: they pull upwards, but also inwards.",
+     "A sling can only pull. It is therefore modelled as a cable, and the analysis becomes non-linear.",
+     "3 mm deflection, for 10 mm allowed."
+    ]
+   },
+   {
+    "img": "p-transformateur-3.webp",
+    "fr": [
+     "Faire converger le calcul",
+     "Suspendu à des câbles, le châssis peut se balancer. Le logiciel ne trouve alors pas d'équilibre et le calcul s'arrête.",
+     "La solution : des appuis très souples au pied, de 10 kN par mètre. Ils suffisent à guider le calcul sans porter la charge à la place des élingues.",
+     "Une méthode réutilisée depuis sur d'autres levages."
+    ],
+    "en": [
+     "Make the analysis converge",
+     "Hanging from cables, the frame can swing. The software then finds no equilibrium and the analysis stops.",
+     "The solution: very soft supports at the base, 10 kN per metre. They are enough to guide the analysis without carrying the load in place of the slings.",
+     "A method reused since on other lifts."
+    ]
+   },
+   {
+    "img": "p-transformateur-4.webp",
+    "fr": [
+     "Vérifier le choc",
+     "En mer, un colis peut heurter le pont ou un autre colis. Un effort horizontal est appliqué au milieu des barres exposées, sur la longueur puis sur la largeur.",
+     "C'est ici que le châssis est le plus sollicité, sur un tube carré de 80 mm.",
+     "Taux de travail de 0,84. La limite est 1."
+    ],
+    "en": [
+     "Check the impact",
+     "At sea, a package can hit the deck or another package. A horizontal force is applied at mid-span of the exposed members, along the length then the width.",
+     "This is where the frame is most stressed, on an 80 mm square tube.",
+     "Utilisation ratio of 0.84. The limit is 1."
+    ]
+   }
+  ]
+ },
+ "plateformes-reliees": {
+  "alt": {
+   "fr": "une plateforme en gris et ses tuyauteries neuves en jaune",
+   "en": "a platform in grey and its new piping in yellow"
+  },
+  "chiffres": [
+   {
+    "fr": [
+     "17",
+     "cahiers de plans"
+    ],
+    "en": [
+     "17",
+     "drawing books"
+    ]
+   },
+   {
+    "fr": [
+     "234",
+     "pages de plans"
+    ],
+    "en": [
+     "234",
+     "drawing pages"
+    ]
+   },
+   {
+    "fr": [
+     "12″",
+     "ligne d'export (X52)"
+    ],
+    "en": [
+     "12″",
+     "export line (X52)"
+    ]
+   },
+   {
+    "fr": [
+     "2",
+     "plateformes reliées"
+    ],
+    "en": [
+     "2",
+     "platforms connected"
+    ]
+   }
+  ],
+  "etapes": [
+   {
+    "img": "m-plateformes-reliees-1.webp",
+    "fr": [
+     "Partir de l'existant",
+     "La plateforme est modélisée avec ses poutres, ses tubes, ses équipements et ses garde-corps. C'est dans cet encombrement que les nouvelles lignes doivent passer.",
+     "Le neuf reste séparé de l'existant dans la maquette. On voit tout de suite ce qui change.",
+     "Un modèle par plateforme."
+    ],
+    "en": [
+     "Start from what exists",
+     "The platform is modelled with its beams, tubes, equipment and handrails. The new lines must pass through this crowded space.",
+     "New items stay separate from existing ones in the model. What changes is visible at once.",
+     "One model per platform."
+    ]
+   },
+   {
+    "img": "m-plateformes-reliees-2.webp",
+    "fr": [
+     "Tracer les lignes",
+     "Flowlines de 3 pouces, annulaires de 2 pouces, brides de classe 1500 à joint métallique. Les lignes sont tracées sans point bas, pour que rien n'y stagne.",
+     "Chaque ligne est revue avec les commentaires du client, puis corrigée dans la maquette.",
+     "Épaisseur schedule 80 au minimum."
+    ],
+    "en": [
+     "Route the lines",
+     "3-inch flowlines, 2-inch annulus lines, class 1500 ring-joint flanges. Lines are routed with no low points, so that nothing settles in them.",
+     "Each line is reviewed with the client's comments, then corrected in the model.",
+     "Schedule 80 wall thickness as a minimum."
+    ]
+   },
+   {
+    "img": "p-plateformes-reliees-3.webp",
+    "fr": [
+     "Sortir les isométriques",
+     "Un isométrique décrit un tronçon à fabriquer : longueurs, coudes, brides, soudures d'atelier et soudures de chantier. Il sort de la maquette, pour que les deux disent la même chose.",
+     "Un rapport donne aussi le poids et le centre de gravité de chaque ligne, utiles pour les supports et le levage.",
+     "111 pages d'isométriques."
+    ],
+    "en": [
+     "Produce the isometrics",
+     "An isometric describes a spool to fabricate: lengths, elbows, flanges, shop welds and field welds. It comes from the model, so that both say the same thing.",
+     "A report also gives the weight and centre of gravity of each line, useful for supports and lifting.",
+     "111 pages of isometrics."
+    ]
+   },
+   {
+    "img": "p-plateformes-reliees-4.webp",
+    "fr": [
+     "Faire de la place",
+     "La nouvelle pompe n'avait pas de plancher où se poser. Une extension a été dessinée sous le pont, avec ses garde-corps, son caillebotis et un escalier pour y descendre.",
+     "Les plans vont jusqu'à la pièce : chaque profil, chaque tôle, chaque boulon.",
+     "25 pages pour le plancher et l'escalier."
+    ],
+    "en": [
+     "Make room",
+     "The new pump had no floor to stand on. An extension was designed below the deck, with its handrails, grating and a stair down to it.",
+     "The drawings go down to the part: every profile, every plate, every bolt.",
+     "25 pages for the floor and the stair."
+    ]
+   },
+   {
+    "img": "p-plateformes-reliees-5.webp",
+    "fr": [
+     "Tenir le riser",
+     "Le riser est le tube vertical qui relie la ligne sous-marine à la plateforme. Un collier de 12 pouces le serre à chaque extrémité, sur les deux plateformes.",
+     "Un tube de 8 pouces relie chaque collier à un pieu existant. Une bande de néoprène protège le riser.",
+     "2 colliers, goujons M30."
+    ],
+    "en": [
+     "Hold the riser",
+     "The riser is the vertical pipe linking the subsea line to the platform. A 12-inch clamp grips it at each end, on both platforms.",
+     "An 8-inch tube links each clamp to an existing pile. A neoprene strip protects the riser.",
+     "2 clamps, M30 studs."
+    ]
+   }
+  ]
+ },
+ "villa": {
+  "alt": {
+   "fr": "un pavillon de jardin aux deux toits superposés",
+   "en": "a garden pavilion with two stacked roofs"
+  },
+  "chiffres": [
+   {
+    "fr": [
+     "3",
+     "bâtiments à ossature métallique"
+    ],
+    "en": [
+     "3",
+     "steel-framed buildings"
+    ]
+   },
+   {
+    "fr": [
+     "174",
+     "pages de plans"
+    ],
+    "en": [
+     "174",
+     "drawing pages"
+    ]
+   },
+   {
+    "fr": [
+     "2 800+",
+     "pages de notes de calcul"
+    ],
+    "en": [
+     "2,800+",
+     "pages of calculation notes"
+    ]
+   },
+   {
+    "fr": [
+     "33 m/s",
+     "vent de référence, 4 directions"
+    ],
+    "en": [
+     "33 m/s",
+     "reference wind, 4 directions"
+    ]
+   }
+  ],
+  "etapes": [
+   {
+    "img": "p-villa-1.webp",
+    "fr": [
+     "Construire le modèle",
+     "Chaque poutre, chaque poteau et chaque ferme entrent dans Robot. On y pose les charges : le poids propre, la couverture, la verrière à 0,7 kN/m², les terrasses à 3 kN/m².",
+     "Le pavillon C, à lui seul, est calculé sous 91 combinaisons.",
+     "Acier S235, vérifié à l'Eurocode 3."
+    ],
+    "en": [
+     "Build the model",
+     "Every beam, column and truss goes into Robot. Loads are then applied: self-weight, roofing, the glazed roof at 0.7 kN/m², the terraces at 3 kN/m².",
+     "Pavilion C alone is analysed under 91 combinations.",
+     "S235 steel, checked to Eurocode 3."
+    ]
+   },
+   {
+    "img": "p-villa-2.webp",
+    "fr": [
+     "Souffler dessus",
+     "Un toit léger craint moins le poids que le vent. Le modèle est soumis à un vent de 33 m/s dans quatre directions. Sur une toiture courbe, il pousse par endroits et aspire ailleurs.",
+     "C'est l'aspiration qui commande les ancrages : la charpente doit être retenue au sol autant que portée.",
+     "Jusqu'à 41 kN de soulèvement par poteau sur le pavillon."
+    ],
+    "en": [
+     "Let the wind blow",
+     "A light roof fears wind more than weight. The model is exposed to a 33 m/s wind from four directions. On a curved roof, it pushes in some places and pulls in others.",
+     "Suction governs the anchors: the frame must be held down as much as held up.",
+     "Up to 41 kN of uplift per column on the pavilion."
+    ]
+   },
+   {
+    "img": "m-villa-3.webp",
+    "fr": [
+     "Descendre les charges",
+     "Le résultat est donné au bureau d'études béton sous une forme simple : pour chaque poteau, ce qui appuie, ce qui soulève, ce qui pousse.",
+     "Une planche claire évite les erreurs de signe et les coefficients appliqués deux fois.",
+     "5 poteaux, 5 tableaux."
+    ],
+    "en": [
+     "Bring the loads down",
+     "The result is passed to the concrete designers in a simple form: for each column, what presses, what lifts and what pushes.",
+     "A clear sheet avoids sign errors and factors applied twice.",
+     "5 columns, 5 tables."
+    ]
+   },
+   {
+    "img": "m-villa-4.webp",
+    "fr": [
+     "Assembler",
+     "Une charpente ne vaut que par ses nœuds. Sur le pavillon, 50 assemblages sont vérifiés un par un : boulons, soudures, platines, arrachement des tôles.",
+     "Les trois nœuds les plus complexes passent en éléments finis sous Nastran, avec la plasticité de l'acier.",
+     "3,3 % de déformation plastique, pour 5 % admis."
+    ],
+    "en": [
+     "Connect",
+     "A frame is only as good as its joints. On the pavilion, 50 connections are checked one by one: bolts, welds, plates, block tearing.",
+     "The three most complex joints go to finite elements in Nastran, with steel plasticity.",
+     "3.3% plastic strain, for 5% allowed."
+    ]
+   },
+   {
+    "img": "m-villa-5.webp",
+    "fr": [
+     "Accrocher au béton",
+     "La coursive s'appuie sur des murs en béton. Chaque platine est chevillée, et la cheville est vérifiée avec le béton qui l'entoure.",
+     "Le détail est ensuite dessiné tel qu'il sera posé.",
+     "Un plan par détail, avec sa vue 3D."
+    ],
+    "en": [
+     "Fix to the concrete",
+     "The walkway bears on concrete walls. Each plate is anchored, and the anchor is checked together with the concrete around it.",
+     "The detail is then drawn as it will be installed.",
+     "One drawing per detail, with its 3D view."
+    ]
+   }
+  ]
+ },
+ "controle-des-plans": {
+  "alt": {
+   "fr": "des séparateurs protégés par une barrière jaune",
+   "en": "separators protected by a yellow barrier"
+  },
+  "chiffres": [
+   {
+    "fr": [
+     "13",
+     "cahiers de plans"
+    ],
+    "en": [
+     "13",
+     "drawing books"
+    ]
+   },
+   {
+    "fr": [
+     "91",
+     "pages de plans"
+    ],
+    "en": [
+     "91",
+     "drawing pages"
+    ]
+   },
+   {
+    "fr": [
+     "2,8 t",
+     "la protection du skid"
+    ],
+    "en": [
+     "2.8 t",
+     "the skid protection barrier"
+    ]
+   },
+   {
+    "fr": [
+     "3",
+     "séries de plans contrôlées par l'outil"
+    ],
+    "en": [
+     "3",
+     "drawing series checked by the tool"
+    ]
+   }
+  ],
+  "etapes": [
+   {
+    "img": "m-controle-des-plans-1.webp",
+    "fr": [
+     "Partir de la maquette",
+     "Les séparateurs, le skid et les lignes existantes sont placés d'abord. Les tuyaux neufs, leurs supports et la structure viennent ensuite s'y insérer.",
+     "Les plans sortent de cette maquette : quand elle change, ils suivent.",
+     "Une seule source pour 13 cahiers."
+    ],
+    "en": [
+     "Start from the model",
+     "The separators, the skid and the existing lines are placed first. The new pipes, their supports and the structure then fit in around them.",
+     "The drawings come out of this model: when it changes, they follow.",
+     "One source for 13 books."
+    ]
+   },
+   {
+    "img": "p-controle-des-plans-2.webp",
+    "fr": [
+     "Protéger sans gêner",
+     "Une barrière de tôles et de tubes de 6 pouces longe les séparateurs et la ligne d'export. Elle arrête un choc avant qu'il n'atteigne la tuyauterie.",
+     "Des oreilles en tête des poteaux permettent de la poser à la grue.",
+     "2 780 kg au total."
+    ],
+    "en": [
+     "Protect without getting in the way",
+     "A barrier of plates and 6-inch tubes runs along the separators and the export line. It stops an impact before it reaches the piping.",
+     "Padeyes on top of the posts let a crane set it in place.",
+     "2,780 kg in all."
+    ]
+   },
+   {
+    "img": "p-controle-des-plans-3.webp",
+    "fr": [
+     "Donner accès à la vanne",
+     "Une vanne de sécurité que l'on n'atteint pas ne sert à rien. Un plancher vient donc entourer le poteau de la plateforme, avec ses garde-corps.",
+     "Les caillebotis sont découpés à la forme du poteau et des tubes.",
+     "Un cahier de 8 pages, du plan d'ensemble au débit."
+    ],
+    "en": [
+     "Give access to the valve",
+     "A safety valve nobody can reach is useless. So a floor is wrapped around the platform leg, with its handrails.",
+     "The gratings are cut to the shape of the leg and the pipes.",
+     "An 8-page book, from general view to cutting data."
+    ]
+   },
+   {
+    "img": "p-controle-des-plans-4.webp",
+    "fr": [
+     "Faire relire les plans par un programme",
+     "Un plan de fabrication contient des dizaines de lignes : repère, quantité, longueur, poids. À la main, on finit par en laisser passer une.",
+     "L'outil lit le PDF, compare chaque repère à la nomenclature, recalcule les poids et signale les écarts. L'ingénieur décide ensuite.",
+     "Trois séries de plans contrôlées avant l'atelier."
+    ],
+    "en": [
+     "Have a program proofread the drawings",
+     "A fabrication drawing holds dozens of lines: mark, quantity, length, weight. By hand, one eventually slips through.",
+     "The tool reads the PDF, compares each mark with the parts list, recalculates the weights and flags the differences. The engineer then decides.",
+     "Three drawing series checked before the workshop."
+    ]
+   }
+  ]
+ },
+ "levage-elements-finis": {
+  "alt": {
+   "fr": "un long panier de levage en treillis jaune",
+   "en": "a long yellow truss lifting basket"
+  },
+  "chiffres": [
+   {
+    "fr": [
+     "6",
+     "types d'ouvrages"
+    ],
+    "en": [
+     "6",
+     "structure types"
+    ]
+   },
+   {
+    "fr": [
+     "12,3 t",
+     "à lever, panier de 10 m chargé"
+    ],
+    "en": [
+     "12.3 t",
+     "to lift, loaded 10 m basket"
+    ]
+   },
+   {
+    "fr": [
+     "7 t",
+     "de charge utile dans le panier"
+    ],
+    "en": [
+     "7 t",
+     "payload in the basket"
+    ]
+   },
+   {
+    "fr": [
+     "57,5″",
+     "le plus gros collier de l'exemple"
+    ],
+    "en": [
+     "57.5″",
+     "the largest clamp in the example"
+    ]
+   }
+  ],
+  "etapes": [
+   {
+    "img": "p-levage-elements-finis-1.webp",
+    "fr": [
+     "Compter toute la charge",
+     "Le panier pèse 5,3 tonnes à vide et en porte 7. La grue doit donc prendre 12,3 tonnes, et c'est ce total qui compte pour les oreilles.",
+     "En mer, le bateau descend pendant que la grue monte. Un coefficient dynamique couvre cet à-coup.",
+     "10 m de long, 2,5 m de large, 1,8 m de haut."
+    ],
+    "en": [
+     "Count the whole load",
+     "The basket weighs 5.3 tonnes empty and carries 7. The crane must therefore take 12.3 tonnes, and that total is what counts for the padeyes.",
+     "At sea, the boat drops while the crane hoists. A dynamic factor covers that jolt.",
+     "10 m long, 2.5 m wide, 1.8 m high."
+    ]
+   },
+   {
+    "img": "m-levage-elements-finis-2.webp",
+    "fr": [
+     "Suivre le chemin de l'effort",
+     "Les tubes pèsent sur la tôle courbe, la tôle sur les profilés, les profilés sur les treillis, et les treillis sur les oreilles. Chaque maillon est vérifié.",
+     "Au sol, le chemin change : ce sont les fourches qui portent. Il faut un second calcul.",
+     "Deux façons de lever, deux cas de calcul."
+    ],
+    "en": [
+     "Follow the load path",
+     "The pipes press on the curved plate, the plate on the beams, the beams on the trusses, and the trusses on the padeyes. Every link is checked.",
+     "On the ground, the path changes: the forks carry the load. A second analysis is needed.",
+     "Two ways to lift, two load cases."
+    ]
+   },
+   {
+    "img": "m-levage-elements-finis-3.webp",
+    "fr": [
+     "Zoomer là où ça force",
+     "Autour du trou d'une oreille ou au pied d'une soudure, la contrainte monte vite. Le maillage y est resserré, et laissé plus large ailleurs.",
+     "Un pic très localisé n'est pas toujours grave. Il faut savoir le lire.",
+     "Inventor, ANSYS ou NASTRAN, selon la pièce."
+    ],
+    "en": [
+     "Zoom in where it works hardest",
+     "Around a padeye hole or at the toe of a weld, stress climbs fast. The mesh is refined there, and left coarser elsewhere.",
+     "A very local peak is not always serious. You have to know how to read it.",
+     "Inventor, ANSYS or NASTRAN, depending on the part."
+    ]
+   },
+   {
+    "img": "p-levage-elements-finis-4.webp",
+    "fr": [
+     "Penser à celui qui monte",
+     "Un collier s'ouvre, se referme sur le tube et se serre avec quelques tiges filetées. Rien à souder sur place.",
+     "La procédure d'installation fait partie de l'étude, au même titre que le calcul.",
+     "Un même collier relie un tube de 57,5 pouces à un tube de 12."
+    ],
+    "en": [
+     "Think of the person fitting it",
+     "A clamp opens, closes around the tube and is tightened with a few threaded rods. Nothing to weld on site.",
+     "The installation procedure is part of the study, just like the analysis.",
+     "One clamp links a 57.5-inch tube to a 12-inch one."
+    ]
+   }
+  ]
+ },
+ "lignes-sous-pression": {
+  "alt": {
+   "fr": "une plateforme en gris et ses lignes neuves en jaune",
+   "en": "a platform in grey and its new lines in yellow"
+  },
+  "chiffres": [
+   {
+    "fr": [
+     "6",
+     "installations remises à niveau"
+    ],
+    "en": [
+     "6",
+     "facilities upgraded"
+    ]
+   },
+   {
+    "fr": [
+     "3",
+     "pays"
+    ],
+    "en": [
+     "3",
+     "countries"
+    ]
+   },
+   {
+    "fr": [
+     "2",
+     "codes de calcul sur un même tube"
+    ],
+    "en": [
+     "2",
+     "design codes on one pipe"
+    ]
+   }
+  ],
+  "etapes": [
+   {
+    "img": "m-lignes-sous-pression-1.webp",
+    "fr": [
+     "Relever l'existant",
+     "Une plateforme change pendant sa vie : un tuyau ajouté, un support déplacé, une vanne remplacée. Les plans d'origine ne suivent pas toujours.",
+     "Le relevé sur site donne la vraie position de chaque raccordement.",
+     "Une cote fausse se paie en mer."
+    ],
+    "en": [
+     "Survey what is there",
+     "A platform changes during its life: a pipe added, a support moved, a valve replaced. The original drawings do not always keep up.",
+     "The site survey gives the true position of every connection.",
+     "A wrong dimension is paid for at sea."
+    ]
+   },
+   {
+    "img": "m-lignes-sous-pression-2.webp",
+    "fr": [
+     "Dessiner le riser",
+     "Le riser remonte le fluide du fond de la mer jusqu'au pont. En bas, il subit la houle. En haut, il bouge avec la température.",
+     "Son code de calcul change en route : B31.4 pour le transport, B31.3 une fois sur la plateforme.",
+     "La limite entre les deux codes doit figurer sur les plans."
+    ],
+    "en": [
+     "Design the riser",
+     "The riser brings the fluid up from the seabed to the deck. At the bottom it takes the swell. At the top it moves with temperature.",
+     "Its design code changes along the way: B31.4 for transport, B31.3 once on the platform.",
+     "The boundary between the two codes must appear on the drawings."
+    ]
+   },
+   {
+    "img": "m-lignes-sous-pression-3.webp",
+    "fr": [
+     "Laisser le tuyau respirer",
+     "Un tuyau chaud s'allonge. S'il est bloqué partout, il pousse sur les brides et sur les équipements. S'il n'est tenu nulle part, il vibre.",
+     "CAESAR II aide à trouver le bon équilibre : où guider, où bloquer, où laisser glisser.",
+     "Chaque support a un rôle précis."
+    ],
+    "en": [
+     "Let the pipe breathe",
+     "A hot pipe grows longer. Held everywhere, it pushes on flanges and equipment. Held nowhere, it vibrates.",
+     "CAESAR II helps find the right balance: where to guide, where to anchor, where to let it slide.",
+     "Every support has a precise job."
+    ]
+   },
+   {
+    "img": "m-lignes-sous-pression-4.webp",
+    "fr": [
+     "Livrer des plans utilisables",
+     "En mer, l'équipe n'a ni le temps ni la place de chercher. Chaque tronçon a son plan, avec ses soudures d'atelier et celles à faire sur place.",
+     "La maquette sert aussi à préparer le chantier : par où passe la pièce, où se tient le soudeur.",
+     "Six sites, dans trois pays."
+    ],
+    "en": [
+     "Deliver drawings that can be used",
+     "At sea, the crew has neither the time nor the room to search. Every spool has its drawing, with its shop welds and those to be made on site.",
+     "The model also helps prepare the work: which way the part goes in, where the welder stands.",
+     "Six sites, in three countries."
+    ]
+   }
+  ]
+ },
+ "rejet-en-mer": {
+  "alt": {
+   "fr": "une grosse conduite posée sur des supports, au bord de la mer (vue de principe)",
+   "en": "a large pipe on supports by the sea (concept view)"
+  },
+  "chiffres": [
+   {
+    "fr": [
+     "36″",
+     "de diamètre, plus de 90 cm"
+    ],
+    "en": [
+     "36″",
+     "in diameter, over 90 cm"
+    ]
+   },
+   {
+    "fr": [
+     "3",
+     "dossiers bons pour construction"
+    ],
+    "en": [
+     "3",
+     "issued-for-construction packages"
+    ]
+   },
+   {
+    "fr": [
+     "0",
+     "rouille : le tuyau est en composite"
+    ],
+    "en": [
+     "0",
+     "rust: the pipe is composite"
+    ]
+   }
+  ],
+  "etapes": [
+   {
+    "img": "m-rejet-en-mer-1.webp",
+    "fr": [
+     "Choisir le bon matériau",
+     "L'eau rejetée et l'air marin attaquent l'acier. Le GRP n'a pas ce problème et pèse bien moins lourd.",
+     "En échange, il est plus souple et plus fragile aux chocs. Il ne se calcule pas et ne se pose pas comme de l'acier.",
+     "Une ligne de 36 pouces, soit plus de 90 cm de diamètre."
+    ],
+    "en": [
+     "Choose the right material",
+     "Discharged water and sea air attack steel. GRP does not have that problem and weighs far less.",
+     "In return, it is more flexible and more sensitive to knocks. It is neither analysed nor laid like steel.",
+     "A 36-inch line, more than 90 cm in diameter."
+    ]
+   },
+   {
+    "img": "m-rejet-en-mer-2.webp",
+    "fr": [
+     "Compter avec le soleil",
+     "Le cas le plus dur n'est pas toujours la ligne en service. Vide et en plein soleil, un gros tuyau chauffe et s'allonge davantage.",
+     "Des joints emboîtés absorbent ce mouvement. Le calcul vérifie que chacun reste dans l'angle permis par le fabricant.",
+     "Déplacements vérifiés sous CAESAR II."
+    ],
+    "en": [
+     "Allow for the sun",
+     "The hardest case is not always the line in service. Empty and in full sun, a large pipe heats up and grows more.",
+     "Socketed joints absorb that movement. The analysis checks that each one stays within the angle the manufacturer allows.",
+     "Movements checked in CAESAR II."
+    ]
+   },
+   {
+    "img": "m-rejet-en-mer-3.webp",
+    "fr": [
+     "Retenir le gasoil",
+     "Si un réservoir fuit, rien ne doit atteindre le sol. La cuvette retient le liquide, le caniveau le conduit vers un point de collecte.",
+     "Dalles, passerelle et toiture sont vérifiées une par une.",
+     "Une mise en conformité, sans tout reconstruire."
+    ],
+    "en": [
+     "Contain the diesel",
+     "If a tank leaks, nothing must reach the ground. The bund holds the liquid, the channel leads it to a collection point.",
+     "Slabs, walkway and roof are checked one by one.",
+     "Bringing it into compliance, without rebuilding everything."
+    ]
+   },
+   {
+    "img": "m-rejet-en-mer-4.webp",
+    "fr": [
+     "Préparer l'arrêt",
+     "Pendant un arrêt de production, chaque heure compte. Sur les barges, tout ce qui peut être mesuré, dessiné et préfabriqué l'est avant.",
+     "Il ne reste alors qu'à déposer l'ancien et poser le neuf.",
+     "Trois dossiers bons pour construction livrés."
+    ],
+    "en": [
+     "Prepare the shutdown",
+     "During a production shutdown, every hour counts. On the barges, whatever can be measured, drawn and prefabricated is done beforehand.",
+     "All that remains is to take out the old and fit the new.",
+     "Three issued-for-construction packages delivered."
+    ]
+   }
+  ]
+ }
+}

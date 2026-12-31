@@ -6,6 +6,15 @@
 
 Site : https://core-nexus-tkzi.onrender.com · Dépôt : foutchen/core-nexus-site · Hébergement : Render (site statique).
 
+## 31/12/2026, 09 h 50 · Neuf études de cas « Projets » (FR et EN)
+- **Page /projets/ (FR et EN) :** la liste des neuf études de cas, plus le lien vers le template offshore.
+- **Pages /projets/<projet>/ (FR et EN) :** forage, turbine, transformateur, plateformes-reliees, villa, controle-des-plans, levage-elements-finis, lignes-sous-pression, rejet-en-mer. Chaque page a un rendu 3D, un petit calcul à régler (modèle pédagogique, hypothèses écrites sous le dessin), les étapes du vrai projet, trois idées à retenir et une question pour le groupe.
+- **Règles suivies :** aucun client ni nom de plateforme ; plans montrés sans cartouche. Le hangar du site bio n'est pas repris ici, car l'accord du client pour diffuser est encore attendu.
+- **Liens :** page Génie civil (bloc PROJETS), pôle 01, menu et accueil, en français et en anglais. Rien n'a été supprimé.
+- **Outils :** outils/projets.py (génère les 20 pages), outils/donnees_projets.py (textes), outils/projets_etapes.json (étapes, chiffres, images), public/projets/projets.js (les neuf calculs), outils/poles.py (CARTE_PRJ), outils/menu.py.
+- Pourquoi : demande de Thierry des 30 et 31/12 (étoffer les projets comme LIF1, puis « la mise à jour de la bio et des pages Core & Nexus sur les projets personnels »).
+- Commit : ID_COMMIT (et celui de cette ligne du journal).
+
 ## 30/12/2026, 19 h 00 · Nouvelle page « À 36 mètres sous l'eau : un template offshore » (FR et EN)
 - **Page /genie-civil/template-offshore/ (FR et EN) :** étude de cas d'un cadre d'acier posé sous l'eau, entre les jambes d'une plateforme. Le film de la démarche (4 min 26, commentaire en français) avec ses chapitres, une vague à régler, une coupe de clamp avec 1 mm de jeu, un goujon à serrer, le chantier en 6 étapes, les sources et ce qui n'est pas encore connu. Rendus 3D de Thierry. Résultats présentés comme provisoires ; client non nommé.
 - **Liens :** page Génie civil (bloc TEMPLATE-OFF), pôle 01, menu et accueil, en français et en anglais. Rien n'a été supprimé.
