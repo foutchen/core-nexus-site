@@ -609,6 +609,131 @@
    }
   ]
  },
+ "hangar": {
+  "alt": {
+   "fr": "un long hangar en charpente légère, ses renforts en jaune",
+   "en": "a long light steel shed, its strengthening in yellow"
+  },
+  "chiffres": [
+   {
+    "fr": [
+     "33 m/s",
+     "vent de référence"
+    ],
+    "en": [
+     "33 m/s",
+     "reference wind speed"
+    ]
+   },
+   {
+    "fr": [
+     "1,81 kPa",
+     "pression de pointe"
+    ],
+    "en": [
+     "1.81 kPa",
+     "peak pressure"
+    ]
+   },
+   {
+    "fr": [
+     "24",
+     "cas de vent calculés"
+    ],
+    "en": [
+     "24",
+     "wind cases analysed"
+    ]
+   },
+   {
+    "fr": [
+     "282",
+     "pages de note de calcul"
+    ],
+    "en": [
+     "282",
+     "pages of calculation note"
+    ]
+   }
+  ],
+  "etapes": [
+   {
+    "img": "p-hangar-1.webp",
+    "fr": [
+     "Modéliser ce qui existe",
+     "Le hangar est fait de tubes minces assemblés en treillis. Les profils sont repris un par un dans Robot, avec leurs appuis tels qu'ils sont.",
+     "Un pied de poteau qui peut tourner doit tourner dans le modèle aussi.",
+     "Acier S235, tubes et doubles UPN 100."
+    ],
+    "en": [
+     "Model what exists",
+     "The shed is made of thin tubes assembled as lattices. The members are entered one by one in Robot, with their supports as they are.",
+     "A column base that can rotate must rotate in the model too.",
+     "S235 steel, tubes and double UPN 100."
+    ]
+   },
+   {
+    "img": "p-hangar-2.webp",
+    "fr": [
+     "Appliquer le vent",
+     "Au bord de la mer, rien ne freine le vent. À 33 m/s, la pression de pointe atteint 1,81 kPa, soit environ 180 kg par mètre carré.",
+     "Une fois le hangar bardé, toute cette pression passe dans les poteaux.",
+     "Vent selon l'Eurocode 1, dans 4 directions."
+    ],
+    "en": [
+     "Apply the wind",
+     "By the sea, nothing slows the wind. At 33 m/s, the peak pressure reaches 1.81 kPa, about 180 kg per square metre.",
+     "Once the shed is clad, all this pressure goes into the columns.",
+     "Wind to Eurocode 1, from 4 directions."
+    ]
+   },
+   {
+    "img": "p-hangar-3.webp",
+    "fr": [
+     "Lire au-delà des taux",
+     "Le tableau des barres peut rassurer. Les déplacements, eux, sont hors limites : la structure bouge bien plus que la limite admise, 1/150 de la longueur des barres.",
+     "La cause est identifiée : trop de liberté en pied de poteau et dans les contreventements.",
+     "Conclusion : pas de bardage en l'état."
+    ],
+    "en": [
+     "Read beyond the ratios",
+     "The member table can look reassuring. The displacements, however, are out of bounds: the structure moves far more than the allowed limit, 1/150 of member length.",
+     "The cause is identified: too much freedom at the column bases and in the bracing.",
+     "Conclusion: no cladding as built."
+    ]
+   },
+   {
+    "img": "m-hangar-4.webp",
+    "fr": [
+     "Bloquer les pieds",
+     "Premier remède : raidir les pieds. Des goussets et des platines les empêchent de tourner, et une lisse basse les relie entre eux.",
+     "C'est peu d'acier, placé au bon endroit.",
+     "Chaque poteau est repris."
+    ],
+    "en": [
+     "Fix the bases",
+     "First remedy: stiffen the bases. Gussets and plates stop them rotating, and a bottom rail ties them together.",
+     "It is little steel, put in the right place.",
+     "Every column is treated."
+    ]
+   },
+   {
+    "img": "m-hangar-5.webp",
+    "fr": [
+     "Relier les portiques",
+     "Second remède : des pannes et des lisses continues, et un vrai portique à chaque pignon. Les cadres travaillent ensemble au lieu de se déformer chacun de leur côté.",
+     "Ces pièces serviront aussi à fixer les tôles.",
+     "Le renforcement prépare le bardage."
+    ],
+    "en": [
+     "Tie the frames together",
+     "Second remedy: continuous purlins and rails, and a proper frame at each gable. The frames work together instead of each deforming on its own.",
+     "These members will also carry the sheets.",
+     "The strengthening prepares for the cladding."
+    ]
+   }
+  ]
+ },
  "controle-des-plans": {
   "alt": {
    "fr": "des séparateurs protégés par une barrière jaune",

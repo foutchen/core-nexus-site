@@ -106,9 +106,9 @@ CARTE_TPL = ('<a class="th" href="/genie-civil/template-offshore/"><span class="
             '<b>À 36 mètres sous l\'eau</b><em class="on">En ligne</em><span>Un template offshore : le film de la démarche, une vague à régler et un goujon à serrer.</span>'
             '<small>Étude de cas · Génie civil et structures</small></a>')
 
-# neuf études de cas (outils/projets.py) : carte visible dans le pôle 01
+# dix études de cas (outils/projets.py) : carte visible dans le pôle 01
 CARTE_PRJ = ('<a class="th" href="/projets/"><span class="ti"><svg viewBox="0 0 48 48"><path d="M6 10h14v12H6zM28 10h14v12H28zM6 28h14v12H6zM28 28h14v12H28z"/></svg></span>'
-            '<b>Neuf projets expliqués</b><em class="on">En ligne</em><span>Un transformateur à lever, un toit qui veut s\'envoler, un tuyau au soleil : un petit calcul à régler sur chaque page.</span>'
+            '<b>Dix projets expliqués</b><em class="on">En ligne</em><span>Un transformateur à lever, un toit qui veut s\'envoler, un tuyau au soleil : un petit calcul à régler sur chaque page.</span>'
             '<small>Études de cas · Génie civil et structures</small></a>')
 
 def themecard(t):

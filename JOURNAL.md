@@ -6,6 +6,13 @@
 
 Site : https://core-nexus-tkzi.onrender.com · Dépôt : foutchen/core-nexus-site · Hébergement : Render (site statique).
 
+## 31/12/2026, 12 h 22 · Dixième étude de cas « Projets » : le hangar (FR et EN)
+- **Page /projets/hangar/ (FR et EN) :** fermer un hangar ouvert avec des tôles, et pourquoi il faut d'abord bloquer les pieds de poteaux. Petit calcul : part de façade fermée et blocage des pieds, déplacement en tête. Client non nommé.
+- **Textes ajustés :** « neuf projets » devient « dix projets » (liste /projets/, page Génie civil, pôle 01).
+- **Outils :** outils/donnees_projets.py, outils/projets_etapes.json, public/projets/projets.js (calcul portique), outils/projets.py, outils/poles.py.
+- Pourquoi : accord de Thierry du 31/12 pour diffuser le hangar (« c'est bon »).
+- Commit : ID_COMMIT (et celui de cette ligne du journal).
+
 ## 31/12/2026, 09 h 50 · Neuf études de cas « Projets » (FR et EN)
 - **Page /projets/ (FR et EN) :** la liste des neuf études de cas, plus le lien vers le template offshore.
 - **Pages /projets/<projet>/ (FR et EN) :** forage, turbine, transformateur, plateformes-reliees, villa, controle-des-plans, levage-elements-finis, lignes-sous-pression, rejet-en-mer. Chaque page a un rendu 3D, un petit calcul à régler (modèle pédagogique, hypothèses écrites sous le dessin), les étapes du vrai projet, trois idées à retenir et une question pour le groupe.
