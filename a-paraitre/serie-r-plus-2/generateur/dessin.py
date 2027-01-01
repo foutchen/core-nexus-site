@@ -70,10 +70,26 @@ class Dessin:
         for i in range(m): s.rect(x+i, y, x+i+1, y+.1, INK if i % 2 == 0 else '#fff', INK, .8)
         s.t(x, y-.32, '0', 11, GR); s.t(x+m, y-.32, f'{m} m', 11, GR)
     def corps(s): return ''.join(s.defs.values())+''.join(s.o)
-    def svg(s, titre=''):
+    def svg(s, titre='', police=True):
         d = f'<defs>{"".join(s.defs.values())}</defs>' if s.defs else ''
+        if police: d = police_css(''.join(s.o))+d
         f = f'<rect width="100%" height="100%" fill="{s.fond}"/>' if s.fond else ''
         return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {s.w:.0f} {s.h:.0f}" role="img" aria-label="{esc(L(titre))}">{d}{f}{"".join(s.o)}</svg>'
+_PC = {}
+def police_css(corps):
+    """police Fredoka réduite aux lettres utilisées et incluse dans le SVG (une image SVG ne voit pas les polices de la page)"""
+    import base64, io, os
+    from fontTools import subset, ttLib
+    car = ''.join(sorted(set(html.unescape(''.join(re.findall(r'>([^<]+)</text>', corps)))))); out = ''
+    if not car: return ''
+    for w, f in ((400, 'Fredoka-400.ttf'), (600, 'Fredoka-600.ttf')):
+        k = (w, car)
+        if k not in _PC:
+            o = subset.Options(); o.flavor = 'woff2'; o.layout_features = ['kern']; o.notdef_outline = True
+            ft = subset.load_font(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'public', 'fonts', f), o); z = subset.Subsetter(o); z.populate(text=car); z.subset(ft)
+            b = io.BytesIO(); ft.flavor = 'woff2'; ft.save(b); _PC[k] = base64.b64encode(b.getvalue()).decode()
+        out += f'@font-face{{font-family:Fredoka;font-weight:{w};src:url(data:font/woff2;base64,{_PC[k]}) format("woff2")}}'
+    return f'<style>{out}</style>'
 def planche(D, num, titre, sous, ech=None):
     """planche A3 paysage (420 x 297 mm), dessin à l'échelle demandée (mm par mètre) ou ajusté"""
     k = (ech/D.e) if ech else min(396/D.w, 244/D.h); w, h = D.w*k, D.h*k; x, y = (420-w)/2, 12+(246-h)/2

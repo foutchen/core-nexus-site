@@ -99,6 +99,17 @@ def plan_niveau(l, nu=False):
     D.nord(17.0, 7.0); D.echelle(11.9, -2.1); D.t(-.125, -2.2, 'RUE (sud)', 12.5, GR, 600, 'start')
     D.fl(14.55, .125+4.5-.125-.1, 14.55, 4.5, INK, .1) if 0 else None
     return D
+def fond(l=1, cadre=(-1.2, -1.9, 16.4, 9.3), e=44, pieces=True, meub=.45, k=15):
+    """fond de plan allégé pour les réseaux et les schémas : murs gris, meubles pâles, noms des pièces. Dessiner par-dessus.
+    cadre : x0, y0, x1, y1 en mètres (on peut ne montrer qu'une pièce) ; e : pixels par mètre"""
+    D = Dessin(*cadre, e); exterieur(D, l); D.rect(-.125, -.125, 15.325, 8.125, '#fff'); D.rect(11.5, 2.55, 15.075, 5.25, '#f3f3f0'); D.rect(12.525, .125, 15.075, 3.485, '#f3f3f0')
+    if meub: meubles(D, meub)
+    i0 = len(D.o); escalier(D, l, GR); D.o[i0:] = ['<g opacity=".45">']+D.o[i0:]+['</g>']; murs(D, l, '#8d979e')
+    if pieces:
+        for r in m.ROOMS+[m.GAINE]:
+            x, y = r[2]
+            if cadre[0] < x < cadre[2] and cadre[1] < y < cadre[3]: D.t(x, y, r[0].replace("'", '’'), k-2 if m.area(r) < 6 else k, INK, 600, halo=True)
+    return D
 def arbre(D, x, y, r=1.1):
     D.circ(x, y, r, '#dfe8d0', VERT, 1); D.circ(x+.15*r, y+.12*r, r*.62, '#cfdcba', VERT, .6); D.circ(x, y, .08, VERT, VERT, 1)
 def plan_masse(reseaux=False, reculs=True, cotes=True):
@@ -302,12 +313,14 @@ PLANS = {
  'A05-coupe-sejour': (coupe_aa, 'A05', 'Coupe sur le séjour', 'Niveaux, hauteurs, fondations', 16.667), 'A06-coupe-escalier': (coupe_esc, 'A06', 'Coupe sur l’escalier', 'Volées, palier de repos, palier d’arrivée', 16.667),
  'A07-facade-sud': (facade_sud, 'A07', 'Façade sud', 'Côté rue : bois, pierre et claustra', 16.667), 'A08-facade-nord': (facade_nord, 'A08', 'Façade nord', 'Côté cour, casquettes de 0,80 m', 16.667),
  'A09-toit': (toiture, 'A09', 'Plan du toit-terrasse', 'Pentes, descentes, trop-pleins', 16.667), 'S01-coffrage': (coffrage, 'S01', 'Plan de coffrage', 'Plancher haut du rez-de-chaussée et du R+1', 12.5), 'S02-fondations': (lambda: fondations(types()), 'S02', 'Plan de fondations', 'Semelles isolées et longrines', 12.5)}
-def sortir(dic, dossier, langues=('fr', 'en')):
-    import cairosvg, traductions; ds.TR.update(traductions.TR); os.makedirs(dossier, exist_ok=True)
+def sortir(dic, dossier, langues=('fr', 'en'), tr=None, pdf=True):
+    """dic : nom de fichier -> (fonction, numéro de planche, titre, sous-titre, échelle en mm par mètre ou None)"""
+    import cairosvg, traductions; ds.TR.update(traductions.TR); ds.TR.update(tr or {}); os.makedirs(dossier, exist_ok=True)
     for lg in langues:
         ds.LANG = lg; suf = '' if lg == 'fr' else '-en'
         for k, (f, num, t, s, e) in dic.items():
-            D = f(); open(f'{dossier}/{k}{suf}.svg', 'w').write(D.svg(t)); cairosvg.svg2pdf(bytestring=planche(D, num, t, s, e).encode(), write_to=f'{dossier}/{k}{suf}.pdf')
+            D = f(); open(f'{dossier}/{k}{suf}.svg', 'w').write(D.svg(t))
+            if pdf: cairosvg.svg2pdf(bytestring=planche(D, num, t, s, e).encode(), write_to=f'{dossier}/{k}{suf}.pdf')
     ds.LANG = 'fr'
     if ds.MANQUE: print('À traduire :', ds.MANQUE)
 if __name__ == '__main__': sortir(PLANS, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets', 'plans'))

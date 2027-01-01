@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Série « Concevoir un R+2 » (13 épisodes, un par semaine).
+"""Série « Concevoir un R+2 » (16 épisodes).
 Données : a-paraitre/serie-r-plus-2/episodes/epNN.py (un fichier par épisode) ;
 fichiers à copier (plans PDF/SVG, classeur Excel, figures) : a-paraitre/serie-r-plus-2/assets/.
 Liste des épisodes publiés : a-paraitre/serie-r-plus-2/publies.json  (ex. [1, 2]).
@@ -20,44 +20,50 @@ SERIE = "Concevoir un R+2"
 
 # n, slug, pôle, titre court, question
 EPISODES = [
- (1, '01-le-projet-et-la-parcelle', 7, "Le projet et la parcelle", "Que peut-on construire sur une parcelle de 500 m² en ville ?"),
- (2, '02-soleil-vent-et-orientation', 7, "Soleil, vent et orientation", "Comment placer le bâtiment pour qu'il reste frais ?"),
- (3, '03-organiser-l-espace-et-les-plans', 7, "Organiser l'espace : circulations et plans", "Comment passe-t-on d'une liste de pièces à un plan ?"),
- (4, '04-livrables-de-l-architecte', 7, "Les livrables de l'architecte et la réglementation", "Quels documents l'architecte doit-il produire, au Congo, en France et aux États-Unis ?"),
- (5, '05-outils-de-l-architecte', 7, "Les outils numériques de l'architecte et le BIM", "Avec quels logiciels l'architecte dessine-t-il et vérifie-t-il son projet ?"),
- (6, '06-trame-coffrage-descente-de-charges', 1, "De l'architecture à la structure : trame, coffrage et descente de charges", "Comment le poids du bâtiment descend-il jusqu'au sol ?"),
- (7, '07-poutres-bael-eurocode-2', 1, "Les poutres : BAEL 91 et Eurocode 2", "Combien d'acier faut-il dans une poutre, selon les deux règlements ?"),
- (8, '08-poteaux-bael-eurocode-2', 1, "Les poteaux : BAEL 91 et Eurocode 2", "Pourquoi un poteau court peut-il quand même flamber ?"),
- (9, '09-semelles-et-longrines', 1, "Semelles et longrines : BAEL 91 et Eurocode 2", "Comment poser le bâtiment sur le sol ?"),
- (10, '10-livrables-et-outils-structure', 1, "Les livrables et les outils de l'ingénieur structure", "Qu'est-ce qu'une note de calcul, et qui la signe ?"),
- (11, '11-plomberie', 2, "La plomberie du R+2", "Quel diamètre de tuyau pour alimenter trois logements ?"),
- (12, '12-climatisation-et-ventilation', 2, "Climatisation et ventilation", "Quelle puissance de climatiseur pour un séjour en climat tropical ?"),
- (13, '13-electricite-du-batiment', 3, "L'électricité du bâtiment", "Quelle section de câble et quelles protections pour un logement ?"),
+ (1, '01-le-projet-et-la-parcelle', 7, 'Le projet et le terrain', 'Que faut-il savoir avant de dessiner le premier trait ?'),
+ (2, '02-regles-et-permis-de-construire', 7, 'Les règles et le permis de construire', 'Que peut-on construire sur 500 m² en ville, et qui doit signer ?'),
+ (3, '03-soleil-vent-et-pluie', 7, 'Soleil, vent et pluie', "Comment placer la maison pour qu'elle reste fraîche et au sec ?"),
+ (4, '04-organiser-les-pieces', 7, 'Organiser les pièces', "Comment passe-t-on d'une liste de pièces à un plan ?"),
+ (5, '05-dimensionner-et-meubler', 7, 'Dimensionner et meubler', 'Comment savoir si une pièce est assez grande ?'),
+ (6, '06-escalier-portes-et-fenetres', 7, "L'escalier, les portes et les fenêtres", 'Comment monter sans peine, voir clair et pouvoir sortir ?'),
+ (7, '07-reseaux-dans-le-plan', 7, 'Les réseaux dans le plan', 'Où placer la fosse, la bâche, le groupe et les gaines ?'),
+ (8, '08-trame-et-descente-de-charges', 1, 'La trame et la descente de charges', "Comment le poids de la maison descend-il jusqu'au sol ?"),
+ (9, '09-poutres-bael-eurocode-2', 1, 'Les poutres : BAEL 91 et Eurocode 2', "Combien d'acier faut-il dans une poutre, selon les deux règlements ?"),
+ (10, '10-poteaux-bael-eurocode-2', 1, 'Les poteaux : BAEL 91 et Eurocode 2', 'Pourquoi un poteau court peut-il quand même flamber ?'),
+ (11, '11-fondations', 1, 'Les fondations', 'Comment poser la maison sur le sol ?'),
+ (12, '12-plomberie-et-assainissement', 2, 'Plomberie et assainissement', "Comment l'eau arrive-t-elle, et où repart-elle ?"),
+ (13, '13-climatisation-et-ventilation', 2, 'Climatisation et ventilation', 'Quelle puissance de climatiseur pour un séjour en climat tropical ?'),
+ (14, '14-electricite-et-eclairage', 3, 'Électricité et éclairage', 'Quels circuits, quelles protections et combien de lampes ?'),
+ (15, '15-materiaux-et-ambiance', 7, 'Matériaux et ambiance', 'Comment choisir des matières qui durent et des couleurs qui vont ensemble ?'),
+ (16, '16-dossier-final', 7, 'Le dossier final', 'Que contient un dossier prêt à construire, et comment le contrôler ?'),
 ]
 N = len(EPISODES)
 EN_T = {  # titres et questions en anglais (sommaire et navigation de la version /en/)
- 1: ("The project and the plot", "What can be built on a 500 m² urban plot?"),
- 2: ("Sun, wind and orientation", "How should the building be placed to stay cool?"),
- 3: ("Organising space: circulation and drawings", "How do we go from a list of rooms to a floor plan?"),
- 4: ("The architect's deliverables and the regulations", "Which documents must the architect produce in Congo, France and the United States?"),
- 5: ("The architect's digital tools and BIM", "Which software does the architect use to draw and check the design?"),
- 6: ("From architecture to structure: grid, formwork plan and load take-down", "How does the weight of the building reach the ground?"),
- 7: ("Beams: BAEL 91 and Eurocode 2", "How much steel does a beam need under each code?"),
- 8: ("Columns: BAEL 91 and Eurocode 2", "Why can even a short column buckle?"),
- 9: ("Footings and ground beams: BAEL 91 and Eurocode 2", "How do we set the building on the ground?"),
- 10: ("The structural engineer's deliverables and tools", "What is a calculation report, and who signs it?"),
- 11: ("Plumbing for the three-storey building", "Which pipe diameter supplies three flats?"),
- 12: ("Air conditioning and ventilation", "How powerful should the air conditioner of a living room in a tropical climate be?"),
- 13: ("The building's electrical installation", "Which cable size and which protective devices for a flat?"),
+ 1: ('The project and the plot', 'What must we know before drawing the first line?'),
+ 2: ('Rules and building permit', 'What can be built on a 500 m² urban plot, and who must sign?'),
+ 3: ('Sun, wind and rain', 'How should the house be placed to stay cool and dry?'),
+ 4: ('Organising the rooms', 'How do we go from a list of rooms to a floor plan?'),
+ 5: ('Sizing and furnishing', 'How do we know whether a room is big enough?'),
+ 6: ('Staircase, doors and windows', 'How do we climb easily, see clearly and get out safely?'),
+ 7: ('Services in the plan', 'Where do the septic tank, water tank, generator and shafts go?'),
+ 8: ('Structural grid and load take-down', 'How does the weight of the house reach the ground?'),
+ 9: ('Beams: BAEL 91 and Eurocode 2', 'How much steel does a beam need under each code?'),
+ 10: ('Columns: BAEL 91 and Eurocode 2', 'Why can even a short column buckle?'),
+ 11: ('Foundations', 'How do we set the house on the ground?'),
+ 12: ('Plumbing and drainage', 'How does water arrive, and where does it go?'),
+ 13: ('Air conditioning and ventilation', 'How powerful should a living-room air conditioner be in a tropical climate?'),
+ 14: ('Electricity and lighting', 'Which circuits, which protective devices and how many lamps?'),
+ 15: ('Materials and atmosphere', 'How do we choose materials that last and colours that go together?'),
+ 16: ('The final set of documents', 'What goes into a set of drawings ready to build, and how is it checked?'),
 }
 POLE_EN = {1: 'Mechanics and structures', 2: 'Energy and processes', 3: 'Electrical and automation', 7: 'Architecture'}
 L = {
  'fr': dict(serie=SERIE, ep='épisode', sur='sur', pole='Pôle', srcs='Sources', suite='La suite de la série', prev='Précédent', next='Suivant',
-            somm='Sommaire', les=f'Les {N} épisodes', avenir='à venir', AVENIR='À venir', crumb='Série R+2 · épisode {n} sur {N}', tag='Croquis Core &amp; Nexus',
+            somm='Sommaire', les=f'Les {N} épisodes', avenir='à venir', AVENIR='À venir', crumb='Série R+2 · épisode {n} sur {N}', tag='Croquis Core &amp; Nexus', zoom='Toucher le dessin pour l’agrandir',
             avert="Document pédagogique : les valeurs de l'exemple illustrent une démarche. Un projet réel doit être conçu, calculé et signé par des professionnels habilités, avec une étude de sol.",
             join='Rejoindre le groupe', foot_home='Accueil', foot_serie='La série R+2', foot_poles='Tous les pôles', foot_cpt='Concepts clés', locale='fr_FR'),
  'en': dict(serie='Designing a three-storey building', ep='episode', sur='of', pole='Division', srcs='Sources', suite='The rest of the series', prev='Previous', next='Next',
-            somm='Contents', les=f'The {N} episodes', avenir='coming soon', AVENIR='Coming soon', crumb='Three-storey series · episode {n} of {N}', tag='Core &amp; Nexus sketch',
+            somm='Contents', les=f'The {N} episodes', avenir='coming soon', AVENIR='Coming soon', crumb='Three-storey series · episode {n} of {N}', tag='Core &amp; Nexus sketch', zoom='Tap the drawing to enlarge it',
             avert="Teaching material: the values of the example illustrate a method. A real project must be designed, calculated and signed by qualified professionals, with a soil investigation.",
             join='Join the group', foot_home='Home', foot_serie='The three-storey series', foot_poles='All divisions', foot_cpt='Key concepts', locale='en_GB'),
 }
@@ -106,6 +112,20 @@ def published():
 
 def ep_url(n): return f"/serie-r-plus-2/{EPISODES[n-1][1]}/"
 
+import re
+def rendu(nom, alt, leg):
+    """rendu réaliste fait par le projet Revit : assets/rendus/<nom>.jpg ; tant qu'il manque, l'emplacement reste vide"""
+    if not os.path.exists(f'{SRC}/assets/rendus/{nom}.jpg'): return f'<!-- rendu attendu : {nom}.jpg -->'
+    return f'<figure class="fig rendu"><img src="/serie-r-plus-2/rendus/{nom}.jpg" alt="{E(alt)}" width="1600" height="1000" loading="lazy"><figcaption>{E(leg)}</figcaption></figure>'
+def corps(h, ep, lang):
+    def r(m):
+        alt, leg = ep['rendus'][m[1]]; return rendu(m[1], alt, leg)
+    h = re.sub(r'\{\{rendu:([\w-]+)\}\}', r, h)
+    if lang == 'en': h = re.sub(r'/serie-r-plus-2/((?:plans|figures)/[\w-]+)\.(svg|pdf)', lambda m: f'/serie-r-plus-2/{m[1]}-en.{m[2]}' if os.path.exists(f'{SRC}/assets/{m[1]}-en.{m[2]}') else m[0], h)
+    def z(m):
+        src = re.search(r'src="([^"]+)"', m[2])[1]; cl = ' plan' if '/plans/' in src else ''
+        return f'<figure class="fig{cl}"><a class="zoom" href="{src}" title="{L[lang]["zoom"]}">{m[2]}</a>'
+    return re.sub(r'<figure class="fig( plan)?">\s*(<img [^>]*src="/serie-r-plus-2/(?:plans|figures)/[^>]*>)', z, h)
 def page(ep0, pub, lang='fr'):
     ep = dict(ep0, **ep0.get('en', {})) if lang == 'en' else ep0
     l = L[lang]
@@ -121,14 +141,14 @@ def page(ep0, pub, lang='fr'):
           f'<div class="sheet">{ep["hero_svg"]}<span class="tag">{l["tag"]}</span></div></div></header>\n<main>\n')
     alt = False
     for s_ in sec:
-        h += f'<section class="blk{" p" if alt else ""}" id="{s_["id"]}"><div class="wrap"><h2>{E(s_["titre"])}</h2>{s_["html"]}</div></section>\n'
+        h += f'<section class="blk{" p" if alt else ""}" id="{s_["id"]}"><div class="wrap"><h2>{E(s_["titre"])}</h2>{corps(s_["html"], ep, lang)}</div></section>\n'
         alt = not alt
     li = "".join(f'<li>{E(t)}' + (f' <a href="{E(u)}">{E(u)}</a>' if u else '') + '</li>' for t, u in ep['sources'])
     h += (f'<section class="blk{" p" if alt else ""}" id="sources"><div class="wrap"><div class="col"><h2>{l["srcs"]}</h2><ol class="srcs">{li}</ol>'
           f'<p class="small">{E(l["avert"])}</p></div></div></section>\n')
     alt = not alt
     def card(m, lab):
-        if m < 1 or m > N: return '<span><small>&nbsp;</small><b>—</b></span>'
+        if m < 1 or m > N: return '<span><small>&nbsp;</small><b>&nbsp;</b></span>'
         t = T(m, lang)[0]
         if m in pub: return f'<a href="{ep_url(m)}"><small>{lab} · {l["ep"]} {m}</small><b>{E(t)}</b></a>'
         return f'<span><small>{lab} · {l["ep"]} {m} · {l["avenir"]}</small><b>{E(t)}</b></span>'
@@ -144,39 +164,43 @@ def page(ep0, pub, lang='fr'):
 HUB = {
  'fr': dict(
    title=f"{SERIE} · série en {N} épisodes · Core & Nexus", crumb="Série · Concevoir un R+2",
-   desc=("Un immeuble R+2 de trois logements sur une parcelle de 500 m², de la conception de l'architecte au calcul de la structure "
-         "au BAEL 91 et à l'Eurocode 2, puis la plomberie, la climatisation et l'électricité. Un épisode par semaine."),
-   kick=f"Série · {N} épisodes · un par semaine", q="Du plan d'architecte aux calculs de l'ingénieur, sur un seul bâtiment.",
+   desc=("Une maison de trois logements sur un terrain de 500 m², du premier croquis au dossier final : les règles, le climat, les pièces et les meubles, "
+         "la structure au BAEL 91 et à l'Eurocode 2, l'eau, le froid, l'électricité, les matières et les couleurs."),
+   kick=f"Série · {N} épisodes", q="Du plan d'architecte aux calculs de l'ingénieur, sur un seul bâtiment.",
    toc=("Les épisodes", "Le bâtiment", "La méthode"),
-   intro=("Les épisodes d'architecture sont rangés dans le pôle 07 Architecture, ceux de structure dans le pôle 01 Mécanique et structures, "
-          "la plomberie et la climatisation dans le pôle 02 Énergie et procédés, l'électricité dans le pôle 03 Électricité et automatisme. Un nouvel épisode chaque semaine."),
-   bat="Le bâtiment de la série",
-   batl=["<b>Lieu :</b> une parcelle de 20 × 25 m (500 m²) en ville, rue au sud.",
-         "<b>Programme :</b> un petit immeuble R+2 de trois logements de type F3 (environ 98 m² habitables chacun), un par niveau, avec un escalier commun.",
+   intro=("On part du terrain et des règles, on organise la maison, on la calcule, on y fait passer l'eau, l'air et le courant, puis on rassemble tout dans un dossier. "
+          "L'architecture est rangée dans le pôle 07, la structure dans le pôle 01, l'eau et le froid dans le pôle 02, l'électricité dans le pôle 03."),
+   bat="La maison de la série : Le Claustra",
+   batl=["<b>Lieu :</b> un terrain de 20 × 25 m (500 m²) en ville, rue au sud.",
+         "<b>Programme :</b> trois logements identiques, un par niveau, avec un escalier commun. Chacun a un séjour ouvert sur la cuisine, deux chambres, une salle de bains et une salle d'eau privée, soit environ 93 m².",
+         "<b>Façade :</b> des lames de bois devant une chambre, un cadre de pierre devant le séjour, et un grand claustra de terre cuite qui éclaire et ventile l'escalier.",
          "<b>Structure :</b> ossature en béton armé, trame de 4 travées de 3,80 m sur 2 travées de 4,00 m, poteaux 25 × 25, poutres 20 × 40, planchers à corps creux 16+4, semelles isolées et longrines.",
-         "<b>Fil rouge :</b> chaque épisode reprend le même bâtiment, de la parcelle jusqu'au tableau électrique."],
+         "<b>Fil rouge :</b> chaque épisode reprend la même maison, avec les mêmes cotes, du terrain jusqu'au dossier final."],
    met="La méthode",
-   metl=["Chaque calcul est fait pas à pas, contrôlé par un script indépendant, et repris dans un classeur Excel téléchargeable dont les formules sont actives.",
+   metl=["Chaque cote a une origine écrite : un livre d'architecture, un texte de loi, une norme, ou l'usage.",
+         "Chaque calcul est fait pas à pas, contrôlé par un script indépendant, et repris dans un classeur Excel téléchargeable dont les formules sont actives.",
          "La structure est calculée deux fois, au BAEL 91 révisé 99 et à l'Eurocode 2, avec les mêmes données, pour voir les écarts et les comprendre.",
-         "Les règles citées viennent des textes (lois, normes) ou de sources publiques nommées ; ce qui n'a pas pu être vérifié est dit comme tel.",
+         "Les hypothèses sont écrites une fois, puis on avance : sol, climat, coupures d'eau, habitudes de la famille.",
          "Document pédagogique : un projet réel doit être conçu, calculé et signé par des professionnels habilités."]),
  'en': dict(
    title=f"Designing a three-storey building · {N}-episode series · Core & Nexus", crumb="Series · A three-storey building",
-   desc=("A ground-plus-two building with three flats on a 500 m² plot, from the architect's design to the structural calculation "
-         "to BAEL 91 and Eurocode 2, then plumbing, air conditioning and electrical work. One episode a week."),
-   kick=f"Series · {N} episodes · one a week", q="From the architect's drawings to the engineer's calculations, on a single building.",
+   desc=("A house with three flats on a 500 m² plot, from the first sketch to the final set of documents: rules, climate, rooms and furniture, "
+         "the structure to BAEL 91 and Eurocode 2, water, cooling, electricity, materials and colours."),
+   kick=f"Series · {N} episodes", q="From the architect's drawings to the engineer's calculations, on a single building.",
    toc=("The episodes", "The building", "The method"),
-   intro=("The architecture episodes belong to Division 07 Architecture, the structural ones to Division 01 Mechanics and structures, "
-          "plumbing and air conditioning to Division 02 Energy and processes, electrical work to Division 03 Electrical and automation. A new episode every week. The episodes are published in French first."),
-   bat="The building of the series",
+   intro=("We start from the plot and the rules, organise the house, calculate it, bring in water, air and power, then gather everything in one set of documents. "
+          "Architecture belongs to Division 07, structure to Division 01, water and cooling to Division 02, electricity to Division 03."),
+   bat="The house of the series: Le Claustra",
    batl=["<b>Site:</b> a 20 × 25 m (500 m²) urban plot, with the street on the south side.",
-         "<b>Brief:</b> a small ground-plus-two building with three two-bedroom flats (about 98 m² of living area each), one per level, with a shared staircase.",
+         "<b>Brief:</b> three identical flats, one per level, with a shared staircase. Each has a living room open to the kitchen, two bedrooms, a bathroom and a private shower room, about 93 m².",
+         "<b>Front:</b> timber slats in front of a bedroom, a stone frame in front of the living room, and a tall terracotta screen that lights and ventilates the staircase.",
          "<b>Structure:</b> reinforced concrete frame, grid of 4 bays of 3.80 m by 2 bays of 4.00 m, 25 × 25 columns, 20 × 40 beams, 16+4 hollow-block floors, pad footings and ground beams.",
-         "<b>Common thread:</b> every episode works on the same building, from the plot to the distribution board."],
+         "<b>Common thread:</b> every episode works on the same house, with the same dimensions, from the plot to the final set of documents."],
    met="The method",
-   metl=["Every calculation is done step by step, checked by an independent script, and repeated in a downloadable Excel workbook with live formulas.",
+   metl=["Every dimension has a stated origin: an architecture book, a law, a standard, or common practice.",
+         "Every calculation is done step by step, checked by an independent script, and repeated in a downloadable Excel workbook with live formulas.",
          "The structure is designed twice, to BAEL 91 (revised 1999) and to Eurocode 2, with the same input data, to see the differences and understand them.",
-         "The rules quoted come from the texts themselves (laws, standards) or from named public sources; anything that could not be checked is said so.",
+         "Assumptions are written down once, then we move on: soil, climate, water cuts, family habits.",
          "Teaching material: a real project must be designed, calculated and signed by qualified professionals."]),
 }
 
@@ -186,7 +210,7 @@ def hub(pub, eps, lang='fr'):
     h += top(H['crumb'], "/poles/", lang)
     svg = open(f'{SRC}/assets/figures/hub.svg', encoding='utf-8').read() if os.path.exists(f'{SRC}/assets/figures/hub.svg') else ''
     if lang == 'en':
-        svg = svg.replace("Croquis d'un petit immeuble de trois niveaux avec balcons au sud, poteaux et poutres en béton armé, tuyaux et câbles", "Sketch of a small three-level building with south balconies, reinforced concrete columns and beams, pipes and cables").replace('>archi<', '>architecture<').replace('>eau, clim,<', '>water, AC,<').replace('>électricité<', '>electrical<').replace('un même bâtiment, 13 épisodes', 'one building, 13 episodes')
+        svg = svg.replace("Croquis d'un petit immeuble de trois niveaux avec balcons au sud, poteaux et poutres en béton armé, tuyaux et câbles", "Sketch of a small three-level building with south balconies, reinforced concrete columns and beams, pipes and cables").replace('>archi<', '>architecture<').replace('>eau, clim,<', '>water, AC,<').replace('>électricité<', '>electrical<').replace('une même maison, 16 épisodes', 'one building, 16 episodes')
     t1, t2, t3 = H['toc']
     h += (f'<header class="hero grid"><div class="wrap"><div><p class="kick">{E(H["kick"])}</p><h1>{E(l["serie"])}</h1>'
           f'<p class="q">{E(H["q"])}</p>'
@@ -212,8 +236,15 @@ def hub(pub, eps, lang='fr'):
     open(f'{d}/index.html', 'w', encoding='utf-8').write(h)
 
 def copy_files(ep):
-    for rel in ep.get('fichiers', []):
+    rels = list(ep.get('fichiers', []))
+    for s_ in ep['sections']: rels += re.findall(r'/serie-r-plus-2/((?:plans|figures|calculs)/[\w-]+\.\w+)', s_['html'])
+    rels += [re.sub(r'\.(svg|pdf)$', r'-en.\1', r) for r in rels]
+    rels += [f'rendus/{r}.jpg' for r in ep.get('rendus', {})]
+    for rel in dict.fromkeys(rels):
         s = f'{SRC}/assets/{rel}'; d = f'{OUT}/{rel}'
+        if not os.path.exists(s):
+            assert rel not in ep.get('fichiers', []), s
+            continue
         os.makedirs(os.path.dirname(d), exist_ok=True); shutil.copy2(s, d)
 
 if __name__ == '__main__':
