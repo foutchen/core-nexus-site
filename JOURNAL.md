@@ -13,7 +13,7 @@ Site : https://core-nexus-tkzi.onrender.com · Dépôt : foutchen/core-nexus-sit
 - **Fichier gardé :** le PDF du plan de masse sort du dossier public ; il reste dans a-paraitre/serie-r-plus-2/assets/plans/A01-plan-de-masse.pdf.
 - **Outils :** outils/serie_r2.py et la source de l'épisode 1, pour que le lien ne revienne pas.
 - Pourquoi : demande de Thierry du 1/01 (« Pour le site aucun document est téléchargeable sur cet article. »).
-- Commit : @@
+- Commit : bffb46b (et celui de cette ligne du journal).
 
 ## 31/12/2026, 12 h 22 · Dixième étude de cas « Projets » : le hangar (FR et EN)
 - **Page /projets/hangar/ (FR et EN) :** fermer un hangar ouvert avec des tôles, et pourquoi il faut d'abord bloquer les pieds de poteaux. Petit calcul : part de façade fermée et blocage des pieds, déplacement en tête. Client non nommé.
