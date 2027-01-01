@@ -30,8 +30,8 @@ Chaque fiche reprend les valeurs vérifiées de l'épisode ; ajouter le lien « 
 
 ## Où sont les fichiers
 - `episodes/epNN.py` : le contenu de chaque épisode (texte, schémas, sources, post WhatsApp dans `post`). La version anglaise est dans `EP['en']` quand elle existe.
-- `assets/plans/` : les 9 plans (SVG pour la page, PDF A3 pour le téléchargement, un fichier par plan).
-- `assets/figures/` : les schémas des épisodes ; `assets/calculs/r-plus-2-calculs.xlsx` : le classeur Excel (publié avec l'épisode 6).
+- `assets/plans/` : les 9 plans (SVG pour la page, PDF A3 gardés ici, jamais copiés sur le site : aucun document à télécharger dans la série, demande de Thierry du 1/01/2027).
+- `assets/figures/` : les schémas des épisodes ; `assets/calculs/r-plus-2-calculs.xlsx` : le classeur Excel (gardé ici, pas publié).
 - `publies.json` : la liste des épisodes en ligne, par exemple `[1, 2]`.
 - `calc_structure.py`, `calc_mep.py` : les scripts de contrôle des calculs (BAEL 91 / Eurocode 2, plomberie, climatisation, électricité).
 - `posts/epNN.png` : l'image illustrative 1080 × 1080 du post WhatsApp de chaque épisode (régénérée par `posts_images.py` si un épisode change).

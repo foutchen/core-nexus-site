@@ -68,8 +68,7 @@ dict(id='implantation', toc="L'implantation", titre="L'implantation : le plan de
 <li><b>Derrière (nord) :</b> une cour de 10,75 m avec la réserve d'eau (bâche), la fosse septique loin des logements, et des arbres d'ombrage.</li>
 </ul>
 </div>
-<figure class="fig"><img src="/serie-r-plus-2/plans/A01-plan-de-masse.svg" alt="Plan de masse : parcelle de 20 par 25 mètres, bâtiment de 15,45 par 8,25 mètres à 6 mètres de la rue, stationnement devant, bâche à eau et fosse septique dans la cour arrière"><figcaption>Plan de masse de la parcelle (planche A01). Les reculs respectent l'article 6 de la loi n° 6-2019.</figcaption></figure>
-<div class="dl"><a href="/serie-r-plus-2/plans/A01-plan-de-masse.pdf"><b>Plan de masse (PDF A3)</b><span>Planche A01 · échelle 1/200</span></a></div>'''),
+<figure class="fig"><img src="/serie-r-plus-2/plans/A01-plan-de-masse.svg" alt="Plan de masse : parcelle de 20 par 25 mètres, bâtiment de 15,45 par 8,25 mètres à 6 mètres de la rue, stationnement devant, bâche à eau et fosse septique dans la cour arrière"><figcaption>Plan de masse de la parcelle (planche A01). Les reculs respectent l'article 6 de la loi n° 6-2019.</figcaption></figure>'''),
 dict(id='permis', toc='Le permis', titre='Ce que le projet devra obtenir', html='''<div class="col">
 <p>Un immeuble à étages relève, au Congo, du <b>permis de construire de catégorie II</b> (article 202 : constructions à plus d'un niveau). Trois conséquences dès le départ :</p>
 <ul class="lst">
@@ -93,7 +92,7 @@ sources=[
 ("Taille des parcelles : annonces publiques de vente de parcelles à Pointe-Noire (400, 500 et 625 m², format « 20/25 »), consultées le 13 décembre 2026 ; ce n'est pas une règle", None),
 ],
 liens=[("Concept clé : la ventilation naturelle", "/concepts/ventilation-naturelle/"), ("Le pôle Architecture", "/poles/architecture/")],
-fichiers=['plans/A01-plan-de-masse.svg', 'plans/A01-plan-de-masse.pdf'],
+fichiers=['plans/A01-plan-de-masse.svg'],
 post=dict(citation="Le plan est le générateur. Sans plan, il y a désordre, arbitraire.", auteur="Le Corbusier", qualite="architecte",
           source="Vers une architecture, Paris, Crès, 1923, chapitre « Trois rappels à MM. les architectes : le plan »", url_source=None, traduit=False, langue="français",
           texte="🏗️ *Nouvelle série · Concevoir un R+2* (épisode 1 sur 13)\n\nUn propriétaire veut 3 appartements sur une parcelle de 20 × 25 m. Avant de dessiner une pièce, que doit regarder l'architecte ?\n\n✅ le programme\n✅ les règles de la ville (reculs de 4 m et 2 m, loi n° 6-2019)\n✅ le soleil, le vent, le sol et les réseaux\n\nChaque semaine, un épisode : architecture, structure béton armé (BAEL et Eurocode 2), plomberie, clim, électricité.\n\n👉 https://core-nexus-tkzi.onrender.com/serie-r-plus-2/01-le-projet-et-la-parcelle/"),
@@ -154,8 +153,7 @@ dict(id='implantation', toc='The siting', titre='Siting the building: the site p
 <li><b>At the back (north):</b> a 10.75 m yard with the water tank, the septic tank away from the flats, and shade trees.</li>
 </ul>
 </div>
-<figure class="fig"><img src="/serie-r-plus-2/plans/A01-plan-de-masse.svg" alt="Site plan: 20 by 25 metre plot, 15.45 by 8.25 metre building 6 metres from the street, parking in front, water tank and septic tank in the rear yard"><figcaption>Site plan of the plot (sheet A01, labels in French). The setbacks comply with article 6 of Law No. 6-2019.</figcaption></figure>
-<div class="dl"><a href="/serie-r-plus-2/plans/A01-plan-de-masse.pdf"><b>Site plan (A3 PDF, in French)</b><span>Sheet A01 · scale 1:200</span></a></div>'''),
+<figure class="fig"><img src="/serie-r-plus-2/plans/A01-plan-de-masse.svg" alt="Site plan: 20 by 25 metre plot, 15.45 by 8.25 metre building 6 metres from the street, parking in front, water tank and septic tank in the rear yard"><figcaption>Site plan of the plot (sheet A01, labels in French). The setbacks comply with article 6 of Law No. 6-2019.</figcaption></figure>'''),
 dict(id='permis', toc='The permit', titre='What the project will need to obtain', html='''<div class="col">
 <p>In the Republic of Congo, a building with upper floors needs a <b>category II building permit</b> (article 202: buildings with more than one level). Three consequences from the outset:</p>
 <ul class="lst">
