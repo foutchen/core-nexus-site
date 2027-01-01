@@ -7,11 +7,11 @@ Trente-six mètres sous l'eau.
 Un cadre d'acier de six tonnes,
 à accrocher à une plateforme.
 
-00:00:05.560 --> 00:00:07.873
+00:00:05.560 --> 00:00:07.770
 Quelle norme faut-il suivre
 pour le construire ?
 
-00:00:07.893 --> 00:00:10.433
+00:00:07.893 --> 00:00:10.330
 L'API ? DNV ? NORSOK ?
 
 00:00:10.453 --> 00:00:13.740
@@ -27,13 +27,15 @@ Bonjour, ici Léo, de Core &amp; Nexus.
 00:00:19.900 --> 00:00:21.800
 Commençons par la réponse courte.
 
-00:00:21.820 --> 00:00:25.680
+00:00:21.820 --> 00:00:23.693
 Pour une structure fixe en acier,
-c'est le plus souvent l'API,
 
-00:00:25.700 --> 00:00:30.040
-avec son guide RP 2A, accompagné
-de l'AISC pour l'acier,
+00:00:23.713 --> 00:00:27.480
+c'est le plus souvent l'API,
+avec son guide RP 2A,
+
+00:00:27.500 --> 00:00:30.040
+accompagné de l'AISC pour l'acier,
 
 00:00:30.060 --> 00:00:33.360
 et de l'AWS D1.1 pour les soudures.
@@ -50,7 +52,7 @@ statistique publique sur les contrats.
 Ces quatre noms ne sont pas
 quatre versions de la même règle.
 
-00:00:43.030 --> 00:00:46.437
+00:00:43.030 --> 00:00:46.200
 L'API vient de l'industrie
 pétrolière américaine :
 
@@ -65,15 +67,15 @@ complète : la fatigue,
 la houle, les anodes,
 les opérations en mer.
 
-00:00:55.550 --> 00:00:59.610
+00:00:55.550 --> 00:00:57.850
 NORSOK est écrite pour la mer du Nord,
-et sa norme de peinture est connue
 
-00:00:59.630 --> 00:01:03.970
-bien au-delà. L'ASME, elle,
-s'occupe de la pression,
+00:00:57.870 --> 00:01:00.770
+et sa norme de peinture
+est connue bien au-delà.
 
-00:01:03.990 --> 00:01:05.930
+00:01:00.790 --> 00:01:05.930
+L'ASME, elle, s'occupe de la pression,
 des tuyauteries et du levage.
 
 00:01:05.950 --> 00:01:09.080
@@ -92,37 +94,41 @@ quand quelqu'un la cite.
 D'abord, la loi du pays,
 qui passe avant tout.
 
-00:01:19.070 --> 00:01:23.010
+00:01:19.070 --> 00:01:21.280
 Ensuite, le client, par son contrat :
-c'est lui qui impose le plus au
 
-00:01:23.030 --> 00:01:26.130
-quotidien. Puis l'organisme
-de certification,
+00:01:21.403 --> 00:01:23.850
+c'est lui qui impose le plus au quotidien.
+
+00:01:23.870 --> 00:01:26.130
+Puis l'organisme de certification,
 
 00:01:26.150 --> 00:01:28.570
 qui vérifie l'ouvrage
 sur la base convenue.
 
-00:01:28.590 --> 00:01:32.370
-Enfin l'assureur, qui peut exiger
-un contrôleur indépendant pour la
+00:01:28.590 --> 00:01:29.970
+Enfin l'assureur,
 
-00:01:32.390 --> 00:01:33.440
-pose en mer.
+00:01:29.990 --> 00:01:33.440
+qui peut exiger un contrôleur
+indépendant pour la pose en mer.
 
-00:01:33.800 --> 00:01:37.700
-Prenons maintenant notre cadre, le
-template, et suivons-le phase par
+00:01:33.800 --> 00:01:35.420
+Prenons maintenant notre cadre,
 
-00:01:37.720 --> 00:01:40.500
-phase. D'abord, on conçoit.
+00:01:35.440 --> 00:01:38.580
+le template, et suivons-le
+phase par phase.
+
+00:01:38.600 --> 00:01:40.500
+D'abord, on conçoit.
 
 00:01:40.520 --> 00:01:45.060
 La houle et le courant se
 décrivent avec DNV-RP-C205.
 
-00:01:45.080 --> 00:01:50.927
+00:01:45.080 --> 00:01:50.690
 Le cadre se calcule avec
 l'API RP 2A et l'AISC :
 
@@ -169,12 +175,12 @@ relais quand la peinture s'abîme,
 00:02:24.720 --> 00:02:28.500
 se calculent avec DNV-RP-B401.
 
-00:02:28.520 --> 00:02:31.633
-La preuve, c'est le dossier
-qualité : certificats,
+00:02:28.520 --> 00:02:30.410
+La preuve, c'est le dossier qualité :
 
-00:02:31.653 --> 00:02:34.170
-soudeurs, contrôles, épaisseurs.
+00:02:30.800 --> 00:02:34.170
+certificats, soudeurs,
+contrôles, épaisseurs.
 
 00:02:34.530 --> 00:02:39.363
 Puis on installe. Le levage
@@ -210,11 +216,11 @@ Un cadre n'a pas de bouton de démarrage.
 On prouve qu'il est posé
 comme il a été calculé.
 
-00:03:04.700 --> 00:03:09.920
+00:03:04.700 --> 00:03:08.440
 L'inspection suit l'API RP 2SIM,
-et cette première visite servira
 
-00:03:09.940 --> 00:03:11.920
+00:03:08.460 --> 00:03:11.920
+et cette première visite servira
 de référence à toutes les autres.
 
 00:03:11.940 --> 00:03:14.920
@@ -229,16 +235,19 @@ final, remis au client.
 Un piège, maintenant : prendre
 le meilleur de chaque norme.
 
-00:03:22.390 --> 00:03:27.560
+00:03:22.390 --> 00:03:25.130
 Chaque norme forme un tout, avec sa houle,
+
+00:03:25.150 --> 00:03:27.560
 ses coefficients et ses résistances.
 
-00:03:27.590 --> 00:03:32.050
-En 2012, une étude confiée à DNV
-par l'administration américaine a
+00:03:27.590 --> 00:03:31.010
+En 2012, une étude confiée
+à DNV par l'administration
 
-00:03:32.070 --> 00:03:35.650
-comparé l'API, l'ISO et NORSOK.
+00:03:31.030 --> 00:03:35.650
+américaine a comparé
+l'API, l'ISO et NORSOK.
 
 00:03:35.670 --> 00:03:39.130
 Sur une même barre, l'écart
@@ -257,12 +266,9 @@ Retenez trois idées.
 00:03:47.310 --> 00:03:50.370
 Un : lisez le contrat avant la norme.
 
-00:03:50.390 --> 00:03:53.290
-Deux : une norme principale
-pour la structure,
-
-00:03:53.310 --> 00:03:55.130
-puis des normes de métier.
+00:03:50.390 --> 00:03:55.130
+Deux : une norme principale pour la
+structure, puis des normes de métier.
 
 00:03:55.150 --> 00:03:58.130
 Trois : à chaque phase, une preuve écrite.
@@ -271,12 +277,14 @@ Trois : à chaque phase, une preuve écrite.
 Sans elle, l'ouvrage peut être
 solide, et rester refusé.
 
-00:04:02.080 --> 00:04:06.170
+00:04:02.080 --> 00:04:04.420
 Et vous ? Sur votre dernier projet,
-quelle norme le client a-t-il imposée
 
-00:04:06.400 --> 00:04:08.887
-? Répondez dans le groupe
+00:04:04.440 --> 00:04:06.170
+quelle norme le client a-t-il imposée ?
+
+00:04:06.560 --> 00:04:08.810
+Répondez dans le groupe
 WhatsApp Core &amp; Nexus :
 
 00:04:08.907 --> 00:04:12.060
