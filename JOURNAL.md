@@ -6,6 +6,12 @@
 
 Site : https://core-nexus-tkzi.onrender.com · Dépôt : foutchen/core-nexus-site · Hébergement : Render (site statique).
 
+## 01/01/2027, 14 h 05 · Film sur les normes offshore (FR)
+- **Page /genie-civil/normes-offshore/ :** film de 4 min 18 (Léo, voix de synthèse), 10 chapitres, sous-titres français à activer dans le lecteur, boutons vers le groupe et la chaîne WhatsApp sous le film.
+- **Outils :** outils/normes_offshore.py. Fichiers du film : public/genie-civil/normes-offshore/video/.
+- Pourquoi : demande de Thierry du 1/01. En ligne avec l'accord de Thierry du 1/01.
+- Commit : celui de cette ligne du journal.
+
 ## 01/01/2027, 13 h 36 · Article « Quelles normes pour une structure en mer ? » (FR)
 - **Page /genie-civil/normes-offshore/ (FR) :** réponse à une question du groupe (DNV, NORSOK, ASME, API) : les quatre familles, qui impose, puis le template en 10 phases, de la conception à la mise en service. Choix du pays et filtre par famille. Client et plateforme non nommés.
 - **Liens :** accueil (FR et EN), menu, pôle 01, page Génie civil, page du template.

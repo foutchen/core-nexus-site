@@ -74,6 +74,9 @@ S = [("ASME", "« Codes and Standards FAQ » : une norme est volontaire, sauf si
  ("Chevron", "exigences de plongée pour ses sous-traitants, avec renvoi au code IMCA D 014 : un exemple de norme imposée par un client.", "https://jopcontractors.chevron.com/EHS/Cow/Commercial%20Diving%20CoW%20Technical%20Standard.pdf"),
  ("J. Whitworth", "« A Paper on an Uniform System of Screw Threads », Institution of Civil Engineers, 1841.", "https://en.wikisource.org/wiki/Miscellaneous_Papers_on_Mechanical_Subjects/A_Paper_on_an_Uniform_System_of_Screw_Threads")]
 TI, DE = "DNV, NORSOK, ASME, API : quelles normes pour une structure en mer ?", "Qui impose les normes offshore, laquelle revient le plus souvent, et lesquelles s'appliquent à un template, de la conception à la mise en service."
+# film : secondes de début des chapitres (rendu dans /mnt/project-files/publications/video-normes-offshore/)
+CH = [(0, "La question"), (16.6, "La réponse courte"), (39.5, "Quatre familles"), (69.4, "Qui impose ?"), (93.8, "Concevoir"), (125, "Fabriquer"), (154.5, "Installer"), (177.4, "Mettre en service"), (198.3, "Le piège"), (225.6, "À retenir")]
+WG, WC = "https://chat.whatsapp.com/H6y0mu3HgSd5MqufIbWA4s", "https://whatsapp.com/channel/0029VbESdPp6hENwFUFRR147"
 def fam(n, ou, a, b): return f'<div><h3>{n}</h3><p class="ou">{ou}</p><p>{a}</p><p>{b}</p></div>'
 H = f'''<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
@@ -88,13 +91,19 @@ H = f'''<!DOCTYPE html>
  <div class="wrap"><div class="tx"><p class="kick"><a href="/genie-civil/">Génie civil et structures</a> · Question du groupe</p>
   <h1>Quelle norme <br>commande <br>en mer ?</h1>
   <p class="lede">DNV, NORSOK, ASME, API : laquelle le client impose-t-il le plus souvent ? La réponse courte, puis un cas réel suivi de la conception à la mise en service.</p>
-  <p class="bt"><a class="b1" href="#reponse">La réponse</a><a class="b2" href="#phases">Les 10 phases</a></p></div></div>
+  <p class="bt"><a class="b1" href="#film">Voir le film</a><a class="b2" href="#reponse">La réponse</a><a class="b2" href="#phases">Les 10 phases</a></p></div></div>
  <p class="cred">Rendu 3D de Thierry.</p>
 </header>
 <main>
 <section class="blk" id="reponse"><div class="wrap"><p class="kick">La réponse courte</p>
  <p class="rep">Pour une structure fixe en acier, comme notre template, c'est le plus souvent <b>l'API RP 2A</b>, accompagnée de l'AISC pour l'acier et de l'AWS D1.1 pour les soudures. <b>DNV</b> la complète, surtout pour la fatigue, les anodes et les opérations en mer. <b>NORSOK</b> domine en Norvège. <b>L'ASME</b> ne concerne pas le cadre : elle s'occupe du levage, des tuyauteries et de la pression.</p>
  <p class="note">« Le plus souvent » est notre lecture des règlements et de la pratique dans le golfe de Guinée et aux États-Unis. Il n'existe pas, à notre connaissance, de statistique publique sur les contrats.</p></div></section>
+
+<section class="blk dark" id="film"><div class="wrap fm">
+ <video id="vf" controls playsinline preload="metadata" poster="{U}video/affiche.jpg" src="{U}video/normes-offshore.mp4" aria-label="Film : quelles normes pour une structure en mer"><track kind="captions" srclang="fr" label="Français" src="{U}video/normes-offshore.fr.vtt"></video>
+ <div><p class="kick">Le film</p><h2>La réponse en images.</h2><p>En 4 min 18, Léo présente les quatre familles de normes, puis suit le template de la conception à la mise en service. Choisissez un chapitre pour y aller directement.</p><ul class="chp">{"".join(f'<li><button type="button" data-t="{t}"><i>{int(t)//60}:{int(t)%60:02d}</i>{n}</button></li>' for t, n in CH)}</ul>
+ <p class="bt" style="margin-top:26px"><a class="b1" href="{WG}">Le groupe WhatsApp</a><a class="b2" href="{WC}">La chaîne WhatsApp</a></p><p class="note">Léo est un présentateur virtuel, sa voix est une voix de synthèse. Images : rendus 3D de Thierry.</p></div>
+</div></section>
 
 <section class="blk grid" id="familles"><div class="wrap">
  <div class="hd"><div><p class="kick">Les quatre familles</p><h2>Chacune a son métier.</h2></div><p>Elles ne sont pas quatre versions de la même règle. Elles ne parlent ni des mêmes objets, ni aux mêmes pays.</p></div>
@@ -139,7 +148,8 @@ H = f'''<!DOCTYPE html>
 </div></footer>
 <script>(()=>{{const Z={json.dumps([z[1] for z in ZONES], ensure_ascii=False)},q=(s)=>[...document.querySelectorAll(s)],on=(a,b)=>a.forEach(x=>x.setAttribute('aria-pressed',x===b));
 const z=q('#zb button');z.forEach((b,i)=>b.onclick=()=>{{on(z,b);document.getElementById('zt').innerHTML=Z[i]}});
-const f=q('#fb button');f.forEach(b=>b.onclick=()=>{{on(f,b);const k=b.dataset.k;q('.ph10>li').forEach(l=>l.classList.toggle('off',!!k&&!l.dataset.f.split(' ').includes(k)))}})}})()</script>
+const f=q('#fb button');f.forEach(b=>b.onclick=()=>{{on(f,b);const k=b.dataset.k;q('.ph10>li').forEach(l=>l.classList.toggle('off',!!k&&!l.dataset.f.split(' ').includes(k)))}});
+q('[data-t]').forEach(b=>b.onclick=()=>{{const v=document.getElementById('vf');v.currentTime=+b.dataset.t;const p=v.play();if(p)p.catch(()=>{{}});if(innerWidth<821)v.scrollIntoView({{block:'center'}})}})}})()</script>
 </body></html>
 '''
 os.makedirs('public' + U, exist_ok=True)

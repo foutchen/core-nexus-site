@@ -92,13 +92,19 @@ footer.ft{padding:44px 0 60px;color:var(--sec);font-size:15.5px}footer.ft h2{fon
  <div class="wrap"><div class="tx"><p class="kick"><a href="/genie-civil/">Génie civil et structures</a> · Question du groupe</p>
   <h1>Quelle norme <br>commande <br>en mer ?</h1>
   <p class="lede">DNV, NORSOK, ASME, API : laquelle le client impose-t-il le plus souvent ? La réponse courte, puis un cas réel suivi de la conception à la mise en service.</p>
-  <p class="bt"><a class="b1" href="#reponse">La réponse</a><a class="b2" href="#phases">Les 10 phases</a></p></div></div>
+  <p class="bt"><a class="b1" href="#film">Voir le film</a><a class="b2" href="#reponse">La réponse</a><a class="b2" href="#phases">Les 10 phases</a></p></div></div>
  <p class="cred">Rendu 3D de Thierry.</p>
 </header>
 <main>
 <section class="blk" id="reponse"><div class="wrap"><p class="kick">La réponse courte</p>
  <p class="rep">Pour une structure fixe en acier, comme notre template, c'est le plus souvent <b>l'API RP 2A</b>, accompagnée de l'AISC pour l'acier et de l'AWS D1.1 pour les soudures. <b>DNV</b> la complète, surtout pour la fatigue, les anodes et les opérations en mer. <b>NORSOK</b> domine en Norvège. <b>L'ASME</b> ne concerne pas le cadre : elle s'occupe du levage, des tuyauteries et de la pression.</p>
  <p class="note">« Le plus souvent » est notre lecture des règlements et de la pratique dans le golfe de Guinée et aux États-Unis. Il n'existe pas, à notre connaissance, de statistique publique sur les contrats.</p></div></section>
+
+<section class="blk dark" id="film"><div class="wrap fm">
+ <video id="vf" controls playsinline preload="metadata" poster="/genie-civil/normes-offshore/video/affiche.jpg" src="/genie-civil/normes-offshore/video/normes-offshore.mp4" aria-label="Film : quelles normes pour une structure en mer"><track kind="captions" srclang="fr" label="Français" src="/genie-civil/normes-offshore/video/normes-offshore.fr.vtt"></video>
+ <div><p class="kick">Le film</p><h2>La réponse en images.</h2><p>En 4 min 18, Léo présente les quatre familles de normes, puis suit le template de la conception à la mise en service. Choisissez un chapitre pour y aller directement.</p><ul class="chp"><li><button type="button" data-t="0"><i>0:00</i>La question</button></li><li><button type="button" data-t="16.6"><i>0:16</i>La réponse courte</button></li><li><button type="button" data-t="39.5"><i>0:39</i>Quatre familles</button></li><li><button type="button" data-t="69.4"><i>1:09</i>Qui impose ?</button></li><li><button type="button" data-t="93.8"><i>1:33</i>Concevoir</button></li><li><button type="button" data-t="125"><i>2:05</i>Fabriquer</button></li><li><button type="button" data-t="154.5"><i>2:34</i>Installer</button></li><li><button type="button" data-t="177.4"><i>2:57</i>Mettre en service</button></li><li><button type="button" data-t="198.3"><i>3:18</i>Le piège</button></li><li><button type="button" data-t="225.6"><i>3:45</i>À retenir</button></li></ul>
+ <p class="bt" style="margin-top:26px"><a class="b1" href="https://chat.whatsapp.com/H6y0mu3HgSd5MqufIbWA4s">Le groupe WhatsApp</a><a class="b2" href="https://whatsapp.com/channel/0029VbESdPp6hENwFUFRR147">La chaîne WhatsApp</a></p><p class="note">Léo est un présentateur virtuel, sa voix est une voix de synthèse. Images : rendus 3D de Thierry.</p></div>
+</div></section>
 
 <section class="blk grid" id="familles"><div class="wrap">
  <div class="hd"><div><p class="kick">Les quatre familles</p><h2>Chacune a son métier.</h2></div><p>Elles ne sont pas quatre versions de la même règle. Elles ne parlent ni des mêmes objets, ni aux mêmes pays.</p></div>
@@ -143,5 +149,6 @@ footer.ft{padding:44px 0 60px;color:var(--sec);font-size:15.5px}footer.ft h2{fon
 </div></footer>
 <script>(()=>{const Z=["<b>API RP 2A-WSD en premier, avec AISC et AWS D1.1.</b> Les textes de la Guinée équatoriale et du Nigeria citent l'API RP 2A. Au Congo, le code des hydrocarbures de 2016 parle des « règles de l'art » de l'industrie internationale, sans nommer de norme dans les articles que nous avons lus : c'est donc le contrat qui tranche.", "<b>API RP 2A-WSD, AISC 360 et AWS D1.1, par la loi.</b> Le règlement fédéral 30 CFR 250.901 les cite, avec d'autres guides API et l'AWS D3.6M pour le soudage sous l'eau. Une autre norme reste possible, avec l'accord de l'administration.", "<b>NORSOK N-001, N-003 et N-004 pour les structures.</b> L'autorité norvégienne les recommande dans le guide de son règlement. Pour les conduites sous-marines en acier, le même guide renvoie à DNV-ST-F101.", "<b>Le contrat décide.</b> L'ISO 19902 traite, elle aussi, des structures fixes en acier en mer. Elle sert souvent de terrain neutre entre les habitudes américaines et norvégiennes."],q=(s)=>[...document.querySelectorAll(s)],on=(a,b)=>a.forEach(x=>x.setAttribute('aria-pressed',x===b));
 const z=q('#zb button');z.forEach((b,i)=>b.onclick=()=>{on(z,b);document.getElementById('zt').innerHTML=Z[i]});
-const f=q('#fb button');f.forEach(b=>b.onclick=()=>{on(f,b);const k=b.dataset.k;q('.ph10>li').forEach(l=>l.classList.toggle('off',!!k&&!l.dataset.f.split(' ').includes(k)))})})()</script>
+const f=q('#fb button');f.forEach(b=>b.onclick=()=>{on(f,b);const k=b.dataset.k;q('.ph10>li').forEach(l=>l.classList.toggle('off',!!k&&!l.dataset.f.split(' ').includes(k)))});
+q('[data-t]').forEach(b=>b.onclick=()=>{const v=document.getElementById('vf');v.currentTime=+b.dataset.t;const p=v.play();if(p)p.catch(()=>{});if(innerWidth<821)v.scrollIntoView({block:'center'})})})()</script>
 </body></html>

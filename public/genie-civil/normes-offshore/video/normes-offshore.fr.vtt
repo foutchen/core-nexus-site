@@ -1,0 +1,287 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:02.100
+Trente-six mètres sous l'eau.
+
+00:00:02.120 --> 00:00:05.540
+Un cadre d'acier de six tonnes,
+à accrocher à une plateforme.
+
+00:00:05.560 --> 00:00:07.873
+Quelle norme faut-il suivre
+pour le construire ?
+
+00:00:07.893 --> 00:00:10.433
+L'API ? DNV ? NORSOK ?
+
+00:00:10.453 --> 00:00:13.740
+L'ASME ? Un membre du groupe
+nous a posé la question.
+
+00:00:13.760 --> 00:00:16.170
+Voici la réponse, avec un cas réel.
+
+00:00:16.620 --> 00:00:19.870
+Bonjour, ici Léo, de Core &amp; Nexus.
+
+00:00:19.900 --> 00:00:21.800
+Commençons par la réponse courte.
+
+00:00:21.820 --> 00:00:25.680
+Pour une structure fixe en acier,
+c'est le plus souvent l'API,
+
+00:00:25.700 --> 00:00:30.040
+avec son guide RP 2A, accompagné
+de l'AISC pour l'acier,
+
+00:00:30.060 --> 00:00:33.360
+et de l'AWS D1.1 pour les soudures.
+
+00:00:33.380 --> 00:00:35.800
+C'est notre lecture des
+règlements et de la pratique,
+
+00:00:35.820 --> 00:00:39.190
+car nous n'avons trouvé aucune
+statistique publique sur les contrats.
+
+00:00:39.550 --> 00:00:43.010
+Ces quatre noms ne sont pas
+quatre versions de la même règle.
+
+00:00:43.030 --> 00:00:46.437
+L'API vient de l'industrie
+pétrolière américaine :
+
+00:00:46.457 --> 00:00:48.450
+elle donne la base du calcul.
+
+00:00:48.470 --> 00:00:52.370
+DNV, née en Norvège,
+complète : la fatigue,
+
+00:00:52.390 --> 00:00:55.530
+la houle, les anodes,
+les opérations en mer.
+
+00:00:55.550 --> 00:00:59.610
+NORSOK est écrite pour la mer du Nord,
+et sa norme de peinture est connue
+
+00:00:59.630 --> 00:01:03.970
+bien au-delà. L'ASME, elle,
+s'occupe de la pression,
+
+00:01:03.990 --> 00:01:05.930
+des tuyauteries et du levage.
+
+00:01:05.950 --> 00:01:09.080
+Ici, elle concerne le
+palonnier, pas le cadre.
+
+00:01:09.430 --> 00:01:13.130
+Mais attention : une norme
+seule n'oblige personne.
+
+00:01:13.150 --> 00:01:15.997
+Elle devient obligatoire
+quand quelqu'un la cite.
+
+00:01:16.017 --> 00:01:19.050
+D'abord, la loi du pays,
+qui passe avant tout.
+
+00:01:19.070 --> 00:01:23.010
+Ensuite, le client, par son contrat :
+c'est lui qui impose le plus au
+
+00:01:23.030 --> 00:01:26.130
+quotidien. Puis l'organisme
+de certification,
+
+00:01:26.150 --> 00:01:28.570
+qui vérifie l'ouvrage
+sur la base convenue.
+
+00:01:28.590 --> 00:01:32.370
+Enfin l'assureur, qui peut exiger
+un contrôleur indépendant pour la
+
+00:01:32.390 --> 00:01:33.440
+pose en mer.
+
+00:01:33.800 --> 00:01:37.700
+Prenons maintenant notre cadre, le
+template, et suivons-le phase par
+
+00:01:37.720 --> 00:01:40.500
+phase. D'abord, on conçoit.
+
+00:01:40.520 --> 00:01:45.060
+La houle et le courant se
+décrivent avec DNV-RP-C205.
+
+00:01:45.080 --> 00:01:50.927
+Le cadre se calcule avec
+l'API RP 2A et l'AISC :
+
+00:01:50.947 --> 00:01:53.460
+ce sont les deux règles
+que l'étude suit déjà.
+
+00:01:53.480 --> 00:01:56.380
+Les autres normes que je cite
+sont les références habituelles,
+
+00:01:56.400 --> 00:01:58.100
+à confirmer avec le client.
+
+00:01:58.120 --> 00:02:01.900
+Pour la fatigue des
+soudures, c'est DNV-RP-C203.
+
+00:02:01.920 --> 00:02:04.610
+Et la preuve à fournir,
+c'est la note de calcul.
+
+00:02:04.960 --> 00:02:06.780
+Ensuite, on fabrique.
+
+00:02:06.800 --> 00:02:11.660
+L'acier arrive avec son certificat,
+selon la norme européenne 10204.
+
+00:02:11.680 --> 00:02:16.460
+Les soudeurs et leurs procédés
+sont qualifiés selon l'AWS D1.1,
+
+00:02:16.480 --> 00:02:18.580
+qui fixe aussi les défauts acceptés.
+
+00:02:18.600 --> 00:02:21.820
+La peinture suit NORSOK M-501.
+
+00:02:21.840 --> 00:02:24.700
+Les anodes, qui prennent le
+relais quand la peinture s'abîme,
+
+00:02:24.720 --> 00:02:28.500
+se calculent avec DNV-RP-B401.
+
+00:02:28.520 --> 00:02:31.633
+La preuve, c'est le dossier
+qualité : certificats,
+
+00:02:31.653 --> 00:02:34.170
+soudeurs, contrôles, épaisseurs.
+
+00:02:34.530 --> 00:02:39.363
+Puis on installe. Le levage
+en mer suit DNV-ST-N001,
+
+00:02:39.383 --> 00:02:42.190
+souvent la base du contrôle
+demandé par l'assureur.
+
+00:02:42.210 --> 00:02:45.830
+Le palonnier, sous le
+crochet, relève de l'ASME.
+
+00:02:45.850 --> 00:02:50.950
+À trente-six mètres, les plongeurs
+travaillent selon le code IMCA D 014.
+
+00:02:50.970 --> 00:02:53.550
+Ils serrent chaque goujon
+au couple calculé.
+
+00:02:53.570 --> 00:02:57.020
+La preuve : un relevé de
+serrage, goujon par goujon.
+
+00:02:57.380 --> 00:02:59.600
+Enfin, la mise en service.
+
+00:02:59.620 --> 00:03:02.000
+Un cadre n'a pas de bouton de démarrage.
+
+00:03:02.020 --> 00:03:04.680
+On prouve qu'il est posé
+comme il a été calculé.
+
+00:03:04.700 --> 00:03:09.920
+L'inspection suit l'API RP 2SIM,
+et cette première visite servira
+
+00:03:09.940 --> 00:03:11.920
+de référence à toutes les autres.
+
+00:03:11.940 --> 00:03:14.920
+On mesure aussi si les anodes
+protègent vraiment l'acier.
+
+00:03:14.940 --> 00:03:17.950
+Le tout part dans le dossier
+final, remis au client.
+
+00:03:18.310 --> 00:03:22.240
+Un piège, maintenant : prendre
+le meilleur de chaque norme.
+
+00:03:22.390 --> 00:03:27.560
+Chaque norme forme un tout, avec sa houle,
+ses coefficients et ses résistances.
+
+00:03:27.590 --> 00:03:32.050
+En 2012, une étude confiée à DNV
+par l'administration américaine a
+
+00:03:32.070 --> 00:03:35.650
+comparé l'API, l'ISO et NORSOK.
+
+00:03:35.670 --> 00:03:39.130
+Sur une même barre, l'écart
+atteint cinquante-trois pour cent.
+
+00:03:39.150 --> 00:03:41.490
+Et aucune n'est toujours la plus sévère.
+
+00:03:41.510 --> 00:03:45.280
+Les mélanger, c'est perdre la
+marge de sécurité sans le voir.
+
+00:03:45.630 --> 00:03:47.290
+Retenez trois idées.
+
+00:03:47.310 --> 00:03:50.370
+Un : lisez le contrat avant la norme.
+
+00:03:50.390 --> 00:03:53.290
+Deux : une norme principale
+pour la structure,
+
+00:03:53.310 --> 00:03:55.130
+puis des normes de métier.
+
+00:03:55.150 --> 00:03:58.130
+Trois : à chaque phase, une preuve écrite.
+
+00:03:58.150 --> 00:04:01.720
+Sans elle, l'ouvrage peut être
+solide, et rester refusé.
+
+00:04:02.080 --> 00:04:06.170
+Et vous ? Sur votre dernier projet,
+quelle norme le client a-t-il imposée
+
+00:04:06.400 --> 00:04:08.887
+? Répondez dans le groupe
+WhatsApp Core &amp; Nexus :
+
+00:04:08.907 --> 00:04:12.060
+le lien est juste sous la
+vidéo, avec celui de la chaîne.
+
+00:04:12.080 --> 00:04:14.570
+L'ingénierie, expliquée simplement.
