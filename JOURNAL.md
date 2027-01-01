@@ -13,7 +13,7 @@ Site : https://core-nexus-tkzi.onrender.com · Dépôt : foutchen/core-nexus-sit
 - **Accueil et pôle Architecture (FR et EN) :** 16 épisodes au lieu de 13, lien vers l'épisode 1.
 - **Outils :** outils/serie_r2.py (vidéos, rendus ; aucun lien vers un épisode pas encore publié), outils/importer_rendus_r2.py, a-paraitre/serie-r-plus-2/publies.json = [1].
 - Pourquoi : accord de Thierry du 1/01 pour publier l'épisode 1 maintenant ; les 15 autres restent hors ligne.
-- Commit : SHA (et celui de cette ligne du journal).
+- Commit : d856604 (et celui de cette ligne du journal).
 
 ## 01/01/2027, 11 h 18 · Série R+2 : plus aucun document à télécharger (FR et EN)
 - **Épisode 1 (FR et EN) :** le lien « Plan de masse (PDF A3) » est retiré. Le plan reste visible en image sur la page.
