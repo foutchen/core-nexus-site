@@ -34,11 +34,11 @@ C['condensats'] = 25*6*1.16*(we-wi)  # L/h environ (air neuf seul)
 R['clim'] = C
 R['ventilation'] = dict(extraits=[('Cuisine', 105), ('Salle de bains', 30), ("Salle d'eau", 15)], total=150, air_neuf_pers=25)
 # ---------- électricité d'un logement
-ch = [('Éclairage LED', 250, 1.0), ('Prises de courant (3 circuits)', 4500, .2), ('Climatiseur du séjour', 2000, 1.0), ('Climatiseurs des chambres (2)', 1700, 1.0), ('Chauffe-eau 100 L', 1500, 1.0), ('Réfrigérateur', 200, 1.0), ('Lave-linge', 2200, .5), ('Plaque et four', 6000, .4)]
+ch = [('Éclairage LED', 470, 1.0), ('Prises de courant (3 circuits)', 4500, .2), ('Climatiseur du séjour', 2000, 1.0), ('Climatiseurs des chambres (2)', 1700, 1.0), ('Chauffe-eau 100 L', 1500, 1.0), ('Réfrigérateur', 200, 1.0), ('Lave-linge', 2200, .5), ('Plaque et four', 6000, .4)]
 Pi, Pu = sum(c[1] for c in ch), sum(c[1]*c[2] for c in ch); U, cf = 230.0, .9; Ib = Pu/(U*cf); rho, X = .0237, .08e-3; sf = math.sqrt(1-cf*cf)
 dU = lambda I, L, S: 2*I*(rho/S*cf+X*sf)*L/U*100
 R['elec'] = dict(charges=ch, installee=Pi, utilisee=Pu, Ib=Ib, disj=60, L=20, sections={str(s): dU(Ib, 20, s) for s in (10, 16, 25)}, clim=dict(I=2000/(U*cf), dU=dU(2000/(U*cf), 15, 2.5)), plaque=dict(I=6000/U, dU=dU(6000/U, 12, 6)), RA=50/.03)
-ge = [('Éclairage des 3 logements et des parties communes', 3*250+100), ('Réfrigérateurs', 600), ('Prises, moitié du foisonnement', 3*450), ('Un climatiseur de chambre par logement', 3*850), ('Surpresseur', 750/.75)]
+ge = [('Éclairage des 3 logements et des parties communes', 3*470+100), ('Réfrigérateurs', 600), ('Prises, moitié du foisonnement', 3*450), ('Un climatiseur de chambre par logement', 3*850), ('Surpresseur', 750/.75)]
 Pg = sum(c[1] for c in ge); R['groupe'] = dict(charges=ge, P=Pg, S=Pg/1000/.8, demarrage=(Pg-1000)/1000/.8+1.0/.8*3, choix=12, tout=3*Pu/1000/.9)
 # ---------- éclairage : nombre de luminaires = E x S / (utilance x 0,8 x flux)
 ec = []

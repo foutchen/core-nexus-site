@@ -17,9 +17,9 @@ chapo="On additionne les appareils, on choisit le câble et les protections, on 
 hero_svg=HERO(('230 V', 'lampes', 'prises', 'climatiseurs', 'terre mesurée'), "Un tableau électrique relié à une lampe, une prise, un climatiseur et une prise de terre"),
 sections=[
 dict(id='bilan', toc='La puissance', titre="Étape 1 : combien de puissance pour un logement ?", html='''<div class="col"><p>On liste les appareils, puis on applique un <b>coefficient de simultanéité</b> : tout ne marche pas en même temps.</p>
-<div class="note"><b>Nos hypothèses :</b> courant monophasé 230 V, 50 Hz. Les puissances sont celles d'appareils courants. Les coefficients sont ceux de la méthode du projet. Pour la lumière, 250 W correspondent à la moitié des lampes allumées.</div></div>
+<div class="note"><b>Nos hypothèses :</b> courant monophasé 230 V, 50 Hz. Les puissances sont celles d'appareils courants. Les coefficients sont ceux de la méthode du projet. Pour la lumière, 470 W correspondent aux 59 lampes du logement, 8 W chacune, toutes allumées.</div></div>
 <div class="tbl"><table><tr><th>Appareils d'un logement</th><th class="n">Installé (W)</th><th class="n">Coefficient</th><th class="n">Utilisé (W)</th></tr>
-<tr><td>Éclairage LED</td><td class="n">250</td><td class="n">1</td><td class="n">250</td></tr>
+<tr><td>Éclairage LED</td><td class="n">470</td><td class="n">1</td><td class="n">470</td></tr>
 <tr><td>Prises, 3 circuits</td><td class="n">4 500</td><td class="n">0,2</td><td class="n">900</td></tr>
 <tr><td>Climatiseur du séjour</td><td class="n">2 000</td><td class="n">1</td><td class="n">2 000</td></tr>
 <tr><td>Climatiseurs des 2 chambres</td><td class="n">1 700</td><td class="n">1</td><td class="n">1 700</td></tr>
@@ -27,22 +27,22 @@ dict(id='bilan', toc='La puissance', titre="Étape 1 : combien de puissance pour
 <tr><td>Réfrigérateur</td><td class="n">200</td><td class="n">1</td><td class="n">200</td></tr>
 <tr><td>Lave-linge</td><td class="n">2 200</td><td class="n">0,5</td><td class="n">1 100</td></tr>
 <tr><td>Plaque et four</td><td class="n">6 000</td><td class="n">0,4</td><td class="n">2 400</td></tr>
-<tr><td><b>Total</b></td><td class="n"><b>18 350</b></td><td></td><td class="n"><b>10 050</b></td></tr></table></div>
+<tr><td><b>Total</b></td><td class="n"><b>18 570</b></td><td></td><td class="n"><b>10 270</b></td></tr></table></div>
 <div class="calc"><span>Exemple de calcul</span><ol>
-<li>Courant utile, avec un facteur de puissance de 0,9 : 10 050 ÷ (230 × 0,9) = <b>48,6 A</b>.</li>
+<li>Courant utile, avec un facteur de puissance de 0,9 : 10 270 ÷ (230 × 0,9) = <b>49,6 A</b>.</li>
 <li>Disjoncteur de tête : <b>60 A</b>. Un 50 A passerait de justesse ; 60 A laissent une marge de 11 A.</li>
-<li>Les trois climatiseurs prennent 3 700 W sur 10 050 W, soit <b>37 %</b>. C'est le premier poste à réduire, par l'ombre et l'isolation du toit (épisodes 3 et 13).</li>
+<li>Les trois climatiseurs prennent 3 700 W sur 10 270 W, soit <b>36 %</b>. C'est le premier poste à réduire, par l'ombre et l'isolation du toit (épisodes 3 et 13).</li>
 </ol></div>'''),
 dict(id='cable', toc='Le câble', titre='Étape 2 : un câble assez gros', html='''<div class="col"><p>Un câble trop fin chauffe. Il fait aussi baisser la tension au bout de la ligne : c'est la <b>chute de tension</b>. Les moteurs des climatiseurs démarrent alors mal. Entre le compteur du hall et le tableau du logement le plus haut, on compte 20 m.</p></div>
 <div class="eq">chute = 2 × I × (R × cos φ + X × sin φ) × L, avec R = 0,0237 ÷ section et X = 0,08 mΩ par mètre</div>
 <div class="tbl"><table><tr><th>Câble en cuivre</th><th class="n">Chute sur 20 m</th><th class="n">Courant admis</th><th>Verdict avec 60 A</th></tr>
-<tr><td>10 mm²</td><td class="n">1,83 %</td><td class="n">54 A</td><td><span class="ko">NON</span>, il chaufferait</td></tr>
-<tr><td><b>16 mm²</b></td><td class="n"><b>1,16 %</b></td><td class="n"><b>73 A</b></td><td><span class="ok">OK</span>, choisi</td></tr>
-<tr><td>25 mm²</td><td class="n">0,75 %</td><td class="n">plus de 73 A</td><td><span class="ok">OK</span>, mais plus cher</td></tr></table></div>
+<tr><td>10 mm²</td><td class="n">1,87 %</td><td class="n">54 A</td><td><span class="ko">NON</span>, il chaufferait</td></tr>
+<tr><td><b>16 mm²</b></td><td class="n"><b>1,18 %</b></td><td class="n"><b>73 A</b></td><td><span class="ok">OK</span>, choisi</td></tr>
+<tr><td>25 mm²</td><td class="n">0,77 %</td><td class="n">plus de 73 A</td><td><span class="ok">OK</span>, mais plus cher</td></tr></table></div>
 <div class="calc"><span>Exemple de calcul</span><ol>
 <li>Câble de 16 mm² : R = 0,0237 ÷ 16 = 0,00148 Ω par mètre.</li>
-<li>Chute = 2 × 48,6 × (0,00148 × 0,9 + 0,00008 × 0,436) × 20 = <b>2,66 V</b>, soit 2,66 ÷ 230 = <b>1,16 %</b>.</li>
-<li>Climatiseur du séjour, 9,7 A, à 15 m du tableau en 2,5 mm² : encore 1,08 %. Total <b>2,24 %</b>.</li>
+<li>Chute = 2 × 49,6 × (0,00148 × 0,9 + 0,00008 × 0,436) × 20 = <b>2,71 V</b>, soit 2,71 ÷ 230 = <b>1,18 %</b>.</li>
+<li>Climatiseur du séjour, 9,7 A, à 15 m du tableau en 2,5 mm² : encore 1,08 %. Total <b>2,26 %</b>.</li>
 <li>Limites conseillées (CEI 60364-5-52, réseau public) : 3 % pour la lumière, 5 % pour le reste. <span class="ok">OK</span></li>
 </ol></div>
 <div class="col"><p>Les courants admis viennent du guide Schneider Electric, pour des fils sous conduit. Ils baissent par forte chaleur : on ne choisit jamais trop juste.</p></div>'''),
@@ -87,8 +87,8 @@ dict(id='lumiere', toc="L'éclairage", titre='Étape 6 : compter les lampes, pi�
 {{rendu:ep14-sejour-soir}}'''),
 dict(id='groupe', toc='Groupe et détecteurs', titre='Étape 7 : le groupe électrogène, ses gaz et les détecteurs', html='''<div class="col"><p>Quand le réseau coupe, on ne relance pas tout. On choisit l'essentiel pour les trois logements : la lumière, le froid des aliments, l'eau, et une chambre fraîche par famille. Un inverseur sépare le groupe du réseau public : jamais les deux ensemble.</p></div>
 <div class="tbl"><table><tr><th>À garder pendant une coupure</th><th class="n">Puissance (W)</th></tr>
-<tr><td>Lumière des 3 logements et des parties communes</td><td class="n">850</td></tr><tr><td>3 réfrigérateurs</td><td class="n">600</td></tr><tr><td>Prises, en usage réduit</td><td class="n">1 350</td></tr><tr><td>Un climatiseur de chambre par logement</td><td class="n">2 550</td></tr><tr><td>Pompe à eau</td><td class="n">1 000</td></tr><tr><td><b>Total</b></td><td class="n"><b>6 350</b></td></tr></table></div>
-<div class="calc"><span>Exemple de calcul</span><ol><li>En marche normale : 6,35 kW ÷ 0,8 = <b>7,9 kVA</b>.</li><li>Au démarrage, la pompe appelle environ 3 fois son courant : 5,35 ÷ 0,8 + 3 × 1,0 ÷ 0,8 = <b>10,4 kVA</b>.</li><li>Choix : <b>12 kVA</b>. Pour tout alimenter, il faudrait 3 × 10,05 ÷ 0,9 = <b>33,5 kVA</b>, presque trois fois plus gros, plus bruyant et plus gourmand.</li></ol></div>'''
+<tr><td>Lumière des 3 logements et des parties communes</td><td class="n">1 510</td></tr><tr><td>3 réfrigérateurs</td><td class="n">600</td></tr><tr><td>Prises, en usage réduit</td><td class="n">1 350</td></tr><tr><td>Un climatiseur de chambre par logement</td><td class="n">2 550</td></tr><tr><td>Pompe à eau</td><td class="n">1 000</td></tr><tr><td><b>Total</b></td><td class="n"><b>7 010</b></td></tr></table></div>
+<div class="calc"><span>Exemple de calcul</span><ol><li>En marche normale : 7,01 kW ÷ 0,8 = <b>8,8 kVA</b>.</li><li>Au démarrage, la pompe appelle environ 3 fois son courant : 6,01 ÷ 0,8 + 3 × 1,0 ÷ 0,8 = <b>11,3 kVA</b>.</li><li>Choix : <b>12 kVA</b>. Pour tout alimenter, il faudrait 3 × 10,27 ÷ 0,9 = <b>34,2 kVA</b>, presque trois fois plus gros, plus bruyant et plus gourmand.</li></ol></div>'''
 +F('ep14-groupe', "Coupe de la cour : local du groupe à 6,65 m de la maison, air neuf au sud, air chaud et gaz d'échappement au nord ; plan du logement avec trois détecteurs de fumée et deux détecteurs de monoxyde", "En haut, le groupe et le chemin de l'air. En bas, les détecteurs d'un logement.")+
 '''<div class="col"><ul class="lst"><li><b>Deux grilles séparées</b> : l'air neuf entre côté maison, l'air chaud sort côté cour. Si la même grille sert aux deux, le moteur respire son air chaud et s'arrête.</li>
 <li><b>L'échappement</b> contient du monoxyde de carbone, un gaz mortel, sans odeur ni couleur. Les autorités sanitaires américaines demandent plus de 7 m entre un groupe portable et les ouvertures. Notre local est à 6,65 m de la façade : on fait donc sortir les gaz du côté nord, à plus de 8,50 m, et le vent dominant les éloigne.</li>
@@ -101,7 +101,7 @@ dict(id='limites', toc='Les limites', titre='Ce qui va moins bien dans notre pla
 <li><b>Le volume 2 touche le lavabo</b> de la salle d'eau privée. La lampe du miroir se pose au-dessus du lavabo, jamais du côté de la douche.</li>
 <li><b>Le groupe est un peu près</b> de la maison : la sortie des gaz compte autant que sa puissance.</li></ul></div>'''),
 dict(id='retenir', toc='À retenir', titre='À retenir', html='''<ol class="steps">
-<li><b>1</b><h3>Compter, puis protéger</h3><p>18,35 kW installés, 10,05 kW utilisés : 48,6 A, un câble de 16 mm², 60 A en tête et trois différentiels 30 mA.</p></li>
+<li><b>1</b><h3>Compter, puis protéger</h3><p>18,57 kW installés, 10,27 kW utilisés : 49,6 A, un câble de 16 mm², 60 A en tête et trois différentiels 30 mA.</p></li>
 <li><b>2</b><h3>Éclairer juste</h3><p>Des lux par pièce, une teinte chaude où l'on se repose, plus blanche où l'on travaille, et plusieurs petites sources.</p></li>
 <li><b>3</b><h3>Respirer sans danger</h3><p>Un groupe de 12 kVA dehors, ses gaz loin des fenêtres, et des détecteurs dans le logement.</p></li></ol>
 <div class="col" style="margin-top:18px"><p>La lumière révèle les matières et change les couleurs. C'est le sujet de l'épisode 15.</p></div>'''),
@@ -120,10 +120,10 @@ sources=[
 liens=[("Le classeur de calcul de la maison (Excel)", "/serie-r-plus-2/calculs/r-plus-2-calculs.xlsx"), ("Épisode 13 : climatisation et ventilation", "/serie-r-plus-2/13-climatisation-et-ventilation/"), ("Épisode 15 : matériaux et ambiance", "/serie-r-plus-2/15-materiaux-et-ambiance/"), ("Concept clé : la fréquence du réseau", "/concepts/frequence-du-reseau/")],
 fichiers=['calculs/r-plus-2-calculs.xlsx'],
 rendus={'ep14-nuit': ("La maison à la tombée de la nuit, le claustra de terre cuite éclairé de l'intérieur", "Le soir, l'escalier éclaire la rue à travers le claustra."), 'ep14-sejour-soir': ("Le séjour le soir avec ses spots, sa suspension au-dessus de la table et son lampadaire", "Le séjour le soir : plusieurs petites sources plutôt qu'une seule forte.")},
-image=dict(figure='figures/ep14-eclairage.svg', points=["10,05 kW utilisés sur 18,35", "Câble de 16 mm², 60 A en tête", "12 lampes de 800 lm au séjour"]),
+image=dict(figure='figures/ep14-eclairage.svg', points=["10,27 kW utilisés sur 18,57", "Câble de 16 mm², 60 A en tête", "12 lampes de 800 lm au séjour"]),
 post=dict(citation="Rien n'est trop merveilleux pour être vrai, si cela est conforme aux lois de la nature.", original="Nothing is too wonderful to be true, if it be consistent with the laws of nature.", auteur="Michael Faraday", qualite="physicien et chimiste, pionnier de l'électromagnétisme",
  source="Journal de laboratoire, entrée n° 10 040 (19 mars 1849) ; publié dans The Life and Letters of Faraday, vol. II, 1870, p. 248", url_source="https://en.wikiquote.org/wiki/Michael_Faraday", traduit=True, langue="anglais",
- texte="📐 *Série · Concevoir un R+2* (épisode 14 sur 16)\n\n💡 *Combien de lampes dans un séjour de 26 m² ?* Douze de 800 lumens, et voici le calcul.\n\n✅ 18,35 kW installés, 10,05 kW utilisés : câble de 16 mm²\n✅ prise et douche : les distances à respecter\n✅ groupe de 12 kVA : où faire sortir les gaz\n\n👉 https://core-nexus-tkzi.onrender.com/serie-r-plus-2/14-electricite-et-eclairage/"),
+ texte="📐 *Série · Concevoir un R+2* (épisode 14 sur 16)\n\n💡 *Combien de lampes dans un séjour de 26 m² ?* Douze de 800 lumens, et voici le calcul.\n\n✅ 18,57 kW installés, 10,27 kW utilisés : câble de 16 mm²\n✅ prise et douche : les distances à respecter\n✅ groupe de 12 kVA : où faire sortir les gaz\n\n👉 https://core-nexus-tkzi.onrender.com/serie-r-plus-2/14-electricite-et-eclairage/"),
 )
 EP['en'] = dict(
 titre="Electricity and lighting in the house",
@@ -132,9 +132,9 @@ chapo="We add up the appliances, choose the cable and the protective devices, pl
 hero_svg=HERO(('230 V', 'lights', 'sockets', 'AC units', 'tested earth'), "A distribution board connected to a lamp, a socket, an air conditioner and an earth electrode"),
 sections=[
 dict(id='bilan', toc='The power', titre='Step 1: how much power does a flat need?', html='''<div class="col"><p>List the appliances, then apply a <b>diversity factor</b>: they never all run together.</p>
-<div class="note"><b>Our assumptions:</b> 230 V single-phase supply, 50 Hz. Ratings are those of common appliances. The factors are those of the project method. For lighting, 250 W means about half of the lamps switched on.</div></div>
+<div class="note"><b>Our assumptions:</b> 230 V single-phase supply, 50 Hz. Ratings are those of common appliances. The factors are those of the project method. For lighting, 470 W means all 59 lamps in the flat, 8 W each, switched on.</div></div>
 <div class="tbl"><table><tr><th>Appliances in one flat</th><th class="n">Installed (W)</th><th class="n">Factor</th><th class="n">In use (W)</th></tr>
-<tr><td>LED lighting</td><td class="n">250</td><td class="n">1</td><td class="n">250</td></tr>
+<tr><td>LED lighting</td><td class="n">470</td><td class="n">1</td><td class="n">470</td></tr>
 <tr><td>Sockets, 3 circuits</td><td class="n">4,500</td><td class="n">0.2</td><td class="n">900</td></tr>
 <tr><td>Living room air conditioner</td><td class="n">2,000</td><td class="n">1</td><td class="n">2,000</td></tr>
 <tr><td>Air conditioners, 2 bedrooms</td><td class="n">1,700</td><td class="n">1</td><td class="n">1,700</td></tr>
@@ -142,22 +142,22 @@ dict(id='bilan', toc='The power', titre='Step 1: how much power does a flat need
 <tr><td>Fridge</td><td class="n">200</td><td class="n">1</td><td class="n">200</td></tr>
 <tr><td>Washing machine</td><td class="n">2,200</td><td class="n">0.5</td><td class="n">1,100</td></tr>
 <tr><td>Hob and oven</td><td class="n">6,000</td><td class="n">0.4</td><td class="n">2,400</td></tr>
-<tr><td><b>Total</b></td><td class="n"><b>18,350</b></td><td></td><td class="n"><b>10,050</b></td></tr></table></div>
+<tr><td><b>Total</b></td><td class="n"><b>18,570</b></td><td></td><td class="n"><b>10,270</b></td></tr></table></div>
 <div class="calc"><span>Worked example</span><ol>
-<li>Design current, with a power factor of 0.9: 10,050 ÷ (230 × 0.9) = <b>48.6 A</b>.</li>
+<li>Design current, with a power factor of 0.9: 10,270 ÷ (230 × 0.9) = <b>49.6 A</b>.</li>
 <li>Main circuit breaker: <b>60 A</b>. A 50 A device would only just do; 60 A leaves an 11 A margin.</li>
-<li>The three air conditioners take 3,700 W out of 10,050 W, or <b>37%</b>. They are the first item to reduce, with shade and roof insulation (episodes 3 and 13).</li>
+<li>The three air conditioners take 3,700 W out of 10,270 W, or <b>36%</b>. They are the first item to reduce, with shade and roof insulation (episodes 3 and 13).</li>
 </ol></div>'''),
 dict(id='cable', toc='The cable', titre='Step 2: a cable that is thick enough', html='''<div class="col"><p>A cable that is too thin heats up. It also lowers the voltage at the far end of the line: this is the <b>voltage drop</b>. Air conditioner motors then struggle to start. From the meter in the hall to the board of the top flat, we allow 20 m.</p></div>
 <div class="eq">drop = 2 × I × (R × cos φ + X × sin φ) × L, with R = 0.0237 ÷ cross-section and X = 0.08 mΩ per metre</div>
 <div class="tbl"><table><tr><th>Copper cable</th><th class="n">Drop over 20 m</th><th class="n">Current rating</th><th>Verdict with 60 A</th></tr>
-<tr><td>10 mm²</td><td class="n">1.83%</td><td class="n">54 A</td><td><span class="ko">NO</span>, it would overheat</td></tr>
-<tr><td><b>16 mm²</b></td><td class="n"><b>1.16%</b></td><td class="n"><b>73 A</b></td><td><span class="ok">OK</span>, selected</td></tr>
-<tr><td>25 mm²</td><td class="n">0.75%</td><td class="n">over 73 A</td><td><span class="ok">OK</span>, but dearer</td></tr></table></div>
+<tr><td>10 mm²</td><td class="n">1.87%</td><td class="n">54 A</td><td><span class="ko">NO</span>, it would overheat</td></tr>
+<tr><td><b>16 mm²</b></td><td class="n"><b>1.18%</b></td><td class="n"><b>73 A</b></td><td><span class="ok">OK</span>, selected</td></tr>
+<tr><td>25 mm²</td><td class="n">0.77%</td><td class="n">over 73 A</td><td><span class="ok">OK</span>, but dearer</td></tr></table></div>
 <div class="calc"><span>Worked example</span><ol>
 <li>16 mm² cable: R = 0.0237 ÷ 16 = 0.00148 Ω per metre.</li>
-<li>Drop = 2 × 48.6 × (0.00148 × 0.9 + 0.00008 × 0.436) × 20 = <b>2.66 V</b>, i.e. 2.66 ÷ 230 = <b>1.16%</b>.</li>
-<li>Living room air conditioner, 9.7 A, 15 m from the board in 2.5 mm²: another 1.08%. Total <b>2.24%</b>.</li>
+<li>Drop = 2 × 49.6 × (0.00148 × 0.9 + 0.00008 × 0.436) × 20 = <b>2.71 V</b>, i.e. 2.71 ÷ 230 = <b>1.18%</b>.</li>
+<li>Living room air conditioner, 9.7 A, 15 m from the board in 2.5 mm²: another 1.08%. Total <b>2.26%</b>.</li>
 <li>Recommended limits (IEC 60364-5-52, public supply): 3% for lighting, 5% for other uses. <span class="ok">OK</span></li>
 </ol></div>
 <div class="col"><p>Current ratings come from the Schneider Electric guide, for wires in conduit. They fall in hot weather: never cut it too fine.</p></div>'''),
@@ -202,8 +202,8 @@ dict(id='lumiere', toc='The lighting', titre='Step 6: counting the lamps, room b
 {{rendu:ep14-sejour-soir}}'''),
 dict(id='groupe', toc='Generator and detectors', titre='Step 7: the generator, its exhaust and the detectors', html='''<div class="col"><p>When the mains fails, we do not restart everything. We choose the essentials for the three flats: light, cold food, water, and one cool bedroom per family. A changeover switch keeps the generator apart from the public supply: never both at once.</p></div>
 <div class="tbl"><table><tr><th>What stays on during a power cut</th><th class="n">Power (W)</th></tr>
-<tr><td>Lighting, 3 flats and common areas</td><td class="n">850</td></tr><tr><td>3 fridges</td><td class="n">600</td></tr><tr><td>Sockets, reduced use</td><td class="n">1,350</td></tr><tr><td>One bedroom air conditioner per flat</td><td class="n">2,550</td></tr><tr><td>Water pump</td><td class="n">1,000</td></tr><tr><td><b>Total</b></td><td class="n"><b>6,350</b></td></tr></table></div>
-<div class="calc"><span>Worked example</span><ol><li>Normal running: 6.35 kW ÷ 0.8 = <b>7.9 kVA</b>.</li><li>When starting, the pump draws about 3 times its current: 5.35 ÷ 0.8 + 3 × 1.0 ÷ 0.8 = <b>10.4 kVA</b>.</li><li>Choice: <b>12 kVA</b>. To run everything would take 3 × 10.05 ÷ 0.9 = <b>33.5 kVA</b>, almost three times bigger, noisier and thirstier.</li></ol></div>'''
+<tr><td>Lighting, 3 flats and common areas</td><td class="n">1,510</td></tr><tr><td>3 fridges</td><td class="n">600</td></tr><tr><td>Sockets, reduced use</td><td class="n">1,350</td></tr><tr><td>One bedroom air conditioner per flat</td><td class="n">2,550</td></tr><tr><td>Water pump</td><td class="n">1,000</td></tr><tr><td><b>Total</b></td><td class="n"><b>7,010</b></td></tr></table></div>
+<div class="calc"><span>Worked example</span><ol><li>Normal running: 7.01 kW ÷ 0.8 = <b>8.8 kVA</b>.</li><li>When starting, the pump draws about 3 times its current: 6.01 ÷ 0.8 + 3 × 1.0 ÷ 0.8 = <b>11.3 kVA</b>.</li><li>Choice: <b>12 kVA</b>. To run everything would take 3 × 10.27 ÷ 0.9 = <b>34.2 kVA</b>, almost three times bigger, noisier and thirstier.</li></ol></div>'''
 +F('ep14-groupe', "Section through the yard: generator room 6.65 m from the house, fresh air from the south, hot air and exhaust to the north; flat plan with three smoke detectors and two carbon monoxide detectors", "Top: the generator and the path of the air. Bottom: the detectors in one flat.")+
 '''<div class="col"><ul class="lst"><li><b>Two separate grilles</b>: fresh air enters on the house side, hot air leaves on the yard side. If one grille does both, the engine breathes its own hot air and stops.</li>
 <li><b>The exhaust</b> contains carbon monoxide, a deadly gas with no smell or colour. US health authorities ask for more than 7 m between a portable generator and any opening. Our generator room is 6.65 m from the wall of the house: so the exhaust leaves on the north side, more than 8.50 m away, and the prevailing wind carries it off.</li>
@@ -216,7 +216,7 @@ dict(id='limites', toc='The limits', titre='What works less well in our plan', h
 <li><b>Zone 2 touches the washbasin</b> in the private shower room. The mirror light goes above the basin, never on the shower side.</li>
 <li><b>The generator is rather close</b> to the house: where the exhaust goes matters as much as its rating.</li></ul></div>'''),
 dict(id='retenir', toc='Key points', titre='Key points', html='''<ol class="steps">
-<li><b>1</b><h3>Count, then protect</h3><p>18.35 kW installed, 10.05 kW in use: 48.6 A, a 16 mm² cable, a 60 A main breaker and three 30 mA RCDs.</p></li>
+<li><b>1</b><h3>Count, then protect</h3><p>18.57 kW installed, 10.27 kW in use: 49.6 A, a 16 mm² cable, a 60 A main breaker and three 30 mA RCDs.</p></li>
 <li><b>2</b><h3>Light it right</h3><p>A lux target per room, warm light where you rest, whiter light where you work, and several small sources.</p></li>
 <li><b>3</b><h3>Breathe safely</h3><p>A 12 kVA generator outdoors, its exhaust far from the windows, and detectors in the flat.</p></li></ol>
 <div class="col" style="margin-top:18px"><p>Light reveals materials and changes colours. That is the subject of episode 15.</p></div>'''),
