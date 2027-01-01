@@ -6,6 +6,15 @@
 
 Site : https://core-nexus-tkzi.onrender.com · Dépôt : foutchen/core-nexus-site · Hébergement : Render (site statique).
 
+## 01/01/2027, 13 h 10 · Série R+2 en 16 épisodes : le nouvel épisode 1 (FR et EN)
+- **Épisode 1 (FR et EN) :** « Le projet, l'équipe et le terrain » remplace l'ancien « Le projet et la parcelle », à la même adresse. Rendu réaliste de la rue, cinq vidéos courtes (en français) et tableau des acteurs et des étapes aligné sur la vidéo 5.
+- **Sommaire de la série (FR et EN) :** 16 épisodes ; les épisodes 2 à 16 sont marqués « À venir », sans lien.
+- **Ancien épisode 2 (Soleil, vent et orientation) :** la page reste en ligne, avec une note qui annonce sa nouvelle version à l'épisode 3.
+- **Accueil et pôle Architecture (FR et EN) :** 16 épisodes au lieu de 13, lien vers l'épisode 1.
+- **Outils :** outils/serie_r2.py (vidéos, rendus ; aucun lien vers un épisode pas encore publié), outils/importer_rendus_r2.py, a-paraitre/serie-r-plus-2/publies.json = [1].
+- Pourquoi : accord de Thierry du 1/01 pour publier l'épisode 1 maintenant ; les 15 autres restent hors ligne.
+- Commit : SHA (et celui de cette ligne du journal).
+
 ## 01/01/2027, 11 h 18 · Série R+2 : plus aucun document à télécharger (FR et EN)
 - **Épisode 1 (FR et EN) :** le lien « Plan de masse (PDF A3) » est retiré. Le plan reste visible en image sur la page.
 - **Sommaire de la série (FR et EN) :** la phrase sur la méthode n'annonce plus de classeur Excel téléchargeable.

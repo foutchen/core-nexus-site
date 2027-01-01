@@ -171,8 +171,9 @@ def page(ep0, pub, lang='fr'):
         return f'<span><small>{lab} · {l["ep"]} {m} · {l["avenir"]}</small><b>{E(t)}</b></span>'
     h += (f'<section class="blk{" p" if alt else ""}"><div class="wrap"><h2>{l["suite"]}</h2><div class="epnav">{card(n-1, l["prev"])}'
           f'<a href="/serie-r-plus-2/"><small>{l["somm"]}</small><b>{l["les"]}</b></a>{card(n+1, l["next"])}</div>')
-    if ep.get('liens'):
-        h += '<div class="btns">' + "".join(f'<a class="b" href="{E(u)}">{E(t)}</a>' for t, u in ep['liens']) + '</div>'
+    liens = [(t, u) for t, u in ep.get('liens', []) if u not in [ep_url(m) for m in range(1, N+1) if m not in pub]]   # pas de lien vers un épisode à venir
+    if liens:
+        h += '<div class="btns">' + "".join(f'<a class="b" href="{E(u)}">{E(t)}</a>' for t, u in liens) + '</div>'
     h += '</div></section>\n</main>\n' + FOOT(lang)
     d = (OUT_EN if lang == 'en' else OUT) + f"/{ep['slug']}"
     os.makedirs(d, exist_ok=True)
