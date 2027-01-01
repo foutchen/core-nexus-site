@@ -20,7 +20,7 @@ SERIE = "Concevoir un R+2"
 
 # n, slug, pôle, titre court, question
 EPISODES = [
- (1, '01-le-projet-et-la-parcelle', 7, 'Le projet et le terrain', 'Que faut-il savoir avant de dessiner le premier trait ?'),
+ (1, '01-le-projet-et-la-parcelle', 7, "Le projet, l'équipe et le terrain", 'Que faut-il savoir avant de dessiner le premier trait ?'),
  (2, '02-regles-et-permis-de-construire', 7, 'Les règles et le permis de construire', 'Que peut-on construire sur 500 m² en ville, et qui doit signer ?'),
  (3, '03-soleil-vent-et-pluie', 7, 'Soleil, vent et pluie', "Comment placer la maison pour qu'elle reste fraîche et au sec ?"),
  (4, '04-organiser-les-pieces', 7, 'Organiser les pièces', "Comment passe-t-on d'une liste de pièces à un plan ?"),
@@ -39,7 +39,7 @@ EPISODES = [
 ]
 N = len(EPISODES)
 EN_T = {  # titres et questions en anglais (sommaire et navigation de la version /en/)
- 1: ('The project and the plot', 'What must we know before drawing the first line?'),
+ 1: ('The project, the team and the plot', 'What must we know before drawing the first line?'),
  2: ('Rules and building permit', 'What can be built on a 500 m² urban plot, and who must sign?'),
  3: ('Sun, wind and rain', 'How should the house be placed to stay cool and dry?'),
  4: ('Organising the rooms', 'How do we go from a list of rooms to a floor plan?'),
@@ -74,7 +74,8 @@ def load(n):
     f = f'{SRC}/episodes/ep{n:02d}.py'
     spec = importlib.util.spec_from_file_location(f'ep{n:02d}', f)
     m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
-    return m.EP
+    droites = lambda v: v.replace('\u2019', "'") if isinstance(v, str) else {k: droites(x) for k, x in v.items()} if isinstance(v, dict) else type(v)(droites(x) for x in v) if isinstance(v, (list, tuple)) else v
+    return droites(m.EP)
 
 def head(title, desc, url, img, c, ct, lang='fr'):
     loc = L[lang]['locale']
@@ -210,7 +211,9 @@ def hub(pub, eps, lang='fr'):
     h += top(H['crumb'], "/poles/", lang)
     svg = open(f'{SRC}/assets/figures/hub.svg', encoding='utf-8').read() if os.path.exists(f'{SRC}/assets/figures/hub.svg') else ''
     if lang == 'en':
-        svg = svg.replace("Croquis d'un petit immeuble de trois niveaux avec balcons au sud, poteaux et poutres en béton armé, tuyaux et câbles", "Sketch of a small three-level building with south balconies, reinforced concrete columns and beams, pipes and cables").replace('>archi<', '>architecture<').replace('>eau, clim,<', '>water, AC,<').replace('>électricité<', '>electrical<').replace('une même maison, 16 épisodes', 'one building, 16 episodes')
+        for a, b in (("Croquis de la maison de trois niveaux : lames de bois, cadre de pierre et claustra de terre cuite, sur ses fondations", "Sketch of the three-storey house: timber slats, stone frame and terracotta screen, on its foundations"), ('>archi<', '>architecture<'), ('>eau, air,<', '>water, air,<'), ('>électricité<', '>power<'), ('>une même maison, 16 épisodes<', '>one house, 16 episodes<')):
+            assert a in svg, a
+            svg = svg.replace(a, b)
     t1, t2, t3 = H['toc']
     h += (f'<header class="hero grid"><div class="wrap"><div><p class="kick">{E(H["kick"])}</p><h1>{E(l["serie"])}</h1>'
           f'<p class="q">{E(H["q"])}</p>'

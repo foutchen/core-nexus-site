@@ -28,8 +28,13 @@ for c in ('BAEL', 'EC2'):
 ESC['elancement'] = yP/de
 R['escalier'] = ESC
 # ---------- 2. poutre palière PH, 20 x 40, de la file D à la file E (3,80 m) ; niveau R+1 : deux volées
+# bande de dalle pleine entre la file D et le chevêtre (sol de la gaine) : 1,075 m de large, moitié sur la file D, moitié sur le chevêtre
+bd = 12.475-11.4; cG, cQ = (Gdal*bd/2+pc)*yP/2, Qesc*bd/2*yP/2        # réaction du chevêtre sur la poutre palière
+fG, fQ = Gdal*bd/2*yP*(yP/2)/4.0, Qesc*bd/2*yP*(yP/2)/4.0              # part de la file D qui va au poteau D2
+R['bande_gaine'] = dict(largeur=bd, chevetre_G=cG, chevetre_Q=cQ, fileD_G=fG, fileD_Q=fQ)
 def PH(nv):   # charges G et Q : volées de 1,20 m + bande de palier de 0,20 m + poids propre
     ch = [(0, 3.8, pp+Gdal*.20, Qesc*.20)]; x = m.ST['xw'], m.ST['xe']
+    ch.append((bd-.10, bd+.10, cG/.20, cQ/.20))
     for (x0, x1) in (x if nv == 2 else x[:1]): ch.append((x0-11.4, x1-11.4, ESC['RH_G'], ESC['RH_Q']))
     return ch
 def iso(ch, L, cg, cq):
@@ -88,7 +93,7 @@ def poteau2(j, code):
         esc_g = esc_q = 0.0
         if j in (3, 4) and k:
             nv = 2 if k == 2 else 1; s = 'D' if j == 3 else 'E'; fr = yP/4.0    # la poutre palière s'appuie à 3,585 m sur 4,00 m
-            esc_g, esc_q = ph[f'R{s}_G{nv}']*fr, ph[f'R{s}_Q{nv}']*fr
+            esc_g, esc_q = ph[f'R{s}_G{nv}']*fr+(fG if j == 3 else 0), ph[f'R{s}_Q{nv}']*fr+(fQ if j == 3 else 0)
         rows.append(dict(niveau=('haut du R+2 (toit)', 'haut du R+1', 'haut du rez-de-chaussée')[k], P2_G=Gp, P2_Q=Qp, chainage=ch, mur=mur, esc_G=esc_g, esc_Q=esc_q, poteau=C*C*HE*25))
     G = sum(r['P2_G']+r['chainage']+r['mur']+r['esc_G']+r['poteau'] for r in rows); Q = sum(r['P2_Q']+r['esc_Q'] for r in rows); Qter = rows[0]['P2_Q']
     return dict(rows=rows, G=G, Q=Q, Nu=1.35*G+1.5*Q, Ns=G+Q, Nqp=G+.3*(Q-Qter))
@@ -117,7 +122,8 @@ R['descente'] = DC
 pire = max((n for n in DC['BAEL'] if n[1] == '2'), key=lambda n: DC['BAEL'][n]['Nu']); R['poteau_le_plus_charge'] = pire
 # ---------- 5. poteau le plus chargé, 25 x 25, au rez-de-chaussée
 l0 = HE-.40; lf = .7*l0; lam = lf/(C/math.sqrt(12)); pot = dict(l0=l0, lf=lf, lam=lam)
-Nu = DC['BAEL'][pire]['Nu']; al = .85/(1+.2*(lam/35)**2); ae = al/1.10; Br = (C-.02)**2; Nb = Br*fck/(.9*1.5)*1e3
+l0B = HE; lfB = .7*l0B; lamB = lfB/(C/math.sqrt(12)); pot['BAEL_hauteur'] = dict(l0=l0B, lf=lfB, lam=lamB)   # BAEL B.8.3,1 : de plancher à plancher
+Nu = DC['BAEL'][pire]['Nu']; al = .85/(1+.2*(lamB/35)**2); ae = al/1.10; Br = (C-.02)**2; Nb = Br*fck/(.9*1.5)*1e3
 Ath = max((Nu/ae-Nb)/fyd*10, 0); Amin = max(4*4*C, .002*C*C*1e4); ch = choix(max(Ath, Amin), 4, 4, (12, 14, 16, 20)); fi = ch[2][0]
 pot['BAEL'] = dict(Nu=Nu, alpha=al, alpha_eff=ae, Br=Br, Nb=Nb, A_th=Ath, A_min=Amin, A_max=.05*C*C*1e4, ch=ch, NuLim=ae*(Nb+ch[1]*fyd/10), st=min(15*fi/10, 40, C*100+10))
 N = DC['EC2'][pire]['Nu']; Ac = C*C; n = N*1e-3/(Ac*fcd)
@@ -179,7 +185,8 @@ for q_ in ('MA', 'MT'):
         if s_ <= sb: break
         A += .01
     o[q_+'_f'] = f; o[q_+'_els'] = A; o[q_+'_ch'] = choix(max(A, as_min(.2, dl, 'BAEL')))
-o['cadres'] = cadres(o['V'], .2, dl, 'BAEL'); o['Asmin'] = as_min(.2, dl, 'BAEL'); LO['BAEL'] = o; R['longrine'] = LO
+o['cadres'] = cadres(o['V'], .2, dl, 'BAEL'); o['Asmin'] = as_min(.2, dl, 'BAEL'); LO['BAEL'] = o; gx = g20c+pp; Mx = 1.35*gx*16/8; fx = flexion(Mx, .2, dl, 'EC2'); LO['files_A_D_E'] = dict(g=gx, M=Mx, As=fx['As'], ch=choix(max(fx['As'], as_min(.2, dl, 'EC2')))); R['longrine'] = LO
+Lp = 3.8; gp = ESC['RB_G']*2.4/3.8+pp; qp = ESC['RB_Q']*2.4/3.8; Mp = (1.35*gp+1.5*qp)*Lp**2/8; fp = flexion(Mp, .2, .35, 'EC2'); R['poutre_repos'] = dict(g=gp, q=qp, M=Mp, As=fp['As'], ch=choix(fp['As']), V=(1.35*gp+1.5*qp)*Lp/2)
 # ---------- 7. balcon en porte-à-faux de 1,20 m (dalle de 18 cm)
 gb_ = .18*25+1.3; Lb = 1.20+.125; Mb = 1.35*(gb_*Lb**2/2+1.5*Lb)+1.5*Qbal*Lb**2/2; db = .145
 R['balcon'] = dict(g=gb_, q=Qbal, bord=1.5, L=Lb, M=Mb, **{c: dict(**flexion(Mb, 1, db, c), Asmin=as_min(1, db, c)) for c in ('BAEL', 'EC2')})

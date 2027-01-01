@@ -94,6 +94,7 @@ def plan_niveau(l, nu=False):
     escalier(D, l); murs(D, l); noms(D, l=l); axes(D)
     D.t(5.7, -.82, 'Terrasse couverte par le balcon' if l == 0 else 'Balcon, 1,20 m', 13, GR); D.t(13.45, 4.35, 'Hall d’entrée' if l == 0 else 'Palier d’étage', 13.5, INK, 600)
     if l == 0: D.t(13.45, 4.02, 'compteurs, boîtes aux lettres', 10, GR)
+    if l == 2: D.line(13.725, 3.5, 15.075, 3.5, ACI, 4); D.t(14.5, 3.62, 'garde-corps', 10.5, ACI, 600)
     if l == 2: D.rect(14.15, 4.55, 14.95, 5.2, 'none', GR, 1, '5 3'); D.t(14.55, 4.8, 'trappe', 10, GR)
     D.t(13.45, -.72, 'claustra de terre cuite', 11.5, TC, 600)
     D.nord(17.0, 7.0); D.echelle(11.9, -2.1); D.t(-.125, -2.2, 'RUE (sud)', 12.5, GR, 600, 'start')
@@ -127,12 +128,13 @@ def plan_masse(reseaux=False, reculs=True, cotes=True):
         D.rect(*v, '#fff', GR, 1.2); a, b, c, d = v; D.rect(a+.3, b+.35, c-.3, d-.35, '#eef1f3', GR, 1, rx=12); D.rect(a+1.5, b+.5, a+2.1, d-.5, '#cdd6dc', GR, .6, rx=3); D.rect(a+3.7, b+.55, a+4.1, d-.55, '#cdd6dc', GR, .6, rx=3); D.t((a+c)/2, d+.14, 'Voiture, 5,0 × 2,5', 10.5, GR)
     B = lambda k, f, t1, t2, c=INK: (D.rect(*s[k], f, c, 1.3), D.t((s[k][0]+s[k][2])/2, (s[k][1]+s[k][3])/2+.12, t1, 12, INK, 600), D.t((s[k][0]+s[k][2])/2, (s[k][1]+s[k][3])/2-.42, t2, 10.5, GR))
     B('bache', '#cfe2ee', 'Bâche 6 m³', 'eau, enterrée', EAU); B('fosse', '#e6d5c1', 'Fosse 7 m³', 'toutes eaux', EU); B('groupe', '#dedede', 'Groupe', 'local ventilé')
+    D.rect(15.9, 17.35, 17.9, 19.35, '#d6ece7', EP, 1.3, '7 5'); D.t(16.9, 18.45, 'Pluie', 12, INK, 600); D.t(16.9, 17.95, 'puits', 10.5, GR)
     D.rect(*s['infiltration'], '#dfe7cd', EU, 1.2, '7 5'); D.t(8.75, 20.7, 'Infiltration, 11,5 × 2,75 m', 12.5, INK, 600); D.t(8.75, 20.1, 'selon l’étude de sol', 10.5, GR)
     D.t(18.85, 11.5, 'Entrée', 12, INK, 600); D.fl(18.85, -.9, 18.85, 1.6, TC, 2.4); D.fl(18.1, 10.55, 17.8, 10.55, TC, 2.2)
     D.t(10, -2.25 if 0 else -3.5, 'RUE (sud)', 14, GR, 600)
     if cotes:
         D.cote(0, 25.6, 20, 25.6, '20,00'); D.cote(21.0, 0, 21.0, 25, '25,00', cote_txt=-1); D.cote(0, 12.6, x0, 12.6, '2,28'); D.cote(x1, 12.6, 20, 12.6, '2,28'); D.cote(1.6, 0, 1.6, 0) if 0 else None
-        D.cote(12.3, 0, 12.3, y0, '6,00'); D.cote(14.9, y1, 14.9, 25, '10,75', cote_txt=1); D.cote(2.1, y1, 2.1, 19.25, '5,00') if reseaux else None
+        D.cote(12.3, 0, 12.3, y0, '6,00'); D.cote(14.9, y1, 14.9, 25, '10,75', cote_txt=-1); D.cote(2.1, y1, 2.1, 19.25, '5,00') if reseaux else None
     D.nord(23.2, 21.5, 1.15); D.fl(21.9, -4.9, 23.3, -1.9, AIR, 3); D.t(21.6, -4.9, 'vent dominant', 11.5, AIR, 600, 'end'); D.echelle(-.2, -5.0) if 0 else None
     return D
 def lit_pl(D, y0, y1, z, f='#fff'): pass
@@ -196,7 +198,7 @@ def coupe_esc():
             q += .17; p.append((y, q))
             if i < 8: y -= .27; p.append((y, q))
         p += [(.125, q), (.125, q-.18), (y1, q-.18), (y1, z+1.183)]+([(3.204, 0)] if l == 0 else [(y2, z-.177)]); D.poly(p, MUR)
-        D.poly([(y2, z+1.1), (y1, z+1.1+.17*8)], 'none', INK, 2.4, None, False); D.t(.72, zr+.1, '+'+n(zr), 11.5, TC, 600)
+        D.poly([(y2, z+1.1), (y1, z+1.1+.17*8)], 'none', INK, 2.4, None, False); D.rect(-.1, zr-.4, .125, zr, MUR); D.line(.17, zr, .17, zr+1.0, INK, 2.4); D.line(.13, zr+1.0, .23, zr+1.0, INK, 3); D.t(.76, zr+.1, '+'+n(zr), 11.5, TC, 600)
     D.cote(2.55, .62, 2.55, 2.62, 'passage 2,0 m min.', TC, 11.5) if 0 else None
     niveaux(D, 9.4)
     for a, b, t in ((.125, y1, '1,20'), (y1, y2, '8 × 0,27 = 2,16'), (y2, yn, '1,77')): D.cote(a, -.95, b, -.95, t, TC, 12)
@@ -261,15 +263,34 @@ def facade_nord(casquettes=True):
     D.t(7.6, 9.28, 'deux descentes de pluie, deux trop-pleins', 12, EAU, 600); 
     if casquettes: D.t(-2.1, 10.15, 'En pointillé : garde-corps proposé', 12.5, TC, 600, 'start')
     perso(D, 16.6, -.15, 1); D.cote(-.125, -.95, 15.325, -.95, '15,45', cote_txt=-1); D.t(-2.1, 10.55, 'Façade nord, côté cour', 16, INK, 600, 'start'); return D
+def facades_cotes():
+    """façades est (entrée) et ouest, l'une à côté de l'autre"""
+    D = Dessin(-3.0, -1.5, 27.6, 11.0); sol(D, -3.0, 27.6)
+    def vit(x0, z0, x1, z1): D.rect(x0, z0, x1, z1, '#51646c', INK, 2); D.poly([(x0+.05, z0+.05), (x0+(x1-x0)*.45, z1-.05), (x0+(x1-x0)*.7, z1-.05), (x0+(x1-x0)*.25, z0+.05)], '#73878f')
+    def corps(X):   # X : y de la maison -> x du dessin
+        for l in range(3): z = l*H; D.rect(X(8.125), z+2.5, X(8.925), z+2.6, '#e2d6c1', INK, 1)
+        D.rect(X(-.125), -.15, X(8.125), 9.78, '#eee4d3', INK, 1.4); D.line(X(-.125), 9.72, X(8.125), 9.72, GR, 1)
+    # est : le sud est à gauche
+    X = lambda y: y
+    D.rect(-1.445, H-.34, -.36, 9.98, PI, INK, 1); corps(X); D.rect(-.36, -.15, -.22, 10.0, TC, INK, 1); D.rect(4.2, 0, 5.2, 2.2, BOIS, INK, 2); D.circ(4.35, 1.05, .05, INK); D.rect(4.0, -.15, 5.4, 0, '#cfc8bb', INK, 1); D.rect(4.0, 2.45, 5.4, 2.57, '#e2d6c1', INK, 1)
+    D.t(4.7, 2.75, 'entrée', 13, TC, 600); D.t(-1.6, 10.4, 'Façade est, l’entrée', 16, INK, 600, 'start'); D.t(-2.9, .2, 'Rue', 13, GR, 600, 'start'); D.t(9.2, .2, 'Cour', 13, GR, 600, 'start'); perso(D, 6.5, -.15); D.cote(-.125, -.95, 8.125, -.95, '8,25', cote_txt=-1)
+    # ouest : le nord est à gauche
+    X = lambda y: 23.5-y; corps(X)
+    for l in range(3): vit(X(4.95), l*H+1.2, X(4.35), l*H+2.4)
+    for l in (1, 2): z = l*H; D.rect(X(-.125), z-.24, X(-1.325), z, '#e2d6c1', INK, 1)
+    D.rect(X(-.125), 8.94, X(-1.325), 9.18, '#e9dfcc', INK, 1); D.rect(X(-1.255), H-.34, X(-1.375), 9.62, BOIS, '#7b4d25', 1)
+    for a, b in ((H-.34, H-.2), (2*H-.34, 2*H), (9.0, 9.62)): D.rect(X(-.125), a, X(-1.375), b, BOIS, '#7b4d25', .8)
+    D.t(X(8.1), 10.4, 'Façade ouest, presque fermée au soleil du soir', 16, INK, 600, 'start'); D.t(X(8.9)-.9, .2, 'Cour', 13, GR, 600, 'start'); D.t(X(-1.5)+.2, .2, 'Rue', 13, GR, 600, 'start'); D.cote(X(8.125), -.95, X(-.125), -.95, '8,25', cote_txt=-1)
+    return D
 def toiture():
     D = Dessin(-3.0, -3.0, 17.6, 10.6); D.rect(-.125, -1.325, 11.525, -.125, '#e7e1d6', INK, 1.2); D.rect(-.125, -.125, 15.325, 8.125, '#f1f0ec', INK, 2.4); D.rect(.075, .075, 15.125, 7.925, '#f8f8f5', INK, 1); [D.rect(a-.15, 8.125, b+.15, 8.925, '#e7e1d6', INK, 1) for a, b in ((1.3, 2.1), (4.3, 6.7), (8.7, 10.5), (13.3, 14.1))]
     for x in (2.2, 5.6, 9.0, 12.6): D.fl(x, 1.6, x, 6.4, EAU, 2)
     D.t(7.3, 4.2, 'pente 2 %', 15, EAU, 600); D.line(.3, 7.45, 7.3, 7.7, EAU, 1.4, '5 4'); D.line(14.9, 7.45, 7.9, 7.7, EAU, 1.4, '5 4')
-    for x, a in ((.55, 'start'), (14.65, 'end')): D.circ(x, 7.55, .17, '#fff', EAU, 2.4); D.t(x+(.35 if a == 'start' else -.35), 7.1, 'descente Ø 100', 12, EAU, 600, a)
+    for x, a in ((.55, 'start'), (14.65, 'end')): D.circ(x, 7.55, .17, '#fff', EAU, 2.4); D.t(x+(.35 if a == 'start' else -.35), 7.1, 'descente Ø 100', 12, EAU, 600, a); D.t(x+(.35 if a == 'start' else -.35), 6.8, 'entrée en cône', 11, EAU, 400, a)
     for x in (3.0, 12.0): D.rect(x-.25, 7.925, x+.25, 8.125, '#fff', EAU, 1.6); D.t(x, 8.3, 'trop-plein', 11.5, EAU, 600)
     D.rect(14.15, 4.55, 14.95, 5.2, '#fff', INK, 1.2); D.t(14.55, 4.25, 'trappe', 11, GR); D.rect(1.2, 1.2, 4.6, 2.4, '#e7edf2', AIR, 1.2, '6 4'); D.t(2.9, 1.72, 'unités extérieures', 11.5, AIR, 600)
     D.rect(6.4, 1.2, 10.8, 2.6, '#f3ecd6', ELEC, 1.2, '6 4'); D.t(8.6, 1.82, 'panneaux solaires (option)', 11.5, ELEC, 600)
-    D.cote(-.125, 9.1, 15.325, 9.1, '15,45'); D.cote(-.9, -.125, -.9, 8.125, '8,25'); D.cote(-.9, -1.325, -.9, -.125, '1,20'); D.t(5.7, -.8, 'toit au-dessus du balcon du R+2', 12, GR); D.nord(16.7, 6.8); D.echelle(11.9, -2.1); D.t(-2.9, 10.1, 'Plan du toit-terrasse', 16, INK, 600, 'start'); return D
+    D.cote(-.125, 9.1, 15.325, 9.1, '15,45'); D.cote(-.9, -.125, -.9, 8.125, '8,25'); D.cote(-.9, -1.325, -.9, -.125, '1,20'); D.t(5.7, -.8, 'toit au-dessus du balcon du R+2', 12, GR); D.circ(.15, -1.05, .12, '#fff', EAU, 2); D.fl(3.2, -1.05, .6, -1.05, EAU, 1.6); D.t(3.35, -1.15, 'sa propre sortie d’eau, au sud', 11, EAU, 600, 'start'); D.nord(16.7, 6.8); D.echelle(11.9, -2.1); D.t(-2.9, 10.1, 'Plan du toit-terrasse', 16, INK, 600, 'start'); return D
 def coffrage():
     D = Dessin(-2.9, -3.0, 17.9, 11.4); B = '#2F5D8A'; b = '#dfe9f3'
     D.rect(-.125, -1.325, 11.525, -.125, '#f1e9dc', INK, 1.1); D.t(3.0, -.82, 'balcon, dalle pleine de 18 cm', 12, GR)
@@ -280,14 +301,15 @@ def coffrage():
         for y0, y1 in ((.15, 3.85), (4.15, 7.85)):
             k = x0+.55
             while k < x1-.2: D.line(k, y0, k, y1, CL, 1); k += .6
-    k = 11.95
-    while k < 15: D.line(k, 4.15, k, 7.85, CL, 1); k += .6
+    k = 11.70
+    while k < 14.8: D.line(k, 4.15, k, 7.85, CL, 1); k += .6
     D.rect(12.475, .125, 15.1, 3.485, '#fff', INK, 1.4); D.line(12.475, .125, 15.1, 3.485, GR, .9); D.line(12.475, 3.485, 15.1, .125, GR, .9); D.et(13.8, 1.75, 'trémie', 13, INK)
     D.rect(11.5, .125, 12.375, 3.485, '#eef0f1', GR, .8); D.rect(11.5, 3.685, 15.1, 3.9, '#eef0f1', GR, .8)
     for x in m.AX.values(): D.rect(x-.1, 0, x+.1, 8, b, B, 1)
     for y in m.AY.values(): D.rect(0, y-.1, 15.2, y+.1, b, B, 1.2)
     D.rect(11.4, 3.485, 15.2, 3.685, '#f6ddd2', TC, 1.4); D.rect(12.375, 0, 12.575, 3.485, '#f6ddd2', TC, 1.2)
     for k, x, y in m.COLS: D.rect(x-.125, y-.125, x+.125, y+.125, '#0d0f10'); D.t(x-.2, y+.2, k, 11, GR, 600, 'end')
+    D.rect(11.525, -.07, 15.075, .07, 'none', TC, 1.6, '6 4'); D.t(13.3, -.42, 'PR 20 × 40, sous le palier de repos', 10.5, TC, 600)
     for y, t in ((8, 'P3'), (0, 'P1')): D.et(5.7, y-.09, t+' 20 × 40', 12, B)
     D.et(5.7, 3.91, 'P2 20 × 40', 13, '#fff', f=B); D.et(13.55, 3.22 if 0 else 3.3, 'PH 20 × 40', 11.5, TC); D.t(12.3, 1.9, 'chevêtre 20 × 30', 10.5, TC, 600, rot=-90)
     for x, k in ((0, 'A'), (3.8, 'B'), (7.6, 'C'), (11.4, 'D'), (15.2, 'E')): D.t(x+.3, 6.2, f'C{k} 20 × 30', 10.5, B, 400, rot=-90)
@@ -312,6 +334,7 @@ PLANS = {
  'A02-plan-rdc': (lambda: plan_niveau(0), 'A02', 'Plan du rez-de-chaussée', 'Logement 1, hall et escalier', 12.5), 'A03-plan-r1': (lambda: plan_niveau(1), 'A03', 'Plan du R+1', 'Logement 2, balcon au sud', 12.5), 'A04-plan-r2': (lambda: plan_niveau(2), 'A04', 'Plan du R+2', 'Logement 3, trappe vers le toit', 12.5),
  'A05-coupe-sejour': (coupe_aa, 'A05', 'Coupe sur le séjour', 'Niveaux, hauteurs, fondations', 16.667), 'A06-coupe-escalier': (coupe_esc, 'A06', 'Coupe sur l’escalier', 'Volées, palier de repos, palier d’arrivée', 16.667),
  'A07-facade-sud': (facade_sud, 'A07', 'Façade sud', 'Côté rue : bois, pierre et claustra', 16.667), 'A08-facade-nord': (facade_nord, 'A08', 'Façade nord', 'Côté cour, casquettes de 0,80 m', 16.667),
+ 'A10-facades-est-ouest': (facades_cotes, 'A10', 'Façades est et ouest', 'Entrée à l’est, petites fenêtres à l’ouest', 12.5),
  'A09-toit': (toiture, 'A09', 'Plan du toit-terrasse', 'Pentes, descentes, trop-pleins', 16.667), 'S01-coffrage': (coffrage, 'S01', 'Plan de coffrage', 'Plancher haut du rez-de-chaussée et du R+1', 12.5), 'S02-fondations': (lambda: fondations(types()), 'S02', 'Plan de fondations', 'Semelles isolées et longrines', 12.5)}
 def sortir(dic, dossier, langues=('fr', 'en'), tr=None, pdf=True):
     """dic : nom de fichier -> (fonction, numéro de planche, titre, sous-titre, échelle en mm par mètre ou None)"""
