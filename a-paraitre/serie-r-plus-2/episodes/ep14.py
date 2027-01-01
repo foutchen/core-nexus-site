@@ -122,7 +122,7 @@ fichiers=['calculs/r-plus-2-calculs.xlsx'],
 rendus={'ep14-nuit': ("La maison à la tombée de la nuit, le claustra de terre cuite éclairé de l'intérieur", "Le soir, l'escalier éclaire la rue à travers le claustra."), 'ep14-sejour-soir': ("Le séjour le soir avec ses spots, sa suspension au-dessus de la table et son lampadaire", "Le séjour le soir : plusieurs petites sources plutôt qu'une seule forte.")},
 image=dict(figure='figures/ep14-eclairage.svg', points=["10,27 kW utilisés sur 18,57", "Câble de 16 mm², 60 A en tête", "12 lampes de 800 lm au séjour"]),
 post=dict(citation="Rien n'est trop merveilleux pour être vrai, si cela est conforme aux lois de la nature.", original="Nothing is too wonderful to be true, if it be consistent with the laws of nature.", auteur="Michael Faraday", qualite="physicien et chimiste, pionnier de l'électromagnétisme",
- source="Journal de laboratoire, entrée n° 10 040 (19 mars 1849) ; publié dans The Life and Letters of Faraday, vol. II, 1870, p. 248", url_source="https://en.wikiquote.org/wiki/Michael_Faraday", traduit=True, langue="anglais",
+ source="Journal de laboratoire, entrée n° 10 040 du 19 mars 1849, publié dans The Life and Letters of Faraday, vol. II, 1870, p. 248", url_source="https://en.wikiquote.org/wiki/Michael_Faraday", traduit=True, langue="anglais",
  texte="📐 *Série · Concevoir un R+2* (épisode 14 sur 16)\n\n💡 *Combien de lampes dans un séjour de 26 m² ?* Douze de 800 lumens, et voici le calcul.\n\n✅ 18,57 kW installés, 10,27 kW utilisés : câble de 16 mm²\n✅ prise et douche : les distances à respecter\n✅ groupe de 12 kVA : où faire sortir les gaz\n\n👉 https://core-nexus-tkzi.onrender.com/serie-r-plus-2/14-electricite-et-eclairage/"),
 )
 EP['en'] = dict(

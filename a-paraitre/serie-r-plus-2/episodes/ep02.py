@@ -146,7 +146,7 @@ rendus={'ep02-dessus': ("La maison et son terrain vus de dessus, avec la cour au
 image=dict(figure='figures/ep02-zone-constructible.svg', points=["Reculs : 4 m sur rue, 2 m ailleurs", "304 m² libres, 127,5 m² utilisés", "Permis de catégorie II"]),
 post=dict(citation="Il faut aussi connaître les règles de droit nécessaires aux bâtiments à murs communs : l'écoulement des toits et des égouts, les jours, les conduites d'eau.",
           original="Iura quoque nota habeat oportet ea quae necessaria sunt aedificiis communicum parietum ad ambitum stillicidiorum et cloacarum, luminum, item aquarum ductiones.",
-          auteur="Vitruve", qualite="architecte et ingénieur romain", source="De architectura, livre I, chapitre 1, § 10 (Ier siècle av. J.-C.)", url_source="https://penelope.uchicago.edu/Thayer/L/Roman/Texts/Vitruvius/1*.html", traduit=True, langue="latin",
+          auteur="Vitruve", qualite="architecte et ingénieur romain", source="De architectura, livre I, chapitre 1, § 10, premier siècle av. J.-C.", url_source="https://penelope.uchicago.edu/Thayer/L/Roman/Texts/Vitruvius/1*.html", traduit=True, langue="latin",
           texte="📐 *Série · Concevoir un R+2* (épisode 2 sur 16)\n\nSur 500 m², que peut-on vraiment construire ?\n\n✅ Reculs au Congo : *4 m* sur la rue, *2 m* ailleurs (loi n° 6-2019)\n✅ Zone libre : 16 × 19 = *304 m²*\n⚠️ Le piège : sans égout, il faut 5 m + la bande d'infiltration + 3 m derrière la maison\n✅ Étage = permis de *catégorie II* : architecte inscrit, étude de sol, contrôle technique\n\nVotre terrain passerait-il ?\n\n👉 https://core-nexus-tkzi.onrender.com/serie-r-plus-2/02-regles-et-permis-de-construire/"),
 )
 

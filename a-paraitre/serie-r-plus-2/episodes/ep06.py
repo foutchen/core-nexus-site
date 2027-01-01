@@ -133,7 +133,7 @@ rendus={'ep06-escalier': ("L'escalier commun, éclairé par le claustra de terre
 image=dict(figure='figures/ep06-escalier.svg', points=["18 marches de 17 cm", "2 × 17 + 27 = 61 cm", "2,71 m au-dessus de la tête"]),
 post=dict(citation="Un escalier sera digne d'éloge s'il est clair, ample et commode à monter, de sorte qu'il invite, pour ainsi dire, les gens à monter.",
           original="The stair-cases will be commendable if they are clear, ample, and commodious to ascend, inviting, as it were, people to go up.",
-          auteur="Andrea Palladio", qualite="architecte italien de la Renaissance", source="Les Quatre Livres de l'architecture, 1570, livre I, chapitre 28 (traduction anglaise d'Isaac Ware, 1738)", url_source="https://textbookofarchitecture.com/read/palladio/1/30", traduit=True, langue="anglais (traduction de 1738 du texte italien)",
+          auteur="Andrea Palladio", qualite="architecte italien de la Renaissance", source="Les Quatre Livres de l'architecture, 1570, livre I, chapitre 28, traduit d'après la version anglaise d'Isaac Ware, 1738", url_source="https://textbookofarchitecture.com/read/palladio/1/30", traduit=True, langue="anglais (traduction de 1738 du texte italien)",
           texte="📐 *Série · Concevoir un R+2* (épisode 6 sur 16)\n\nPourquoi certains escaliers fatiguent-ils ? Une règle répond : *deux hauteurs + un giron = 60 à 64 cm*.\n\n🪜 chez nous : 2 × 17 + 27 = 61 cm\n🪟 une fenêtre de secours par chambre, et une grille qui s'ouvre de l'intérieur\n⚠️ une fenêtre basse à l'étage : protection à 1,00 m\n\nMesurez une marche chez vous. Combien trouvez-vous ?\n\n👉 https://core-nexus-tkzi.onrender.com/serie-r-plus-2/06-escalier-portes-et-fenetres/"),
 en=dict(
 titre="Staircase, doors and windows",
