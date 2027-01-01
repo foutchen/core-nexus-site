@@ -15,7 +15,7 @@ Maison « Le Claustra », plan 2. Les 16 épisodes sont écrits, en français et
 - `generateur/SPEC-16.md` : règles d'écriture.
 
 ## Aucun téléchargement sur le site
-Demande de Thierry (1/01/2027), transmise par le projet Revit : aucun document à télécharger dans cet article. Les plans sont montrés en images (SVG). Les PDF et le classeur restent dans `assets/`, hors du dossier public : `outils/serie_r2.py` s'arrête si une page de la série en cite un. L'ancienne page 1, encore en ligne, propose le plan de masse en PDF : ce lien disparaît avec la nouvelle page 1.
+Demande de Thierry (1/01/2027), transmise par le projet Revit : aucun document à télécharger dans cet article. Les plans sont montrés en images (SVG). Les PDF et le classeur restent dans `assets/`, hors du dossier public : `outils/serie_r2.py` s'arrête si une page de la série en cite un. Les pages 1 et 2 déjà en ligne ont été corrigées le même jour (commit bffb46b sur main) ; l'ancien PDF du plan de masse est gardé dans `ancienne-serie-13/assets/plans/`.
 
 ## Voir la série sans rien publier
 ```
