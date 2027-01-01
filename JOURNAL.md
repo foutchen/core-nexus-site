@@ -6,6 +6,12 @@
 
 Site : https://core-nexus-tkzi.onrender.com · Dépôt : foutchen/core-nexus-site · Hébergement : Render (site statique).
 
+## 01/01/2027 · Article « Quelles normes pour une structure en mer ? » (FR)
+- **Page /genie-civil/normes-offshore/ (FR) :** réponse à une question du groupe (DNV, NORSOK, ASME, API) : les quatre familles, qui impose, puis le template en 10 phases, de la conception à la mise en service. Choix du pays et filtre par famille. Client et plateforme non nommés.
+- **Liens :** accueil (FR et EN), menu, pôle 01, page Génie civil, page du template.
+- **Outils :** outils/normes_offshore.py (nouveau), outils/menu.py, outils/poles.py.
+- Pourquoi : demande de Thierry du 1/01. Préparé sur la branche page-normes-offshore, à mettre en ligne après son accord.
+
 ## 01/01/2027, 13 h 10 · Série R+2 en 16 épisodes : le nouvel épisode 1 (FR et EN)
 - **Épisode 1 (FR et EN) :** « Le projet, l'équipe et le terrain » remplace l'ancien « Le projet et la parcelle », à la même adresse. Rendu réaliste de la rue, cinq vidéos courtes (en français) et tableau des acteurs et des étapes aligné sur la vidéo 5.
 - **Sommaire de la série (FR et EN) :** 16 épisodes ; les épisodes 2 à 16 sont marqués « À venir », sans lien.
