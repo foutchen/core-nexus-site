@@ -105,7 +105,7 @@ sources=[
 ("Calculs : script Core & Nexus de la série, équation des trois moments, contrôlée par éléments finis", None)],
 liens=[("Concept clé : bras de levier et moment", "/concepts/bras-de-levier-et-moment/"), ("Concept clé : contrainte et limite élastique", "/concepts/contrainte-et-limite-elastique/"), ("Épisode 8 : la descente de charges", "/serie-r-plus-2/08-trame-et-descente-de-charges/"), ("Épisode 10 : les poteaux", "/serie-r-plus-2/10-poteaux-bael-eurocode-2/")],
 fichiers=['plans/F09-ferraillage-poutre.svg'],
-rendus={'ep09-poutre': ("Poutre en chantier au passage d'un poteau : coffrage en bois, chapeaux en haut, barres en bas et cadres", "Avant le coulage : deux grosses barres en haut sur le poteau, trois en bas dans la travée.")},
+rendus={'ep09-poutre': ("Poutre en chantier au passage d'un poteau : coffrage en bois, chapeaux en haut et cadres, entre deux planchers ferraillés", "Avant le coulage : deux grosses barres en haut, au passage du poteau. Les trois barres du bas sont cachées au fond du coffrage.")},
 image=dict(figure='figures/ep09-moments.svg', points=["En travée : 67,5 ou 70,1 kN.m", "Sur appui : 42,0 ou 82,3 kN.m", "Chapeaux : 1,60 m de chaque côté"]),
 post=dict(citation="Dans les sciences, l'autorité de l'opinion de mille personnes ne vaut pas une étincelle de raison chez un seul.", original="l'autorità dell'opinione di mille nelle scienze non val per una scintilla di ragione di un solo", auteur="Galilée (Galileo Galilei)", qualite="savant italien, fondateur de la mécanique et de la résistance des matériaux",
  source="Troisième lettre sur les taches solaires, à Marcus Welser, décembre 1612", url_source="https://en.wikiquote.org/wiki/Galileo_Galilei", traduit=True, langue="italien",
@@ -204,5 +204,5 @@ sources=[
 ("EN 1992-1-1:2004, Eurocode 2, part 1-1: sections 4.4.1, 5.4, 5.5, 6.1, 6.2, 7.3, 7.4.2, 8.4 and 9.2.1.3", None),
 ("Calculations: Core & Nexus script for the series, three-moment equation, checked by finite elements", None)],
 liens=[("Key concept: lever arm and moment", "/concepts/bras-de-levier-et-moment/"), ("Key concept: stress and yield strength", "/concepts/contrainte-et-limite-elastique/"), ("Episode 8: load take-down", "/serie-r-plus-2/08-trame-et-descente-de-charges/"), ("Episode 10: columns", "/serie-r-plus-2/10-poteaux-bael-eurocode-2/")],
-rendus={'ep09-poutre': ("Beam under construction passing over a column: timber formwork, support bars at the top, bars at the bottom and links", "Before pouring: two large bars at the top over the column, three at the bottom in the span.")},
+rendus={'ep09-poutre': ("Beam under construction passing over a column: timber formwork, support bars at the top and links, between two reinforced floors", "Before pouring: two large bars at the top, over the column. The three bottom bars are hidden in the formwork.")},
 ))

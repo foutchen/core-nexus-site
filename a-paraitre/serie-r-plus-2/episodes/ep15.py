@@ -113,7 +113,7 @@ sources=[
 ],
 liens=[("Épisode 14 : électricité et éclairage", "/serie-r-plus-2/14-electricite-et-eclairage/"), ("Épisode 16 : le dossier final", "/serie-r-plus-2/16-dossier-final/"), ("Concept clé : corrosion et revêtements", "/concepts/corrosion-et-revetements/")],
 fichiers=[],
-rendus={'ep15-matieres': ("Gros plan sur la façade à la rencontre du cadre de pierre, du claustra de terre cuite et du bois", "La pierre, la terre cuite et le bois sous une lumière rasante."), 'ep15-planche': ("Échantillons posés à plat : terre cuite, pierre, bois, grès cérame, aluminium noir et enduit sable", "Poser les vrais échantillons côte à côte, avant de commander.")},
+rendus={'ep15-matieres': ("Gros plan sur la façade à la rencontre du cadre de pierre, du claustra de terre cuite et du bois", "Le bois, la pierre et la terre cuite, côte à côte sur la façade."), 'ep15-planche': ("Échantillons posés à plat : grès cérame, lames de bois, parement de pierre, terre cuite, aluminium noir et nuancier de tissus", "Poser les vrais échantillons côte à côte, avant de commander.")},
 image=dict(figure='figures/ep15-choix.svg', points=["4 ou 5 couleurs au plus", "60 % base, 30 % couleurs, 10 % touche", "Essayer le jour, puis le soir"]),
 post=dict(citation="Dans le cas où l'œil voit en même temps deux couleurs contiguës, il les voit les plus dissemblables possible.", auteur="Michel-Eugène Chevreul", qualite="chimiste, directeur des teintures à la manufacture des Gobelins",
  source="De la loi du contraste simultané des couleurs, § 16, 1839, lu dans l'édition de l'Imprimerie nationale de 1889", url_source="https://archive.org/download/gri_c00033125008481547/gri_c00033125008481547_djvu.txt", traduit=False, langue="français",
@@ -223,5 +223,5 @@ sources=[
 ("BRANZ, metal corrosion and exposed zones", "https://www.branz.co.nz/documents/1211/FS_Metal_Corrosion_5_v2.pdf"),
 ],
 liens=[("Episode 14: electricity and lighting", "/serie-r-plus-2/14-electricite-et-eclairage/"), ("Episode 16: the final set of documents", "/serie-r-plus-2/16-dossier-final/"), ("Key concept: corrosion and coatings", "/concepts/corrosion-et-revetements/")],
-rendus={'ep15-matieres': ("Close-up of the front where the stone frame, the terracotta screen and the timber meet", "Stone, terracotta and timber in raking light."), 'ep15-planche': ("Samples laid flat: terracotta, stone, timber, porcelain tile, black aluminium and sand render", "Lay the real samples side by side before ordering.")},
+rendus={'ep15-matieres': ("Close-up of the front where the stone frame, the terracotta screen and the timber meet", "Timber, stone and terracotta, side by side on the front."), 'ep15-planche': ("Samples laid flat: porcelain tile, timber slats, stone facing, terracotta, black aluminium and fabric swatches", "Lay the real samples side by side before ordering.")},
 )

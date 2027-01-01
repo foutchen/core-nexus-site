@@ -110,7 +110,7 @@ sources=[
 ],
 liens=[("Épisode 15 : matériaux et ambiance", "/serie-r-plus-2/15-materiaux-et-ambiance/"), ("Épisode 1 : le projet, l'équipe et le terrain", "/serie-r-plus-2/01-le-projet-et-la-parcelle/"), ("Concept clé : le BIM", "/concepts/bim/")],
 fichiers=[],
-rendus={'ep16-finale': ("La maison terminée vue de la rue en fin d'après-midi, avec ses lames de bois, son cadre de pierre et son claustra", "La maison de la série, du premier trait au dossier final.")},
+rendus={'ep16-finale': ("La maison terminée vue de la rue, avec ses lames de bois, son cadre de pierre et son claustra", "La maison de la série, du premier trait au dossier final.")},
 image=dict(figure='figures/ep16-controle.svg', points=["15 lignes de contrôle", "6 bonnes, 5 réserves, 4 à corriger", "Une seule décision à la fois"]),
 post=dict(citation="Si le concepteur d'un réacteur réel se trompe, il porte son erreur autour du cou : elle ne peut pas être effacée. Tout le monde peut la voir.", original="If the practical-reactor designer errs, he wears the mistake around his neck; it cannot be erased. Everyone can see it.", auteur="Hyman G. Rickover", qualite="amiral et ingénieur, père de la propulsion nucléaire navale américaine",
  source="Mémorandum « Paper Reactors, Real Reactors », 5 juin 1953, The Journal of Reactor Science and Technology, vol. 3, n° 3", url_source="https://whatisnuclear.com/rickover.html", traduit=True, langue="anglais",
@@ -216,5 +216,5 @@ sources=[
 ("buildingSMART, BIM Collaboration Format (BCF)", "https://www.buildingsmart.org/standards/bsi-standards/bim-collaboration-format-bcf"),
 ],
 liens=[("Episode 15: materials and atmosphere", "/serie-r-plus-2/15-materiaux-et-ambiance/"), ("Episode 1: the project, the team and the plot", "/serie-r-plus-2/01-le-projet-et-la-parcelle/"), ("Key concept: BIM", "/concepts/bim/")],
-rendus={'ep16-finale': ("The finished house seen from the street in the late afternoon, with its timber slats, stone frame and terracotta screen", "The house of the series, from the first line to the final file.")},
+rendus={'ep16-finale': ("The finished house seen from the street, with its timber slats, stone frame and terracotta screen", "The house of the series, from the first line to the final file.")},
 )

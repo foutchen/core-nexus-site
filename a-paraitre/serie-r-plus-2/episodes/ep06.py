@@ -129,7 +129,7 @@ sources=[
 liens=[("Épisode 5 : dimensionner et meubler", "/serie-r-plus-2/05-dimensionner-et-meubler/"), ("Concept clé : la ventilation naturelle", "/concepts/ventilation-naturelle/"), ("Concept clé : la course du soleil", "/concepts/course-du-soleil/"), ("Le pôle Architecture", "/poles/architecture/")],
 fichiers=[],
 rendus={'ep06-escalier': ("L'escalier commun, éclairé par le claustra de terre cuite", "L'escalier, éclairé et ventilé par le claustra."),
-        'ep06-balcon': ("Le balcon sud d'un étage, avec son garde-corps et la baie vitrée du séjour", "Le balcon de 1,20 m, avec son garde-corps de 1,00 m.")},
+        'ep06-balcon': ("Le balcon sud d'un étage, devant la chambre 2, avec son garde-corps en verre et son habillage de bois", "Le balcon de 1,20 m, avec son garde-corps de 1,00 m.")},
 image=dict(figure='figures/ep06-escalier.svg', points=["18 marches de 17 cm", "2 × 17 + 27 = 61 cm", "2,71 m au-dessus de la tête"]),
 post=dict(citation="Un escalier sera digne d'éloge s'il est clair, ample et commode à monter, de sorte qu'il invite, pour ainsi dire, les gens à monter.",
           original="The stair-cases will be commendable if they are clear, ample, and commodious to ascend, inviting, as it were, people to go up.",
@@ -236,6 +236,6 @@ sources=[
 ],
 liens=[("Episode 5: sizing and furnishing", "/serie-r-plus-2/05-dimensionner-et-meubler/"), ("Key concept: natural ventilation", "/concepts/ventilation-naturelle/"), ("Key concept: the path of the sun", "/concepts/course-du-soleil/"), ("The Architecture division", "/poles/architecture/")],
 rendus={'ep06-escalier': ("The shared staircase, lit by the terracotta screen", "The staircase, lit and ventilated by the screen."),
-        'ep06-balcon': ("The south balcony of an upper floor, with its guard-rail and the living room sliding door", "The 1.20 m balcony, with its 1.00 m guard-rail.")},
+        'ep06-balcon': ("The south balcony of an upper floor, in front of bedroom 2, with its glass guard-rail and timber lining", "The 1.20 m balcony, with its 1.00 m guard-rail.")},
 ),
 )

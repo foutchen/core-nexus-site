@@ -111,7 +111,7 @@ sources=[
 ("Calculs : script Core & Nexus de la série, 15 semelles et longrines ; diffusion des pressions selon Boussinesq", None)],
 liens=[("Concept clé : affouillement et fondations", "/concepts/affouillement-et-fondations/"), ("Concept clé : contrainte et limite élastique", "/concepts/contrainte-et-limite-elastique/"), ("Épisode 10 : les poteaux", "/serie-r-plus-2/10-poteaux-bael-eurocode-2/"), ("Épisode 12 : plomberie et assainissement", "/serie-r-plus-2/12-plomberie-et-assainissement/")],
 fichiers=['plans/S02-fondations.svg', 'plans/F11-ferraillage-semelle.svg'],
-rendus={'ep11-fondations': ("Semelles carrées et longrines dans la fouille, vues d'en haut", "Les semelles au fond de la fouille, reliées par les longrines.")},
+rendus={'ep11-fondations': ("Fouille vue d'en haut : à gauche, des semelles coulées reliées par les longrines ; à droite, des ferraillages de semelles en attente de béton", "À gauche, les semelles coulées, reliées par les longrines. À droite, les aciers attendent le béton.")},
 image=dict(figure='figures/ep11-semelles-selon-le-sol.svg', points=["Sol à 0,20 MPa : 1,95 m de côté", "Sol à 0,10 MPa : 3,05 m de côté", "Fond des semelles à -1,50 m"]),
 post=dict(citation="Malheureusement, les sols sont faits par la nature et non par l'homme, et les produits de la nature sont toujours complexes.", original="Unfortunately, soils are made by nature and not by man, and the products of nature are always complex.", auteur="Karl von Terzaghi", qualite="ingénieur, fondateur de la mécanique des sols",
  source="Discours d'ouverture, « Relation between Soil Mechanics and Foundation Engineering », première conférence internationale de mécanique des sols, université Harvard, 1936, volume 3", url_source="https://htc.issmge.org/uploads/contributions/1936_03_0001-14-19.pdf", traduit=True, langue="anglais",
@@ -216,5 +216,5 @@ sources=[
 ("Syntec Ingénierie, guide to French standard NF P94-500: the tasks of the geotechnical engineer", "https://www.syntec-ingenierie.fr/app/uploads/2015/01/2015-05-07.Guide-eco-application-norme-nfp94-500-missions-geotechniques.pdf"),
 ("Calculations: Core & Nexus script for the series, 15 footings and ground beams; pressure spread after Boussinesq", None)],
 liens=[("Key concept: scour and foundations", "/concepts/affouillement-et-fondations/"), ("Key concept: stress and yield strength", "/concepts/contrainte-et-limite-elastique/"), ("Episode 10: columns", "/serie-r-plus-2/10-poteaux-bael-eurocode-2/"), ("Episode 12: plumbing and drainage", "/serie-r-plus-2/12-plomberie-et-assainissement/")],
-rendus={'ep11-fondations': ("Square footings and ground beams in the excavation, seen from above", "The footings at the bottom of the excavation, linked by the ground beams.")},
+rendus={'ep11-fondations': ("Excavation seen from above: on the left, finished footings linked by ground beams; on the right, footing reinforcement waiting for concrete", "On the left, the finished footings, linked by the ground beams. On the right, the steel is waiting for the concrete.")},
 ))

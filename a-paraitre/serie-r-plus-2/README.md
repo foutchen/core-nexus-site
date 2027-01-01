@@ -10,7 +10,7 @@ Maison « Le Claustra », plan 2. Les 16 épisodes sont écrits, en français et
   - `figures_epNN.py` : schémas dans `assets/figures/` ;
   - `classeur.py` : `assets/calculs/r-plus-2-calculs.xlsx`, recalculé et comparé aux scripts (205 valeurs). Document de travail, jamais publié ;
   - `posts_images.py` : `posts/epNN.png`, 1080 × 1080.
-- `assets/rendus/` : les images réalistes, à déposer sous le nom prévu (`ep01-rue.jpg`…). Sans fichier, la page ne montre rien à cet endroit. Liste : `/mnt/project-files/core-nexus/serie-r-plus-2/refonte-16/rendus-necessaires.md`.
+- `assets/rendus/` : les images réalistes, à déposer sous le nom prévu (`ep01-rue.jpg`…). Sans fichier, la page ne montre rien à cet endroit. Reçues le 1/01/2027 (26 vues et 16 carrées) ; pour les remplacer : `python3 outils/importer_rendus_r2.py <dossier>`, qui crée aussi la version téléphone et la vignette du sommaire. Origine et licences : `assets/rendus/CREDITS.md`. Liste : `/mnt/project-files/core-nexus/serie-r-plus-2/refonte-16/rendus-necessaires.md`.
 - `publies.json` : épisodes en ligne. `calendrier-propose.json` : dates **proposées**, à valider par Thierry. Le renommer `calendrier.json` une fois validé.
 - `generateur/SPEC-16.md` : règles d'écriture.
 

@@ -77,7 +77,7 @@ def load(n):
     droites = lambda v: v.replace('\u2019', "'") if isinstance(v, str) else {k: droites(x) for k, x in v.items()} if isinstance(v, dict) else type(v)(droites(x) for x in v) if isinstance(v, (list, tuple)) else v
     return droites(m.EP)
 
-def head(title, desc, url, img, c, ct, lang='fr'):
+def head(title, desc, url, img, c, ct, lang='fr', dim=(1200, 630)):
     loc = L[lang]['locale']
     return f"""<!DOCTYPE html><html lang="{lang}"><head><meta charset="utf-8"><title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
@@ -89,8 +89,8 @@ def head(title, desc, url, img, c, ct, lang='fr'):
 <meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="{BASE}/{url}">
 <meta property="og:image" content="{BASE}/{img}">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="{dim[0]}">
+<meta property="og:image:height" content="{dim[1]}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="{c}">
 <link rel="stylesheet" href="/concepts/concepts.css"><link rel="stylesheet" href="/concepts/serie.css">
@@ -117,7 +117,10 @@ import re
 def rendu(nom, alt, leg):
     """rendu réaliste fait par le projet Revit : assets/rendus/<nom>.jpg ; tant qu'il manque, l'emplacement reste vide"""
     if not os.path.exists(f'{SRC}/assets/rendus/{nom}.jpg'): return f'<!-- rendu attendu : {nom}.jpg -->'
-    return f'<figure class="fig rendu"><img src="/serie-r-plus-2/rendus/{nom}.jpg" alt="{E(alt)}" width="1600" height="1000" loading="lazy"><figcaption>{E(leg)}</figcaption></figure>'
+    from PIL import Image
+    w, h = Image.open(f'{SRC}/assets/rendus/{nom}.jpg').size; u = f'/serie-r-plus-2/rendus/{nom}'
+    ss = f' srcset="{u}-800.jpg 800w, {u}.jpg {w}w" sizes="(max-width:1160px) 94vw, 1100px"' if os.path.exists(f'{SRC}/assets/rendus/{nom}-800.jpg') else ''
+    return f'<figure class="fig rendu"><img src="{u}.jpg"{ss} alt="{E(alt)}" width="{w}" height="{h}" loading="lazy"><figcaption>{E(leg)}</figcaption></figure>'
 def corps(h, ep, lang):
     def r(m):
         alt, leg = ep['rendus'][m[1]]; return rendu(m[1], alt, leg)
@@ -134,7 +137,8 @@ def page(ep0, pub, lang='fr'):
     sec = ep['sections']
     toc = "".join(f'<a href="#{s["id"]}">{E(s["toc"])}</a>' for s in sec) + f'<a href="#sources">{l["srcs"]}</a>'
     title = f"{ep['titre']} · {'Série R+2' if lang == 'fr' else 'Three-storey series'} · Core & Nexus"
-    h = head(title, ep['chapo'], f"{'en/' if lang == 'en' else ''}serie-r-plus-2/{ep['slug']}/", f"poles/{p['slug']}/apercu.png", p['c'], p['ct'], lang)
+    ap = [r for r in ep.get('rendus', {}) if os.path.exists(f'{SRC}/assets/rendus/{r}-800.jpg')]   # aperçu du lien : le premier rendu de l'épisode
+    h = head(title, ep['chapo'], f"{'en/' if lang == 'en' else ''}serie-r-plus-2/{ep['slug']}/", f"serie-r-plus-2/rendus/{ap[0]}-800.jpg" if ap else f"poles/{p['slug']}/apercu.png", p['c'], p['ct'], lang, (800, 500) if ap else (1200, 630))
     h += top(l['crumb'].format(n=n, N=N), "/serie-r-plus-2/", lang)
     h += (f'<header class="hero grid"><div class="wrap"><div><a class="serie-tag" href="/serie-r-plus-2/">{E(l["serie"])} · {l["ep"]} {n} {l["sur"]} {N}</a>'
           f'<p class="kick">{l["pole"]} {p["n"]:02d} · {E(PN(p["n"], lang))}</p><h1>{E(ep["titre"])}</h1><p class="q">{E(ep["question"])}</p>'
@@ -224,7 +228,8 @@ def hub(pub, eps, lang='fr'):
         t, q = T(n, lang)
         pc = P[pole]['c']
         if n in pub:
-            lis += (f'<li style="--pc:{pc}"><span class="no">{n:02d}</span><a href="{ep_url(n)}"><b>{E(t)}</b><span>{E(q)}</span></a>'
+            v = f'rendus/ep{n:02d}-vignette.jpg'; im = f'<img class="vg" src="/serie-r-plus-2/{v}" alt="" width="96" height="96" loading="lazy">' if os.path.exists(f'{SRC}/assets/{v}') else ''
+            lis += (f'<li{" class=vgn" if im else ""} style="--pc:{pc}"><span class="no">{n:02d}</span>{im}<a href="{ep_url(n)}"><b>{E(t)}</b><span>{E(q)}</span></a>'
                     f'<em>{l["pole"]} {pole:02d} · {E(PN(pole, lang))}</em></li>')
         else:
             lis += (f'<li class="soon" style="--pc:{pc}"><span class="no">{n:02d}</span><span><b>{E(t)}</b><span>{E(q)}</span></span>'
@@ -244,7 +249,7 @@ def copy_files(ep):
     # règle de la série : aucun document à télécharger sur le site, les plans sont montrés en images
     assert not [r for r in rels if r.endswith(('.pdf', '.xlsx'))], rels
     rels += [re.sub(r'\.(svg|pdf)$', r'-en.\1', r) for r in rels]
-    rels += [f'rendus/{r}.jpg' for r in ep.get('rendus', {})]
+    rels += [f'rendus/{r}{x}.jpg' for r in ep.get('rendus', {}) for x in ('', '-800')] + [f"rendus/ep{ep['num']:02d}-vignette.jpg"]
     for rel in dict.fromkeys(rels):
         s = f'{SRC}/assets/{rel}'; d = f'{OUT}/{rel}'
         if not os.path.exists(s):

@@ -32,7 +32,7 @@ dict(id='terrain', toc='Le terrain', titre='Dehors : devant, derrière, sur les 
 <li><b>Derrière, l'eau sale.</b> La fosse est à près de 13 m de la bâche. L'infiltration est encore plus loin.</li>
 <li><b>Au fond à droite, le bruit.</b> Le groupe a son local. Une grille laisse entrer l'air neuf, une autre rejette l'air chaud. Elles sont sur deux faces différentes, sinon le moteur respire sa propre chaleur. Les fumées sortent par un tuyau, dehors et en hauteur.</li>
 <li><b>La pluie a son propre trajet.</b> Deux descentes au nord, puis un puits d'infiltration à plus de 3 m des fondations (Furushio, p. 66). Elle ne va jamais dans la fosse.</li>
-</ul></div>{{rendu:ep07-aerienne}}'''),
+</ul></div>{{rendu:ep07-aerienne}}{{rendu:ep07-reseaux}}'''),
 dict(id='fosse', toc='Le piège de la fosse', titre='La fosse décide de la taille de la cour', html='''<div class="col"><p>Une <b>fosse toutes eaux</b> reçoit toutes les eaux usées et retient les boues. L'eau qui en sort est encore sale. Le sol termine le travail dans la zone d'<b>infiltration</b>. C'est elle qui prend de la place.</p></div>
 <div class="calc"><span>Exemple de calcul</span><ol>
 <li>Distance aux fondations : 5 m. Distance à la limite du terrain : 3 m.</li>
@@ -83,7 +83,8 @@ sources=[
 ],
 liens=[("Épisode 2 : les règles et le permis", "/serie-r-plus-2/02-regles-et-permis-de-construire/"), ("Épisode 12 : plomberie et assainissement", "/serie-r-plus-2/12-plomberie-et-assainissement/"), ("Concept clé : le BIM", "/concepts/bim/")],
 fichiers=[],
-rendus={'ep07-aerienne': ("La maison et sa cour vues du ciel, avec le local du groupe, les regards de la fosse et la pelouse", "Vue du ciel, depuis le nord-est. Presque tout est caché sous la pelouse : d'où l'intérêt d'un plan à jour.")},
+rendus={'ep07-aerienne': ("La maison et sa cour vues du ciel, avec le local du groupe, les regards de la fosse et la pelouse", "Vue du ciel, depuis le nord-est. Presque tout est caché sous la pelouse : d'où l'intérêt d'un plan à jour."),
+        'ep07-reseaux': ("Le même terrain avec la terre retirée au-dessus des réseaux : bâche bleue devant, fosse verte et tuyaux d'infiltration derrière, maison coupée au rez-de-chaussée", "Le même terrain, la terre en moins. En bleu, la bâche, côté rue. En vert, la fosse. À côté, les tuyaux de l'infiltration, dans leur lit de gravier.")},
 image=dict(figure='figures/ep07-terrain.svg', points=["Eau propre devant, sale derrière", "Cour : 5 + 2,75 + 3 = 10,75 m", "26 cm de pente jusqu'à la fosse"]),
 post=dict(citation="Je n'aime pas les gaines, je n'aime pas les tuyaux. Je les déteste vraiment, mais c'est parce que je les déteste si fort que je sens qu'il faut leur donner leur place.", original="I do not like ducts, I do not like pipes. I hate them really thoroughly, but because I hate them so thoroughly, I feel that they have to be given their place.", auteur="Louis I. Kahn", qualite="architecte américain", source="World Architecture, 1964, cité par Alexandra Lange, Inside Louis Kahn, 2016", url_source="https://www.alexandralange.net/articles/463/inside-louis-kahn", traduit=True, langue="anglais",
  texte="📐 *Série · Concevoir un R+2* (épisode 7 sur 16)\n\n*Les réseaux ont leur place dès le premier plan.*\n\n💧 Eau propre devant, eau sale derrière\n🚛 Le camion de vidange passe-t-il ? Chez nous, non : 19 m de tuyau\n📏 La fosse fixe la cour : 5 + 2,75 + 3 = 10,75 m\n🔩 Les tuyaux passent sous les poutres, jamais à travers\n\n👉 https://core-nexus-tkzi.onrender.com/serie-r-plus-2/07-reseaux-dans-le-plan/"),
@@ -108,7 +109,7 @@ dict(id='terrain', toc='The plot', titre='Outside: front, back and sides', html=
 <li><b>At the back, dirty water.</b> The septic tank is almost 13 m from the water tank. The soakaway bed is further still.</li>
 <li><b>In the far corner, noise.</b> The generator has its own shed. One grille lets fresh air in, another throws hot air out. They sit on two different faces, otherwise the engine breathes its own heat. The fumes leave through a pipe, outside and high up.</li>
 <li><b>Rain has its own route.</b> Two downpipes on the north side, then a soakaway pit more than 3 m from the foundations (Furushio, p. 66). It never enters the septic tank.</li>
-</ul></div>{{rendu:ep07-aerienne}}'''),
+</ul></div>{{rendu:ep07-aerienne}}{{rendu:ep07-reseaux}}'''),
 dict(id='fosse', toc='The septic trap', titre='The septic system sets the size of the yard', html='''<div class="col"><p>A <b>septic tank</b> receives all the waste water and holds back the sludge. The water that leaves it is still dirty. The soil finishes the job in the <b>soakaway bed</b>. That is what takes up the space.</p></div>
 <div class="calc"><span>Worked example</span><ol>
 <li>Distance to the foundations: 5 m. Distance to the boundary: 3 m.</li>
@@ -158,5 +159,6 @@ sources=[
  ("Alexandra Lange, Inside Louis Kahn, 2016: quotation from Louis I. Kahn, World Architecture, 1964", "https://www.alexandralange.net/articles/463/inside-louis-kahn"),
 ],
 liens=[("Episode 2: rules and building permit", "/serie-r-plus-2/02-regles-et-permis-de-construire/"), ("Episode 12: plumbing and drainage", "/serie-r-plus-2/12-plomberie-et-assainissement/"), ("Key concept: BIM", "/concepts/bim/")],
-rendus={'ep07-aerienne': ("The house and its yard seen from the sky, with the generator shed, the septic tank covers and the lawn", "Seen from the sky, from the north-east. Almost everything is hidden under the lawn, which is why an up-to-date plan matters.")},
+rendus={'ep07-aerienne': ("The house and its yard seen from the sky, with the generator shed, the septic tank covers and the lawn", "Seen from the sky, from the north-east. Almost everything is hidden under the lawn, which is why an up-to-date plan matters."),
+        'ep07-reseaux': ("The same plot with the soil removed above the services: blue water tank at the front, green septic tank and soakaway pipes at the back, house cut at ground floor level", "The same plot without the soil. In blue, the water tank, on the street side. In green, the septic tank. Next to it, the soakaway pipes in their gravel bed.")},
 ))
