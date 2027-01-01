@@ -6,7 +6,7 @@
 
 Site : https://core-nexus-tkzi.onrender.com · Dépôt : foutchen/core-nexus-site · Hébergement : Render (site statique).
 
-## 01/01/2027 · Série R+2 : le film complet de l'épisode 1 et les plans A3 (FR et EN)
+## 01/01/2027, 17 h 30 · Série R+2 : le film complet de l'épisode 1 et les plans A3 (FR et EN)
 - **Épisode 1 (FR et EN) :** le film complet (7 min 09) en haut de la page, avec 16 chapitres et des sous-titres français ; la visite de la maison (55 s) sous le rendu de la rue. Les cinq vidéos courtes restent.
 - **Nouvelle page /serie-r-plus-2/dossier-de-plans/ (FR et EN) :** la couverture et les 47 planches A3, en images, à agrandir dans la page. Aucun PDF, aucun lien vers un fichier. Liens depuis le sommaire de la série et l'épisode 1.
 - **Plans de la série et /genie-civil/plans-cotes/ :** les plans s'ouvrent dans la même visionneuse ; les quatre boutons « Télécharger le plan (SVG) » sont retirés.
