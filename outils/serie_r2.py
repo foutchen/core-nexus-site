@@ -104,7 +104,7 @@ def top(crumb, url, lang='fr'):
 def FOOT(lang='fr'):
     l = L[lang]
     return (f'<footer><div class="wrap">Core &amp; Nexus · Engineering Community · <a href="/">{l["foot_home"]}</a> · '
-            f'<a href="/serie-r-plus-2/">{l["foot_serie"]}</a> · <a href="/poles/">{l["foot_poles"]}</a> · <a href="/concepts/">{l["foot_cpt"]}</a></div></footer>\n</body></html>\n')
+            f'<a href="/serie-r-plus-2/">{l["foot_serie"]}</a> · <a href="/poles/">{l["foot_poles"]}</a> · <a href="/concepts/">{l["foot_cpt"]}</a></div></footer>\n<script src="/concepts/serie.js" defer></script>\n</body></html>\n')
 
 def published():
     if os.environ.get('SERIE_PUB'): return sorted(int(x) for x in os.environ['SERIE_PUB'].split(','))
@@ -129,18 +129,25 @@ def videos(ep, lang):
         u = f'/serie-r-plus-2/videos/{nom}'
         o += (f'<figure><video controls controlslist="nodownload" playsinline preload="none" poster="{u}.jpg" src="{u}.mp4" width="720" height="1280" aria-label="{E(t)}"></video>'
               f'<figcaption><b>{E(t)}</b> <span>{d}</span><br>{E(desc)}</figcaption></figure>')
-    # une seule vidéo à la fois
-    return (f'<div class="vids">{o}</div>\n<script>(function(){{var v=[].slice.call(document.querySelectorAll(".vids video"));v.forEach(function(a){{a.addEventListener("play",function(){{'
-            'v.forEach(function(b){if(b!==a)b.pause()})})})})()</script>')
+    return f'<div class="vids">{o}</div>'   # une seule vidéo à la fois : concepts/serie.js
+def film(ep, nom):
+    """grande vidéo verticale avec son texte et ses chapitres : ep['films'][nom] = (titre, texte HTML, [(seconde, chapitre)]) ;
+    fichiers assets/videos/<nom>.mp4, .jpg et .fr.vtt"""
+    t, txt, ch = ep['films'][nom]; u = f'/serie-r-plus-2/videos/{nom}'
+    for x in ('mp4', 'jpg', 'fr.vtt'): assert os.path.exists(f'{SRC}/assets/videos/{nom}.{x}'), f'{nom}.{x}'
+    c = ''.join(f'<li><button type="button" data-t="{s}"><i>{int(s)//60}:{int(s)%60:02d}</i>{E(x)}</button></li>' for s, x in ch)
+    return (f'<div class="film"><video controls controlslist="nodownload" playsinline preload="none" poster="{u}.jpg" src="{u}.mp4" width="720" height="1280" aria-label="{E(t)}">'
+            f'<track kind="captions" srclang="fr" label="Français" src="{u}.fr.vtt"></video><div>{txt}{f"<ul class=chp>{c}</ul>" if c else ""}</div></div>')
 def corps(h, ep, lang):
     if '{{videos}}' in h: h = h.replace('{{videos}}', videos(ep, lang))
+    h = re.sub(r'\{\{film:([\w-]+)\}\}', lambda m: film(ep, m[1]), h)
     def r(m):
         alt, leg = ep['rendus'][m[1]]; return rendu(m[1], alt, leg)
     h = re.sub(r'\{\{rendu:([\w-]+)\}\}', r, h)
     if lang == 'en': h = re.sub(r'/serie-r-plus-2/((?:plans|figures)/[\w-]+)\.(svg|pdf)', lambda m: f'/serie-r-plus-2/{m[1]}-en.{m[2]}' if os.path.exists(f'{SRC}/assets/{m[1]}-en.{m[2]}') else m[0], h)
     def z(m):
         src = re.search(r'src="([^"]+)"', m[2])[1]; cl = ' plan' if '/plans/' in src else ''
-        return f'<figure class="fig{cl}"><a class="zoom" href="{src}" title="{L[lang]["zoom"]}">{m[2]}</a>'
+        return f'<figure class="fig{cl}"><button type="button" class="zoom" data-grand="{src}" title="{L[lang]["zoom"]}">{m[2]}</button>'
     return re.sub(r'<figure class="fig( plan)?">\s*(<img [^>]*src="/serie-r-plus-2/(?:plans|figures)/[^>]*>)', z, h)
 def page(ep0, pub, lang='fr'):
     ep = dict(ep0, **ep0.get('en', {})) if lang == 'en' else ep0
@@ -234,7 +241,7 @@ def hub(pub, eps, lang='fr'):
     t1, t2, t3 = H['toc']
     h += (f'<header class="hero grid"><div class="wrap"><div><p class="kick">{E(H["kick"])}</p><h1>{E(l["serie"])}</h1>'
           f'<p class="q">{E(H["q"])}</p>'
-          f'<p class="lede">{E(H["desc"])}</p><nav class="toc"><a href="#episodes">{t1}</a><a href="#batiment">{t2}</a><a href="#methode">{t3}</a></nav></div>'
+          f'<p class="lede">{E(H["desc"])}</p><nav class="toc"><a href="#episodes">{t1}</a><a href="#batiment">{t2}</a><a href="#methode">{t3}</a><a href="{DOSSIER}">{DOS[lang]["lien"]}</a></nav></div>'
           f'<div class="sheet">{svg}<span class="tag">{l["tag"]}</span></div></div></header>\n<main>\n')
     lis = ""
     for n, slug, pole, t, q in EPISODES:
@@ -249,12 +256,51 @@ def hub(pub, eps, lang='fr'):
                     f'<em>{l["AVENIR"]}</em></li>')
     h += f'<section class="blk" id="episodes"><div class="wrap"><h2>{l["les"]}</h2><p class="intro">{E(H["intro"])}</p><ol class="eplist">{lis}</ol></div></section>\n'
     h += (f'<section class="blk p" id="batiment"><div class="wrap"><div class="col"><h2>{H["bat"]}</h2><ul class="lst">'
-          + "".join(f'<li>{x}</li>' for x in H['batl']) + '</ul></div></div></section>\n')
+          + "".join(f'<li>{x}</li>' for x in H['batl']) + f'</ul><div class="btns"><a class="b i" href="{DOSSIER}">{DOS[lang]["bouton"]}</a></div></div></div></section>\n')
     h += (f'<section class="blk" id="methode"><div class="wrap"><div class="col"><h2>{H["met"]}</h2><ul class="lst">'
           + "".join(f'<li>{E(x)}</li>' for x in H['metl']) + '</ul></div></div></section>\n</main>\n' + FOOT(lang))
     d = OUT_EN if lang == 'en' else OUT
     os.makedirs(d, exist_ok=True)
     open(f'{d}/index.html', 'w', encoding='utf-8').write(h)
+
+DOSSIER = '/serie-r-plus-2/dossier-de-plans/'
+DOS = {
+ 'fr': dict(lien='Les plans', bouton='Voir les plans de la maison', titre='Les plans de la maison', crumb='Série R+2 · Les plans', kick='Dossier de plans · {n} planches A3',
+   q="Ce que l'on dessine et calcule avant de construire, planche par planche.",
+   lede="Du plan de situation aux notes de calcul, voici le dossier du Claustra. Chaque planche dit à quoi elle sert, qui la prépare et ce qu'on y lit.",
+   aide="Touchez une planche pour l'ouvrir, puis touchez-la encore pour lire les détails.",
+   avert="Document pédagogique, à regarder en ligne. Le sol, les reculs et les charges sont des hypothèses : un projet réel doit être conçu, calculé et signé par des professionnels habilités.",
+   retour="Revenir à la série", planche='Planche'),
+ 'en': dict(lien='The drawings', bouton='See the drawings of the house', titre='The drawings of the house', crumb='Three-storey series · The drawings', kick='Set of drawings · {n} A3 sheets',
+   q="What we draw and calculate before building, sheet by sheet.",
+   lede="From the location plan to the calculation notes, here is the set for Le Claustra. Each sheet says what it is for, who prepares it and what it shows. The sheets themselves are in French.",
+   aide="Tap a sheet to open it, then tap it again to read the details.",
+   avert="Teaching material, to be viewed online. Soil, setbacks and loads are assumptions: a real project must be designed, calculated and signed by qualified professionals.",
+   retour="Back to the series", planche='Sheet'),
+}
+def dossier(lang='fr'):
+    """page des planches A3, en images ; données : planches.py"""
+    spec = importlib.util.spec_from_file_location('planches', f'{SRC}/planches.py'); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    d = DOS[lang]; p7 = P[7]; en = lang == 'en'
+    nb = sum(1 for g in m.GROUPES for x in g[2] if x[0] != '00')
+    h = head(f"{d['titre']} · Le Claustra · Core & Nexus", d['lede'], f"{'en/' if en else ''}serie-r-plus-2/dossier-de-plans/", "serie-r-plus-2/rendus/ep01-rue-800.jpg", p7['c'], p7['ct'], lang, (800, 500))
+    h += top(d['crumb'], "/serie-r-plus-2/", lang)
+    ancre = lambda g: 'g-' + g[2][-1][0].split('-')[0].lower()
+    toc = ''.join(f'<a href="#{ancre(g)}">{E(g[1] if en else g[0])}</a>' for g in m.GROUPES)
+    h += (f'<header class="hero grid"><div class="wrap"><div><p class="kick">{E(d["kick"].format(n=nb))}</p><h1>{E(d["titre"])}</h1><p class="q">{E(d["q"])}</p><p class="lede">{E(d["lede"])}</p><nav class="toc">{toc}</nav></div>'
+          f'<div class="sheet"><img src="/serie-r-plus-2/planches/AR-01-640.webp" alt="" width="640" height="453" style="display:block;width:100%;height:auto"><span class="tag">AR-01</span></div></div></header>\n<main>\n')
+    for k, g in enumerate(m.GROUPES):
+        h += f'<section class="blk{" p" if k % 2 else ""}" id="{ancre(g)}"><div class="wrap"><h2>{E(g[1] if en else g[0])}</h2>' + (f'<p>{E(d["aide"])}</p>' if not k else '') + '<div class="pls">'
+        for r, fr, an in g[2]:
+            t = an if en else fr; u = f'/serie-r-plus-2/planches/{r}'; num = '' if r == '00' else r
+            h += (f'<button type="button" class="zoom" data-grand="{u}.webp" data-titre="{E((num + " · " if num else "") + t)}"><img src="{u}-640.webp" alt="{E(d["planche"] + " " + num + " : " + t if num else t)}" width="640" height="453" loading="lazy" draggable="false">'
+                  f'<b>{num or "&nbsp;"}</b><span>{E(t)}</span></button>')
+            for x in ('', '-640'):
+                os.makedirs(f'{OUT}/planches', exist_ok=True); shutil.copy2(f'{SRC}/assets/planches/{r}{x}.webp', f'{OUT}/planches/{r}{x}.webp')
+        h += '</div></div></section>\n'
+    h += f'<section class="blk p"><div class="wrap"><p class="small">{E(d["avert"])}</p><div class="btns"><a class="b i" href="/serie-r-plus-2/">{E(d["retour"])}</a></div></div></section>\n</main>\n' + FOOT(lang)
+    o = (OUT_EN if en else OUT) + '/dossier-de-plans'; os.makedirs(o, exist_ok=True)
+    open(f'{o}/index.html', 'w', encoding='utf-8').write(h)
 
 def copy_files(ep):
     rels = list(ep.get('fichiers', []))
@@ -264,6 +310,7 @@ def copy_files(ep):
     rels += [re.sub(r'\.(svg|pdf)$', r'-en.\1', r) for r in rels]
     rels += [f'rendus/{r}{x}.jpg' for r in ep.get('rendus', {}) for x in ('', '-800')] + [f"rendus/ep{ep['num']:02d}-vignette.jpg"]
     rels += [f'videos/{v[0]}.{x}' for v in ep.get('videos', []) for x in ('mp4', 'jpg')]
+    rels += [f'videos/{v}.{x}' for v in ep.get('films', {}) for x in ('mp4', 'jpg', 'fr.vtt')]
     for rel in dict.fromkeys(rels):
         s = f'{SRC}/assets/{rel}'; d = f'{OUT}/{rel}'
         if not os.path.exists(s):
@@ -281,4 +328,5 @@ if __name__ == '__main__':
         if ep.get('en'): page(ep, pub, 'en')
     hub(pub, eps)
     hub(pub, eps, 'en')
+    dossier(); dossier('en')
     print('Publiés :', pub)

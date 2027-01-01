@@ -6,6 +6,14 @@
 
 Site : https://core-nexus-tkzi.onrender.com · Dépôt : foutchen/core-nexus-site · Hébergement : Render (site statique).
 
+## 01/01/2027 · Série R+2 : le film complet de l'épisode 1 et les plans A3 (FR et EN)
+- **Épisode 1 (FR et EN) :** le film complet (7 min 09) en haut de la page, avec 16 chapitres et des sous-titres français ; la visite de la maison (55 s) sous le rendu de la rue. Les cinq vidéos courtes restent.
+- **Nouvelle page /serie-r-plus-2/dossier-de-plans/ (FR et EN) :** la couverture et les 47 planches A3, en images, à agrandir dans la page. Aucun PDF, aucun lien vers un fichier. Liens depuis le sommaire de la série et l'épisode 1.
+- **Plans de la série et /genie-civil/plans-cotes/ :** les plans s'ouvrent dans la même visionneuse ; les quatre boutons « Télécharger le plan (SVG) » sont retirés.
+- **Outils :** outils/serie_r2.py, outils/importer_planches_a3.py (nouveau, pour remplacer les planches), a-paraitre/serie-r-plus-2/planches.py, public/concepts/serie.js et serie.css. Le menu est régénéré sur toutes les pages (nouvelle page anglaise).
+- Pourquoi : demandes de Thierry du 1/01 (« mettre à jour les vidéos du site avec les nouvelles », « les plans seront dans le site mais non téléchargeable »).
+- Commit : celui de cette ligne du journal.
+
 ## 01/01/2027, 14 h 05 · Film sur les normes offshore (FR)
 - **Page /genie-civil/normes-offshore/ :** film de 4 min 18 (Léo, voix de synthèse), 10 chapitres, sous-titres français à activer dans le lecteur, boutons vers le groupe et la chaîne WhatsApp sous le film.
 - **Outils :** outils/normes_offshore.py. Fichiers du film : public/genie-civil/normes-offshore/video/.
