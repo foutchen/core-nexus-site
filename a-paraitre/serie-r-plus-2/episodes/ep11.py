@@ -60,7 +60,7 @@ dict(id='aciers', toc='Les aciers', titre='Étape 2 : les barres du bas, et le r
 <li>Résistance du béton seul : 0,377 × 2 × 0,45 / 0,338 = <b>1,00 MPa</b> <span class="ok">OK</span>. Taux : 0,48. Aucun acier de plus.</li></ol></div>
 {{rendu:ep11-fondations}}
 <figure class="fig plan"><img src="/serie-r-plus-2/plans/F11-ferraillage-semelle.svg" alt="Coupe et vue de dessus du ferraillage de la semelle D2"><figcaption>Le ferraillage de la semelle D2, version Eurocode 2.</figcaption></figure>
-<div class="dl"><a href="/serie-r-plus-2/plans/F11-ferraillage-semelle.pdf"><b>Ferraillage de la semelle (PDF A3)</b><span>Sans échelle</span></a></div>'''),
+<div class="dl"><a href="/serie-r-plus-2/plans/F11-ferraillage-semelle.pdf"><b>Ferraillage de la semelle (PDF A3)</b><span>Sans échelle</span></a><a href="/serie-r-plus-2/calculs/r-plus-2-calculs.xlsx"><b>Classeur de calcul (Excel)</b><span>Formules actives</span></a></div>'''),
 dict(id='plan', toc='Le plan', titre='Quinze semelles, quatre tailles, et des longrines', html='''<div class="col"><p>Calculer quinze semelles donnerait quinze tailles. Sur le chantier, c'est quinze occasions de se tromper. On les range en quatre types. On perd un peu de béton, on gagne beaucoup de tranquillité.</p></div>
 <div class="tbl"><table><tr><th>Type</th><th>Poteaux</th><th>Taille (m)</th><th>Barres, chaque sens</th></tr>
 <tr><td>S1</td><td>B2, C2, D2</td><td class="n">1,95 × 1,95 × 0,50</td><td>11 HA12</td></tr>
@@ -166,7 +166,7 @@ dict(id='aciers', toc='The steel', titre='Step 2: the bottom bars, and the risk 
 <li>Resistance of the concrete alone: 0.377 × 2 × 0.45 / 0.338 = <b>1.00 MPa</b> <span class="ok">OK</span>. Ratio: 0.48. No extra steel.</li></ol></div>
 {{rendu:ep11-fondations}}
 <figure class="fig plan"><img src="/serie-r-plus-2/plans/F11-ferraillage-semelle.svg" alt="Section and top view of the reinforcement of footing D2"><figcaption>Reinforcement of footing D2, Eurocode 2 version.</figcaption></figure>
-<div class="dl"><a href="/serie-r-plus-2/plans/F11-ferraillage-semelle.pdf"><b>Footing reinforcement (A3 PDF)</b><span>Not to scale</span></a></div>'''),
+<div class="dl"><a href="/serie-r-plus-2/plans/F11-ferraillage-semelle.pdf"><b>Footing reinforcement (A3 PDF)</b><span>Not to scale</span></a><a href="/serie-r-plus-2/calculs/r-plus-2-calculs.xlsx"><b>Calculation workbook (Excel)</b><span>Live formulas, in French</span></a></div>'''),
 dict(id='plan', toc='The plan', titre='Fifteen footings, four sizes, and ground beams', html='''<div class="col"><p>Designing fifteen footings would give fifteen sizes. On site, that means fifteen chances to get it wrong. We group them into four types. We lose a little concrete and gain a lot of peace of mind.</p></div>
 <div class="tbl"><table><tr><th>Type</th><th>Columns</th><th>Size (m)</th><th>Bars, each way</th></tr>
 <tr><td>S1</td><td>B2, C2, D2</td><td class="n">1.95 × 1.95 × 0.50</td><td>11 T12</td></tr>

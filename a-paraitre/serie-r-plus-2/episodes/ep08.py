@@ -31,7 +31,7 @@ dict(id='trame', toc='La trame', titre='Des poteaux dès la première version du
 {{rendu:ep08-ossature}}'''),
 dict(id='coffrage', toc='Le coffrage', titre='Le squelette, pièce par pièce', html='''<div class="col"><p>Le <b>plan de coffrage</b> montre le béton seul, sans les murs ni les meubles. C'est le plan du maçon et du coffreur.</p></div>
 <figure class="fig plan"><img src="/serie-r-plus-2/plans/S01-coffrage.svg" alt="Plan de coffrage : 15 poteaux, poutres P1, P2 et P3 d'ouest en est, chaînages du sud au nord, trémie de l'escalier, balcon et casquettes"><figcaption>Plan de coffrage des planchers du R+1 et du R+2. Le poteau D2 est entouré.</figcaption></figure>
-<div class="dl"><a href="/serie-r-plus-2/plans/S01-coffrage.pdf"><b>Plan de coffrage (PDF A3)</b><span>Échelle 1/80</span></a></div>
+<div class="dl"><a href="/serie-r-plus-2/plans/S01-coffrage.pdf"><b>Plan de coffrage (PDF A3)</b><span>Échelle 1/80</span></a><a href="/serie-r-plus-2/calculs/r-plus-2-calculs.xlsx"><b>Classeur de calcul (Excel)</b><span>Formules actives</span></a></div>
 <div class="col"><ul class="lst">
 <li><b>Le plancher 16 + 4.</b> Des poutrelles portent du sud au nord, des blocs creux de 16 cm remplissent les vides, une dalle de 4 cm couvre le tout. C'est léger et facile à trouver. En échange, il faut des étais et un coulage soigné de la dalle.</li>
 <li><b>Les poutres P1, P2, P3</b>, de 20 × 40 cm, portent les poutrelles.</li>
@@ -128,7 +128,7 @@ dict(id='trame', toc='The grid', titre='Columns from the very first version of t
 {{rendu:ep08-ossature}}'''),
 dict(id='coffrage', toc='The formwork plan', titre='The skeleton, part by part', html='''<div class="col"><p>The <b>formwork plan</b> shows the concrete alone, without walls or furniture. It is the drawing for the mason and the formwork carpenter.</p></div>
 <figure class="fig plan"><img src="/serie-r-plus-2/plans/S01-coffrage.svg" alt="Formwork plan: 15 columns, beams P1, P2 and P3 running west to east, tie beams running south to north, stairwell, balcony and canopies"><figcaption>Formwork plan of the first and second floors. Column D2 is circled.</figcaption></figure>
-<div class="dl"><a href="/serie-r-plus-2/plans/S01-coffrage.pdf"><b>Formwork plan (A3 PDF)</b><span>Scale 1/80</span></a></div>
+<div class="dl"><a href="/serie-r-plus-2/plans/S01-coffrage.pdf"><b>Formwork plan (A3 PDF)</b><span>Scale 1/80</span></a><a href="/serie-r-plus-2/calculs/r-plus-2-calculs.xlsx"><b>Calculation workbook (Excel)</b><span>Live formulas, in French</span></a></div>
 <div class="col"><ul class="lst">
 <li><b>The 16 + 4 floor.</b> Ribs span south to north, 16 cm hollow blocks fill the gaps, a 4 cm topping covers everything. It is light and easy to find. In return, it needs props and a carefully cast topping.</li>
 <li><b>Beams P1, P2 and P3</b>, 20 × 40 cm, carry the ribs.</li>

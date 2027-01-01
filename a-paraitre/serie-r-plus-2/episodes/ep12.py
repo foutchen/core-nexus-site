@@ -100,8 +100,8 @@ sources=[
  ("IAPMO, Water Demand Calculator", "https://www.iapmo.org/we-stand/water-demand-calculator/"),
  ("Frontin, Des aqueducs de la ville de Rome, chapitre 16, traduction anglaise de C. E. Bennett", "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Frontinus/De_Aquis/Bennett/1*.html"),
 ],
-liens=[("Épisode 7 : les réseaux dans le plan", "/serie-r-plus-2/07-reseaux-dans-le-plan/"), ("Concept clé : cavitation et NPSH", "/concepts/cavitation-et-npsh/"), ("Concept clé : la puissance hydraulique", "/concepts/puissance-hydraulique/")],
-fichiers=['plans/A09-toit.pdf'],
+liens=[("Le classeur de calcul de la maison (Excel)", "/serie-r-plus-2/calculs/r-plus-2-calculs.xlsx"), ("Épisode 7 : les réseaux dans le plan", "/serie-r-plus-2/07-reseaux-dans-le-plan/"), ("Concept clé : cavitation et NPSH", "/concepts/cavitation-et-npsh/"), ("Concept clé : la puissance hydraulique", "/concepts/puissance-hydraulique/")],
+fichiers=['calculs/r-plus-2-calculs.xlsx', 'plans/A09-toit.pdf'],
 rendus={'ep12-salle-eau': ("La salle d'eau de la chambre 1, avec une douche sans marche au fond et un lavabo à gauche", "La salle d'eau de la chambre 1. Une douche sans marche demande une pente et une évacuation prévues dans l'épaisseur du sol.")},
 image=dict(figure='figures/ep12-colonne.svg', points=["Bâche de 6 m³ : 3 jours d'eau", "Pompe : 3,0 m³/h à 30 m", "Orage sur le toit : 10,6 L/s"]),
 post=dict(citation="Devant tant d'ouvrages indispensables, qui portent tant d'eaux, comparez, si vous voulez, les pyramides oisives ou les œuvres des Grecs, inutiles bien que célèbres !", original="With such an array of indispensable structures carrying so many waters, compare, if you will, the idle Pyramids or the useless, though famous, works of the Greeks!", auteur="Frontin", qualite="administrateur des eaux de Rome, auteur d'un traité sur les aqueducs de la ville", source="Des aqueducs de la ville de Rome, chapitre 16, fin du premier siècle, traduit d'après la version anglaise de C. E. Bennett", url_source="https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Frontinus/De_Aquis/Bennett/1*.html", traduit=True, langue="latin, par la version anglaise de C. E. Bennett",
@@ -195,6 +195,6 @@ sources=[
  ("IAPMO, Water Demand Calculator", "https://www.iapmo.org/we-stand/water-demand-calculator/"),
  ("Frontinus, The Aqueducts of Rome, chapter 16, English translation by C. E. Bennett", "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Frontinus/De_Aquis/Bennett/1*.html"),
 ],
-liens=[("Episode 7: services in the plan", "/serie-r-plus-2/07-reseaux-dans-le-plan/"), ("Key concept: cavitation and NPSH", "/concepts/cavitation-et-npsh/"), ("Key concept: hydraulic power", "/concepts/puissance-hydraulique/")],
+liens=[("Calculation workbook (Excel, in French)", "/serie-r-plus-2/calculs/r-plus-2-calculs.xlsx"), ("Episode 7: services in the plan", "/serie-r-plus-2/07-reseaux-dans-le-plan/"), ("Key concept: cavitation and NPSH", "/concepts/cavitation-et-npsh/"), ("Key concept: hydraulic power", "/concepts/puissance-hydraulique/")],
 rendus={'ep12-salle-eau': ("The shower room of bedroom 1, with a level-access shower at the back and a washbasin on the left", "The shower room of bedroom 1. A level-access shower needs a fall and a drain planned within the floor thickness.")},
 ))

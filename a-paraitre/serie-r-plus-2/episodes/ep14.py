@@ -117,8 +117,8 @@ sources=[
 ("Service-Public (France), détecteur de fumée dans le logement", "https://www.service-public.gouv.fr/particuliers/vosdroits/F19950?lang=fr"),
 ("CDC (États-Unis), groupe électrogène et monoxyde de carbone, fiche en français", "https://www.cdc.gov/carbon-monoxide/media/pdfs/CO_Generator_Safety_French_1.pdf"),
 ],
-liens=[("Épisode 13 : climatisation et ventilation", "/serie-r-plus-2/13-climatisation-et-ventilation/"), ("Épisode 15 : matériaux et ambiance", "/serie-r-plus-2/15-materiaux-et-ambiance/"), ("Concept clé : la fréquence du réseau", "/concepts/frequence-du-reseau/")],
-fichiers=[],
+liens=[("Le classeur de calcul de la maison (Excel)", "/serie-r-plus-2/calculs/r-plus-2-calculs.xlsx"), ("Épisode 13 : climatisation et ventilation", "/serie-r-plus-2/13-climatisation-et-ventilation/"), ("Épisode 15 : matériaux et ambiance", "/serie-r-plus-2/15-materiaux-et-ambiance/"), ("Concept clé : la fréquence du réseau", "/concepts/frequence-du-reseau/")],
+fichiers=['calculs/r-plus-2-calculs.xlsx'],
 rendus={'ep14-nuit': ("La maison à la tombée de la nuit, le claustra de terre cuite éclairé de l'intérieur", "Le soir, l'escalier éclaire la rue à travers le claustra."), 'ep14-sejour-soir': ("Le séjour le soir avec ses spots, sa suspension au-dessus de la table et son lampadaire", "Le séjour le soir : plusieurs petites sources plutôt qu'une seule forte.")},
 image=dict(figure='figures/ep14-eclairage.svg', points=["10,05 kW utilisés sur 18,35", "Câble de 16 mm², 60 A en tête", "12 lampes de 800 lm au séjour"]),
 post=dict(citation="Rien n'est trop merveilleux pour être vrai, si cela est conforme aux lois de la nature.", original="Nothing is too wonderful to be true, if it be consistent with the laws of nature.", auteur="Michael Faraday", qualite="physicien et chimiste, pionnier de l'électromagnétisme",
@@ -232,6 +232,6 @@ sources=[
 ("Service-Public (France), smoke detectors in the home (in French)", "https://www.service-public.gouv.fr/particuliers/vosdroits/F19950?lang=fr"),
 ("CDC (United States), generators and carbon monoxide, French-language leaflet", "https://www.cdc.gov/carbon-monoxide/media/pdfs/CO_Generator_Safety_French_1.pdf"),
 ],
-liens=[("Episode 13: air conditioning and ventilation", "/serie-r-plus-2/13-climatisation-et-ventilation/"), ("Episode 15: materials and atmosphere", "/serie-r-plus-2/15-materiaux-et-ambiance/"), ("Key concept: grid frequency", "/concepts/frequence-du-reseau/")],
+liens=[("Calculation workbook (Excel, in French)", "/serie-r-plus-2/calculs/r-plus-2-calculs.xlsx"), ("Episode 13: air conditioning and ventilation", "/serie-r-plus-2/13-climatisation-et-ventilation/"), ("Episode 15: materials and atmosphere", "/serie-r-plus-2/15-materiaux-et-ambiance/"), ("Key concept: grid frequency", "/concepts/frequence-du-reseau/")],
 rendus={'ep14-nuit': ("The house at nightfall, the terracotta screen lit from inside", "In the evening, the staircase lights the street through the screen."), 'ep14-sejour-soir': ("The living room in the evening with its downlights, the pendant above the table and the floor lamp", "The living room in the evening: several small sources rather than one strong one.")},
 )
