@@ -91,7 +91,7 @@ def acteurs():
     """qui fait quoi, étape par étape : 2 = mène l'étape, 1 = participe"""
     D = Dessin(0, 62, 900, 930, 1); X0, CW, Y1, RH = 262, 104, 776, 84
     E_ = ['Esquisse', 'Avant-\nprojet', 'Permis', 'Projet\ndétaillé', 'Chantier', 'Réception']
-    A_ = [('Propriétaire', '111112'), ('Architecte', '221111'), ('Géotechnicien', '110010'), ('Ingénieurs', '011210'), ('Contrôleur\ntechnique', '010111'), ('Mairie', '002001'), ('Entreprises', '000121')]
+    A_ = [('Propriétaire', '111112'), ('Architecte', '221111'), ('Géotechnicien', '110110'), ('Ingénieurs', '011211'), ('Contrôleur\ntechnique', '010111'), ('Mairie', '102001'), ('Entreprises', '000121')]
     for c, t in enumerate(E_):
         x = X0+CW*(c+.5); D.circ(x, 902, 20, BX, 'none'); D.t(x, 894, str(c+1), 23, '#fff', 600); D.t(x, 852 if '\n' in t else 838, t, 20.5, INK, 600)
         if c % 2 == 0: D.rect(X0+CW*c, Y1-7*RH+36, X0+CW*(c+1), Y1+36, '#f6f1ee')
