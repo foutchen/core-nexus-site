@@ -108,7 +108,7 @@ H = f'''<!DOCTYPE html>
 </div></section>
 
 <section class="blk dark" id="phases"><div class="wrap">
- <div class="hd"><div><p class="kick">Le cas réel</p><h2>Le template, phase par phase.</h2></div><p>Un cadre de six tonnes, accroché à une plateforme à 36 m sous l'eau. Voici les normes qui s'appliquent à chaque étape. L'étude suit déjà celles qui portent l'étiquette dorée. Les autres sont les références habituelles, à confirmer avec le client.</p></div>
+ <div class="hd"><div><p class="kick">Le cas réel</p><h2>Le template, phase par phase.</h2></div><p>Un cadre de six tonnes, à accrocher à une plateforme, 36 m sous l'eau. Voici les normes qui s'appliquent à chaque étape. L'étude suit déjà celles qui portent l'étiquette dorée. Les autres sont les références habituelles, à confirmer avec le client.</p></div>
  <div class="vb fil" id="fb"><button type="button" aria-pressed="true" data-k="">Toutes</button><button type="button" aria-pressed="false" data-k="API">API</button><button type="button" aria-pressed="false" data-k="DNV">DNV</button><button type="button" aria-pressed="false" data-k="NORSOK">NORSOK</button><button type="button" aria-pressed="false" data-k="ASME">ASME</button></div>
  {phases()}
  <p class="hyp">La fabrication et la pose n'ont pas encore eu lieu : ces phases sont décrites telles qu'elles sont prévues. Images : rendus 3D de Thierry.</p>
