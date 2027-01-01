@@ -121,7 +121,19 @@ def rendu(nom, alt, leg):
     w, h = Image.open(f'{SRC}/assets/rendus/{nom}.jpg').size; u = f'/serie-r-plus-2/rendus/{nom}'
     ss = f' srcset="{u}-800.jpg 800w, {u}.jpg {w}w" sizes="(max-width:1160px) 94vw, 1100px"' if os.path.exists(f'{SRC}/assets/rendus/{nom}-800.jpg') else ''
     return f'<figure class="fig rendu"><img src="{u}.jpg"{ss} alt="{E(alt)}" width="{w}" height="{h}" loading="lazy"><figcaption>{E(leg)}</figcaption></figure>'
+def videos(ep, lang):
+    """vidéos courtes verticales : ep['videos'] = [(nom, titre, durée, description)], fichiers assets/videos/<nom>.mp4 et .jpg"""
+    o = ''
+    for nom, t, d, desc in ep['videos']:
+        for x in ('mp4', 'jpg'): assert os.path.exists(f'{SRC}/assets/videos/{nom}.{x}'), f'{nom}.{x}'
+        u = f'/serie-r-plus-2/videos/{nom}'
+        o += (f'<figure><video controls controlslist="nodownload" playsinline preload="none" poster="{u}.jpg" src="{u}.mp4" width="720" height="1280" aria-label="{E(t)}"></video>'
+              f'<figcaption><b>{E(t)}</b> <span>{d}</span><br>{E(desc)}</figcaption></figure>')
+    # une seule vidéo à la fois
+    return (f'<div class="vids">{o}</div>\n<script>(function(){{var v=[].slice.call(document.querySelectorAll(".vids video"));v.forEach(function(a){{a.addEventListener("play",function(){{'
+            'v.forEach(function(b){if(b!==a)b.pause()})})})})()</script>')
 def corps(h, ep, lang):
+    if '{{videos}}' in h: h = h.replace('{{videos}}', videos(ep, lang))
     def r(m):
         alt, leg = ep['rendus'][m[1]]; return rendu(m[1], alt, leg)
     h = re.sub(r'\{\{rendu:([\w-]+)\}\}', r, h)
@@ -250,6 +262,7 @@ def copy_files(ep):
     assert not [r for r in rels if r.endswith(('.pdf', '.xlsx'))], rels
     rels += [re.sub(r'\.(svg|pdf)$', r'-en.\1', r) for r in rels]
     rels += [f'rendus/{r}{x}.jpg' for r in ep.get('rendus', {}) for x in ('', '-800')] + [f"rendus/ep{ep['num']:02d}-vignette.jpg"]
+    rels += [f'videos/{v[0]}.{x}' for v in ep.get('videos', []) for x in ('mp4', 'jpg')]
     for rel in dict.fromkeys(rels):
         s = f'{SRC}/assets/{rel}'; d = f'{OUT}/{rel}'
         if not os.path.exists(s):

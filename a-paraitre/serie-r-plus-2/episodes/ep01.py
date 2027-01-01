@@ -56,6 +56,8 @@ dict(id='equipe', toc="L'équipe", titre='Qui fait quoi, et dans quel ordre ?', 
 <li><b>La réception</b><p>On visite, on note les défauts, l'entreprise les corrige. Le certificat de conformité vient avant les clés.</p></li>
 </ol></div>
 <div class="note"><b>Plus une décision est prise tôt, moins elle coûte cher à corriger.</b> Sur le papier, déplacer un mur coûte un trait de crayon.</div>'''),
+dict(id='videos', toc='En vidéo', titre="L'équipe et les étapes en cinq vidéos", html='''<div class="col"><p>Cinq vidéos courtes, commentées par Léo, le présentateur virtuel de Core &amp; Nexus. Elles se regardent dans l'ordre, ou une par une.</p></div>
+{{videos}}'''),
 dict(id='terrain', toc='Le terrain', titre='Le terrain : huit choses à relever', html=f'''<figure class="fig"><img src="{_F}ep01-terrain.svg" alt="Terrain en perspective avec huit repères : limites, soleil, rue, voisins, pluie, sol, réseaux et vent"><figcaption>Une visite, un carnet, un ruban : huit relevés avant le premier trait.</figcaption></figure>
 <div class="col"><ul class="lst">
 <li><b>Ville, position GPS et limites</b>, confirmées par un titre ou par un bornage (la pose officielle des bornes).</li>
@@ -148,6 +150,13 @@ sources=[
 ],
 liens=[("Épisode 2 : les règles et le permis", "/serie-r-plus-2/02-regles-et-permis-de-construire/"), ("Le pôle Architecture", "/poles/architecture/")],
 fichiers=[],
+videos=[
+('ep01-1-qui-fait-quoi', "Qui fait quoi ?", '0:59', "Le propriétaire, l'équipe de conception, puis ceux qui contrôlent et construisent."),
+('ep01-2-les-corps-de-metier', "Les corps de métier", '0:36', "Plomberie, électricité, éclairage, ventilation, climatisation et architecture d'intérieur, sur les plans de la maison."),
+('ep01-3-les-metiers-etape-par-etape', "Les métiers, étape par étape", '0:31', "Quand chaque métier intervient, de l'esquisse à la réception."),
+('ep01-4-trois-erreurs-qui-coutent-cher', "Trois erreurs qui coûtent cher", '0:59', "Des études mal faites, un chantier sans plans, un travail confié à quelqu'un de non formé."),
+('ep01-5-le-planning-complet', "Le planning complet", '0:16', "Les sept acteurs et les six étapes sur un seul tableau."),
+],
 rendus=_RUE,
 image=dict(figure='figures/ep01-terrain.svg', points=["500 m² en ville, 3 logements", "7 acteurs, 6 étapes", "8 relevés avant le premier trait"]),
 post=dict(citation="Concevez toujours une chose en la considérant dans le cadre plus large qui l'entoure : une chaise dans une pièce, une pièce dans une maison, une maison dans un environnement, un environnement dans un plan de ville.",
@@ -195,6 +204,8 @@ dict(id='equipe', toc='The team', titre='Who does what, and in what order?', htm
 <li><b>Handover</b><p>We walk round, list the defects, and the contractor puts them right. The certificate of conformity comes before the keys.</p></li>
 </ol></div>
 <div class="note"><b>The earlier a decision is made, the cheaper it is to correct.</b> On paper, moving a wall costs one pencil line.</div>'''),
+dict(id='videos', toc='Videos', titre='The team and the stages in five videos', html='''<div class="col"><p>Five short videos presented by Léo, the virtual presenter of Core &amp; Nexus. The voice and the on-screen text are in French.</p></div>
+{{videos}}'''),
 dict(id='terrain', toc='The plot', titre='The plot: eight things to record', html=f'''<figure class="fig"><img src="{_F}ep01-terrain.svg" alt="Plot in perspective with eight markers: boundaries, sun, street, neighbours, rain, soil, services and wind"><figcaption>One visit, a notebook, a tape: eight records before the first line.</figcaption></figure>
 <div class="col"><ul class="lst">
 <li><b>Town, GPS position and boundaries</b>, confirmed by a title deed or by an official survey that sets the boundary pegs.</li>
@@ -286,5 +297,12 @@ sources=[
 ("F. Mayela, « Interconnexion entre confort thermique intérieur et extérieur dans la ville de Pointe-Noire », master's thesis, ENSA Normandie, 2024 (climate and prevailing wind; in French)", "https://dumas.ccsd.cnrs.fr/dumas-04793492v1/file/2024487MAYELA_Ferdye.pdf"),
 ],
 liens=[("Episode 2: the rules and the permit", "/serie-r-plus-2/02-regles-et-permis-de-construire/"), ("Division 07 · Architecture", "/poles/architecture/")],
+videos=[
+('ep01-1-qui-fait-quoi', "Who does what?", '0:59', "The owner, the design team, then those who check and build."),
+('ep01-2-les-corps-de-metier', "The trades", '0:36', "Plumbing, electricity, lighting, ventilation, air conditioning and interior design, on the plans of the house."),
+('ep01-3-les-metiers-etape-par-etape', "The trades, stage by stage", '0:31', "When each trade steps in, from sketch design to handover."),
+('ep01-4-trois-erreurs-qui-coutent-cher', "Three costly mistakes", '0:59', "Poor design studies, building without drawings, work given to someone untrained."),
+('ep01-5-le-planning-complet', "The full programme", '0:16', "The seven players and the six stages on a single chart."),
+],
 rendus={'ep01-rue': ("The house seen from the street, with its timber slats, stone frame and terracotta screen", "The house seen from the street, to the south: timber slats in front of a bedroom, a stone frame in front of the living room, a terracotta screen in front of the staircase.")},
 )
