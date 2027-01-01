@@ -92,8 +92,8 @@ sources=[
  ("U.S. Energy Information Administration, 1 kWh = 3 412 Btu", "https://www.eia.gov/tools/glossary/index.php?id=kilowatthour"),
  ("Sadi Carnot, Réflexions sur la puissance motrice du feu, 1824", "https://inters.org/files/carnot1872_french.pdf"),
 ],
-liens=[("Le classeur de calcul de la maison (Excel)", "/serie-r-plus-2/calculs/r-plus-2-calculs.xlsx"), ("Épisode 3 : soleil, vent et pluie", "/serie-r-plus-2/03-soleil-vent-et-pluie/"), ("Épisode 14 : électricité et éclairage", "/serie-r-plus-2/14-electricite-et-eclairage/"), ("Concept clé : la ventilation naturelle", "/concepts/ventilation-naturelle/")],
-fichiers=['calculs/r-plus-2-calculs.xlsx'],
+liens=[("Épisode 3 : soleil, vent et pluie", "/serie-r-plus-2/03-soleil-vent-et-pluie/"), ("Épisode 14 : électricité et éclairage", "/serie-r-plus-2/14-electricite-et-eclairage/"), ("Concept clé : la ventilation naturelle", "/concepts/ventilation-naturelle/")],
+fichiers=[],
 rendus={'ep13-chambre': ("La chambre 1 avec un ventilateur de plafond, un climatiseur sur un mur de côté et la fenêtre nord", "La chambre 1. L'appareil est placé sur un côté : il rafraîchit la pièce sans souffler sur le lit.")},
 image=dict(figure='figures/ep13-chambre.svg', points=["Séjour : 5,9 kW, pas au hasard", "Chambre : 1,5 kW suffisent", "Le jet passe au pied du lit"]),
 post=dict(citation="Développer cette puissance, l'approprier à notre usage, tel est l'objet des machines à feu.", original="", auteur="Sadi Carnot", qualite="ingénieur et physicien français, fondateur de la thermodynamique", source="Réflexions sur la puissance motrice du feu et sur les machines propres à développer cette puissance, 1824", url_source="https://inters.org/files/carnot1872_french.pdf", traduit=False, langue="français",
@@ -180,6 +180,6 @@ sources=[
  ("U.S. Energy Information Administration, 1 kWh = 3,412 Btu", "https://www.eia.gov/tools/glossary/index.php?id=kilowatthour"),
  ("Sadi Carnot, Réflexions sur la puissance motrice du feu, 1824", "https://inters.org/files/carnot1872_french.pdf"),
 ],
-liens=[("Calculation workbook (Excel, in French)", "/serie-r-plus-2/calculs/r-plus-2-calculs.xlsx"), ("Episode 3: sun, wind and rain", "/serie-r-plus-2/03-soleil-vent-et-pluie/"), ("Episode 14: electricity and lighting", "/serie-r-plus-2/14-electricite-et-eclairage/"), ("Key concept: natural ventilation", "/concepts/ventilation-naturelle/")],
+liens=[("Episode 3: sun, wind and rain", "/serie-r-plus-2/03-soleil-vent-et-pluie/"), ("Episode 14: electricity and lighting", "/serie-r-plus-2/14-electricite-et-eclairage/"), ("Key concept: natural ventilation", "/concepts/ventilation-naturelle/")],
 rendus={'ep13-chambre': ("Bedroom 1 with a ceiling fan, an air conditioner on a side wall and the north window", "Bedroom 1. The unit is placed on one side: it cools the room without blowing on the bed.")},
 ))

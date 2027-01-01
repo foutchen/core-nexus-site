@@ -8,11 +8,14 @@ Maison « Le Claustra », plan 2. Les 16 épisodes sont écrits, en français et
   - `calc_structure.py`, `calc_lots.py`, `arret_barres.py` : calculs, résultats dans `resultats_*.json` ;
   - `plans.py`, `ferraillage.py` : planches A3 (SVG et PDF, FR et EN) dans `assets/plans/` ;
   - `figures_epNN.py` : schémas dans `assets/figures/` ;
-  - `classeur.py` : `assets/calculs/r-plus-2-calculs.xlsx`, recalculé et comparé aux scripts (205 valeurs) ;
+  - `classeur.py` : `assets/calculs/r-plus-2-calculs.xlsx`, recalculé et comparé aux scripts (205 valeurs). Document de travail, jamais publié ;
   - `posts_images.py` : `posts/epNN.png`, 1080 × 1080.
 - `assets/rendus/` : les images réalistes, à déposer sous le nom prévu (`ep01-rue.jpg`…). Sans fichier, la page ne montre rien à cet endroit. Liste : `/mnt/project-files/core-nexus/serie-r-plus-2/refonte-16/rendus-necessaires.md`.
 - `publies.json` : épisodes en ligne. `calendrier-propose.json` : dates **proposées**, à valider par Thierry. Le renommer `calendrier.json` une fois validé.
 - `generateur/SPEC-16.md` : règles d'écriture.
+
+## Aucun téléchargement sur le site
+Demande de Thierry (1/01/2027), transmise par le projet Revit : aucun document à télécharger dans cet article. Les plans sont montrés en images (SVG). Les PDF et le classeur restent dans `assets/`, hors du dossier public : `outils/serie_r2.py` s'arrête si une page de la série en cite un. L'ancienne page 1, encore en ligne, propose le plan de masse en PDF : ce lien disparaît avec la nouvelle page 1.
 
 ## Voir la série sans rien publier
 ```
@@ -38,4 +41,4 @@ SERIE_OUT=/tmp/essai SERIE_PUB=$(seq -s, 1 16) python3 outils/serie_r2.py
 - 3 : « La course du soleil » (angles de la maison). 8 : « Descente de charges ». 9 : « Béton armé ». 10 : « Flambement ». 12 : « Coefficient de simultanéité ». 13 : « Ventilation naturelle ». 14 : « Chute de tension ». 16 : « BIM » (un seul fichier pour tout dessiner).
 
 ## Dossier A3
-Le projet Revit prépare un dossier A3 complet, avec cartouche et logo. Une fois ses écarts corrigés (`refonte-16/ECARTS-DOSSIER-A3.md`), le proposer en téléchargement dans l'épisode 16, à côté de nos planches.
+Le projet Revit prépare un dossier A3 complet, avec cartouche et logo. Une fois ses écarts corrigés (`refonte-16/ECARTS-DOSSIER-A3.md`), ses planches peuvent être montrées en images dans l'épisode 16, sans téléchargement.

@@ -84,7 +84,7 @@ dict(id='structure', toc='Eau et poteaux', titre='L’eau et les poteaux, dès l
 <li><b>Un rectangle plutôt qu'un L.</b> Un plan en L ou en T sépare mieux la nuit et abrite une terrasse (Furushio, p. 4). Le nôtre est plus simple à construire, et le balcon remplace la terrasse.</li>
 </ul></div>
 <figure class="fig"><img src="/serie-r-plus-2/plans/A02-plan-rdc.svg" alt="Plan du rez-de-chaussée retenu, avec les murs, les poteaux et les meubles"><figcaption>Le plan retenu, avec ses murs, ses poteaux et ses meubles.</figcaption></figure>
-<div class="dl"><a href="/serie-r-plus-2/plans/A02-plan-rdc.pdf"><b>Plan du rez-de-chaussée (PDF A3)</b><span>Échelle 1/80</span></a></div>'''),
+'''),
 dict(id='retenir', toc='À retenir', titre='À retenir', html='''<ol class="steps">
 <li><b>1</b><h3>Des bulles d'abord</h3><p>Trois zones, du public au privé, tournées selon la rue, le soleil et le vent.</p></li>
 <li><b>2</b><h3>Deux plans, puis un choix</h3><p>On compare pièce par pièce, et on écrit ce que le plan retenu fait perdre.</p></li>
@@ -169,7 +169,7 @@ dict(id='structure', toc='Water and columns', titre='Water and columns, from the
 <li><b>A rectangle rather than an L.</b> An L or T plan separates the night zone better and shelters a terrace (Furushio, p. 4). Ours is simpler to build, and the balcony stands in for the terrace.</li>
 </ul></div>
 <figure class="fig"><img src="/serie-r-plus-2/plans/A02-plan-rdc.svg" alt="The chosen ground floor plan, with walls, columns and furniture"><figcaption>The chosen plan, with its walls, columns and furniture.</figcaption></figure>
-<div class="dl"><a href="/serie-r-plus-2/plans/A02-plan-rdc.pdf"><b>Ground floor plan (A3 PDF)</b><span>Scale 1/80</span></a></div>'''),
+'''),
 dict(id='retenir', toc='Key points', titre='Key points', html='''<ol class="steps">
 <li><b>1</b><h3>Bubbles first</h3><p>Three zones, from public to private, turned to suit the street, the sun and the wind.</p></li>
 <li><b>2</b><h3>Two plans, then a choice</h3><p>Compare room by room, and write down what the chosen plan makes you lose.</p></li>

@@ -79,7 +79,7 @@ dict(id='arret', toc='Arrêter les barres', titre='Étape 5 : où arrêter les c
 <figure class="fig"><img src="/serie-r-plus-2/figures/ep09-arret-des-barres.svg" alt="Le moment demandé décalé de 0,39 m reste partout sous la résistance des barres, et l'ancrage de 1,15 m est montré au-dessus de la poutre"><figcaption>La ligne rouge doit rester partout au-dessus de la bleue.</figcaption></figure>
 <div class="col"><p><b>Et au BAEL ?</b> La méthode forfaitaire donne une règle directe (E.1.3) : près d'un appui de rive, le chapeau dépasse la face du poteau d'un quart de la portée, soit 3,55 / 4 = 0,89 m, donc 1,01 m depuis l'axe.</p></div>
 <figure class="fig plan"><img src="/serie-r-plus-2/plans/F09-ferraillage-poutre.svg" alt="Ferraillage complet de la poutre P2 sur le poteau B2, et coupes des deux règlements"><figcaption>Le ferraillage complet sur le poteau B2, version Eurocode 2.</figcaption></figure>
-<div class="dl"><a href="/serie-r-plus-2/plans/F09-ferraillage-poutre.pdf"><b>Ferraillage de la poutre (PDF A3)</b><span>Sans échelle</span></a><a href="/serie-r-plus-2/calculs/r-plus-2-calculs.xlsx"><b>Classeur de calcul (Excel)</b><span>Formules actives</span></a></div>'''),
+'''),
 dict(id='chantier', toc='Chantier et limites', titre='Les erreurs à éviter, et les limites de notre poutre', html='''<div class="col"><ul class="lst">
 <li><b>Chapeaux oubliés ou piétinés.</b> C'est l'erreur la plus grave : sans eux, la poutre s'ouvre au-dessus du poteau. On les pose sur des cales, et on marche sur des planches.</li>
 <li><b>Enrobage trop mince.</b> 3 cm de béton autour de l'acier pour P2, qui est à l'intérieur. Sur la côte, les poutres de façade touchées par l'air salin demandent 5 cm au BAEL (A.7.1) ; l'Eurocode 2 arrive à 4,5 cm (4.4.1).</li>
@@ -104,7 +104,7 @@ sources=[
 ("EN 1992-1-1:2004, Eurocode 2, partie 1-1 : sections 4.4.1, 5.4, 5.5, 6.1, 6.2, 7.3, 7.4.2, 8.4 et 9.2.1.3", None),
 ("Calculs : script Core & Nexus de la série, équation des trois moments, contrôlée par éléments finis", None)],
 liens=[("Concept clé : bras de levier et moment", "/concepts/bras-de-levier-et-moment/"), ("Concept clé : contrainte et limite élastique", "/concepts/contrainte-et-limite-elastique/"), ("Épisode 8 : la descente de charges", "/serie-r-plus-2/08-trame-et-descente-de-charges/"), ("Épisode 10 : les poteaux", "/serie-r-plus-2/10-poteaux-bael-eurocode-2/")],
-fichiers=['plans/F09-ferraillage-poutre.svg', 'plans/F09-ferraillage-poutre.pdf'],
+fichiers=['plans/F09-ferraillage-poutre.svg'],
 rendus={'ep09-poutre': ("Poutre en chantier au passage d'un poteau : coffrage en bois, chapeaux en haut, barres en bas et cadres", "Avant le coulage : deux grosses barres en haut sur le poteau, trois en bas dans la travée.")},
 image=dict(figure='figures/ep09-moments.svg', points=["En travée : 67,5 ou 70,1 kN.m", "Sur appui : 42,0 ou 82,3 kN.m", "Chapeaux : 1,60 m de chaque côté"]),
 post=dict(citation="Dans les sciences, l'autorité de l'opinion de mille personnes ne vaut pas une étincelle de raison chez un seul.", original="l'autorità dell'opinione di mille nelle scienze non val per una scintilla di ragione di un solo", auteur="Galilée (Galileo Galilei)", qualite="savant italien, fondateur de la mécanique et de la résistance des matériaux",
@@ -179,7 +179,7 @@ dict(id='arret', toc='Stopping the bars', titre='Step 5: where to stop the suppo
 <figure class="fig"><img src="/serie-r-plus-2/figures/ep09-arret-des-barres.svg" alt="The required moment shifted by 0.39 m stays below the resistance of the bars everywhere, and the 1.15 m anchorage is shown above the beam"><figcaption>The red line must stay above the blue one everywhere.</figcaption></figure>
 <div class="col"><p><b>And in BAEL?</b> The coefficient method gives a direct rule (E.1.3): next to an end support, the bar runs past the column face by a quarter of the span, 3.55 / 4 = 0.89 m, so 1.01 m from the centreline.</p></div>
 <figure class="fig plan"><img src="/serie-r-plus-2/plans/F09-ferraillage-poutre.svg" alt="Full reinforcement of beam P2 over column B2, and sections for both codes"><figcaption>The full reinforcement over column B2, Eurocode 2 version.</figcaption></figure>
-<div class="dl"><a href="/serie-r-plus-2/plans/F09-ferraillage-poutre.pdf"><b>Beam reinforcement (A3 PDF)</b><span>Not to scale</span></a><a href="/serie-r-plus-2/calculs/r-plus-2-calculs.xlsx"><b>Calculation workbook (Excel)</b><span>Live formulas, in French</span></a></div>'''),
+'''),
 dict(id='chantier', toc='Site and limits', titre='Mistakes to avoid, and the limits of our beam', html='''<div class="col"><ul class="lst">
 <li><b>Support bars forgotten or trodden down.</b> The most serious mistake: without them, the beam opens above the column. They are set on spacers, and people walk on boards.</li>
 <li><b>Too little cover.</b> 3 cm of concrete around the steel for P2, which is indoors. Near the coast, façade beams reached by salty air need 5 cm in BAEL (A.7.1); Eurocode 2 comes to 4.5 cm (4.4.1).</li>

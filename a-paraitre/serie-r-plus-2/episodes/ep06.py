@@ -63,7 +63,7 @@ dict(id='coupe', toc='La coupe', titre='La coupe dit la vérité', html='''<div 
 <li><b>Deux mains courantes,</b> une de chaque côté. La volée de 1,20 m laisse encore passer deux personnes.</li>
 </ul></div>
 <figure class="fig"><img src="/serie-r-plus-2/plans/A06-coupe-escalier.svg" alt="Coupe de la maison sur l'escalier, avec les trois niveaux et le claustra"><figcaption>La même coupe sur les trois niveaux.</figcaption></figure>
-<div class="dl"><a href="/serie-r-plus-2/plans/A06-coupe-escalier.pdf"><b>Coupe sur l'escalier (PDF A3)</b><span>Échelle 1/60</span></a></div>'''),
+'''),
 dict(id='claustra', toc='Le claustra', titre='Le claustra : la lumière et l’air', html='''<div class="col"><p>Un <b>claustra</b> est un mur ajouré. Le nôtre, en terre cuite, couvre la façade sud de l'escalier. Derrière lui, aux étages, une baie de 2,30 × 2,41 m reste ouverte, soit 5,5 m² (un peu moins au rez-de-chaussée). La lumière entre tamisée, le vent du sud traverse, et la cage d'escalier se passe de lampe le jour.</p>
 <ul class="lst">
 <li><b>Le prix :</b> la pluie battante, la poussière et les insectes entrent aussi. Il faut un sol antidérapant, une légère pente vers l'extérieur et un accès pour nettoyer.</li>
@@ -171,7 +171,7 @@ dict(id='coupe', toc='The section', titre='The section tells the truth', html=''
 <li><b>Two handrails,</b> one on each side. The 1.20 m flight still lets two people pass.</li>
 </ul></div>
 <figure class="fig"><img src="/serie-r-plus-2/plans/A06-coupe-escalier.svg" alt="Section of the house through the staircase, with its three levels and the screen"><figcaption>The same section over all three levels.</figcaption></figure>
-<div class="dl"><a href="/serie-r-plus-2/plans/A06-coupe-escalier.pdf"><b>Section through the staircase (A3 PDF)</b><span>Scale 1/60</span></a></div>'''),
+'''),
 dict(id='claustra', toc='The screen', titre='The terracotta screen: light and air', html='''<div class="col"><p>A <b>claustra</b> is a perforated wall. Ours, in terracotta, covers the south side of the staircase. Behind it, on the upper floors, an opening of 2.30 × 2.41 m stays open to the air, or 5.5 m² (slightly less on the ground floor). Light comes in softened, the south breeze passes through, and the staircase needs no lamp by day.</p>
 <ul class="lst">
 <li><b>The price:</b> driving rain, dust and insects come in too. It needs a non-slip floor, a slight fall to the outside and access for cleaning.</li>

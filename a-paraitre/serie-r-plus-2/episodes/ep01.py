@@ -126,7 +126,7 @@ dict(id='programme', toc='Le programme', titre='Le programme chiffré', html=f''
 <tr><td>Fosse toutes eaux</td><td class="n">7 m³</td><td>9 pièces principales : 3 m³ pour les 5 premières, puis 1 m³ pour chacune des 4 autres (DTU 64.1)</td></tr>
 </table></div>
 <figure class="fig"><img src="{_P}A01-plan-de-masse.svg" alt="Plan de masse : maison de 15,45 par 8,25 mètres à 6 mètres de la rue, deux voitures et la bâche devant, fosse, infiltration et groupe dans la cour"><figcaption>Le programme posé sur le terrain (planche A01).</figcaption></figure>
-<div class="dl"><a href="{_P}A01-plan-de-masse.pdf"><b>Plan de masse (PDF A3)</b><span>Échelle 1/160</span></a></div>
+
 <div class="col"><h3>Ce qui va moins bien</h3><ul class="lst">
 <li><b>Deux places pour trois logements.</b> Une troisième voiture prendrait la place de la bâche ou de l'allée. On le dit dès le début, et on répartit les places par écrit.</li>
 <li><b>Pas d'ascenseur.</b> Une personne en fauteuil ne peut habiter que le rez-de-chaussée. On lui réserve ce logement.</li>
@@ -265,7 +265,7 @@ dict(id='programme', toc='The brief', titre='The brief in figures', html=f'''<di
 <tr><td>Septic tank</td><td class="n">7 m³</td><td>9 main rooms: 3 m³ for the first 5, then 1 m³ for each of the other 4 (DTU 64.1)</td></tr>
 </table></div>
 <figure class="fig"><img src="{_P}A01-plan-de-masse.svg" alt="Site plan: 15.45 by 8.25 metre house 6 metres from the street, two cars and the water tank in front, septic tank, soakaway and generator in the yard"><figcaption>The brief laid out on the plot (sheet A01).</figcaption></figure>
-<div class="dl"><a href="{_P}A01-plan-de-masse.pdf"><b>Site plan (A3 PDF)</b><span>Scale 1:160</span></a></div>
+
 <div class="col"><h3>What works less well</h3><ul class="lst">
 <li><b>Two parking bays for three flats.</b> A third car would take the place of the water tank or the path. We say so from the start, and allocate the bays in writing.</li>
 <li><b>No lift.</b> Someone in a wheelchair can only live on the ground floor. We reserve that flat for them.</li>

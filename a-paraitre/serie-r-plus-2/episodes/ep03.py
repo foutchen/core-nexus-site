@@ -94,7 +94,7 @@ dict(id='toit', toc='Le toit', titre='Le volume et le toit', html=f'''<div class
 <li><b>Un isolant.</b> Sans lui, le toit ajoute environ 2 100 W de chaleur au séjour du dernier étage. Avec lui, moins de 400 W (épisode 13).</li>
 </ul></div>
 {{{{rendu:ep03-toit}}}}
-<div class="dl"><a href="{_P}A09-toit.pdf"><b>Plan du toit-terrasse (PDF A3)</b><span>Échelle 1/60</span></a><a href="{_P}A08-facade-nord.pdf"><b>Façade nord et ses casquettes (PDF A3)</b><span>Échelle 1/60</span></a></div>
+<figure class="fig plan"><img src="/serie-r-plus-2/plans/A09-toit.svg" alt="Plan du toit-terrasse avec ses pentes, ses deux descentes de pluie, ses trop-pleins et la trappe"><figcaption>Le toit-terrasse, vu de dessus : pentes, descentes de pluie et trop-pleins.</figcaption></figure><figure class="fig plan"><img src="/serie-r-plus-2/plans/A08-facade-nord.svg" alt="Façade nord avec les casquettes au-dessus des fenêtres"><figcaption>La façade nord, côté cour, et ses casquettes de 0,80 m.</figcaption></figure>
 <div class="note"><b>Débords et vent :</b> en zone cyclonique, un débord de toit ne dépasse pas 45 cm, avec une pente proche de 30° (Malviya, p. 131). Ailleurs, on calcule sa fixation : le vent pousse aussi par-dessous. Nos balcons et nos casquettes sont en béton, liés à la structure.</div>'''),
 dict(id='defauts', toc='Les défauts', titre='Ce qui va moins bien dans notre plan', html='''<div class="tbl"><table>
 <tr><th>Défaut</th><th>Ce qu'il provoque</th><th>Ce qu'on fait</th></tr>
@@ -205,7 +205,7 @@ dict(id='toit', toc='The roof', titre='The volume and the roof', html=f'''<div c
 <li><b>Insulation.</b> Without it, the roof adds about 2,100 W of heat to the top-floor living room. With it, less than 400 W (episode 13).</li>
 </ul></div>
 {{{{rendu:ep03-toit}}}}
-<div class="dl"><a href="{_P}A09-toit.pdf"><b>Flat roof plan (A3 PDF)</b><span>Scale 1:60</span></a><a href="{_P}A08-facade-nord.pdf"><b>North elevation and its canopies (A3 PDF)</b><span>Scale 1:60</span></a></div>
+<figure class="fig plan"><img src="/serie-r-plus-2/plans/A09-toit.svg" alt="Flat roof plan with its falls, two rainwater outlets, overflows and the hatch"><figcaption>The flat roof seen from above: falls, rainwater outlets and overflows.</figcaption></figure><figure class="fig plan"><img src="/serie-r-plus-2/plans/A08-facade-nord.svg" alt="North elevation with the canopies above the windows"><figcaption>The north elevation, on the yard side, with its 0.80 m canopies.</figcaption></figure>
 <div class="note"><b>Overhangs and wind:</b> in a cyclone zone, a roof overhang should not exceed 45 cm, with a pitch close to 30° (Malviya, p. 131). Elsewhere, its fixing is calculated: the wind also pushes from below. Our balconies and canopies are in concrete, tied to the structure.</div>'''),
 dict(id='defauts', toc='Weak points', titre='What works less well in our plan', html='''<div class="tbl"><table>
 <tr><th>Weak point</th><th>What it causes</th><th>What we do</th></tr>

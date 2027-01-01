@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Série « Concevoir un R+2 » (16 épisodes).
 Données : a-paraitre/serie-r-plus-2/episodes/epNN.py (un fichier par épisode) ;
-fichiers à copier (plans PDF/SVG, classeur Excel, figures) : a-paraitre/serie-r-plus-2/assets/.
+fichiers à copier (plans et figures en SVG, rendus) : a-paraitre/serie-r-plus-2/assets/.
 Liste des épisodes publiés : a-paraitre/serie-r-plus-2/publies.json  (ex. [1, 2]).
 Lancer depuis la racine du dépôt :  python3 outils/serie_r2.py
 Écrit : public/serie-r-plus-2/index.html (sommaire), public/serie-r-plus-2/<slug>/index.html pour chaque épisode publié,
@@ -179,7 +179,7 @@ HUB = {
          "<b>Fil rouge :</b> chaque épisode reprend la même maison, avec les mêmes cotes, du terrain jusqu'au dossier final."],
    met="La méthode",
    metl=["Chaque cote a une origine écrite : un livre d'architecture, un texte de loi, une norme, ou l'usage.",
-         "Chaque calcul est fait pas à pas, contrôlé par un script indépendant, et repris dans un classeur Excel téléchargeable dont les formules sont actives.",
+         "Chaque calcul est fait pas à pas, puis contrôlé par un script indépendant.",
          "La structure est calculée deux fois, au BAEL 91 révisé 99 et à l'Eurocode 2, avec les mêmes données, pour voir les écarts et les comprendre.",
          "Les hypothèses sont écrites une fois, puis on avance : sol, climat, coupures d'eau, habitudes de la famille.",
          "Document pédagogique : un projet réel doit être conçu, calculé et signé par des professionnels habilités."]),
@@ -199,7 +199,7 @@ HUB = {
          "<b>Common thread:</b> every episode works on the same house, with the same dimensions, from the plot to the final set of documents."],
    met="The method",
    metl=["Every dimension has a stated origin: an architecture book, a law, a standard, or common practice.",
-         "Every calculation is done step by step, checked by an independent script, and repeated in a downloadable Excel workbook with live formulas.",
+         "Every calculation is done step by step, then checked by an independent script.",
          "The structure is designed twice, to BAEL 91 (revised 1999) and to Eurocode 2, with the same input data, to see the differences and understand them.",
          "Assumptions are written down once, then we move on: soil, climate, water cuts, family habits.",
          "Teaching material: a real project must be designed, calculated and signed by qualified professionals."]),
@@ -241,6 +241,8 @@ def hub(pub, eps, lang='fr'):
 def copy_files(ep):
     rels = list(ep.get('fichiers', []))
     for s_ in ep['sections']: rels += re.findall(r'/serie-r-plus-2/((?:plans|figures|calculs)/[\w-]+\.\w+)', s_['html'])
+    # règle de la série : aucun document à télécharger sur le site, les plans sont montrés en images
+    assert not [r for r in rels if r.endswith(('.pdf', '.xlsx'))], rels
     rels += [re.sub(r'\.(svg|pdf)$', r'-en.\1', r) for r in rels]
     rels += [f'rendus/{r}.jpg' for r in ep.get('rendus', {})]
     for rel in dict.fromkeys(rels):

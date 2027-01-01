@@ -52,7 +52,7 @@ dict(id='cadres', toc='Barres et cadres', titre='Quatre barres, et des cadres po
 <div class="duo"><div><h3><span class="tg">BAEL 91</span> A.8.1,3</h3><div class="eq">min (15 × 1,2 ; 40 ; 25 + 10) = <b>18 cm</b></div><p>Et au moins 3 cadres sur la longueur où les barres se recouvrent.</p></div>
 <div><h3><span class="tg">Eurocode 2</span> 9.5.3</h3><div class="eq">min (20 × 1,2 ; 25 ; 40) = <b>24 cm</b></div><p>Et 0,6 × 24 = 14 cm près des poutres et des planchers.</p></div></div>
 <figure class="fig plan"><img src="/serie-r-plus-2/plans/F10-ferraillage-poteau.svg" alt="Ferraillage du poteau D2 au rez-de-chaussée, élévation et coupe"><figcaption>Le ferraillage du rez-de-chaussée, version Eurocode 2.</figcaption></figure>
-<div class="dl"><a href="/serie-r-plus-2/plans/F10-ferraillage-poteau.pdf"><b>Ferraillage du poteau (PDF A3)</b><span>Sans échelle</span></a><a href="/serie-r-plus-2/calculs/r-plus-2-calculs.xlsx"><b>Classeur de calcul (Excel)</b><span>Formules actives</span></a></div>'''),
+'''),
 dict(id='etages', toc="D'étage en étage", titre='Des poteaux bien superposés', html='''<div class="col"><ul class="lst">
 <li><b>L'un sur l'autre.</b> Le poteau du R+1 repose exactement sur celui du rez-de-chaussée. Un décalage de 20 mm seulement, c'est déjà tout le moment calculé plus haut. Après chaque étage, on vérifie l'aplomb.</li>
 <li><b>Les barres se donnent la main.</b> Celles du bas dépassent du plancher de <b>60 cm</b>, soit 50 fois leur diamètre. Celles du haut se posent à côté : c'est le <b>recouvrement</b>. Le BAEL demanderait au moins 36 cm pour des barres toujours comprimées (A.6.1,24). Nous gardons une marge, car c'est l'endroit où l'on se trompe le plus.</li>
@@ -80,7 +80,7 @@ sources=[
 ("EN 1992-1-1:2004, Eurocode 2, partie 1-1 : sections 5.2, 5.8.3, 5.8.4, 5.8.8, 6.1, 9.5 et annexe B (fluage)", None),
 ("Calculs : script Core & Nexus de la série, descente de charges et vérification du poteau D2", None)],
 liens=[("Concept clé : le flambement", "/concepts/flambement/"), ("Épisode 9 : les poutres", "/serie-r-plus-2/09-poutres-bael-eurocode-2/"), ("Épisode 11 : les fondations", "/serie-r-plus-2/11-fondations/")],
-fichiers=['plans/F10-ferraillage-poteau.svg', 'plans/F10-ferraillage-poteau.pdf'],
+fichiers=['plans/F10-ferraillage-poteau.svg'],
 rendus={'ep10-poteau': ("Poteau en chantier, coffrage ouvert d'un côté : quatre barres d'angle et des cadres", "Quatre barres, des cadres serrés en pied : le poteau avant le béton.")},
 image=dict(figure='figures/ep10-flambement.svg', points=["Poteau D2 : 25 × 25 cm", "Élancement : 29,7 au BAEL 91", "4 HA12 dans les deux règlements"]),
 post=dict(citation="Est-ce que les véritables conditions de la force ne sont pas toujours conformes aux conditions secrètes de l'harmonie ?", original="", auteur="Gustave Eiffel", qualite="ingénieur français, constructeur de la tour Eiffel",
@@ -130,7 +130,7 @@ dict(id='cadres', toc='Bars and links', titre='Four bars, and links to hold them
 <div class="duo"><div><h3><span class="tg">BAEL 91</span> A.8.1,3</h3><div class="eq">min (15 × 1.2; 40; 25 + 10) = <b>18 cm</b></div><p>And at least 3 links over the length where the bars overlap.</p></div>
 <div><h3><span class="tg">Eurocode 2</span> 9.5.3</h3><div class="eq">min (20 × 1.2; 25; 40) = <b>24 cm</b></div><p>And 0.6 × 24 = 14 cm near the beams and floors.</p></div></div>
 <figure class="fig plan"><img src="/serie-r-plus-2/plans/F10-ferraillage-poteau.svg" alt="Reinforcement of column D2 on the ground floor, elevation and section"><figcaption>Ground-floor reinforcement, Eurocode 2 version.</figcaption></figure>
-<div class="dl"><a href="/serie-r-plus-2/plans/F10-ferraillage-poteau.pdf"><b>Column reinforcement (A3 PDF)</b><span>Not to scale</span></a><a href="/serie-r-plus-2/calculs/r-plus-2-calculs.xlsx"><b>Calculation workbook (Excel)</b><span>Live formulas, in French</span></a></div>'''),
+'''),
 dict(id='etages', toc='From floor to floor', titre='Columns properly stacked', html='''<div class="col"><ul class="lst">
 <li><b>One above the other.</b> The first-floor column stands exactly on the ground-floor one. An offset of just 20 mm already uses up the whole moment calculated above. After each storey, check that it is plumb.</li>
 <li><b>The bars hold hands.</b> The lower ones stick out <b>60 cm</b> above the floor, 50 times their diameter. The upper ones sit beside them: this is the <b>lap</b>. BAEL would ask for at least 36 cm for bars always in compression (A.6.1,24). We keep a margin, because this is where most mistakes are made.</li>

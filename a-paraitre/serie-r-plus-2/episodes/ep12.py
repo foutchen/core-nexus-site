@@ -61,7 +61,7 @@ dict(id='pluie', toc='La pluie', titre="Étape 5 : l'orage sur le toit", html=''
 <li><b>Une crapaudine</b>, le petit panier sur chaque entrée, arrête les feuilles. Elle se nettoie, donc on garde un accès au toit.</li>
 <li><b>Un chéneau</b> (une rigole de toit) a une pente de 1 % au moins (Furushio, p. 50 et 52). On évite de le faire passer à l'intérieur : une fuite y devient une inondation.</li>
 <li><b>Le petit toit du balcon</b> est de l'autre côté du bord relevé. Son eau ne peut pas rejoindre le nord : il a donc sa propre sortie, au sud, sur le plan du toit.</li>
-</ul></div><div class="dl"><a href="''' + T9 + '''.pdf"><b>Plan du toit-terrasse (PDF A3)</b><span>Échelle 1/60</span></a></div>'''),
+</ul></div><figure class="fig plan"><img src="/serie-r-plus-2/plans/A09-toit.svg" alt="Plan du toit-terrasse avec ses pentes, ses deux descentes de pluie, ses trop-pleins et la trappe"><figcaption>Le toit-terrasse, vu de dessus : pentes, descentes de pluie et trop-pleins.</figcaption></figure>'''),
 dict(id='fosse', toc='La fosse', titre='Étape 6 : une fosse assez grande, et assez lourde', html='''<div class="col"><p><b>Le volume</b> suit le nombre de pièces principales, c'est-à-dire les séjours et les chambres : 3 m³ jusqu'à 5 pièces, puis 1 m³ par pièce (DTU 64.1). Nous en avons 3 par logement, donc 9. Il faut 3 + (9 − 5) = <b>7 m³</b>.</p>
 <p><b>Le poids</b> est le piège oublié. Dans un sol plein d'eau, une fosse vide se comporte comme un bateau.</p></div>
 <div class="calc"><span>Exemple de calcul</span><ol>
@@ -100,8 +100,8 @@ sources=[
  ("IAPMO, Water Demand Calculator", "https://www.iapmo.org/we-stand/water-demand-calculator/"),
  ("Frontin, Des aqueducs de la ville de Rome, chapitre 16, traduction anglaise de C. E. Bennett", "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Frontinus/De_Aquis/Bennett/1*.html"),
 ],
-liens=[("Le classeur de calcul de la maison (Excel)", "/serie-r-plus-2/calculs/r-plus-2-calculs.xlsx"), ("Épisode 7 : les réseaux dans le plan", "/serie-r-plus-2/07-reseaux-dans-le-plan/"), ("Concept clé : cavitation et NPSH", "/concepts/cavitation-et-npsh/"), ("Concept clé : la puissance hydraulique", "/concepts/puissance-hydraulique/")],
-fichiers=['calculs/r-plus-2-calculs.xlsx', 'plans/A09-toit.pdf'],
+liens=[("Épisode 7 : les réseaux dans le plan", "/serie-r-plus-2/07-reseaux-dans-le-plan/"), ("Concept clé : cavitation et NPSH", "/concepts/cavitation-et-npsh/"), ("Concept clé : la puissance hydraulique", "/concepts/puissance-hydraulique/")],
+fichiers=[],
 rendus={'ep12-salle-eau': ("La salle d'eau de la chambre 1, avec une douche sans marche au fond et un lavabo à gauche", "La salle d'eau de la chambre 1. Une douche sans marche demande une pente et une évacuation prévues dans l'épaisseur du sol.")},
 image=dict(figure='figures/ep12-colonne.svg', points=["Bâche de 6 m³ : 3 jours d'eau", "Pompe : 3,0 m³/h à 30 m", "Orage sur le toit : 10,6 L/s"]),
 post=dict(citation="Devant tant d'ouvrages indispensables, qui portent tant d'eaux, comparez, si vous voulez, les pyramides oisives ou les œuvres des Grecs, inutiles bien que célèbres !", original="With such an array of indispensable structures carrying so many waters, compare, if you will, the idle Pyramids or the useless, though famous, works of the Greeks!", auteur="Frontin", qualite="administrateur des eaux de Rome, auteur d'un traité sur les aqueducs de la ville", source="Des aqueducs de la ville de Rome, chapitre 16, fin du premier siècle, traduit d'après la version anglaise de C. E. Bennett", url_source="https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Frontinus/De_Aquis/Bennett/1*.html", traduit=True, langue="latin, par la version anglaise de C. E. Bennett",
@@ -156,7 +156,7 @@ dict(id='pluie', toc='Rain', titre='Step 5: the storm on the roof', html='''<div
 <li><b>A leaf guard</b>, the small basket on each outlet, stops leaves. It needs cleaning, so we keep access to the roof.</li>
 <li><b>A roof gutter</b> has a fall of at least 1% (Furushio, p. 50 and 52). We avoid running it inside the house: there, a leak becomes a flood.</li>
 <li><b>The small roof over the balcony</b> is on the other side of the raised edge. Its water cannot reach the north: so it has its own outlet on the south side, shown on the roof plan.</li>
-</ul></div><div class="dl"><a href="''' + T9 + '''.pdf"><b>Flat roof plan (A3 PDF)</b><span>Scale 1/60</span></a></div>'''),
+</ul></div><figure class="fig plan"><img src="/serie-r-plus-2/plans/A09-toit.svg" alt="Flat roof plan with its falls, two rainwater outlets, overflows and the hatch"><figcaption>The flat roof seen from above: falls, rainwater outlets and overflows.</figcaption></figure>'''),
 dict(id='fosse', toc='The septic tank', titre='Step 6: a septic tank big enough, and heavy enough', html='''<div class="col"><p><b>The volume</b> follows the number of main rooms, meaning living rooms and bedrooms: 3 m³ up to 5 rooms, then 1 m³ per room (DTU 64.1). We have 3 per flat, so 9. We need 3 + (9 − 5) = <b>7 m³</b>.</p>
 <p><b>The weight</b> is the trap people forget. In waterlogged ground, an empty tank behaves like a boat.</p></div>
 <div class="calc"><span>Worked example</span><ol>
@@ -195,6 +195,6 @@ sources=[
  ("IAPMO, Water Demand Calculator", "https://www.iapmo.org/we-stand/water-demand-calculator/"),
  ("Frontinus, The Aqueducts of Rome, chapter 16, English translation by C. E. Bennett", "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Frontinus/De_Aquis/Bennett/1*.html"),
 ],
-liens=[("Calculation workbook (Excel, in French)", "/serie-r-plus-2/calculs/r-plus-2-calculs.xlsx"), ("Episode 7: services in the plan", "/serie-r-plus-2/07-reseaux-dans-le-plan/"), ("Key concept: cavitation and NPSH", "/concepts/cavitation-et-npsh/"), ("Key concept: hydraulic power", "/concepts/puissance-hydraulique/")],
+liens=[("Episode 7: services in the plan", "/serie-r-plus-2/07-reseaux-dans-le-plan/"), ("Key concept: cavitation and NPSH", "/concepts/cavitation-et-npsh/"), ("Key concept: hydraulic power", "/concepts/puissance-hydraulique/")],
 rendus={'ep12-salle-eau': ("The shower room of bedroom 1, with a level-access shower at the back and a washbasin on the left", "The shower room of bedroom 1. A level-access shower needs a fall and a drain planned within the floor thickness.")},
 ))

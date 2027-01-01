@@ -60,7 +60,7 @@ dict(id='aciers', toc='Les aciers', titre='Étape 2 : les barres du bas, et le r
 <li>Résistance du béton seul : 0,377 × 2 × 0,45 / 0,338 = <b>1,00 MPa</b> <span class="ok">OK</span>. Taux : 0,48. Aucun acier de plus.</li></ol></div>
 {{rendu:ep11-fondations}}
 <figure class="fig plan"><img src="/serie-r-plus-2/plans/F11-ferraillage-semelle.svg" alt="Coupe et vue de dessus du ferraillage de la semelle D2"><figcaption>Le ferraillage de la semelle D2, version Eurocode 2.</figcaption></figure>
-<div class="dl"><a href="/serie-r-plus-2/plans/F11-ferraillage-semelle.pdf"><b>Ferraillage de la semelle (PDF A3)</b><span>Sans échelle</span></a><a href="/serie-r-plus-2/calculs/r-plus-2-calculs.xlsx"><b>Classeur de calcul (Excel)</b><span>Formules actives</span></a></div>'''),
+'''),
 dict(id='plan', toc='Le plan', titre='Quinze semelles, quatre tailles, et des longrines', html='''<div class="col"><p>Calculer quinze semelles donnerait quinze tailles. Sur le chantier, c'est quinze occasions de se tromper. On les range en quatre types. On perd un peu de béton, on gagne beaucoup de tranquillité.</p></div>
 <div class="tbl"><table><tr><th>Type</th><th>Poteaux</th><th>Taille (m)</th><th>Barres, chaque sens</th></tr>
 <tr><td>S1</td><td>B2, C2, D2</td><td class="n">1,95 × 1,95 × 0,50</td><td>11 HA12</td></tr>
@@ -68,7 +68,7 @@ dict(id='plan', toc='Le plan', titre='Quinze semelles, quatre tailles, et des lo
 <tr><td>S3</td><td>A2, E2, B3, C3, D3</td><td class="n">1,50 × 1,50 × 0,40</td><td>7 HA12</td></tr>
 <tr><td>S4</td><td>A1, A3, E1, E3</td><td class="n">1,30 × 1,30 × 0,35</td><td>6 HA12</td></tr></table></div>
 <figure class="fig plan"><img src="/serie-r-plus-2/plans/S02-fondations.svg" alt="Plan de fondations : quinze semelles isolées de quatre types, reliées par des longrines sur toutes les files"><figcaption>Plan de fondations. En tout, 16,5 m³ de béton pour les semelles.</figcaption></figure>
-<div class="dl"><a href="/serie-r-plus-2/plans/S02-fondations.pdf"><b>Plan de fondations (PDF A3)</b><span>Échelle 1/80</span></a></div>
+
 <div class="col"><p>Les <b>longrines</b>, de 20 × 40 cm, sont des poutres au ras du sol. Elles portent les murs du rez-de-chaussée et tiennent les semelles ensemble. Elles ne rattrapent pas un mauvais sol : si une semelle descend beaucoup, la longrine casse aussi.</p></div>
 <div class="tbl"><table><tr><th>Longrine sous un mur de 20 cm, Eurocode 2</th><th>Façades, 4 travées de 3,80 m</th><th>Axes A et E, 2 travées de 4,00 m</th></tr>
 <tr><td>Charge</td><td class="n">9,2 kN/m</td><td class="n">9,5 kN/m</td></tr>
@@ -110,7 +110,7 @@ sources=[
 ("Syntec Ingénierie, guide d'application de la norme NF P94-500 : les missions du géotechnicien", "https://www.syntec-ingenierie.fr/app/uploads/2015/01/2015-05-07.Guide-eco-application-norme-nfp94-500-missions-geotechniques.pdf"),
 ("Calculs : script Core & Nexus de la série, 15 semelles et longrines ; diffusion des pressions selon Boussinesq", None)],
 liens=[("Concept clé : affouillement et fondations", "/concepts/affouillement-et-fondations/"), ("Concept clé : contrainte et limite élastique", "/concepts/contrainte-et-limite-elastique/"), ("Épisode 10 : les poteaux", "/serie-r-plus-2/10-poteaux-bael-eurocode-2/"), ("Épisode 12 : plomberie et assainissement", "/serie-r-plus-2/12-plomberie-et-assainissement/")],
-fichiers=['plans/S02-fondations.svg', 'plans/S02-fondations.pdf', 'plans/F11-ferraillage-semelle.svg', 'plans/F11-ferraillage-semelle.pdf'],
+fichiers=['plans/S02-fondations.svg', 'plans/F11-ferraillage-semelle.svg'],
 rendus={'ep11-fondations': ("Semelles carrées et longrines dans la fouille, vues d'en haut", "Les semelles au fond de la fouille, reliées par les longrines.")},
 image=dict(figure='figures/ep11-semelles-selon-le-sol.svg', points=["Sol à 0,20 MPa : 1,95 m de côté", "Sol à 0,10 MPa : 3,05 m de côté", "Fond des semelles à -1,50 m"]),
 post=dict(citation="Malheureusement, les sols sont faits par la nature et non par l'homme, et les produits de la nature sont toujours complexes.", original="Unfortunately, soils are made by nature and not by man, and the products of nature are always complex.", auteur="Karl von Terzaghi", qualite="ingénieur, fondateur de la mécanique des sols",
@@ -166,7 +166,7 @@ dict(id='aciers', toc='The steel', titre='Step 2: the bottom bars, and the risk 
 <li>Resistance of the concrete alone: 0.377 × 2 × 0.45 / 0.338 = <b>1.00 MPa</b> <span class="ok">OK</span>. Ratio: 0.48. No extra steel.</li></ol></div>
 {{rendu:ep11-fondations}}
 <figure class="fig plan"><img src="/serie-r-plus-2/plans/F11-ferraillage-semelle.svg" alt="Section and top view of the reinforcement of footing D2"><figcaption>Reinforcement of footing D2, Eurocode 2 version.</figcaption></figure>
-<div class="dl"><a href="/serie-r-plus-2/plans/F11-ferraillage-semelle.pdf"><b>Footing reinforcement (A3 PDF)</b><span>Not to scale</span></a><a href="/serie-r-plus-2/calculs/r-plus-2-calculs.xlsx"><b>Calculation workbook (Excel)</b><span>Live formulas, in French</span></a></div>'''),
+'''),
 dict(id='plan', toc='The plan', titre='Fifteen footings, four sizes, and ground beams', html='''<div class="col"><p>Designing fifteen footings would give fifteen sizes. On site, that means fifteen chances to get it wrong. We group them into four types. We lose a little concrete and gain a lot of peace of mind.</p></div>
 <div class="tbl"><table><tr><th>Type</th><th>Columns</th><th>Size (m)</th><th>Bars, each way</th></tr>
 <tr><td>S1</td><td>B2, C2, D2</td><td class="n">1.95 × 1.95 × 0.50</td><td>11 T12</td></tr>
@@ -174,7 +174,7 @@ dict(id='plan', toc='The plan', titre='Fifteen footings, four sizes, and ground 
 <tr><td>S3</td><td>A2, E2, B3, C3, D3</td><td class="n">1.50 × 1.50 × 0.40</td><td>7 T12</td></tr>
 <tr><td>S4</td><td>A1, A3, E1, E3</td><td class="n">1.30 × 1.30 × 0.35</td><td>6 T12</td></tr></table></div>
 <figure class="fig plan"><img src="/serie-r-plus-2/plans/S02-fondations.svg" alt="Foundation plan: fifteen pad footings of four types, linked by ground beams on every gridline"><figcaption>Foundation plan. In all, 16.5 m³ of concrete for the footings.</figcaption></figure>
-<div class="dl"><a href="/serie-r-plus-2/plans/S02-fondations.pdf"><b>Foundation plan (A3 PDF)</b><span>Scale 1/80</span></a></div>
+
 <div class="col"><p><b>Ground beams</b>, 20 × 40 cm, are beams at ground level. They carry the ground-floor walls and hold the footings together. They do not make up for bad ground: if one footing goes down a lot, the ground beam breaks too.</p></div>
 <div class="tbl"><table><tr><th>Ground beam under a 20 cm wall, Eurocode 2</th><th>Façades, 4 spans of 3.80 m</th><th>Gridlines A and E, 2 spans of 4.00 m</th></tr>
 <tr><td>Load</td><td class="n">9.2 kN/m</td><td class="n">9.5 kN/m</td></tr>
