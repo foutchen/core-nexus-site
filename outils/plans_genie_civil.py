@@ -338,10 +338,10 @@ def page():
                   f'<span class="d">Série R+2, épisode {p["ep"]}</span></a>' for p in PLANCHES)
     arts = ''.join(f'''<article class="part" id="{p['slug']}" style="--pc:{p['pc']}"><p class="kick">Repère {p['no']}</p><h2>{escape(p['titre'])}</h2>
 <p>{escape(p['resume'])}</p>
-<figure class="plan"><a href="plans/{p['slug']}.svg" target="_blank" rel="noopener"><img src="plans/{p['slug']}.svg" alt="Plan coté : {escape(p['titre'])}" loading="lazy" decoding="async"></a>
+<figure class="plan"><button type="button" class="zoom" data-grand="/genie-civil/plans-cotes/plans/{p['slug']}.svg"><img src="plans/{p['slug']}.svg" alt="Plan coté : {escape(p['titre'])}" loading="lazy" decoding="async"></button>
 <figcaption>Coffrage en noir, armatures en moutarde, cotes en centimètres. Touchez le plan pour l'ouvrir en grand.</figcaption></figure>
 <div class="fx"><span>Comment le lire</span><b>{escape(p['lire'])}</b></div>
-<div class="dl"><a class="b i" href="plans/{p['slug']}.svg" download>Télécharger le plan (SVG)</a><a class="b" href="/serie-r-plus-2/">L'épisode {p['ep']} de la série R+2</a></div></article>''' for p in PLANCHES)
+<div class="dl"><a class="b" href="/serie-r-plus-2/">L'épisode {p['ep']} de la série R+2</a></div></article>''' for p in PLANCHES)
     css = open(Path(__file__).with_name('page_plans3d.py'), encoding='utf-8').read().split("CSS = '''")[1].split("'''")[0]
     return f'''<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>{escape(titre)} · Core &amp; Nexus</title>
 <meta name="description" content="{escape(desc)}">
@@ -354,6 +354,7 @@ def page():
 <meta property="og:url" content="https://core-nexus-tkzi.onrender.com/genie-civil/plans-cotes/">
 <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#2F5D8A">
 <link rel="stylesheet" href="/concepts/concepts.css">
+<link rel="stylesheet" href="/concepts/serie.css">
 <link rel="stylesheet" href="/atelier/atelier.css">
 <style>:root{{--c:#2F5D8A;--ct:#E3ECF5}}
 {css}</style></head><body>
@@ -376,6 +377,7 @@ def page():
 <div class="btns"><a class="b i" href="/serie-r-plus-2/">La série R+2</a><a class="b" href="/genie-civil/">Génie civil et structures</a><a class="b" href="/mecanique/plans-impression-3d/">Plans de pièces à imprimer</a></div></div></section>
 </main>
 <footer><div class="wrap">Core &amp; Nexus · Engineering Community · <a href="/">Accueil</a> · <a href="/genie-civil/">Génie civil</a> · <a href="/serie-r-plus-2/">Série R+2</a></div></footer>
+<script src="/concepts/serie.js" defer></script>
 </body></html>'''
 
 

@@ -23,9 +23,11 @@ question="Que faut-il savoir avant de dessiner le premier trait ?",
 chapo="Une maison se rate souvent avant le premier plan, parce qu'une question n'a pas été posée. On voit d'abord qui travaille sur le projet, et dans quel ordre. Puis on réunit toutes les questions, et les réponses de notre maison.",
 hero_svg=_hero("Un terrain de 20 par 25 mètres avec quatre bornes, un point d'interrogation à la place de la maison et une liste de questions", ("terrain", "famille", "technique")),
 sections=[
+dict(id='film', toc='Le film', titre='Le film de l’épisode', html='{{film:ep01-film-complet}}'),
 dict(id='principes', toc='La méthode', titre='Quatre habitudes avant de dessiner', html=f'''<div class="col def">
 <p>Voici « Le Claustra » : une maison de trois logements, un par niveau, sur 500 m² en ville. Nous la suivons pendant seize épisodes, du terrain au dossier final.</p></div>
 {{{{rendu:ep01-rue}}}}
+{{{{film:ep01-visite-de-la-maison}}}}
 <div class="col">
 <ul class="lst">
 <li><b>Écrire ses hypothèses.</b> Quand une réponse manque, on choisit une valeur, on l'écrit, et on avance.</li>
@@ -128,6 +130,7 @@ dict(id='programme', toc='Le programme', titre='Le programme chiffré', html=f''
 <tr><td>Fosse toutes eaux</td><td class="n">7 m³</td><td>9 pièces principales : 3 m³ pour les 5 premières, puis 1 m³ pour chacune des 4 autres (DTU 64.1)</td></tr>
 </table></div>
 <figure class="fig"><img src="{_P}A01-plan-de-masse.svg" alt="Plan de masse : maison de 15,45 par 8,25 mètres à 6 mètres de la rue, deux voitures et la bâche devant, fosse, infiltration et groupe dans la cour"><figcaption>Le programme posé sur le terrain (planche A01).</figcaption></figure>
+<div class="btns"><a class="b i" href="/serie-r-plus-2/dossier-de-plans/">Voir les plans de la maison</a></div>
 
 <div class="col"><h3>Ce qui va moins bien</h3><ul class="lst">
 <li><b>Deux places pour trois logements.</b> Une troisième voiture prendrait la place de la bâche ou de l'allée. On le dit dès le début, et on répartit les places par écrit.</li>
@@ -141,6 +144,11 @@ dict(id='retenir', toc='À retenir', titre='À retenir', html='''<ol class="step
 </ol>
 <div class="col"><p>Le programme dit ce que l'on veut. L'épisode 2 regarde ce que la loi permet sur ces 500 m².</p></div>'''),
 ],
+films={
+'ep01-film-complet': ("Épisode 1, le film complet", "<p>En un peu plus de 7 minutes, Léo, le présentateur virtuel de Core &amp; Nexus, visite la maison, présente l'équipe et suit les six étapes, du terrain vide à la remise des clés. Choisissez un chapitre pour y aller directement.</p>",
+ [(0, "Le terrain vide"), (13.8, "La série"), (34, "La visite"), (85.3, "Le propriétaire"), (106.5, "L'équipe"), (141.2, "Les corps de métier"), (172.4, "1. L'esquisse"), (213.2, "2. L'avant-projet"), (234.1, "3. Le permis"), (248.9, "4. Le projet détaillé"), (266, "5. Le chantier"), (287.1, "6. La réception"), (303.4, "Le planning complet"), (316.9, "Les métiers par étape"), (345.3, "Trois erreurs"), (403.1, "À retenir")]),
+'ep01-visite-de-la-maison': ("La visite de la maison", "<h3>La visite, en 55 secondes</h3><p>De la rue jusqu'au premier étage : la façade, le hall, le séjour, la cuisine et les matières. Ces images sont calculées à partir du modèle 3D de la maison.</p>", []),
+},
 sources=[
 ("Luis Furushio, Graphic Guide to Residential Design, 2024, p. 5 et 172 (informer le client des conséquences de ses choix)", None),
 ("Bhupeshkumar Malviya, 07Sketches, The Essential Guide to Architecture and Interior Designing, 2024, p. 149 (rampe de 5 %)", None),
@@ -171,9 +179,11 @@ question="What must we know before drawing the first line?",
 chapo="Many houses go wrong before the first drawing, because one question was never asked. First we see who works on the project, and in what order. Then come all the questions, followed by the answers for our house.",
 hero_svg=_hero("A 20 by 25 metre plot with four boundary pegs, a question mark in place of the house and a list of questions", ("plot", "family", "services")),
 sections=[
+dict(id='film', toc='The film', titre='The film of the episode', html='{{film:ep01-film-complet}}'),
 dict(id='principes', toc='The method', titre='Four habits before drawing', html=f'''<div class="col def">
 <p>Meet "Le Claustra": a house with three flats, one per floor, on 500 m² in town. We follow it through sixteen episodes, from the plot to the final set of documents.</p></div>
 {{{{rendu:ep01-rue}}}}
+{{{{film:ep01-visite-de-la-maison}}}}
 <div class="col">
 <ul class="lst">
 <li><b>Write down your assumptions.</b> When an answer is missing, choose a value, write it down and move on.</li>
@@ -276,6 +286,7 @@ dict(id='programme', toc='The brief', titre='The brief in figures', html=f'''<di
 <tr><td>Septic tank</td><td class="n">7 m³</td><td>9 main rooms: 3 m³ for the first 5, then 1 m³ for each of the other 4 (DTU 64.1)</td></tr>
 </table></div>
 <figure class="fig"><img src="{_P}A01-plan-de-masse.svg" alt="Site plan: 15.45 by 8.25 metre house 6 metres from the street, two cars and the water tank in front, septic tank, soakaway and generator in the yard"><figcaption>The brief laid out on the plot (sheet A01).</figcaption></figure>
+<div class="btns"><a class="b i" href="/serie-r-plus-2/dossier-de-plans/">See the drawings of the house</a></div>
 
 <div class="col"><h3>What works less well</h3><ul class="lst">
 <li><b>Two parking bays for three flats.</b> A third car would take the place of the water tank or the path. We say so from the start, and allocate the bays in writing.</li>
@@ -289,6 +300,11 @@ dict(id='retenir', toc='Key points', titre='Key points', html='''<ol class="step
 </ol>
 <div class="col"><p>The brief says what we want. Episode 2 looks at what the law allows on these 500 m².</p></div>'''),
 ],
+films={
+'ep01-film-complet': ("Episode 1, the full film", "<p>In just over 7 minutes, Léo, the virtual presenter of Core &amp; Nexus, tours the house, introduces the team and follows the six stages, from the empty plot to the keys. The voice, the captions and the on-screen text are in French. Pick a chapter to go straight to it.</p>",
+ [(0, "The empty plot"), (13.8, "The series"), (34, "The tour"), (85.3, "The owner"), (106.5, "The team"), (141.2, "The trades"), (172.4, "1. Sketch design"), (213.2, "2. Scheme design"), (234.1, "3. The permit"), (248.9, "4. Detailed design"), (266, "5. Construction"), (287.1, "6. Handover"), (303.4, "The full schedule"), (316.9, "The trades by stage"), (345.3, "Three mistakes"), (403.1, "Key points")]),
+'ep01-visite-de-la-maison': ("The tour of the house", "<h3>The tour, in 55 seconds</h3><p>From the street to the first floor: the front, the hall, the living room, the kitchen and the materials. These images are computed from the 3D model of the house. The voice is in French.</p>", []),
+},
 sources=[
 ("Luis Furushio, Graphic Guide to Residential Design, 2024, pp. 5 and 172 (informing the client of the consequences of their choices)", None),
 ("Bhupeshkumar Malviya, 07Sketches, The Essential Guide to Architecture and Interior Designing, 2024, p. 149 (5% ramp)", None),
