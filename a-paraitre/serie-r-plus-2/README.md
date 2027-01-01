@@ -8,15 +8,15 @@ Maison « Le Claustra », plan 2. Les 16 épisodes sont écrits, en français et
   - `calc_structure.py`, `calc_lots.py`, `arret_barres.py` : calculs, résultats dans `resultats_*.json` ;
   - `plans.py`, `ferraillage.py` : planches A3 (SVG et PDF, FR et EN) dans `assets/plans/` ;
   - `figures_epNN.py` : schémas dans `assets/figures/` ;
-  - `classeur.py` : `assets/calculs/r-plus-2-calculs.xlsx`, recalculé et comparé aux scripts (205 valeurs). Document de travail, jamais publié ;
+  - `classeur.py` : `assets/calculs/r-plus-2-calculs.xlsx`, recalculé et comparé aux scripts (208 valeurs). Document de travail, jamais publié ;
   - `posts_images.py` : `posts/epNN.png`, 1080 × 1080.
-- `assets/rendus/` : les images réalistes, à déposer sous le nom prévu (`ep01-rue.jpg`…). Sans fichier, la page ne montre rien à cet endroit. Reçues le 1/01/2027 (26 vues et 16 carrées) ; pour les remplacer : `python3 outils/importer_rendus_r2.py <dossier>`, qui crée aussi la version téléphone et la vignette du sommaire. Origine et licences : `assets/rendus/CREDITS.md`. Liste : `/mnt/project-files/core-nexus/serie-r-plus-2/refonte-16/rendus-necessaires.md`.
+- `assets/rendus/` : les images réalistes, à déposer sous le nom prévu (`ep01-rue.jpg`…). Sans fichier, la page ne montre rien à cet endroit. Reçues le 1/01/2027 (26 vues et 16 carrées) ; pour les remplacer : `python3 outils/importer_rendus_r2.py <dossier>`, qui crée aussi la version téléphone et la vignette du sommaire. Origine et licences : `assets/rendus/CREDITS.md`. Liste : `/mnt/project-files/core-nexus/serie-r-plus-2/refonte-16/rendus-necessaires.md`. `assets/rendus/en-attente/` : la vue des fondations (épisode 11), calculée avec l'ancienne semelle D2 de 1,90 m et les longrines 2 HA10. Elle sera remplacée par la version corrigée (1,95 m ; 2 HA12 sur les files A, D et E), à importer avec le même script.
 - `assets/videos/` : vidéos courtes verticales et leur affiche (`.jpg`), citées dans `videos` de l'épisode et placées par `{{videos}}`. Épisode 1 : 5 vidéos reçues le 1/01/2027. La vidéo complète viendra avec la visite 3D ; ne pas mettre le brouillon 5 à sa place.
 - `publies.json` : épisodes en ligne. `calendrier-propose.json` : dates **proposées**, à valider par Thierry. Le renommer `calendrier.json` une fois validé.
 - `generateur/SPEC-16.md` : règles d'écriture.
 
 ## Aucun téléchargement sur le site
-Demande de Thierry (1/01/2027), transmise par le projet Revit : aucun document à télécharger dans cet article. Les plans sont montrés en images (SVG). Les PDF et le classeur restent dans `assets/`, hors du dossier public : `outils/serie_r2.py` s'arrête si une page de la série en cite un. Les pages 1 et 2 déjà en ligne ont été corrigées le même jour (commit bffb46b sur main) ; l'ancien PDF du plan de masse est gardé dans `ancienne-serie-13/assets/plans/`.
+Demande de Thierry (1/01/2027), transmise par le projet Revit : aucun document à télécharger dans cet article. Les plans sont montrés en images (SVG) ; toucher un dessin l'agrandit dans la page, sans ouvrir le fichier. Les PDF et le classeur restent dans `assets/`, hors du dossier public : `outils/serie_r2.py` s'arrête si une page de la série en cite un. Les pages 1 et 2 déjà en ligne ont été corrigées le même jour (commit bffb46b sur main) ; l'ancien PDF du plan de masse est gardé dans `ancienne-serie-13/assets/plans/`.
 
 ## Voir la série sans rien publier
 ```

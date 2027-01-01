@@ -110,7 +110,7 @@ dict(id='secours', toc='Sortir par la fenêtre', titre='Une fenêtre pour sortir
 </ul></div>'''),
 dict(id='chute', toc='Ne pas tomber', titre='Ne pas tomber : allèges et garde-corps', html='''<div class="col"><p>Un repère français simple nous sert ici. Aux étages, si l'allège fait moins de 0,90 m, il faut une barre d'appui et une protection jusqu'à 1,00 m du plancher. Un balcon demande un garde-corps de 1,00 m au moins (code de la construction, article R134-59).</p></div>
 ''' + F('ep06-garde-corps', "Quatre cas de protection contre les chutes : chambre, cuisine aux étages, balcon, palier de repos", "Quatre endroits où l'on peut tomber. Deux demandent un ajout.") + '''
-<div class="col"><p>La baie nord de la cuisine descend jusqu'au sol, et il n'y a pas de balcon de ce côté. Au rez-de-chaussée, elle ouvre sur la cour. Aux étages, nous <b>proposons</b> un garde-corps de 1,00 m, fixé dehors. Il coupe un peu la vue, mais la baie peut rester ouverte avec des enfants dans la pièce.</p></div>
+<div class="col"><p>La baie nord de la cuisine descend jusqu'au sol, et il n'y a pas de balcon de ce côté. Au rez-de-chaussée, elle ouvre sur la cour. Aux étages, nous <b>proposons</b> un garde-corps à barreaux de 1,00 m, fixé dehors. Il coupe un peu la vue, mais la baie peut rester ouverte avec des enfants dans la pièce.</p></div>
 {{rendu:ep06-balcon}}'''),
 dict(id='retenir', toc='À retenir', titre='À retenir', html='''<ol class="steps">
 <li><b>1</b><h3>Monter</h3><p>18 marches de 17 cm, 61 cm par pas, 2,71 m au-dessus de la tête. On améliore encore avec un giron de 28 cm.</p></li>
@@ -129,7 +129,7 @@ sources=[
 liens=[("Épisode 5 : dimensionner et meubler", "/serie-r-plus-2/05-dimensionner-et-meubler/"), ("Concept clé : la ventilation naturelle", "/concepts/ventilation-naturelle/"), ("Concept clé : la course du soleil", "/concepts/course-du-soleil/"), ("Le pôle Architecture", "/poles/architecture/")],
 fichiers=[],
 rendus={'ep06-escalier': ("L'escalier commun, éclairé par le claustra de terre cuite", "L'escalier, éclairé et ventilé par le claustra."),
-        'ep06-balcon': ("Le balcon sud d'un étage, devant la chambre 2, avec son garde-corps en verre et son habillage de bois", "Le balcon de 1,20 m, avec son garde-corps de 1,00 m.")},
+        'ep06-balcon': ("Le balcon sud d'un étage, devant la chambre 2, avec son garde-corps en verre et son habillage de bois", "Le balcon de 1,20 m, avec son garde-corps en verre de 1,00 m.")},
 image=dict(figure='figures/ep06-escalier.svg', points=["18 marches de 17 cm", "2 × 17 + 27 = 61 cm", "2,71 m au-dessus de la tête"]),
 post=dict(citation="Un escalier sera digne d'éloge s'il est clair, ample et commode à monter, de sorte qu'il invite, pour ainsi dire, les gens à monter.",
           original="The stair-cases will be commendable if they are clear, ample, and commodious to ascend, inviting, as it were, people to go up.",
@@ -218,7 +218,7 @@ dict(id='secours', toc='Out through the window', titre='A window to get out, a g
 </ul></div>'''),
 dict(id='chute', toc='Not falling', titre='Not falling: sills and guard-rails', html='''<div class="col"><p>A simple French benchmark helps here. On upper floors, if the sill is lower than 0.90 m, a rail and a guard up to 1.00 m above the floor are needed. A balcony needs a guard-rail at least 1.00 m high (French building code, article R134-59).</p></div>
 ''' + F('ep06-garde-corps', "Four cases of protection against falls: bedroom, kitchen on the upper floors, balcony, half landing", "Four places where someone could fall. Two of them need an addition.") + '''
-<div class="col"><p>The north sliding door of the kitchen goes down to the floor, and there is no balcony on that side. On the ground floor it opens onto the yard. On the upper floors we <b>propose</b> a 1.00 m guard-rail fixed outside. It cuts the view a little, but the door can stay open with children in the room.</p></div>
+<div class="col"><p>The north sliding door of the kitchen goes down to the floor, and there is no balcony on that side. On the ground floor it opens onto the yard. On the upper floors we <b>propose</b> a 1.00 m guard-rail with vertical bars, fixed outside. It cuts the view a little, but the door can stay open with children in the room.</p></div>
 {{rendu:ep06-balcon}}'''),
 dict(id='retenir', toc='Key points', titre='Key points', html='''<ol class="steps">
 <li><b>1</b><h3>Climb</h3><p>18 risers of 17 cm, 61 cm per stride, 2.71 m of headroom. A 28 cm going would make it better still.</p></li>
@@ -236,6 +236,6 @@ sources=[
 ],
 liens=[("Episode 5: sizing and furnishing", "/serie-r-plus-2/05-dimensionner-et-meubler/"), ("Key concept: natural ventilation", "/concepts/ventilation-naturelle/"), ("Key concept: the path of the sun", "/concepts/course-du-soleil/"), ("The Architecture division", "/poles/architecture/")],
 rendus={'ep06-escalier': ("The shared staircase, lit by the terracotta screen", "The staircase, lit and ventilated by the screen."),
-        'ep06-balcon': ("The south balcony of an upper floor, in front of bedroom 2, with its glass guard-rail and timber lining", "The 1.20 m balcony, with its 1.00 m guard-rail.")},
+        'ep06-balcon': ("The south balcony of an upper floor, in front of bedroom 2, with its glass guard-rail and timber lining", "The 1.20 m balcony, with its 1.00 m glass guard-rail.")},
 ),
 )

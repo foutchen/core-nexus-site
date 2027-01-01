@@ -51,7 +51,7 @@ dict(id='controle', toc='Le contrôle', titre='La liste de contrôle, passée po
 <tr><td>6. Hauteur libre</td><td>2,81 m au plafond, 2,61 m sous les poutres, pour 2,03 m (Furushio, p. 202)</td><td>'''+OK('bon')+'''</td></tr>
 <tr><td>7. Fenêtres et air</td><td>salle de bains : 7,9 % de vitrage, pour 8 % ; chambres ouvertes sur une seule façade</td><td><b>réserve</b></td></tr>
 <tr><td>8. Soleil</td><td>au sud, le balcon ombre toute la baie. Au nord, la casquette ombre 1,39 m des 2,40 m de la baie de la cuisine, le 21 juin à midi</td><td><b>réserve</b></td></tr>
-<tr><td>9. Sol fini, pluie</td><td>toit, descentes et puits sont dessinés ; le niveau de la rue reste à relever</td><td><b>réserve</b></td></tr>
+<tr><td>9. Sol fini, pluie</td><td>toit, descentes et tuyaux vers la rue sont dessinés ; restent le niveau du caniveau et l'accord de la mairie</td><td><b>réserve</b></td></tr>
 <tr><td>10. Fosse, bâche, groupe</td><td>tous placés et accessibles ; la fosse vide pèse 126 kN et l'eau du sol peut pousser 140 kN</td><td><b>réserve</b></td></tr>
 <tr><td>11. Secours</td><td>chaque chambre a une fenêtre assez grande, les détecteurs sont dessinés (épisode 14)</td><td>'''+OK('bon')+'''</td></tr>
 <tr><td>12. Vue de l'entrée</td><td>pas de WC visible, mais le pied du lit de la chambre 1, porte ouverte</td><td>'''+KO('à corriger')+'''</td></tr>
@@ -158,7 +158,7 @@ dict(id='controle', toc='The check', titre='The checklist, applied for real', ht
 <tr><td>6. Headroom</td><td>2.81 m to the ceiling, 2.61 m under the beams, for 2.03 m (Furushio, p. 202)</td><td>'''+OK('good')+'''</td></tr>
 <tr><td>7. Windows and air</td><td>bathroom: 7.9% glazing, for 8%; bedrooms open on one side only</td><td><b>caution</b></td></tr>
 <tr><td>8. Sun</td><td>to the south, the balcony shades the whole window. To the north, the canopy covers 1.39 m of the 2.40 m kitchen window at noon on 21 June</td><td><b>caution</b></td></tr>
-<tr><td>9. Floor level, rain</td><td>roof, downpipes and soakaway are drawn; the street level is still to be surveyed</td><td><b>caution</b></td></tr>
+<tr><td>9. Floor level, rain</td><td>roof, downpipes and pipes to the street are drawn; the gutter level and the town hall's agreement are still to come</td><td><b>caution</b></td></tr>
 <tr><td>10. Tanks, generator</td><td>all placed and accessible; the empty septic tank weighs 126 kN and groundwater can push up with 140 kN</td><td><b>caution</b></td></tr>
 <tr><td>11. Escape</td><td>each bedroom has a large enough window, and the detectors are drawn (episode 14)</td><td>'''+OK('good')+'''</td></tr>
 <tr><td>12. View from the entrance</td><td>no WC in sight, but the foot of the bed in bedroom 1, with its door open</td><td>'''+KO('to fix')+'''</td></tr>

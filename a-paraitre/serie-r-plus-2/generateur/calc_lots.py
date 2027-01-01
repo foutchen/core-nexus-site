@@ -19,6 +19,8 @@ R['assainissement'] = dict(pieces_principales=9, volume=Vf, utile=Vutile, Hext=H
     collecteur=L, pente=.02, chute=L*.02, infiltration=11.5*2.75, charge=occ*conso/(11.5*2.75))
 toit = 15.45*8.25+(11.525+.125)*1.20; i = 270
 R['pluie'] = dict(toit=toit, i=i, Q=toit*i/3600, section=toit, desc=2, D=100, section_desc=2*math.pi*25, trop_pleins=2)
+# jusqu'au caniveau de la rue : un tuyau enterré Ø 125 (intérieur 118,6 mm) par côté, 1 %, Manning n = 0,011
+R['pluie'].update(Q_cote=toit*i/7200, Q125=math.pi*.1186**2/4*(.1186/4)**(2/3)*.1/.011*1000, trajet_rue=18, descente_rue=.18)
 # ---------- climatisation
 def h_air(T, w): return 1.006*T+w*(2501+1.86*T)
 Te, Ti = 32, 26; we, wi = .0242, .0116; dh = h_air(Te, we)-h_air(Ti, wi)

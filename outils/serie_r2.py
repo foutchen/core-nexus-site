@@ -59,11 +59,11 @@ EN_T = {  # titres et questions en anglais (sommaire et navigation de la version
 POLE_EN = {1: 'Mechanics and structures', 2: 'Energy and processes', 3: 'Electrical and automation', 7: 'Architecture'}
 L = {
  'fr': dict(serie=SERIE, ep='épisode', sur='sur', pole='Pôle', srcs='Sources', suite='La suite de la série', prev='Précédent', next='Suivant',
-            somm='Sommaire', les=f'Les {N} épisodes', avenir='à venir', AVENIR='À venir', crumb='Série R+2 · épisode {n} sur {N}', tag='Croquis Core &amp; Nexus', zoom='Toucher le dessin pour l’agrandir',
+            somm='Sommaire', les=f'Les {N} épisodes', avenir='à venir', AVENIR='À venir', crumb='Série R+2 · épisode {n} sur {N}', tag='Croquis Core &amp; Nexus', zoom='Toucher le dessin pour l’agrandir', fermer='Fermer', grand='Dessin en grand',
             avert="Document pédagogique : les valeurs de l'exemple illustrent une démarche. Un projet réel doit être conçu, calculé et signé par des professionnels habilités, avec une étude de sol.",
             join='Rejoindre le groupe', foot_home='Accueil', foot_serie='La série R+2', foot_poles='Tous les pôles', foot_cpt='Concepts clés', locale='fr_FR'),
  'en': dict(serie='Designing a three-storey building', ep='episode', sur='of', pole='Division', srcs='Sources', suite='The rest of the series', prev='Previous', next='Next',
-            somm='Contents', les=f'The {N} episodes', avenir='coming soon', AVENIR='Coming soon', crumb='Three-storey series · episode {n} of {N}', tag='Core &amp; Nexus sketch', zoom='Tap the drawing to enlarge it',
+            somm='Contents', les=f'The {N} episodes', avenir='coming soon', AVENIR='Coming soon', crumb='Three-storey series · episode {n} of {N}', tag='Core &amp; Nexus sketch', zoom='Tap the drawing to enlarge it', fermer='Close', grand='Enlarged drawing',
             avert="Teaching material: the values of the example illustrate a method. A real project must be designed, calculated and signed by qualified professionals, with a soil investigation.",
             join='Join the group', foot_home='Home', foot_serie='The three-storey series', foot_poles='All divisions', foot_cpt='Key concepts', locale='en_GB'),
 }
@@ -139,9 +139,16 @@ def corps(h, ep, lang):
     h = re.sub(r'\{\{rendu:([\w-]+)\}\}', r, h)
     if lang == 'en': h = re.sub(r'/serie-r-plus-2/((?:plans|figures)/[\w-]+)\.(svg|pdf)', lambda m: f'/serie-r-plus-2/{m[1]}-en.{m[2]}' if os.path.exists(f'{SRC}/assets/{m[1]}-en.{m[2]}') else m[0], h)
     def z(m):
-        src = re.search(r'src="([^"]+)"', m[2])[1]; cl = ' plan' if '/plans/' in src else ''
-        return f'<figure class="fig{cl}"><a class="zoom" href="{src}" title="{L[lang]["zoom"]}">{m[2]}</a>'
+        cl = ' plan' if '/plans/' in m[2] else ''
+        return f'<figure class="fig{cl}"><a class="zoom" href="#grand" role="button" title="{L[lang]["zoom"]}">{m[2]}</a>'
     return re.sub(r'<figure class="fig( plan)?">\s*(<img [^>]*src="/serie-r-plus-2/(?:plans|figures)/[^>]*>)', z, h)
+def loupe(lang):
+    """dessin en grand dans la page même : aucun fichier ne s'ouvre ni ne se télécharge"""
+    l = L[lang]
+    return (f'<div id="grand" role="dialog" aria-modal="true" aria-label="{l["grand"]}" hidden><button type="button">{l["fermer"]}</button><img alt=""></div>\n'
+            '<script>(function(){var g=document.getElementById("grand"),i=g.querySelector("img"),b=g.querySelector("button"),d;function f(){g.hidden=true;document.body.style.overflow="";if(d)d.focus()}'
+            'document.addEventListener("click",function(e){var a=e.target.closest("a.zoom");if(!a)return;e.preventDefault();var s=a.querySelector("img");d=a;i.src=s.src;i.alt=s.alt;g.hidden=false;g.scrollTo(0,0);document.body.style.overflow="hidden";b.focus()});'
+            'b.addEventListener("click",f);document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!g.hidden)f()})})()</script>')
 def page(ep0, pub, lang='fr'):
     ep = dict(ep0, **ep0.get('en', {})) if lang == 'en' else ep0
     l = L[lang]
@@ -177,6 +184,7 @@ def page(ep0, pub, lang='fr'):
     h += '</div></section>\n</main>\n' + FOOT(lang)
     d = (OUT_EN if lang == 'en' else OUT) + f"/{ep['slug']}"
     os.makedirs(d, exist_ok=True)
+    if 'class="zoom"' in h: h = h.replace('</body></html>', loupe(lang) + '\n</body></html>')
     open(f'{d}/index.html', 'w', encoding='utf-8').write(h)
 
 HUB = {

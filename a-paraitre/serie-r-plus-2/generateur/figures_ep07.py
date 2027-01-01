@@ -5,8 +5,8 @@ from dessin import *
 import maison as m
 H = m.H
 OX, OY = m.T['ox'], m.T['oy']
-# chutes d'eaux usées, repère de la maison : ouest, cuisine, est
-CH_O, CH_C, CH_E = (1.03, 7.76), (7.40, 7.78), (14.98, 6.45)
+# chutes d'eaux usées, repère de la maison : ouest, cuisine, est, buanderie (comme les planches PL-02 et PL-03 du dossier A3)
+CH_O, CH_C, CH_E, CH_B = (1.03, 7.76), (7.40, 7.78), (14.98, 6.45), (.30, 5.06)
 def tuyau(D, P, c, w=5, dash=None, fin=None):
     """tuyau avec un liseré blanc pour que les croisements restent lisibles"""
     D.poly(P, 'none', '#fff', w+4, None, False, join='round'); D.poly(P, 'none', c, w, dash, False, join='round')
@@ -27,16 +27,14 @@ def terrain():
     D.rect(*s['infiltration'], '#dfe7cd', EU, 2, '9 6'); D.rect(*s['fosse'], '#ecd9c3', EU, 2.4); D.rect(*s['groupe'], '#dfe1e3', INK, 2.4); D.rect(*s['bache'], '#cfe2ee', EAU, 2.4)
     # eaux usées
     E = lambda p: (p[0]+OX, p[1]+OY)
-    xe, ye = E(CH_E); xc, yc = E(CH_C); xo, yo = E(CH_O)
-    tuyau(D, [(xo, yo), (xo, 14.72), (7.4, 14.72)], EU); tuyau(D, [(xc, yc), (xc, 14.72)], EU)
-    tuyau(D, [(xe, ye), (xe, 14.72), (7.4, 14.72), (7.4, 16.6), (6.2, 16.6)], EU, fin=16); tuyau(D, [(2.6, 16.6), (2.1, 16.6), (2.1, 20.6), (2.95, 20.6)], EU, fin=16)
-    for x, y in (E(CH_E), E(CH_C), E(CH_O)): point(D, x, y, EU)
-    # pluie, vers un puits d'infiltration dans la cour, à plus de 3 m des fondations
-    D.rect(15.9, 17.35, 17.9, 19.35, '#d6ece7', EP, 2.2, '7 5')
-    tuyau(D, [(2.95, 14.2), (2.95, 15.22), (16.9, 15.22)], EP, 4); tuyau(D, [(17.05, 14.2), (17.05, 15.22), (16.9, 15.22), (16.9, 17.3)], EP, 4, fin=15)
+    xe, ye = E(CH_E); xc, yc = E(CH_C); xo, yo = E(CH_O); xb, yb = E(CH_B); yc_ = 14.86   # collecteur
+    tuyau(D, [(xb, yb), (1.72, yb), (1.72, yc_), (7.4, yc_)], EU); tuyau(D, [(xo, yo), (xo, yc_)], EU); tuyau(D, [(xc, yc), (xc, yc_)], EU)
+    tuyau(D, [(xe, ye), (xe, yc_), (7.4, yc_), (7.4, 16.6), (6.2, 16.6)], EU, fin=16); tuyau(D, [(2.6, 16.6), (2.1, 16.6), (2.1, 20.6), (2.95, 20.6)], EU, fin=16)
+    for x, y in (E(CH_E), E(CH_C), E(CH_O), E(CH_B)): point(D, x, y, EU)
+    # pluie : un tuyau enterré de chaque côté de la maison, vers le caniveau de la rue (choix de Thierry, 1/01/2027)
+    tuyau(D, [(2.95, 14.2), (2.95, 14.5), (.95, 14.5), (.95, -.75)], EP, 4, fin=15); tuyau(D, [(17.05, 14.2), (17.05, 14.5), (19.68, 14.5), (19.68, -.75)], EP, 4, fin=15)
     for x in (2.95, 17.05): D.circ(x, 14.25, 6, EP, '#fff', 2, True)
-    D.t(16.9, 18.15, 'pluie', 20, INK, 600)
-    tuyau(D, [(7.4, 14.9), (7.4, 16.6), (6.2, 16.6)], EU, fin=16)
+    D.t(1.45, 9.3, 'pluie', 19, EP, 600, rot=-90)
     # eau potable
     tuyau(D, [(12.5, -.7), (12.5, 1.8), (13.15, 1.8)], EAU, 5, fin=15); tuyau(D, [(14.37, 2.8), (14.37, 6.6)], EAU, 5); point(D, 14.37, 6.9, EAU)
     # courant
@@ -61,8 +59,8 @@ def logement():
     D.poly(w, 'none', '#fff', 9, None, False, join='round', op=.8); D.poly(w, 'none', EAU, 5, None, False, join='round')
     for p in ([(7.28, 4.4), (7.28, 7.0)], [(11.96, 3.2), (11.96, 4.65), (13.25, 4.65), (13.25, 6.95)], [(3.38, 4.4), (1.25, 4.4)], [(3.38, 5.75), (.6, 5.75), (.6, 6.1)]): D.poly(p, 'none', '#fff', 9, None, False, join='round', op=.8); D.poly(p, 'none', EAU, 5, None, False, join='round')
     # évacuations
-    for p in ([(3.1, 7.62), (1.03, 7.62)], [(1.2, 4.55), (.98, 4.8), (.98, 7.6)], [(13.3, 7.3), (14.3, 6.45), (14.9, 6.45)], [(14.6, 7.3), (14.9, 6.5)], [(7.25, 7.2), (7.4, 7.7)]): D.poly(p, 'none', EU, 4, '8 5', False)
-    for p in (CH_O, CH_C, CH_E): D.circ(*p, 11, EU, '#fff', 3, True)
+    for p in ([(3.1, 7.62), (1.03, 7.62)], [(1.2, 4.5), (.3, 5.06)], [(.5, 4.4), (.3, 5.06)], [(13.3, 7.3), (14.3, 6.45), (14.9, 6.45)], [(14.6, 7.3), (14.9, 6.5)], [(7.25, 7.2), (7.4, 7.7)]): D.poly(p, 'none', EU, 4, '8 5', False)
+    for p in (CH_O, CH_C, CH_E, CH_B): D.circ(*p, 11, EU, '#fff', 3, True)
     D.rect(10.65, 2.52, 11.25, 2.66, ELEC, INK, 1.4); D.line(11.25, 2.58, 11.85, 2.0, ELEC, 4, '8 5')
     T = lambda x, y, t, k=20, c=INK, an='middle': D.t(x, y, t, k, c, 600, an, halo=True)
     T(2.2, 6.5, 'Salle de bains', 18); T(5.5, 7.1, 'Cuisine'); T(9.9, 7.2, 'Chambre 1'); T(2.0, 2.75, 'Chambre 2'); T(5.7, 2.55, 'Séjour et repas'); T(13.5, 3.75, 'Palier', 18)
@@ -87,7 +85,7 @@ def coupe_gaines():
     for l in range(3): D.line(11.95, l*H+2.4, 11.42, l*H+2.4, EAU, 5); D.line(12.5, l*H+1.8, 11.42, l*H+1.8, ELEC, 4)
     D.rect(11.66, .35, 12.24, .95, '#fff', EAU, 3, rx=5); D.t(11.95, .5, 'P', 20, EAU, 600)
     # chutes
-    for x in (1.03, 7.4, 14.9):
+    for x in (.32, 1.03, 7.4, 14.9):
         D.line(x, -.6, x, 10.5, EU, 8); D.poly([(x-.2, 10.5), (x+.2, 10.5), (x, 10.72)], EU)
     for l in range(3):
         z = l*H
@@ -97,7 +95,7 @@ def coupe_gaines():
         D.rect(13.3, z, 13.7, z+.42, '#fff', GR, 1.6, rx=3); D.rect(13.15, z, 13.32, z+.85, '#fff', GR, 1.6); D.line(13.5, z, 13.5, z-.24, EU, 5); D.line(13.5, z-.24, 14.9, z-.28, EU, 5)
         D.t(2.3, z+1.85, 'Salle de bains', 19, INK, 600, halo=True); D.t(5.45, z+1.85, 'Cuisine', 19, INK, 600); D.t(9.5, z+1.3, 'Chambre 1', 19, INK, 600); D.t(13.93, z+1.85, 'Salle d’eau', 16.5, INK, 600, halo=True)
     # collecteur
-    D.line(14.9, -.6, 5.0, -.8, EU, 7); D.line(1.03, -.7, 5.0, -.8, EU, 7); D.circ(5.0, -.8, 9, '#fff', EU, 4, True); D.fl(5.0, -.95, 5.0, -1.9, EU, 4); D.t(5.0, -2.45, 'vers la fosse', 20, EU, 600); D.t(9.9, -1.25, 'pente 2 %', 19, EU, 600)
+    D.line(14.9, -.6, 5.0, -.8, EU, 7); D.line(.32, -.7, 5.0, -.8, EU, 7); D.circ(5.0, -.8, 9, '#fff', EU, 4, True); D.fl(5.0, -.95, 5.0, -1.9, EU, 4); D.t(5.0, -2.45, 'vers la fosse', 20, EU, 600); D.t(9.9, -1.25, 'pente 2 %', 19, EU, 600)
     D.t(7.4, 11.15, 'les chutes montent jusqu’au toit, pour respirer', 20, EU, 600); D.t(12.2, -2.45, 'pompe (P), eau et courant', 20, INK, 600); D.t(12.2, 9.95, 'gaine commune', 19, INK, 600); D.fl(12.2, 9.85, 12.2, 9.0, INK, 1.6); D.fl(12.2, -2.0, 11.97, -.25, INK, 1.6)
     return D
 def plafond():

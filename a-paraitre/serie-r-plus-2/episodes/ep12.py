@@ -61,7 +61,14 @@ dict(id='pluie', toc='La pluie', titre="Étape 5 : l'orage sur le toit", html=''
 <li><b>Une crapaudine</b>, le petit panier sur chaque entrée, arrête les feuilles. Elle se nettoie, donc on garde un accès au toit.</li>
 <li><b>Un chéneau</b> (une rigole de toit) a une pente de 1 % au moins (Furushio, p. 50 et 52). On évite de le faire passer à l'intérieur : une fuite y devient une inondation.</li>
 <li><b>Le petit toit du balcon</b> est de l'autre côté du bord relevé. Son eau ne peut pas rejoindre le nord : il a donc sa propre sortie, au sud, sur le plan du toit.</li>
-</ul></div><figure class="fig plan"><img src="/serie-r-plus-2/plans/A09-toit.svg" alt="Plan du toit-terrasse avec ses pentes, ses deux descentes de pluie, ses trop-pleins et la trappe"><figcaption>Le toit-terrasse, vu de dessus : pentes, descentes de pluie et trop-pleins.</figcaption></figure>'''),
+</ul></div>
+<div class="calc"><span>Exemple de calcul : jusqu'à la rue</span><ol>
+<li><b>Le trajet :</b> un tuyau enterré de chaque côté de la maison, environ 18 m jusqu'au caniveau (plan de l'épisode 7).</li>
+<li><b>Débit de chaque côté :</b> 10,6 ÷ 2 = <b>5,3 L/s</b>.</li>
+<li><b>Un tuyau de 125 mm</b> posé à 1 % laisse passer environ 9,6 L/s quand il est plein (formule de Manning, n = 0,011) <span class="ok">OK</span></li>
+<li><b>Descente :</b> 18 × 0,01 = <b>18 cm</b>. Le fond du caniveau doit être plus bas que l'arrivée du tuyau : on le mesure avant de creuser.</li>
+</ol></div>
+<div class="col"><p>Ce rejet dans la rue demande l'accord de la mairie. Sans caniveau, ou s'il déborde à chaque orage, il faut garder l'eau sur le terrain et redessiner la cour.</p></div><figure class="fig plan"><img src="/serie-r-plus-2/plans/A09-toit.svg" alt="Plan du toit-terrasse avec ses pentes, ses deux descentes de pluie, ses trop-pleins et la trappe"><figcaption>Le toit-terrasse, vu de dessus : pentes, descentes de pluie et trop-pleins.</figcaption></figure>'''),
 dict(id='fosse', toc='La fosse', titre='Étape 6 : une fosse assez grande, et assez lourde', html='''<div class="col"><p><b>Le volume</b> suit le nombre de pièces principales, c'est-à-dire les séjours et les chambres : 3 m³ jusqu'à 5 pièces, puis 1 m³ par pièce (DTU 64.1). Nous en avons 3 par logement, donc 9. Il faut 3 + (9 − 5) = <b>7 m³</b>.</p>
 <p><b>Le poids</b> est le piège oublié. Dans un sol plein d'eau, une fosse vide se comporte comme un bateau.</p></div>
 <div class="calc"><span>Exemple de calcul</span><ol>
@@ -156,7 +163,14 @@ dict(id='pluie', toc='Rain', titre='Step 5: the storm on the roof', html='''<div
 <li><b>A leaf guard</b>, the small basket on each outlet, stops leaves. It needs cleaning, so we keep access to the roof.</li>
 <li><b>A roof gutter</b> has a fall of at least 1% (Furushio, p. 50 and 52). We avoid running it inside the house: there, a leak becomes a flood.</li>
 <li><b>The small roof over the balcony</b> is on the other side of the raised edge. Its water cannot reach the north: so it has its own outlet on the south side, shown on the roof plan.</li>
-</ul></div><figure class="fig plan"><img src="/serie-r-plus-2/plans/A09-toit.svg" alt="Flat roof plan with its falls, two rainwater outlets, overflows and the hatch"><figcaption>The flat roof seen from above: falls, rainwater outlets and overflows.</figcaption></figure>'''),
+</ul></div>
+<div class="calc"><span>Worked example: down to the street</span><ol>
+<li><b>The route:</b> a buried pipe along each side of the house, about 18 m to the street gutter (plan in episode 7).</li>
+<li><b>Flow on each side:</b> 10.6 ÷ 2 = <b>5.3 L/s</b>.</li>
+<li><b>A 125 mm pipe</b> laid at 1% carries about 9.6 L/s when full (Manning's formula, n = 0.011) <span class="ok">OK</span></li>
+<li><b>Drop:</b> 18 × 0.01 = <b>18 cm</b>. The bottom of the street gutter must be lower than the end of the pipe: we measure it before digging.</li>
+</ol></div>
+<div class="col"><p>Sending this water to the street needs the town hall's agreement. Without a gutter, or if it overflows in every storm, we must keep the water on the plot and redraw the yard.</p></div><figure class="fig plan"><img src="/serie-r-plus-2/plans/A09-toit.svg" alt="Flat roof plan with its falls, two rainwater outlets, overflows and the hatch"><figcaption>The flat roof seen from above: falls, rainwater outlets and overflows.</figcaption></figure>'''),
 dict(id='fosse', toc='The septic tank', titre='Step 6: a septic tank big enough, and heavy enough', html='''<div class="col"><p><b>The volume</b> follows the number of main rooms, meaning living rooms and bedrooms: 3 m³ up to 5 rooms, then 1 m³ per room (DTU 64.1). We have 3 per flat, so 9. We need 3 + (9 − 5) = <b>7 m³</b>.</p>
 <p><b>The weight</b> is the trap people forget. In waterlogged ground, an empty tank behaves like a boat.</p></div>
 <div class="calc"><span>Worked example</span><ol>

@@ -88,7 +88,11 @@
   "desc": 2,
   "D": 100,
   "section_desc": 157.07963267948966,
-  "trop_pleins": 2
+  "trop_pleins": 2,
+  "Q_cote": 5.30409375,
+  "Q125": 9.620914889735607,
+  "trajet_rue": 18,
+  "descente_rue": 0.18
  },
  "clim": {
   "Te": 32,

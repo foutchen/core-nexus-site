@@ -52,7 +52,7 @@ dict(id='ombres', toc='Les débords', titre="Les débords : calculer l'ombre", h
 <li>Fenêtre de la chambre 1, haute de 1,45 m : 1,39 / 1,45 = <b>96 %</b> à l'ombre.</li>
 <li>Baie de la cuisine, haute de 2,40 m : 1,39 / 2,40 = <b>58 %</b>. Pour tout couvrir, il faudrait (2,40 + 0,10) / 1,865 = <b>1,34 m</b> de saillie.</li>
 </ol></div>
-<div class="col"><p>Nous gardons 0,80 m. Une casquette de 1,34 m serait plus lourde, plus chère, plus exposée au vent, et elle assombrirait la cuisine. Le prix à payer : autour du 21 juin, le soleil de midi entre sur 54 cm de sol.</p></div>
+<div class="col"><p>Nous gardons 0,80 m. Une casquette de 1,34 m serait plus lourde, plus chère, plus exposée au vent, et elle assombrirait la cuisine. Le prix à payer : autour du 21 juin, à midi, le bas de la baie de la cuisine reste au soleil, et la lumière entre sur 54 cm de sol.</p></div>
 {{{{rendu:ep03-nord}}}}
 {{{{rendu:ep03-sud-midi}}}}'''),
 dict(id='tampons', toc='Est et ouest', titre='À l’est et à l’ouest : des pièces tampons', html='''<div class="col"><p>À 16 heures, le soleil n'est plus qu'à 25 à 30° au-dessus de l'horizon. Une casquette ne sert presque plus. On place alors, du côté du soleil bas, des pièces où l'on reste peu : escalier, rangements, salles d'eau, buanderie. Ce sont des <b>pièces tampons</b> (usage).</p>
@@ -71,7 +71,7 @@ dict(id='vent', toc='Le vent', titre="Le vent : ouvrir le chemin de l'air", html
 <li><b>Dans tous les cas :</b> mesurer le vent sur place, mois par mois. Un voisin haut peut tout changer.</li>
 </ul></div>'''),
 dict(id='pluie', toc='La pluie', titre='La pluie : le niveau zéro et les pentes', html=f'''<div class="col"><p>Le <b>niveau ±0,00</b> est le sol fini du rez-de-chaussée. On le place au-dessus de la rue et de l'eau la plus haute possible, même si le voisin remblaie son terrain un jour. On relève donc le milieu de la rue et le point haut du terrain devant la maison.</p></div>
-<figure class="fig"><img src="{_F}ep03-niveau-et-pentes.svg" alt="Coupe du sol : niveau zéro au-dessus de l'eau la plus haute et de la rue, pente de 5 % sur 3 mètres de chaque côté, infiltration de pluie plus loin"><figcaption>L'eau s'éloigne des murs avant de s'infiltrer.</figcaption></figure>
+<figure class="fig"><img src="{_F}ep03-niveau-et-pentes.svg" alt="Coupe du sol : niveau zéro au-dessus de l'eau la plus haute et de la rue, pente de 5 % sur 3 mètres de chaque côté, et la pluie du toit conduite sous terre jusqu'au caniveau de la rue"><figcaption>Le sol éloigne l'eau des murs. La pluie du toit a son tuyau : il contourne la maison et rejoint la rue.</figcaption></figure>
 <div class="calc"><span>Exemple de calcul : les pentes</span><ol>
 <li>Autour de la maison, 5 % sur 3 m (Furushio, p. 59, 61 et 66) : 3,00 × 0,05 = <b>15 cm</b> de chute.</li>
 <li>Sur nos côtés, il n'y a que 2,28 m : 2,28 × 0,05 = <b>11 cm</b>.</li>
@@ -79,7 +79,7 @@ dict(id='pluie', toc='La pluie', titre='La pluie : le niveau zéro et les pentes
 <li>Toit et balcon sous une pluie de 270 mm/h : 141,4 × 270 / 3 600 = <b>10,6 litres par seconde</b> à évacuer.</li>
 </ol></div>
 <div class="col"><ul class="lst">
-<li><b>L'infiltration de la pluie</b> se fait à 3 m au moins des fondations (Furushio, p. 66). Elle reste séparée des eaux usées.</li>
+<li><b>La pluie du toit part vers la rue</b>, par un tuyau enterré de chaque côté de la maison. Là où l'on préfère l'infiltrer dans son terrain, on reste à 3 m au moins des fondations (Furushio, p. 66). Dans les deux cas, elle ne se mélange jamais aux eaux usées.</li>
 <li><b>Suivre l'eau jusqu'au bout.</b> Elle part dans le sens naturel de la pente. On vérifie où elle arrive ensuite : jamais chez le voisin.</li>
 <li><b>Peu de remblai.</b> Un sol rapporté se tasse toujours plus que le sol en place (Furushio, p. 73 et 74). Nos semelles descendent à 1,50 m, dans le sol en place. Si le remblai devient épais, on compare le dallage posé au sol à un plancher porté par la structure.</li>
 <li><b>Terrain en forte pente ?</b> On suit le terrain avec des demi-niveaux ou des pilotis, plutôt que de créer une grande plateforme (Furushio, p. 73).</li>
@@ -102,7 +102,7 @@ dict(id='defauts', toc='Les défauts', titre='Ce qui va moins bien dans notre pl
 <tr><td>Sortie d'air plus petite que l'entrée : 2,9 m² contre 7,2 m²</td><td>les livres conseillent l'inverse (Furushio, p. 14)</td><td>ouvrir la cuisine en grand, laisser ouvertes les portes du nord</td></tr>
 <tr><td>Mur ouest de la chambre 2 au soleil du soir</td><td>le mur rend sa chaleur la nuit</td><td>enduit clair, arbuste dans le passage, pas de fenêtre</td></tr>
 <tr><td>Sol fini à 15 cm du terrain seulement</td><td>peu de marge si la rue est rehaussée</td><td>remonter le ±0,00 si le relevé de la rue le demande</td></tr>
-<tr><td>Cour déjà pleine</td><td>peu de place pour infiltrer la pluie</td><td>un chemin d'eau à part, calculé à l'épisode 12</td></tr>
+<tr><td>Cour déjà pleine</td><td>peu de place pour infiltrer la pluie</td><td>la pluie part vers la rue, calcul à l'épisode 12</td></tr>
 <tr><td>Porte d'entrée sur le côté est</td><td>on ne la voit pas de la rue</td><td>allée directe, éclairée ; le claustra signale l'escalier</td></tr>
 </table></div>'''),
 dict(id='retenir', toc='À retenir', titre='À retenir', html='''<ol class="steps">
@@ -163,7 +163,7 @@ dict(id='ombres', toc='Overhangs', titre='Overhangs: calculating the shade', htm
 <li>Bedroom 1 window, 1.45 m high: 1.39 / 1.45 = <b>96%</b> in the shade.</li>
 <li>Kitchen window, 2.40 m high: 1.39 / 2.40 = <b>58%</b>. To cover it all, we would need an overhang of (2.40 + 0.10) / 1.865 = <b>1.34 m</b>.</li>
 </ol></div>
-<div class="col"><p>We keep 0.80 m. A 1.34 m canopy would be heavier, dearer and more exposed to the wind, and it would darken the kitchen. The price to pay: around 21 June, the noon sun reaches 54 cm into the room.</p></div>
+<div class="col"><p>We keep 0.80 m. A 1.34 m canopy would be heavier, dearer and more exposed to the wind, and it would darken the kitchen. The price to pay: around 21 June, at noon, the bottom of the kitchen window stays in the sun, and the light reaches 54 cm into the room.</p></div>
 {{{{rendu:ep03-nord}}}}
 {{{{rendu:ep03-sud-midi}}}}'''),
 dict(id='tampons', toc='East and west', titre='East and west: buffer rooms', html='''<div class="col"><p>At 4 pm, the sun is only 25 to 30° above the horizon. A canopy is almost useless. So on the low-sun sides we place the rooms where people spend little time: staircase, storage, bathrooms, laundry. These are <b>buffer rooms</b> (common practice).</p>
@@ -182,7 +182,7 @@ dict(id='vent', toc='The wind', titre='The wind: opening a path for the air', ht
 <li><b>In every case:</b> measure the wind on site, month by month. A tall neighbour can change everything.</li>
 </ul></div>'''),
 dict(id='pluie', toc='The rain', titre='The rain: level zero and the falls', html=f'''<div class="col"><p><b>Level ±0.00</b> is the finished floor of the ground storey. We set it above the street and above the highest possible water, even if the neighbour raises their land one day. So we record the level of the middle of the street and the high point of the plot in front of the house.</p></div>
-<figure class="fig"><img src="{_F}ep03-niveau-et-pentes.svg" alt="Section of the ground: level zero above the highest water and the street, a 5% fall over 3 metres on each side, rainwater soakaway further away"><figcaption>The water moves away from the walls before soaking in.</figcaption></figure>
+<figure class="fig"><img src="{_F}ep03-niveau-et-pentes.svg" alt="Section of the ground: level zero above the highest water and the street, a 5% fall over 3 metres on each side, and roof water piped underground to the street gutter"><figcaption>The ground takes water away from the walls. Roof water has its own pipe: it goes round the house to the street.</figcaption></figure>
 <div class="calc"><span>Worked example: the falls</span><ol>
 <li>Around the house, 5% over 3 m (Furushio, pp. 59, 61 and 66): 3.00 × 0.05 = a <b>15 cm</b> drop.</li>
 <li>On our sides there is only 2.28 m: 2.28 × 0.05 = <b>11 cm</b>.</li>
@@ -190,7 +190,7 @@ dict(id='pluie', toc='The rain', titre='The rain: level zero and the falls', htm
 <li>Roof and balcony under rain of 270 mm/h: 141.4 × 270 / 3,600 = <b>10.6 litres per second</b> to drain.</li>
 </ol></div>
 <div class="col"><ul class="lst">
-<li><b>Rainwater soaks in</b> at least 3 m from the foundations (Furushio, p. 66). It stays separate from waste water.</li>
+<li><b>Roof water goes to the street</b>, through a buried pipe along each side of the house. Where people prefer to let it soak into their plot, they stay at least 3 m from the foundations (Furushio, p. 66). Either way, it never mixes with waste water.</li>
 <li><b>Follow the water to the end.</b> It leaves in the natural direction of the slope. We check where it goes next: never onto the neighbour's land.</li>
 <li><b>Little fill.</b> Imported soil always settles more than natural ground (Furushio, pp. 73 and 74). Our footings go down to 1.50 m, into natural ground. If the fill becomes thick, we compare a slab resting on the ground with a floor carried by the structure.</li>
 <li><b>A steep plot?</b> Follow the ground with split levels or stilts, rather than creating a large platform (Furushio, p. 73).</li>
@@ -213,7 +213,7 @@ dict(id='defauts', toc='Weak points', titre='What works less well in our plan', 
 <tr><td>Air outlet smaller than the inlet: 2.9 m² against 7.2 m²</td><td>the books advise the opposite (Furushio, p. 14)</td><td>open the kitchen wide, leave the north doors open</td></tr>
 <tr><td>West wall of bedroom 2 in the evening sun</td><td>the wall gives its heat back at night</td><td>light render, a shrub in the side passage, no window</td></tr>
 <tr><td>Finished floor only 15 cm above the ground</td><td>little margin if the street is raised</td><td>raise ±0.00 if the street survey calls for it</td></tr>
-<tr><td>Yard already full</td><td>little room for rainwater to soak in</td><td>a separate path for the water, calculated in episode 12</td></tr>
+<tr><td>Yard already full</td><td>little room for rainwater to soak in</td><td>rain goes to the street, calculated in episode 12</td></tr>
 <tr><td>Front door on the east side</td><td>it cannot be seen from the street</td><td>a direct, lit path; the screen marks the staircase</td></tr>
 </table></div>'''),
 dict(id='retenir', toc='Key points', titre='Key points', html='''<ol class="steps">
