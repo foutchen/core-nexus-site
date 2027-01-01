@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Dossier de plans A3 montré sur le site, en images seulement (aucun PDF, aucun lien vers un fichier).
-Source : Claustra_dossier_A3_indice-C.pdf (projet « Maison R+2 »), pages à 150 points par pouce : assets/planches/<repère>.webp et <repère>-640.webp."""
-INDICE = 'C'
+Source : Claustra_dossier_A3_indice-D.pdf (projet « Maison R+2 »), pages à 150 points par pouce : assets/planches/<repère>.webp et <repère>-640.webp."""
+INDICE = 'D'
 GROUPES = [
  ("Présentation", "Overview", [
   ('00', "Couverture", "Cover"), ('PG-01', "Page de garde", "Title sheet"), ('SO-01', "Sommaire", "Contents"),

@@ -63,7 +63,7 @@ def semelle():
     for s in (-1, 1): bar(D, [(s*.28, -1.415), (s*.083, -1.415), (s*.083, .25)], 12, '#b36b64')
     for z in (-1.3, -1.1, -.9, -.7, -.5, -.3, -.1): D.line(-.092, z, .092, z, EAU, 2.2)
     for y in (-.41, -.09): bar(D, [(-a-.3, y), (a+.3, y)], 10)
-    D.cote(-a, -1.72, a, -1.72, n(A), cote_txt=-1); D.cote(-1.22, -1.5, -1.22, -1.5+h, n(h)); D.t(1.15, -1.30, f'{nb} HA12 dans chaque sens', 15, ACI, 600, 'start'); D.t(1.15, -1.42, 'un tous les 18,5 cm, enrobage 5 cm', 13, GR, 400, 'start'); D.t(1.15, -1.56, 'béton de propreté, 10 cm', 13, GR, 400, 'start'); D.t(.25, -.74, 'attentes du poteau, 4 HA12', 14, '#b36b64', 600, 'start'); D.t(1.32, -.28, 'longrine, 2 HA10 en haut et en bas', 13.5, INK, 400, 'start')
+    D.cote(-a, -1.72, a, -1.72, n(A), cote_txt=-1); D.cote(-1.22, -1.5, -1.22, -1.5+h, n(h)); D.t(1.15, -1.30, f'{nb} HA12 dans chaque sens', 15, ACI, 600, 'start'); D.t(1.15, -1.42, 'un tous les 18,5 cm, enrobage 5 cm', 13, GR, 400, 'start'); D.t(1.15, -1.56, 'béton de propreté, 10 cm', 13, GR, 400, 'start'); D.t(.25, -.74, 'attentes du poteau, 4 HA12', 14, '#b36b64', 600, 'start'); D.t(1.32, -.28, 'longrine, 2 HA12 en haut et en bas', 13.5, INK, 400, 'start')
     D.t(-1.4, .74, f'Semelle D2, {n(A)} × {n(A)} × {n(h)}', 22, INK, 600, 'start'); D.t(-1.4, .58, 'Eurocode 2, sol à 0,20 MPa, fond à -1,50 m', 14, GR, 400, 'start'); D.t(-1.4, .12, 'Coupe', 15, INK, 600, 'start')
     x, y = 4.25, -.55; k = .98; q = a*k; D.rect(x-q, y-q, x+q, y+q, BET, INK, 1.8)
     for i in range(nb): u = -q+.05+(2*q-.1)*i/(nb-1); D.line(x+u, y-q+.05, x+u, y+q-.05, ACI, 2.2); D.line(x-q+.05, y+u, x+q-.05, y+u, ACI, 2.2)
